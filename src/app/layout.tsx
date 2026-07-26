@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import SmoothScroll from "@/components/providers/smooth-scroll";
 import { fontMono, fontSans } from "@/lib/fonts";
 import { LocaleProvider } from "@/lib/i18n/LocaleProvider";
 import { cn } from "@/lib/utils";
@@ -28,7 +29,9 @@ export default function RootLayout({
       )}
     >
       <body className="flex min-h-full flex-col">
-        <LocaleProvider>{children}</LocaleProvider>
+        <SmoothScroll>
+          <LocaleProvider>{children}</LocaleProvider>
+        </SmoothScroll>
       </body>
     </html>
   );
