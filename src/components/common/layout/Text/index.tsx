@@ -12,11 +12,12 @@ import { cn } from "@/lib/utils";
 const textVariants = cva("font-sans transition-colors", {
   variants: {
     variant: {
-      h1: "text-4xl font-extrabold tracking-tight text-foreground lg:text-5xl",
-      h2: "text-3xl font-bold tracking-tight text-foreground",
-      h3: "text-xl font-semibold text-foreground",
-      body: "text-base font-normal leading-relaxed text-foreground",
-      caption: "text-sm font-medium text-muted-foreground",
+      title:
+        "text-4xl font-extrabold tracking-tight text-foreground lg:text-5xl",
+      subtitle: "text-3xl font-bold tracking-tight text-foreground",
+      heading: "text-xl font-semibold text-foreground",
+      description: "text-base font-normal leading-relaxed text-foreground",
+      footnote: "text-sm font-medium text-muted-foreground",
     },
     color: {
       default: "",
@@ -27,7 +28,7 @@ const textVariants = cva("font-sans transition-colors", {
     },
   },
   defaultVariants: {
-    variant: "body",
+    variant: "description",
     color: "default",
   },
 });

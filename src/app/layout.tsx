@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 
 import { fontMono, fontSans } from "@/lib/fonts";
 import { LocaleProvider } from "@/lib/i18n/LocaleProvider";
 import { cn } from "@/lib/utils";
 
 import "./globals.css";
-
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -27,8 +24,7 @@ export default function RootLayout({
         "antialiased",
         fontSans.variable,
         fontMono.variable,
-        "font-sans",
-        inter.variable
+        "font-sans"
       )}
     >
       <body className="flex min-h-full flex-col">
