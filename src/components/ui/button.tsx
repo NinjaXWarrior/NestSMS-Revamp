@@ -1,3 +1,6 @@
+import Link from "next/link";
+import * as React from "react";
+
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
 
@@ -38,19 +41,42 @@ const buttonVariants = cva(
   }
 );
 
+type ButtonProps = VariantProps<typeof buttonVariants> &
+  Omit<ButtonPrimitive.Props, "className"> & {
+    className?: string;
+    href?: string;
+    target?: string;
+  };
+
 function Button({
   className,
   variant = "default",
   size = "default",
+  href,
+  target,
   ...props
-}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
-  return (
-    <ButtonPrimitive
-      data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
-      {...props}
-    />
-  );
+}: ButtonProps) {
+  const classes = cn(buttonVariants({ variant, size, className }));
+
+  // Links keep their own semantics per base-ui's Button docs, so href renders
+  // a plain styled <a> instead of going through ButtonPrimitive's render prop.
+  if (href) {
+    return (
+      <Link
+        data-slot="button"
+        href={href}
+        target={target ?? "_self"}
+        rel={target && target !== "_self" ? "noopener noreferrer" : undefined}
+        className={classes}
+        {...(props as Omit<
+          React.ComponentProps<typeof Link>,
+          "href" | "target" | "className"
+        >)}
+      />
+    );
+  }
+
+  return <ButtonPrimitive data-slot="button" className={classes} {...props} />;
 }
 
 export { Button, buttonVariants };
