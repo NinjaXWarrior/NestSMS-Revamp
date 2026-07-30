@@ -16,8 +16,9 @@ const textVariants = cva("font-sans transition-colors", {
         "text-4xl font-extrabold tracking-tight text-foreground lg:text-5xl",
       subtitle: "text-3xl font-bold tracking-tight text-foreground",
       heading: "text-xl font-semibold text-foreground",
-      description: "text-base font-normal leading-relaxed text-foreground",
-      footnote: "text-sm font-medium text-muted-foreground",
+      description: "text-base font-medium leading-relaxed text-foreground",
+      caption: "text-sm font-medium text-muted-foreground",
+      overline: "text-sm font-normal text-muted-foreground",
     },
     color: {
       default: "",
