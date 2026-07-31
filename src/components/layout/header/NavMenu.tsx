@@ -46,63 +46,8 @@ type NavItem = {
 };
 
 const NAV_ITEMS: NavItem[] = [
-  {
-    id: 1,
-    label: "Products",
-    subMenus: [
-      {
-        title: "DX Platform",
-        items: [
-          {
-            label: "Previews",
-            description: "Helping teams ship 6× faster",
-            icon: Cpu,
-          },
-          { label: "AI", description: "Powering breakthroughs", icon: Search },
-        ],
-      },
-      {
-        title: "Managed Infrastructure",
-        items: [
-          {
-            label: "Rendering",
-            description: "Fast, scalable, and reliable",
-            icon: Globe,
-          },
-          {
-            label: "Observability",
-            description: "Trace every step",
-            icon: Eye,
-          },
-          {
-            label: "Security",
-            description: "Scale without compromising",
-            icon: Shield,
-          },
-        ],
-      },
-      {
-        title: "Open Source",
-        items: [
-          {
-            label: "Next.js",
-            description: "The native Next.js platform",
-            icon: Rocket,
-          },
-          {
-            label: "Turborepo",
-            description: "Speed with Enterprise scale",
-            icon: Box,
-          },
-          {
-            label: "AI SDK",
-            description: "The AI Toolkit for TypeScript",
-            icon: Palette,
-          },
-        ],
-      },
-    ],
-  },
+  { id: 1, label: "Products", link: "#" },
+
   {
     id: 2,
     label: "Solutions",
@@ -125,16 +70,6 @@ const NAV_ITEMS: NavItem[] = [
             description: "Launch campaigns fast",
             icon: Rocket,
           },
-          {
-            label: "Multi-tenant Platforms",
-            description: "Scale apps with one codebase",
-            icon: Globe,
-          },
-          {
-            label: "Web Apps",
-            description: "Ship features, not infrastructure",
-            icon: Search,
-          },
         ],
       },
       {
@@ -154,66 +89,9 @@ const NAV_ITEMS: NavItem[] = [
       },
     ],
   },
-  {
-    id: 3,
-    label: "Resources",
-    subMenus: [
-      {
-        title: "Tools",
-        items: [
-          {
-            label: "Resource Center",
-            description: "Today's best practices",
-            icon: BookOpen,
-          },
-          {
-            label: "Marketplace",
-            description: "Extend and automate workflows",
-            icon: Search,
-          },
-          {
-            label: "Templates",
-            description: "Jumpstart app development",
-            icon: FileText,
-          },
-          { label: "Guides", description: "Find help quickly", icon: BookOpen },
-          {
-            label: "Partner Finder",
-            description: "Get help from solution partners",
-            icon: Search,
-          },
-        ],
-      },
-      {
-        title: "Company",
-        items: [
-          {
-            label: "Customers",
-            description: "Trusted by the best teams",
-            icon: Newspaper,
-          },
-          {
-            label: "Blog",
-            description: "The latest posts and changes",
-            icon: FileText,
-          },
-          {
-            label: "Changelog",
-            description: "See what shipped",
-            icon: BookOpen,
-          },
-          {
-            label: "Press",
-            description: "Read the latest news",
-            icon: Newspaper,
-          },
-        ],
-      },
-    ],
-  },
-  { id: 4, label: "Enterprise", link: "#" },
-  { id: 5, label: "Docs", link: "#" },
-  { id: 6, label: "Pricing", link: "#" },
+  { id: 3, label: "Enterprise", link: "#" },
+  { id: 4, label: "Docs", link: "#" },
+  { id: 5, label: "Pricing", link: "#" },
 ];
 
 export function NavMenu() {
@@ -229,7 +107,11 @@ export function NavMenu() {
                   <FlexRow className="gap-8 p-3">
                     {item.subMenus.map(group => (
                       <FlexColumn key={group.title} className="w-56 gap-3">
-                        <Text variant="caption" className="px-2 capitalize">
+                        <Text
+                          variant="labelLarge"
+                          weight="medium"
+                          className="px-2 capitalize"
+                        >
                           {group.title}
                         </Text>
                         <ul className="space-y-1">
@@ -246,12 +128,17 @@ export function NavMenu() {
                                   <FlexColumn>
                                     <Text
                                       as="span"
-                                      variant="overline"
+                                      variant="paragraphXSmall"
+                                      weight="medium"
                                       className="text-foreground"
                                     >
                                       {label}
                                     </Text>
-                                    <Text as="span" variant="overline">
+                                    <Text
+                                      as="span"
+                                      variant="paragraphXSmall"
+                                      weight="medium"
+                                    >
                                       {description}
                                     </Text>
                                   </FlexColumn>

@@ -8,16 +8,17 @@ export default function OceanPage() {
       <LocaleSwitcher />
 
       <section className="space-y-3">
-        <Text as="h2" variant="heading">
+        <Text as="h2" variant="displayLarge" weight="bold">
           Default theme
         </Text>
-        <Text variant="description">
+        <Text variant="heading6" weight="medium">
           Uses whatever --primary is set in :root — no Theme wrapper here.
         </Text>
         <Button>Primary button</Button>
         <Text
           html
-          variant="description"
+          variant="heading6"
+          weight="medium"
         >{`Our platform is <span class="text-blue-600 font-bold">100% free</span> for small teams.`}</Text>
       </section>
 
@@ -25,12 +26,12 @@ export default function OceanPage() {
         name="ocean"
         className="border-border bg-card space-y-3 rounded-lg border p-6"
       >
-        <Text as="h2" variant="heading">
+        <Text as="h2" variant="heading1" weight="bold">
           Ocean theme
         </Text>
-        <Text variant="description">
+        <Text variant="heading6" weight="medium">
           Same Button component, same className, only the tokens inside this
-          wrapper changed — colors come from src/lib/themes.ts, not CSS.
+          wrapper changed — colors come from [data-theme] blocks in globals.css.
         </Text>
         <Button>Primary button</Button>
       </Theme>

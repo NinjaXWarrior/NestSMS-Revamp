@@ -25,10 +25,10 @@ export default function Error({
         name="lucide:alert-triangle"
         className="text-destructive cursor-default text-4xl lg:text-5xl"
       />
-      <Text as="h2" variant="heading">
+      <Text as="h2" variant="heading3" weight="semibold">
         Something went wrong
       </Text>
-      <Text variant="footnote" className="max-w-md">
+      <Text variant="paragraphXSmall" weight="medium" className="max-w-md">
         An unexpected error occurred while loading this page. Please try again.
       </Text>
       <Button onClick={() => unstable_retry()}>Try again</Button>

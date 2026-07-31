@@ -45,7 +45,7 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
               priority
               className="h-6 w-6"
             />
-            <Text variant="description" as="span">
+            <Text variant="labelLarge" weight="medium" as="span">
               +977-9715111199
             </Text>
           </Link>

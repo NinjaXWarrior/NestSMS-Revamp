@@ -1,32 +1,13 @@
 import * as React from "react";
 
-import { type ThemeName, themes } from "@/lib/themes";
-import { cn } from "@/lib/utils";
+// Theme colors live in globals.css under [data-theme="<name>"] — this only
+// stamps the attribute so the CSS cascade (incl. .dark variants) does the rest.
+export type ThemeName = "ocean";
 
 export interface ThemeProps extends React.HTMLAttributes<HTMLDivElement> {
   name: ThemeName;
 }
 
-export default function Theme({
-  name,
-  className,
-  style,
-  ...props
-}: ThemeProps) {
-  const theme = themes[name];
-
-  return (
-    <div
-      className={cn(className)}
-      style={
-        {
-          "--primary": theme.primary,
-          "--primary-foreground": theme.primaryForeground,
-          "--ring": theme.ring,
-          ...style,
-        } as React.CSSProperties
-      }
-      {...props}
-    />
-  );
+export default function Theme({ name, ...props }: ThemeProps) {
+  return <div data-theme={name} {...props} />;
 }
