@@ -1,7 +1,6 @@
 "use client";
 
 import { ReactNode, useEffect } from "react";
-
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
@@ -12,8 +11,8 @@ interface SmoothScrollProps {
 export default function SmoothScroll({ children }: SmoothScrollProps) {
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Smooth exponential ease
+      duration: 0.8,
+      easing: t => 1 - Math.pow(1 - t, 3), // easeOutCubic — snappier settle, no long tail
       smoothWheel: true,
     });
 

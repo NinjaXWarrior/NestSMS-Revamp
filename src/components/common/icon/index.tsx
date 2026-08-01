@@ -1,16 +1,27 @@
 "use client";
 
 import { Icon as IconifyIcon } from "@iconify/react";
-
 import { cn } from "@/lib/utils";
 
-interface IconProps extends React.HTMLAttributes<HTMLSpanElement> {
-  name: string; // e.g. "lucide:search" or "mdi:home"
+interface IconProps extends Omit<
+  React.HTMLAttributes<HTMLSpanElement>,
+  "onClick"
+> {
+  name: string;
+  strokeWidth?: number;
   className?: string;
+  size?: number;
   onClick?: () => void;
 }
 
-export default function Icon({ name, className, onClick, ...rest }: IconProps) {
+export default function Icon({
+  name,
+  strokeWidth,
+  className,
+  onClick,
+  size,
+  ...rest
+}: IconProps) {
   return (
     <span
       role="presentation"
@@ -21,8 +32,11 @@ export default function Icon({ name, className, onClick, ...rest }: IconProps) {
     >
       <IconifyIcon
         icon={name}
+        strokeWidth={strokeWidth}
+        style={size ? { width: size, height: size } : undefined}
         className={cn(
-          "cursor-pointer text-base duration-300 select-none lg:text-lg",
+          "cursor-pointer duration-300 select-none",
+          !size && "text-base lg:text-lg",
           className
         )}
       />

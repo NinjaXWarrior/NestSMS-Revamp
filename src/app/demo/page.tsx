@@ -1,3 +1,5 @@
+import Icon from "@/components/common/icon";
+import IconButton from "@/components/common/IconButton";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -105,6 +107,22 @@ export default function DemoPage() {
         <Button variant="outline">Outline</Button>
         <Button variant="ghost">Ghost</Button>
         <Button variant="destructive">Destructive</Button>
+        <Button variant="rounded">Rounded</Button>
+      </Section>
+      <Section title="Icon Button">
+        <IconButton name="lucide:plus" variant="rounded" />
+        <IconButton name="lucide:trash" variant="destructive" />
+        <IconButton name="lucide:settings" variant="outline" />
+      </Section>
+      <Section title="Button with Icon">
+        <Button icon="lucide:settings" iconSize={20}>
+          Settings
+        </Button>
+        <Button icon="lucide:arrow-right" iconPosition="end">
+          Next
+        </Button>
+        <Button>Save</Button>
+        <Button icon="lucide:search" size="icon-sm" />
       </Section>
 
       <Section title="Input">

@@ -1,9 +1,8 @@
-import Link from "next/link";
 import * as React from "react";
-
+import Link from "next/link";
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
-
+import Icon from "@/components/common/icon";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
@@ -13,6 +12,8 @@ const buttonVariants = cva(
       variant: {
         default:
           "text-primary-foreground bg-[#0055FF] shadow-[0px_2px_6px_0px_#1018280F] hover:bg-[#0055FF]/90",
+        rounded:
+          "bg-foreground hover:bg-foreground/90 rounded-full text-white shadow-[0px_2px_6px_0px_#1018280F]",
         outline:
           "border-border hover:bg-input/50 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:bg-input/30",
         secondary:
@@ -25,12 +26,15 @@ const buttonVariants = cva(
       },
       size: {
         // Height comes from padding + line-height, not a fixed h-* — a fixed
-        // height would fight the py values below.
+        // height would fight the py values below. Padding is uniform on both
+        // sides regardless of icon presence/position — icon+label are grouped
+        // into one inner flex wrapper (see `content` below), so the gap
+        // between them is controlled purely by that wrapper's gap.
         default:
-          "gap-1.5 px-[20px] py-[14px] text-[16px] leading-[18px] has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-        sm: "gap-1.5 px-[16px] py-[10px] text-[16px] leading-[18px] has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-        xs: "h-5 gap-1 px-2 text-[0.625rem] has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-2.5",
-        lg: "h-8 gap-1 px-2.5 text-xs/relaxed has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-4",
+          "gap-1.5 px-[20px] py-[14px] text-[16px] leading-[18px] [&_svg:not([class*='size-'])]:size-3.5",
+        sm: "gap-1.5 px-[16px] py-[10px] text-[16px] leading-[18px] [&_svg:not([class*='size-'])]:size-3.5",
+        xs: "h-5 gap-1 px-2 text-[0.625rem] [&_svg:not([class*='size-'])]:size-2.5",
+        lg: "h-8 gap-1 px-2.5 text-xs/relaxed [&_svg:not([class*='size-'])]:size-4",
         icon: "size-7 [&_svg:not([class*='size-'])]:size-3.5",
         "icon-xs": "size-5 [&_svg:not([class*='size-'])]:size-2.5",
         "icon-sm": "size-6 [&_svg:not([class*='size-'])]:size-3",
@@ -44,11 +48,28 @@ const buttonVariants = cva(
   }
 );
 
+// Default icon box size per button size, in px — used only when `iconSize`
+// isn't explicitly passed. Keeps existing look-and-feel unchanged.
+const defaultIconSize: Record<string, number> = {
+  default: 14,
+  sm: 14,
+  xs: 10,
+  lg: 16,
+  icon: 14,
+  "icon-xs": 10,
+  "icon-sm": 12,
+  "icon-lg": 16,
+};
+
 type ButtonProps = VariantProps<typeof buttonVariants> &
   Omit<ButtonPrimitive.Props, "className"> & {
     className?: string;
     href?: string;
     target?: string;
+    icon?: string;
+    iconPosition?: "start" | "end";
+    iconSize?: number;
+    iconStrokeWidth?: number;
   };
 
 function Button({
@@ -57,9 +78,32 @@ function Button({
   size = "default",
   href,
   target,
+  icon,
+  iconPosition = "start",
+  iconSize,
+  iconStrokeWidth,
+  children,
   ...props
 }: ButtonProps) {
   const classes = cn(buttonVariants({ variant, size, className }));
+
+  const IconSize = iconSize ?? defaultIconSize[size ?? "default"] ?? 14;
+
+  const iconElement = icon ? (
+    <Icon name={icon} strokeWidth={iconStrokeWidth} size={IconSize} />
+  ) : null;
+  // Icon + label are grouped into ONE flex wrapper so the gap between them
+  // is a single, predictable value (gap-1.5) — outer button padding stays
+  // identical whether icon is present, absent, start, or end.
+  const content = icon ? (
+    <span className="inline-flex items-center gap-1.5">
+      {iconPosition === "start" && iconElement}
+      {children}
+      {iconPosition === "end" && iconElement}
+    </span>
+  ) : (
+    children
+  );
 
   // Links keep their own semantics per base-ui's Button docs, so href renders
   // a plain styled <a> instead of going through ButtonPrimitive's render prop.
@@ -75,11 +119,17 @@ function Button({
           React.ComponentProps<typeof Link>,
           "href" | "target" | "className"
         >)}
-      />
+      >
+        {content}
+      </Link>
     );
   }
 
-  return <ButtonPrimitive data-slot="button" className={classes} {...props} />;
+  return (
+    <ButtonPrimitive data-slot="button" className={classes} {...props}>
+      {content}
+    </ButtonPrimitive>
+  );
 }
 
 export { Button, buttonVariants };

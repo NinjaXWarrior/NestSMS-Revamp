@@ -7,16 +7,17 @@
   "endOfLine": "auto",
   "printWidth": 80,
   "importOrder": [
-    "^(react|next?/?([a-zA-Z/]*))$",
+    "^(react/(.*)$)|^(react$)",
+    "^(next/(.*)$)|^(next$)",
     "<THIRD_PARTY_MODULES>",
     "^@/(.*)$",
-    "^[./]"
+    "^[./]",
+    "^.+\\.css$"
   ],
-  "importOrderSeparation": true,
+  "importOrderSeparation": false,
   "importOrderSortSpecifiers": true,
-  "importOrderCaseInsensitive": true,
   "plugins": [
-    "@trivago/prettier-plugin-sort-imports",
+    "@ianvs/prettier-plugin-sort-imports",
     "prettier-plugin-tailwindcss"
   ],
   "tailwindFunctions": ["cva", "cn"]
