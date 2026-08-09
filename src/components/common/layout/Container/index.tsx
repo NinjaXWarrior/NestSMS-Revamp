@@ -2,22 +2,32 @@ import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
+// Base class "container" always applies.
+// Variants below add extra classes on top depending on props passed in.
 const containerVariants = cva("container", {
   variants: {
-    center: {
-      true: "mx-auto",
-      false: "",
-    },
+    // Controls horizontal spacing
     padding: {
       none: "",
       sm: "px-4",
       default: "px-4 sm:px-6 lg:px-8",
       lg: "px-6 sm:px-8 lg:px-12",
     },
+    center: {
+      true: "mx-auto",
+      false: "",
+    },
+    // Removes max-width cap for full-width sections (banners, heroes, etc.)
+    fluid: {
+      true: "max-w-none",
+      false: "",
+    },
   },
+  // Used when the prop isn't passed at all
   defaultVariants: {
+    padding: "default",
     center: true,
-    padding: "none",
+    fluid: false,
   },
 });
 
@@ -25,19 +35,20 @@ export interface ContainerProps
   extends
     React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof containerVariants> {
-  as?: "div" | "section" | "main" | "article" | "header" | "footer";
+  // auto-generates "padding" & "fluid" prop types from the variants above
+  as?: "div" | "section" | "main" | "article" | "header" | "footer"; // lets you change the rendered tag
 }
 
 export default function Container({
   className,
-  center,
   padding,
+  fluid,
   as: Component = "div",
   ...props
 }: ContainerProps) {
   return (
     <Component
-      className={cn(containerVariants({ center, padding }), className)}
+      className={cn(containerVariants({ padding, fluid }), className)} // cn merges classes and resolves conflicts
       {...props}
     />
   );

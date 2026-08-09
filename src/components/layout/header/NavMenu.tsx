@@ -14,7 +14,6 @@ import {
   Search,
   Shield,
 } from "lucide-react";
-
 import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import {
   NavigationMenu,
@@ -46,14 +45,14 @@ type NavItem = {
 };
 
 const NAV_ITEMS: NavItem[] = [
-  { id: 1, label: "Products", link: "#" },
+  { id: 1, label: "Features", link: "/features" },
 
   {
     id: 2,
-    label: "Solutions",
+    label: "Tools",
     subMenus: [
       {
-        title: "Use Cases",
+        title: "Solutions",
         items: [
           {
             label: "AI Apps",
@@ -73,7 +72,7 @@ const NAV_ITEMS: NavItem[] = [
         ],
       },
       {
-        title: "Users",
+        title: "Toolkit",
         items: [
           {
             label: "Platform Engineers",
@@ -89,9 +88,9 @@ const NAV_ITEMS: NavItem[] = [
       },
     ],
   },
-  { id: 3, label: "Enterprise", link: "#" },
-  { id: 4, label: "Docs", link: "#" },
-  { id: 5, label: "Pricing", link: "#" },
+  { id: 3, label: "Blogs", link: "/blogs" },
+  { id: 3, label: "Contact Us", link: "/contact" },
+  { id: 4, label: "About Us", link: "/about" },
 ];
 
 export function NavMenu() {
@@ -109,12 +108,12 @@ export function NavMenu() {
                       <FlexColumn key={group.title} className="w-56 gap-3">
                         <Text
                           variant="labelLarge"
-                          weight="medium"
+                          weight="regular"
                           className="px-2 capitalize"
                         >
                           {group.title}
                         </Text>
-                        <ul className="space-y-1">
+                        <ul className="gap-2 space-y-1">
                           {group.items.map(
                             ({ label, description, icon: Icon }) => (
                               <li key={label}>
@@ -122,13 +121,13 @@ export function NavMenu() {
                                   href="#"
                                   className="items-start gap-2.5"
                                 >
-                                  <FlexRow className="border-border text-foreground size-8 shrink-0 items-center justify-center rounded-md border">
+                                  <FlexRow className="border-border text-foreground size-8 shrink-0 items-center justify-center rounded-sm border">
                                     <Icon className="size-4" />
                                   </FlexRow>
                                   <FlexColumn>
                                     <Text
                                       as="span"
-                                      variant="paragraphXSmall"
+                                      variant="paragraphSmall"
                                       weight="medium"
                                       className="text-foreground"
                                     >
@@ -137,7 +136,7 @@ export function NavMenu() {
                                     <Text
                                       as="span"
                                       variant="paragraphXSmall"
-                                      weight="medium"
+                                      weight="regular"
                                     >
                                       {description}
                                     </Text>
@@ -155,7 +154,7 @@ export function NavMenu() {
             ) : (
               <NavigationMenuLink
                 href={item.link}
-                className={cn(navigationMenuTriggerStyle(), "font-medium")}
+                className={cn(navigationMenuTriggerStyle(), "font-normal")}
               >
                 {item.label}
               </NavigationMenuLink>
