@@ -25,11 +25,6 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        // Height comes from padding + line-height, not a fixed h-* — a fixed
-        // height would fight the py values below. Padding is uniform on both
-        // sides regardless of icon presence/position — icon+label are grouped
-        // into one inner flex wrapper (see `content` below), so the gap
-        // between them is controlled purely by that wrapper's gap.
         default:
           "gap-1.5 px-[20px] py-[14px] text-[16px] leading-[18px] [&_svg:not([class*='size-'])]:size-3.5",
         sm: "gap-1.5 px-[16px] py-[10px] text-[16px] leading-[18px] [&_svg:not([class*='size-'])]:size-3.5",

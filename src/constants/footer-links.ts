@@ -1,0 +1,49 @@
+import { FooterLink, FooterNavigationGroups } from "@/types/Footer";
+
+// --- export Constants ---
+export const FOOTER_NAVIGATION: FooterNavigationGroups = {
+  Product: [
+    { label: "Home", href: "/" },
+    { label: "Features", href: "/features/" },
+    { label: "Blog", href: "/blog/" },
+    { label: "Services", href: "/services/" },
+  ],
+  Company: [
+    { label: "About", href: "/about/" },
+    { label: "Contact us", href: "/contact/" },
+  ],
+  Tools: [
+    { label: "SMS length calculator", href: "/tools/sms-length/" },
+    { label: "Uni-Code SMS length calculator", href: "/tools/unicode-length/" },
+    { label: "Pricing calculator", href: "/tools/pricing/" },
+  ],
+};
+
+export const CONTACT_INFO: FooterLink[] = [
+  { label: "Call us : +977-9815-1111-99", href: "tel:+9779815111199" },
+  {
+    label: "Kupondole, Lalitpur, Nepal",
+    href: "https://maps.app.goo.gl/UgZPuiogk4TA9qPaA",
+  },
+  { label: "support@nestsms.com.np", href: "mailto:support@nestsms.com.np" },
+];
+
+export const PAYMENT_GATEWAYS = [
+  { src: "/images/shared/payments/esewa.svg", alt: "eSewa" },
+  { src: "/images/shared/payments/fonepay.svg", alt: "FonePay" },
+  { src: "/images/shared/payments/khalti.svg", alt: "Khalti" },
+];
+
+export const AI_ICONS = [
+  { src: "/images/shared/ai/chatgpt.svg", alt: "ChatGPT" },
+  { src: "/images/shared/ai/claude.svg", alt: "Claude" },
+  { src: "/images/shared/ai/perplexity.svg", alt: "Perplexity" },
+  { src: "/images/shared/ai/gemini.svg", alt: "Gemini" },
+  { src: "/images/shared/ai/grok.svg", alt: "Copilot" },
+];
+
+export const LEGAL_LINKS = [
+  { label: "Terms of Service", href: "/terms-of-service/" },
+  { label: "Legal", href: "/legal/" },
+  { label: "Privacy Policy", href: "/privacy-policy/" },
+];

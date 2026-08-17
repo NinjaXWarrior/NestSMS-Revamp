@@ -1,11 +1,9 @@
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
-
 import { Container, FlexRow, Text } from "@/components/common/layout";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-
 import { NavMenu } from "./NavMenu";
 
 const NEST_SMS_LOGO_SRC: string = "/images/shared/navbar/nestSmsLogo.png";
@@ -23,7 +21,7 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
         className
       )}
     >
-      <FlexRow className="min-w-7xl items-center justify-between">
+      <FlexRow className="w-full items-center justify-between">
         <Link href="/">
           <Image
             src={NEST_SMS_LOGO_SRC}
