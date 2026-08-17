@@ -10,11 +10,11 @@ export default function NavigationColumn({
   links: FooterLink[];
 }) {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-3 sm:gap-6">
       <Text variant="labelLarge" weight="bold" className="text-gray-900">
         {title}
       </Text>
-      <ul className="flex flex-col gap-3">
+      <ul className="flex flex-col gap-2 sm:gap-3">
         {links.map(link => (
           <li key={link.label}>
             <Link

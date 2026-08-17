@@ -1,0 +1,86 @@
+[
+  {
+    "id": "bronze",
+    "name": "Bronze",
+    "description": "Best for small businesses and setups for low-volume SMS messaging",
+    "features": [
+      "SMS Credits",
+      "NTC & Ncell",
+      "Web Portal",
+      "Custom ID",
+      "Custom ID",
+      "Custom ID"
+    ],
+    "isHighlighted": false
+  },
+  {
+    "id": "silver",
+    "name": "Silver",
+    "description": "Ideal for small businesses needing API integration and contact management.",
+    "features": [
+      "SMS Credits",
+      "NTC & Ncell",
+      "Web Portal",
+      "Custom ID",
+      "Custom ID",
+      "Custom ID"
+    ],
+    "isHighlighted": false
+  },
+  {
+    "id": "gold",
+    "name": "Gold",
+    "description": "Great for growing teams needing multiple user seats and higher limits.",
+    "features": [
+      "SMS Credits",
+      "NTC & Ncell",
+      "Web Portal",
+      "Custom ID",
+      "Custom ID",
+      "Custom ID"
+    ],
+    "isHighlighted": false
+  },
+  {
+    "id": "platinum",
+    "name": "Platinum",
+    "description": "Built for large teams with high daily limits and dashboard payments.",
+    "features": [
+      "SMS Credits",
+      "NTC & Ncell",
+      "Web Portal",
+      "Custom ID",
+      "Custom ID",
+      "Custom ID"
+    ],
+    "isHighlighted": false
+  },
+  {
+    "id": "diamond",
+    "name": "Diamond",
+    "description": "Perfect for high-volume businesses that require massive SMS messaging.",
+    "features": [
+      "SMS Credits",
+      "NTC & Ncell",
+      "Web Portal",
+      "Custom ID",
+      "Custom ID",
+      "Custom ID"
+    ],
+    "isHighlighted": false
+  },
+  {
+    "id": "custom",
+    "name": "Custom",
+    "description": "Designed for businesses needing custom SMS volume, limits, and pricing.",
+    "features": [
+      "SMS Credits",
+      "NTC & Ncell",
+      "Web Portal",
+      "Custom ID",
+      "Custom ID",
+      "Custom ID"
+    ],
+    "isHighlighted": true
+  }
+]

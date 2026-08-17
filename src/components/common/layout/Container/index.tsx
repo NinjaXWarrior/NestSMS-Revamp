@@ -1,7 +1,5 @@
 import * as React from "react";
-
 import { cva, type VariantProps } from "class-variance-authority";
-
 import { cn } from "@/lib/utils";
 
 const containerVariants = cva("container", {
@@ -19,7 +17,7 @@ const containerVariants = cva("container", {
   },
   defaultVariants: {
     center: true,
-    padding: "default",
+    padding: "none",
   },
 });
 

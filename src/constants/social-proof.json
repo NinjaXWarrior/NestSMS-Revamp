@@ -1,0 +1,32 @@
+{
+  "social": {
+    "title": "Stay Connected\nWith Us",
+    "icons": [
+      { "name": "LinkedIn", "src": "/images/shared/social/linkedin.svg" },
+      { "name": "WhatsApp", "src": "/images/shared/social/whatsapp.svg" },
+      { "name": "Instagram", "src": "/images/shared/social/instagram.svg" },
+      { "name": "Facebook", "src": "/images/shared/social/facebook.svg" }
+    ]
+  },
+  "reliability": {
+    "title": "Commitment to Reliable Delivery",
+    "stat": "99.9%",
+    "avatars": [
+      "/images/avatars/user-1.jpg",
+      "/images/avatars/user-2.jpg",
+      "/images/avatars/user-3.jpg",
+      "/images/avatars/user-4.jpg"
+    ],
+    "extraCount": "+6",
+    "description": "Average success rate across mobile networks for all promotional broadcasts, OTPs, and system alerts."
+  },
+  "messages": {
+    "title": "Messages Delivered",
+    "stat": "700 k+",
+    "description": "Transactional and marketing SMS messages delivered by our valued clients."
+  },
+  "brands": {
+    "title": "Brand Associated",
+    "stat": "250 +"
+  }
+}

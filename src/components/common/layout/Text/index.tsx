@@ -19,7 +19,7 @@ const textVariants = cva("text-foreground font-sans", {
         "text-[24px] leading-8 tracking-[-0.02em] md:text-[28px] md:leading-9 lg:text-[32px] lg:leading-10",
       heading4:
         "text-[20px] leading-7 tracking-[-0.02em] md:text-[24px] md:leading-8 lg:text-[28px] lg:leading-9",
-      paragraphLarge: "text-[18px] leading-7",
+      paragraphLarge: "text-[24px]",
       paragraphMedium: "text-[16px] leading-6",
       paragraphSmall: "text-[14px] leading-5",
       paragraphXSmall: "text-[12px] leading-5",
