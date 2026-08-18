@@ -44,11 +44,12 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
         className={cn(
           "w-full items-center justify-between py-2 lg:rounded-lg lg:px-4",
           "lg:max-w-7xl",
-          "transform-gpu transition-[backdrop-filter,background-color,transform] duration-500 ease-[cubic-bezier(0.165,0.84,0.44,1)]",
+          "transform-gpu",
+          "lg:transition-[backdrop-filter,background-color,transform] lg:duration-[600ms] lg:ease-[cubic-bezier(0.165,0.84,0.44,1)]",
           // Mobile: no blur/bg — disabled, Container handles it
           "bg-transparent",
           isSolid &&
-            "lg:bg-[#FFFFFFB3] lg:backdrop-blur-md lg:backdrop-saturate-150"
+            "lg:bg-[#FFFFFF80] lg:backdrop-blur-[60px] lg:[-webkit-backdrop-filter:blur(120px)]"
         )}
       >
         {/* Logo — shared by both breakpoints */}

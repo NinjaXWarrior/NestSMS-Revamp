@@ -14,6 +14,13 @@ export const EMAIL_HREF = "mailto:info@nestsms.com";
 export const EMAIL_DISPLAY = "info@nestsms.com";
 
 // ---------- Shared types ----------
+export interface NavMenuProps {
+  onOpenChange?: (open: boolean) => void;
+}
+export interface NavbarProps {
+  className?: string;
+}
+
 export type NavGroupItem = {
   label: string;
   description: string;
@@ -21,10 +28,6 @@ export type NavGroupItem = {
   icon?: LucideIcon;
   iconSrc?: string;
 };
-
-export interface NavbarProps {
-  className?: string;
-}
 
 export type NavGroup = {
   title?: string;

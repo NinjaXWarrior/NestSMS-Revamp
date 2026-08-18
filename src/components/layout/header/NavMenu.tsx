@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import type { LucideIcon } from "lucide-react";
 import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import {
   NavigationMenu,
@@ -12,73 +11,8 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
+import { NAV_ITEMS, NavMenuProps } from "@/constants/navbar";
 import { cn } from "@/lib/utils";
-
-interface NavMenuProps {
-  onOpenChange?: (open: boolean) => void;
-}
-
-type NavGroupItem = {
-  label: string;
-  description: string;
-  href?: string;
-  icon?: LucideIcon;
-  iconSrc?: string;
-};
-
-type NavGroup = {
-  title?: string;
-  items: NavGroupItem[];
-};
-
-type NavItem = {
-  id: number;
-  label: string;
-  subMenus?: NavGroup[];
-  link?: string;
-};
-
-const NAV_ITEMS: NavItem[] = [
-  { id: 1, label: "Features", link: "/features" },
-
-  {
-    id: 2,
-    label: "Tools",
-    subMenus: [
-      {
-        items: [
-          {
-            label: "SMS Length & Pricing Calculator",
-            description: "Character count, encoding & segment usage",
-            href: "/tools/sms-length/",
-            iconSrc: "/images/shared/navbar/cash_icon.svg",
-          },
-          {
-            label: "Unicode Character Calculator",
-            description: "Character count, encoding & segment usage",
-            href: "/tools/unicode-length/",
-            iconSrc: "/images/shared/navbar/calculation_icon.svg",
-          },
-          {
-            label: "VCF to CSV",
-            description: "Character count, encoding & segment usage",
-            href: "/tools/vcf-to-csv/",
-            iconSrc: "/images/shared/navbar/document_icon.svg",
-          },
-          {
-            label: "Language Translator",
-            description: "Character count, encoding & segment usage",
-            href: "/tools/language-translator/",
-            iconSrc: "/images/shared/navbar/translate_icon.svg",
-          },
-        ],
-      },
-    ],
-  },
-  { id: 3, label: "Blogs", link: "/blogs" },
-  { id: 4, label: "Contact Us", link: "/contact" },
-  { id: 5, label: "About Us", link: "/about" },
-];
 
 export function NavMenu({ onOpenChange }: NavMenuProps) {
   return (

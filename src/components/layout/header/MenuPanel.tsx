@@ -23,7 +23,7 @@ export default function MenuPanel({
     <div
       className={cn(
         "fixed inset-x-0 bottom-0 z-40 overflow-y-auto lg:hidden",
-        "top-16 bg-[#F3F4F6] px-4 pt-4 pb-8",
+        "top-15 bg-[#F3F4F6] px-4 pt-4 pb-8",
         "transition-all duration-300 ease-in-out",
         isMenuOpen
           ? "translate-y-0 opacity-100"

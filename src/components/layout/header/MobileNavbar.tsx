@@ -11,7 +11,7 @@ const MenuPanel = dynamic(() => import("./MenuPanel"), { ssr: false });
 
 export function MobileNavbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [openItemId, setOpenItemId] = useState<number | null>(3);
+  const [openItemId, setOpenItemId] = useState<number | null>(null);
 
   const toggleItem = (id: number) => {
     setOpenItemId(prev => (prev === id ? null : id));
