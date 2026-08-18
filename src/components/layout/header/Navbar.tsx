@@ -4,18 +4,14 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Container, FlexRow } from "@/components/common/layout";
+import {
+  NavbarProps,
+  NEST_SMS_DESKTOP_LOGO_SRC,
+  NEST_SMS_MOBILE_LOGO_SRC,
+} from "@/constants/navbar";
 import { cn } from "@/lib/utils";
 import { DesktopNavbar } from "./DesktopNavbar";
 import { MobileNavbar } from "./MobileNavbar";
-
-const NEST_SMS_DESKTOP_LOGO_SRC: string =
-  "/images/shared/navbar/nestSmsLogo.png";
-const NEST_SMS_MOBILE_LOGO_SRC: string =
-  "/images/shared/navbar/mobile-nestsms-logo.png";
-
-export interface NavbarProps {
-  className?: string;
-}
 
 export default function Navbar({ className }: NavbarProps): React.JSX.Element {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -33,7 +29,7 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
     <Container
       className={cn(
         "fixed inset-x-0 top-0 z-50",
-        "flex justify-center p-2 lg:rounded-md",
+        "flex justify-center lg:rounded-md lg:p-2",
         "transform-gpu transition-[backdrop-filter,background-color,transform] duration-500 ease-[cubic-bezier(0.165,0.84,0.44,1)]",
         // Mobile: blur + bg live here
         isSolid
@@ -46,12 +42,11 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
     >
       <FlexRow
         className={cn(
-          "w-full items-center justify-between rounded-sm py-2 lg:rounded-lg lg:px-4",
+          "w-full items-center justify-between py-2 lg:rounded-lg lg:px-4",
           "lg:max-w-7xl",
           "transform-gpu transition-[backdrop-filter,background-color,transform] duration-500 ease-[cubic-bezier(0.165,0.84,0.44,1)]",
           // Mobile: no blur/bg — disabled, Container handles it
           "bg-transparent",
-          // lg and above: original behavior restored
           isSolid &&
             "lg:bg-[#FFFFFFB3] lg:backdrop-blur-md lg:backdrop-saturate-150"
         )}
@@ -73,7 +68,7 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
             width={120}
             height={32}
             priority
-            className="block h-6 w-auto sm:h-6 lg:hidden"
+            className="block h-7 w-auto sm:h-8 lg:hidden"
           />
         </Link>
 

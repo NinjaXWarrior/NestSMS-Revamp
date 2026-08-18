@@ -4,11 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { FlexRow, Text } from "@/components/common/layout";
 import { Button } from "@/components/ui/button";
+import {
+  PHONE_DISPLAY,
+  PHONE_HREF,
+  WHATSAPP_LOGO_SRC,
+} from "@/constants/navbar";
 import { NavMenu } from "./NavMenu";
-
-const WHATSAPP_LOGO_SRC = "/images/shared/navbar/whatsapp.png";
-const PHONE_HREF = "tel:+977-9715111188";
-const PHONE_DISPLAY = "+977-9715111199";
 
 interface DesktopNavbarProps {
   onSubmenuOpenChange?: (open: boolean) => void;

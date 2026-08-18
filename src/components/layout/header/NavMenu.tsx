@@ -21,6 +21,7 @@ interface NavMenuProps {
 type NavGroupItem = {
   label: string;
   description: string;
+  href?: string;
   icon?: LucideIcon;
   iconSrc?: string;
 };
@@ -49,21 +50,25 @@ const NAV_ITEMS: NavItem[] = [
           {
             label: "SMS Length & Pricing Calculator",
             description: "Character count, encoding & segment usage",
+            href: "/tools/sms-length/",
             iconSrc: "/images/shared/navbar/cash_icon.svg",
           },
           {
             label: "Unicode Character Calculator",
             description: "Character count, encoding & segment usage",
+            href: "/tools/unicode-length/",
             iconSrc: "/images/shared/navbar/calculation_icon.svg",
           },
           {
             label: "VCF to CSV",
             description: "Character count, encoding & segment usage",
+            href: "/tools/vcf-to-csv/",
             iconSrc: "/images/shared/navbar/document_icon.svg",
           },
           {
             label: "Language Translator",
             description: "Character count, encoding & segment usage",
+            href: "/tools/language-translator/",
             iconSrc: "/images/shared/navbar/translate_icon.svg",
           },
         ],
@@ -98,10 +103,16 @@ export function NavMenu({ onOpenChange }: NavMenuProps) {
 
                         <ul className="grid w-full grid-cols-4 items-center justify-center gap-4">
                           {group.items.map(
-                            ({ label, description, icon: Icon, iconSrc }) => (
+                            ({
+                              label,
+                              description,
+                              href,
+                              icon: Icon,
+                              iconSrc,
+                            }) => (
                               <li key={label}>
                                 <NavigationMenuLink
-                                  href="#"
+                                  href={href ?? "#"}
                                   className="hover:bg-muted flex flex-col items-center gap-2 rounded-md p-12 text-center"
                                 >
                                   <FlexRow className="text-foreground bg-primary/10 size-10 shrink-0 items-center justify-center rounded-md">
