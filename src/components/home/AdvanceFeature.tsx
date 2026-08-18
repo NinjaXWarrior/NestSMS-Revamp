@@ -96,7 +96,7 @@ export default function AdvancedFeaturesSection() {
 
                   {/* Bottom Image Wrapper */}
                   <div className="relative mt-auto flex w-full flex-1 items-end justify-center px-4 pt-8">
-                    <div className="relative flex h-62.5 w-full sm:h-75">
+                    <div className="relative flex h-62.5 w-full items-end sm:h-75">
                       <Image
                         src={feature.image}
                         alt={`${feature.title} illustration`}

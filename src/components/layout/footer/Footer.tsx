@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Container, FlexColumn, Text } from "@/components/common/layout";
+import { FlexColumn, Text } from "@/components/common/layout";
 import {
   AI_ICONS,
   CONTACT_INFO,

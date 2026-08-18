@@ -1,0 +1,38 @@
+[
+  {
+    "id": "nepal-coverage",
+    "cardTitle": "All Over Nepal",
+    "previewImage": "/images/features/nepal-map-coverage.png",
+    "previewBackground": "bg-gradient-to-b from-[#eaf2ff] to-[#f4f7fb]",
+    "icon": "lucide:map",
+    "title": "All Over Nepal Coverage",
+    "description": "Guaranteed message delivery across all 77 districts in Nepal with fast, high-priority direct channels over NTC and Ncell networks."
+  },
+  {
+    "id": "security-2fa",
+    "cardTitle": "Advance 2FA Security",
+    "previewImage": "/images/features/2fa-security-shield.png",
+    "previewBackground": "bg-gradient-to-b from-[#eef4ff] to-[#f6f9fc]",
+    "icon": "lucide:zap",
+    "title": "Advanced Security",
+    "description": "Protect your business and customer details with simple two-step authentication security, powerful data safety, and privacy controls."
+  },
+  {
+    "id": "ai-assistant",
+    "cardTitle": "",
+    "previewImage": "/images/features/ai-smart-assistant.png",
+    "previewBackground": "bg-gradient-to-b from-[#e8e7fa] via-[#f7ebf2] to-[#faeee7]",
+    "icon": "lucide:sparkles",
+    "title": "Built-in AI Smart Assistant",
+    "description": "Drafts promotional SMS copy, generates message drafts, and suggests campaigns based on past customer activity and profile data."
+  },
+  {
+    "id": "real-time-analytics",
+    "cardTitle": "Live Analytics",
+    "previewImage": "/images/features/realtime-analytics.png",
+    "previewBackground": "bg-gradient-to-b from-[#eaf8ff] to-[#f2f7fc]",
+    "icon": "lucide:bar-chart-3",
+    "title": "Real-Time Carrier Analytics",
+    "description": "Track delivery receipts, open rates, and network performance in real-time across both NTC and Ncell telecom routes."
+  }
+]

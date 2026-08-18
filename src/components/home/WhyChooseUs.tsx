@@ -3,7 +3,7 @@ import Link from "next/link";
 import Icon from "@/components/common/icon"; // Assuming standard Iconify wrapper
 import { Button } from "@/components/ui/button"; // Standard shadcn button
 
-import { Container, Text } from "../common/layout";
+import { Text } from "../common/layout";
 
 // --- Constants ---
 const FEATURES_LIST = [

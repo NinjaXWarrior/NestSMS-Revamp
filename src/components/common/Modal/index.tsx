@@ -1,7 +1,5 @@
 import { MouseEventHandler, ReactNode, useRef } from "react";
-
 import { CSSTransition } from "react-transition-group";
-
 import IconGlyph from "@/components/common/icon";
 import { FlexRow } from "@/components/common/layout";
 import { MODAL_CLOSE_BUTTON_LABEL } from "@/constants/common-content";

@@ -1,20 +1,7 @@
 "use client";
 
 import type { LucideIcon } from "lucide-react";
-import {
-  BookOpen,
-  Box,
-  Cpu,
-  Eye,
-  FileText,
-  Globe,
-  Newspaper,
-  Palette,
-  Rocket,
-  Search,
-  Shield,
-} from "lucide-react";
-
+import { Box, Cpu, Palette, Rocket } from "lucide-react";
 import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import {
   NavigationMenu,
