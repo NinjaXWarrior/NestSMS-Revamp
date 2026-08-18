@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { createPortal } from "react-dom";
 import Icon from "@/components/common/icon";
 import { FlexRow } from "@/components/common/layout";
 import { Button } from "@/components/ui/button";
-import MenuPanel from "./MenuPanel";
+
+const MenuPanel = dynamic(() => import("./MenuPanel"), { ssr: false });
 
 export function MobileNavbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -17,7 +19,9 @@ export function MobileNavbar() {
 
   // locks the scroll behaviour when menu panel is opened
   useEffect(() => {
-    document.body.style.overflow = isMenuOpen ? "hidden" : "";
+    if (typeof document !== "undefined") {
+      document.body.style.overflow = isMenuOpen ? "hidden" : "";
+    }
   }, [isMenuOpen]);
 
   return (
@@ -43,14 +47,21 @@ export function MobileNavbar() {
           />
         </button>
       </FlexRow>
-      {createPortal(
-        <MenuPanel
-          isMenuOpen={isMenuOpen}
-          openItemId={openItemId}
-          toggleItem={toggleItem}
-        />,
-        document.body
-      )}{" "}
+
+      {/*
+        Prevents Next.js build crashes ("document is not defined").
+        The server lacks a browser 'document', so this guard ensures
+        the portal only attaches to the body on the client side.
+      */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <MenuPanel
+            isMenuOpen={isMenuOpen}
+            openItemId={openItemId}
+            toggleItem={toggleItem}
+          />,
+          document.body
+        )}
     </>
   );
 }
