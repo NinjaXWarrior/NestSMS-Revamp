@@ -1,19 +1,7 @@
 "use client";
 
+import Image from "next/image";
 import type { LucideIcon } from "lucide-react";
-import {
-  BookOpen,
-  Box,
-  Cpu,
-  Eye,
-  FileText,
-  Globe,
-  Newspaper,
-  Palette,
-  Rocket,
-  Search,
-  Shield,
-} from "lucide-react";
 import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import {
   NavigationMenu,
@@ -26,14 +14,19 @@ import {
 } from "@/components/ui/navigation-menu";
 import { cn } from "@/lib/utils";
 
+interface NavMenuProps {
+  onOpenChange?: (open: boolean) => void;
+}
+
 type NavGroupItem = {
   label: string;
   description: string;
-  icon: LucideIcon;
+  icon?: LucideIcon;
+  iconSrc?: string;
 };
 
 type NavGroup = {
-  title: string;
+  title?: string;
   items: NavGroupItem[];
 };
 
@@ -52,50 +45,39 @@ const NAV_ITEMS: NavItem[] = [
     label: "Tools",
     subMenus: [
       {
-        title: "Solutions",
         items: [
           {
-            label: "AI Apps",
-            description: "Deploy at the speed of AI",
-            icon: Cpu,
+            label: "SMS Length & Pricing Calculator",
+            description: "Character count, encoding & segment usage",
+            iconSrc: "/images/shared/navbar/cash_icon.svg",
           },
           {
-            label: "Composable Commerce",
-            description: "Power storefronts that convert",
-            icon: Box,
+            label: "Unicode Character Calculator",
+            description: "Character count, encoding & segment usage",
+            iconSrc: "/images/shared/navbar/calculation_icon.svg",
           },
           {
-            label: "Marketing Sites",
-            description: "Launch campaigns fast",
-            icon: Rocket,
-          },
-        ],
-      },
-      {
-        title: "Toolkit",
-        items: [
-          {
-            label: "Platform Engineers",
-            description: "Automate away repetition",
-            icon: Cpu,
+            label: "VCF to CSV",
+            description: "Character count, encoding & segment usage",
+            iconSrc: "/images/shared/navbar/document_icon.svg",
           },
           {
-            label: "Design Engineers",
-            description: "Deploy for every idea",
-            icon: Palette,
+            label: "Language Translator",
+            description: "Character count, encoding & segment usage",
+            iconSrc: "/images/shared/navbar/translate_icon.svg",
           },
         ],
       },
     ],
   },
   { id: 3, label: "Blogs", link: "/blogs" },
-  { id: 3, label: "Contact Us", link: "/contact" },
-  { id: 4, label: "About Us", link: "/about" },
+  { id: 4, label: "Contact Us", link: "/contact" },
+  { id: 5, label: "About Us", link: "/about" },
 ];
 
-export function NavMenu() {
+export function NavMenu({ onOpenChange }: NavMenuProps) {
   return (
-    <NavigationMenu>
+    <NavigationMenu onOpenChange={onOpenChange}>
       <NavigationMenuList>
         {NAV_ITEMS.map(item => (
           <NavigationMenuItem key={item.id}>
@@ -103,9 +85,9 @@ export function NavMenu() {
               <>
                 <NavigationMenuTrigger>{item.label}</NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <FlexRow className="gap-8 p-3">
-                    {item.subMenus.map(group => (
-                      <FlexColumn key={group.title} className="w-56 gap-3">
+                  <FlexRow className="justify-center gap-8 p-3">
+                    {item.subMenus.map((group, index) => (
+                      <FlexColumn key={index} className="gap-3">
                         <Text
                           variant="labelLarge"
                           weight="regular"
@@ -113,30 +95,42 @@ export function NavMenu() {
                         >
                           {group.title}
                         </Text>
-                        <ul className="gap-2 space-y-1">
+
+                        <ul className="grid w-full grid-cols-4 items-center justify-center gap-4">
                           {group.items.map(
-                            ({ label, description, icon: Icon }) => (
+                            ({ label, description, icon: Icon, iconSrc }) => (
                               <li key={label}>
                                 <NavigationMenuLink
                                   href="#"
-                                  className="items-start gap-2.5"
+                                  className="hover:bg-muted flex flex-col items-center gap-2 rounded-md p-12 text-center"
                                 >
-                                  <FlexRow className="border-border text-foreground size-8 shrink-0 items-center justify-center rounded-sm border">
-                                    <Icon className="size-4" />
+                                  <FlexRow className="text-foreground bg-primary/10 size-10 shrink-0 items-center justify-center rounded-md">
+                                    {Icon ? (
+                                      <Icon className="size-5" />
+                                    ) : iconSrc ? (
+                                      <Image
+                                        src={iconSrc}
+                                        alt={`${label} icon`}
+                                        width={40}
+                                        height={40}
+                                        className="size-14"
+                                      />
+                                    ) : null}
                                   </FlexRow>
-                                  <FlexColumn>
+                                  <FlexColumn className="items-center gap-1">
                                     <Text
                                       as="span"
-                                      variant="paragraphSmall"
+                                      variant="paragraphLarge"
                                       weight="medium"
-                                      className="text-foreground"
+                                      className="text-foreground whitespace-nowrap"
                                     >
                                       {label}
                                     </Text>
                                     <Text
                                       as="span"
-                                      variant="paragraphXSmall"
+                                      variant="paragraphSmall"
                                       weight="regular"
+                                      className="text-muted-foreground"
                                     >
                                       {description}
                                     </Text>
