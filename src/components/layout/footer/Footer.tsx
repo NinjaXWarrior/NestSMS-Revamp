@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Container, FlexColumn, Text } from "@/components/common/layout";
+import { FlexColumn, Text } from "@/components/common/layout";
 import {
   AI_ICONS,
   CONTACT_INFO,
@@ -8,14 +8,27 @@ import {
   LEGAL_LINKS,
   PAYMENT_GATEWAYS,
 } from "@/constants/footer-links";
+import { cn } from "@/lib/utils";
 import NavigationColumn from "./NavigationColumn";
 
-export default async function Footer() {
+export default async function Footer({
+  invertColors = false,
+}: {
+  invertColors?: boolean;
+}) {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer aria-label="Site footer" className="bg-[#1a4bce] p-8">
-      <div className="relative mx-auto overflow-hidden bg-white p-8 md:rounded-3xl 2xl:pt-14">
+    <footer
+      aria-label="Site footer"
+      className={cn("p-4 sm:p-8", invertColors ? "" : "bg-[#1a4bce]")}
+    >
+      <div
+        className={cn(
+          "relative mx-auto overflow-hidden rounded-xl bg-white p-4 py-8 sm:p-8 md:rounded-3xl 2xl:pt-14",
+          invertColors ? "bg-[#1a4bce] text-white" : "bg-white"
+        )}
+      >
         <div className="container">
           {/* Main Footer Content */}
           <div className="relative z-10 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
@@ -29,17 +42,27 @@ export default async function Footer() {
                 className="w-fit"
               >
                 <Image
-                  src="/images/shared/logo/nestsms-logo.svg"
+                  src={cn(
+                    invertColors
+                      ? "/images/shared/logo/white-logo.svg"
+                      : "/images/shared/logo/nestsms-logo.svg"
+                  )}
                   alt="Nest SMS Logo"
                   width={160}
                   height={40}
-                  className="h-8 w-auto object-contain"
+                  className="h-8 w-auto object-contain lg:h-12"
                   priority
                 />
               </Link>
 
               {/* Description */}
-              <Text variant="paragraphMedium" className="pr-4 text-gray-600">
+              <Text
+                variant="paragraphMedium"
+                className={cn(
+                  "pr-4",
+                  invertColors ? "text-white/80" : "text-gray-600"
+                )}
+              >
                 Nest SMS is your go-to solution for bulk SMS services, designed
                 to enhance your communication strategy. With our innovative
                 platform, you can effortlessly connect with your audience and
@@ -53,7 +76,7 @@ export default async function Footer() {
                   <Text
                     variant="labelLarge"
                     weight="bold"
-                    className="text-gray-900"
+                    className={invertColors ? "text-white" : "text-gray-900"}
                   >
                     Payment Gateways
                   </Text>
@@ -81,7 +104,7 @@ export default async function Footer() {
                   <Text
                     variant="labelLarge"
                     weight="bold"
-                    className="text-gray-900"
+                    className={invertColors ? "text-white" : "text-gray-900"}
                   >
                     Ask AI about NestSMS
                   </Text>
@@ -111,11 +134,16 @@ export default async function Footer() {
                     key={category}
                     title={category}
                     links={links}
+                    invertColors={invertColors}
                   />
                 ))}
 
                 {/* Contact */}
-                <NavigationColumn title="Contact" links={CONTACT_INFO} />
+                <NavigationColumn
+                  title="Contact"
+                  links={CONTACT_INFO}
+                  invertColors={invertColors}
+                />
               </div>
             </div>
 
@@ -126,7 +154,7 @@ export default async function Footer() {
                 <Text
                   variant="labelLarge"
                   weight="bold"
-                  className="text-gray-900"
+                  className={invertColors ? "text-white" : "text-gray-900"}
                 >
                   Payment Gateways
                 </Text>
@@ -154,7 +182,7 @@ export default async function Footer() {
                 <Text
                   variant="labelLarge"
                   weight="bold"
-                  className="text-gray-900"
+                  className={invertColors ? "text-white" : "text-gray-900"}
                 >
                   Ask AI about NestSMS
                 </Text>
@@ -188,7 +216,7 @@ export default async function Footer() {
 
           {/* Mobile Decorative NEST SMS */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden sm:hidden">
-            <div className="absolute top-[30%] right-0 -translate-y-full min-[500px]:top-[25%] min-[600px]:top-[22%]">
+            <div className="absolute top-[25%] right-0 -translate-y-full min-[500px]:top-[25%] min-[600px]:top-[22%]">
               <p className="mr-6 origin-right -rotate-90 bg-linear-to-b from-[#0842C5]/30 via-[#E9EEF9]/20 to-white bg-clip-text text-[45vw] leading-none font-semibold tracking-tighter whitespace-nowrap text-transparent min-[400px]:text-[30vw]">
                 NEST SMS
               </p>
@@ -198,7 +226,10 @@ export default async function Footer() {
           {/* Bottom Legal / Copyright Bar */}
           <div className="relative z-10 mt-8 flex flex-col-reverse gap-2 sm:items-center sm:justify-between sm:gap-4 md:flex-row">
             {/* Copyright */}
-            <Text variant="paragraphSmall" className="text-gray-500">
+            <Text
+              variant="paragraphSmall"
+              className={invertColors ? "text-white/70" : "text-gray-500"}
+            >
               Copyright © {currentYear}, Nest SMS Pvt. Ltd. All rights reserved.
             </Text>
 
@@ -211,11 +242,17 @@ export default async function Footer() {
                 <Link
                   key={link.label}
                   href={link.href}
-                  className="rounded transition-colors hover:text-gray-900 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                  className={cn(
+                    "rounded transition-colors focus:ring-2 focus:ring-blue-500 focus:outline-none",
+                    invertColors ? "hover:text-white" : "hover:text-gray-900"
+                  )}
                 >
                   <Text
                     variant="paragraphSmall"
-                    className="text-gray-500 hover:text-gray-900"
+                    className={cn(
+                      invertColors ? "text-white/70" : "text-gray-500",
+                      invertColors ? "hover:text-white" : "hover:text-gray-900"
+                    )}
                   >
                     {link.label}
                   </Text>

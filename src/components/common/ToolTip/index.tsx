@@ -7,7 +7,6 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@radix-ui/react-tooltip";
-
 import Icon from "@/components/common/icon";
 import { FlexColumn } from "@/components/common/layout";
 import { cn } from "@/lib/utils";

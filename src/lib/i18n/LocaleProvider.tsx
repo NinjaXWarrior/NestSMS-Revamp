@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-
 import { defaultLocale, type Locale } from "./config";
 
 const LocaleContext = React.createContext<{

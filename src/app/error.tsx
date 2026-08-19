@@ -1,6 +1,7 @@
-"use client"; // Error boundaries must be Client Components
-import { useEffect } from "react";
+"use client";
 
+// Error boundaries must be Client Components
+import { useEffect } from "react";
 import Icon from "@/components/common/icon";
 import { FlexColumn, Text } from "@/components/common/layout";
 import { Button } from "@/components/ui/button";

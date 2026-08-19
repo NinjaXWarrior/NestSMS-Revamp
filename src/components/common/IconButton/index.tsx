@@ -1,5 +1,4 @@
 import type { VariantProps } from "class-variance-authority";
-
 import Icon from "@/components/common/icon";
 import { Button, type buttonVariants } from "@/components/ui/button";
 

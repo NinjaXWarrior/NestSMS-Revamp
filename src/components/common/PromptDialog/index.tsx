@@ -1,5 +1,4 @@
 import { MouseEventHandler, ReactNode } from "react";
-
 import Modal from "@/components/common/Modal";
 
 interface PromptDialogProps {
