@@ -37,6 +37,7 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
       className={cn(
         "fixed inset-x-0 top-0 z-50",
         "flex justify-center lg:rounded-md lg:p-2",
+        "max-lg:bg-[#FFFFFFB3] max-lg:backdrop-blur-lg max-lg:backdrop-saturate-150",
         className
       )}
     >

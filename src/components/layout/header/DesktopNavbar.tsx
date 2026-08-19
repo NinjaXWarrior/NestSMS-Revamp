@@ -42,7 +42,7 @@ export function DesktopNavbar({
       <FlexRow
         className={cn(
           "hidden items-center gap-4 lg:flex",
-          isCollapsed ? "rounded-full px-4 py-2" : "",
+          isCollapsed && "rounded-full px-4 py-2",
           isCollapsed && FROSTED_SURFACE
         )}
       >
