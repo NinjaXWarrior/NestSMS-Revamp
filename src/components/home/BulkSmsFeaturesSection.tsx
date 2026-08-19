@@ -6,15 +6,11 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Icon from "@/components/common/icon";
 import featuresData from "@/constants/bulk-sms-features.json";
-import { cn } from "@/lib/utils";
-import { Text } from "../common/layout";
+import { Container, Text } from "../common/layout";
 
-// Register GSAP plugins safely
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
-
-// --- Types ---
 interface BulkSmsFeature {
   id: string;
   cardTitle?: string;
@@ -41,26 +37,21 @@ export default function BulkSmsFeaturesSection() {
     // How much horizontal movement is needed
     const getScrollAmount = () => track.scrollWidth - viewport.clientWidth;
 
-    // Extra scroll distance (in pixels) to hold after finishing
-    // Adjust this value to change the pause length (≈1s at normal scroll speed)
     const holdDistance = 100;
-
-    // Initial position
     gsap.set(track, { x: 0 });
 
     const st = ScrollTrigger.create({
       trigger: section,
       pin: true,
       start: "top top",
-      end: () => `+=${getScrollAmount() + holdDistance}`,
+      end: "+=100%",
       scrub: 2,
       invalidateOnRefresh: true,
       anticipatePin: 1,
+
       onUpdate: self => {
         const scrollAmount = getScrollAmount();
         const total = scrollAmount + holdDistance;
-
-        // Map overall progress (0→1) to the movement phase only
         const moveProgress = Math.min(
           (self.progress * total) / scrollAmount,
           1
@@ -75,7 +66,7 @@ export default function BulkSmsFeaturesSection() {
   }, []);
 
   return (
-    <section
+    <Container
       ref={sectionRef}
       className="relative flex w-full flex-col justify-center bg-white py-12"
     >
@@ -99,36 +90,18 @@ export default function BulkSmsFeaturesSection() {
           {features.map(feature => (
             <div
               key={feature.id}
-              className="flex w-[320px] shrink-0 flex-col gap-6 sm:w-[420px] lg:w-[480px]"
+              className="flex w-[320px] shrink-0 flex-col gap-6 sm:w-105 lg:w-120"
             >
               {/* Card Preview Area */}
-              <div
-                className={cn(
-                  "relative flex h-[280px] w-full flex-col overflow-hidden rounded-[2rem] p-6 sm:h-[320px] sm:p-8 lg:h-[340px]",
-                  feature.previewBackground
-                )}
-              >
-                {feature.cardTitle && (
-                  <Text
-                    as="h3"
-                    variant="heading4"
-                    weight="bold"
-                    className="relative z-10 text-slate-900"
-                  >
-                    {feature.cardTitle}
-                  </Text>
-                )}
-
-                {/* Preview Mockup Image */}
-                <div className="relative mt-auto h-full w-full">
-                  <Image
-                    src={feature.previewImage}
-                    alt={feature.title}
-                    fill
-                    className="object-contain object-bottom"
-                    sizes="(max-width: 768px) 320px, 480px"
-                  />
-                </div>
+              <div className="relative mt-auto h-full w-full">
+                <Image
+                  src={feature.previewImage}
+                  alt={feature.title}
+                  height={400}
+                  width={600}
+                  className="object-contain object-bottom"
+                  sizes="(max-width: 768px) 320px, 500px"
+                />
               </div>
 
               {/* Bottom Card Meta Details */}
@@ -159,6 +132,6 @@ export default function BulkSmsFeaturesSection() {
           ))}
         </div>
       </div>
-    </section>
+    </Container>
   );
 }

@@ -6,7 +6,7 @@ import Icon from "@/components/common/icon";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "group/button focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 inline-flex shrink-0 items-center justify-center rounded-[7px] border border-transparent bg-clip-padding text-xs/relaxed font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:ring-2 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 inline-flex shrink-0 items-center justify-center rounded-[7px] border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:ring-2 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -24,12 +24,17 @@ const buttonVariants = cva(
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
       },
+      // Fixed heights + leading-none on every size keep the visual scale
+      // predictable (xs < sm < default < lg) at every viewport width.
+      // `default` still scales its horizontal padding/font-size fluidly
+      // via clamp() — only height is pinned down.
       size: {
         default:
-          "gap-1.5 px-[20px] py-[14px] text-[16px] leading-[18px] [&_svg:not([class*='size-'])]:size-3.5",
-        sm: "gap-1.5 px-[16px] py-[10px] text-[16px] leading-[18px] [&_svg:not([class*='size-'])]:size-3.5",
-        xs: "h-5 gap-1 px-2 text-[0.625rem] [&_svg:not([class*='size-'])]:size-2.5",
-        lg: "h-8 gap-1 px-2.5 text-xs/relaxed [&_svg:not([class*='size-'])]:size-4",
+          "h-10 gap-1.5 px-[clamp(1rem,3vw,1.25rem)] text-[clamp(0.875rem,1.5vw,1rem)] leading-none",
+        xs: "h-5 gap-1 px-2 text-[0.625rem] leading-none [&_svg:not([class*='size-'])]:size-2.5",
+        sm: "h-7 gap-1 px-2.5 text-xs leading-none [&_svg:not([class*='size-'])]:size-3",
+        md: "h-9 gap-2 px-4 text-sm leading-none [&_svg:not([class*='size-'])]:size-4",
+        lg: "h-11 gap-2 px-6 text-base leading-none [&_svg:not([class*='size-'])]:size-5",
         icon: "size-7 [&_svg:not([class*='size-'])]:size-3.5",
         "icon-xs": "size-5 [&_svg:not([class*='size-'])]:size-2.5",
         "icon-sm": "size-6 [&_svg:not([class*='size-'])]:size-3",
@@ -43,17 +48,30 @@ const buttonVariants = cva(
   }
 );
 
-// Default icon box size per button size, in px — used only when `iconSize`
-// isn't explicitly passed. Keeps existing look-and-feel unchanged.
+// Icon pixel size per button size — kept in sync with the `size-*` fallback
+// classes in buttonVariants above (e.g. default: 16px === size-4).
 const defaultIconSize: Record<string, number> = {
-  default: 14,
-  sm: 14,
+  default: 16,
+  sm: 12,
   xs: 10,
-  lg: 16,
+  lg: 20,
   icon: 14,
   "icon-xs": 10,
   "icon-sm": 12,
   "icon-lg": 16,
+};
+
+// Gap between icon and label, scaled per size so compact buttons (xs/sm)
+// get tighter spacing and lg gets more breathing room.
+const contentGap: Record<string, string> = {
+  default: "gap-1.5",
+  sm: "gap-1",
+  xs: "gap-1",
+  lg: "gap-2",
+  icon: "gap-1",
+  "icon-xs": "gap-1",
+  "icon-sm": "gap-1",
+  "icon-lg": "gap-1",
 };
 
 type ButtonProps = VariantProps<typeof buttonVariants> &
@@ -82,16 +100,23 @@ function Button({
 }: ButtonProps) {
   const classes = cn(buttonVariants({ variant, size, className }));
 
-  const IconSize = iconSize ?? defaultIconSize[size ?? "default"] ?? 14;
+  const resolvedSize = size ?? "default";
+  const IconSize = iconSize ?? defaultIconSize[resolvedSize] ?? 14;
 
   const iconElement = icon ? (
     <Icon name={icon} strokeWidth={iconStrokeWidth} size={IconSize} />
   ) : null;
-  // Icon + label are grouped into ONE flex wrapper so the gap between them
-  // is a single, predictable value (gap-1.5) — outer button padding stays
-  // identical whether icon is present, absent, start, or end.
+
+  // Icon + label are grouped into one flex wrapper so there's a single,
+  // predictable gap between them (button-level `gap-*` only matters when
+  // there's more than one direct child, which isn't the case here).
   const content = icon ? (
-    <span className="inline-flex items-center gap-1.5">
+    <span
+      className={cn(
+        "inline-flex items-center",
+        contentGap[resolvedSize] ?? "gap-1.5"
+      )}
+    >
       {iconPosition === "start" && iconElement}
       {children}
       {iconPosition === "end" && iconElement}
@@ -100,8 +125,10 @@ function Button({
     children
   );
 
-  // Links keep their own semantics per base-ui's Button docs, so href renders
-  // a plain styled <a> instead of going through ButtonPrimitive's render prop.
+  // href renders a plain styled <a> via next/link instead of going through
+  // ButtonPrimitive, since links keep their own semantics. This means
+  // href-buttons and action-buttons are different DOM elements — button-only
+  // attributes (e.g. `type="submit"`) won't apply on this branch.
   if (href) {
     return (
       <Link

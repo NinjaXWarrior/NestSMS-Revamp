@@ -7,3 +7,9 @@ export interface AdvancedFeature {
   pills?: string[];
   image: string;
 }
+
+export interface TierSelectorProps {
+  tiers: { id: string; name: string }[];
+  selectedTier: string;
+  onSelect: (id: string) => void;
+}

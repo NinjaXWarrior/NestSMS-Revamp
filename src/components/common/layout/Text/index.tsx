@@ -19,16 +19,30 @@ const textVariants = cva("text-foreground font-sans", {
         "text-[24px] leading-8 tracking-[-0.02em] md:text-[28px] md:leading-9 lg:text-[32px] lg:leading-10",
       heading4:
         "text-[20px] leading-7 tracking-[-0.02em] md:text-[24px] md:leading-8 lg:text-[28px] lg:leading-9",
-      paragraphLarge: "text-[24px]",
-      paragraphMedium: "text-[16px] leading-6",
-      paragraphSmall: "text-[14px] leading-5",
-      paragraphXSmall: "text-[12px] leading-5",
-      labelLarge: "text-[16px] leading-4.5",
-      labelMedium: "text-[14px] leading-4",
-      labelSmall: "text-[12px] leading-4",
-      labelXSmall: "text-[10px] leading-3.5",
-      overline: "text-[14px] leading-5 tracking-wide uppercase",
-      overlineSmall: "text-[12px] leading-4 tracking-wide uppercase",
+
+      // Paragraphs: subtle step-down on mobile, sheet values from md up
+      paragraphLarge:
+        "text-[16px] leading-6 md:text-[17px] md:leading-6.5 lg:text-[18px] lg:leading-7",
+      paragraphMedium:
+        "text-[14px] leading-5 md:text-[15px] md:leading-5.5 lg:text-[16px] lg:leading-6",
+      paragraphSmall:
+        "text-[13px] leading-5 md:text-[13px] md:leading-5 lg:text-[14px] lg:leading-5",
+      paragraphXSmall:
+        "text-[11px] leading-4 md:text-[11px] md:leading-4 lg:text-[12px] lg:leading-5",
+
+      // Labels: usually kept small/stable, but stepped for consistency
+      labelLarge:
+        "text-[14px] leading-4 md:text-[15px] md:leading-4.5 lg:text-[16px] lg:leading-4.5",
+      labelMedium:
+        "text-[13px] leading-4 md:text-[13px] md:leading-4 lg:text-[14px] lg:leading-4",
+      labelSmall:
+        "text-[11px] leading-3.5 md:text-[11px] md:leading-3.5 lg:text-[12px] lg:leading-4",
+      labelXSmall:
+        "text-[10px] leading-3.5 md:text-[10px] md:leading-3.5 lg:text-[10px] lg:leading-3.5",
+
+      overline: "text-[13px] leading-5 tracking-wide uppercase lg:text-[14px]",
+      overlineSmall:
+        "text-[11px] leading-4 tracking-wide uppercase lg:text-[12px]",
     },
     weight: {
       regular: "font-normal",

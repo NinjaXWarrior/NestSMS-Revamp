@@ -10,11 +10,11 @@ import TestimonialCarousel from "@/components/reusable/Testimonials";
 
 export default function Homepage() {
   return (
-    <div className="">
+    <div className="max-w-screen overflow-hidden">
       <HowItWorksWorkflow />
+      <BulkSmsFeaturesSection />
       <Container className="overflow-hidden py-8">
         <SocialProofSection />
-        <BulkSmsFeaturesSection />
         <PricingSection />
         <ResellerSection />
         <AdvancedFeaturesSection />
