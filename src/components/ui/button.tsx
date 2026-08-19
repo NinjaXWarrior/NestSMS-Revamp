@@ -6,14 +6,14 @@ import Icon from "@/components/common/icon";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "group/button focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 inline-flex shrink-0 items-center justify-center rounded-[7px] border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:ring-2 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 inline-flex shrink-0 items-center justify-center rounded-[7px] border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-all duration-500 ease-in-out outline-none select-none focus-visible:ring-2 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default:
           "text-primary-foreground bg-[#0055FF] shadow-[0px_2px_6px_0px_#1018280F] hover:bg-[#0055FF]/90",
         rounded:
-          "bg-foreground hover:bg-foreground/90 rounded-full text-white shadow-[0px_2px_6px_0px_#1018280F]",
+          "bg-[#0055FF] text-white shadow-[0px_2px_6px_0px_#1018280F] hover:bg-[#0055FF]/90",
         outline:
           "border-border hover:bg-input/50 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:bg-input/30",
         secondary:
@@ -24,10 +24,6 @@ const buttonVariants = cva(
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
       },
-      // Fixed heights + leading-none on every size keep the visual scale
-      // predictable (xs < sm < default < lg) at every viewport width.
-      // `default` still scales its horizontal padding/font-size fluidly
-      // via clamp() — only height is pinned down.
       size: {
         default:
           "h-10 gap-1.5 px-[clamp(1rem,3vw,1.25rem)] text-[clamp(0.875rem,1.5vw,1rem)] leading-none",
@@ -41,6 +37,20 @@ const buttonVariants = cva(
         "icon-lg": "size-8 [&_svg:not([class*='size-'])]:size-4",
       },
     },
+
+    // Pill radius = height ÷ 2, auto-applied only when variant+size match (can't live in variant or size alone)
+    compoundVariants: [
+      { variant: "rounded", size: "default", class: "rounded-[20px]" },
+      { variant: "rounded", size: "xs", class: "rounded-[10px]" },
+      { variant: "rounded", size: "sm", class: "rounded-[14px]" },
+      { variant: "rounded", size: "md", class: "rounded-[18px]" },
+      { variant: "rounded", size: "lg", class: "rounded-[22px]" },
+      { variant: "rounded", size: "icon", class: "rounded-[14px]" },
+      { variant: "rounded", size: "icon-xs", class: "rounded-[10px]" },
+      { variant: "rounded", size: "icon-sm", class: "rounded-[12px]" },
+      { variant: "rounded", size: "icon-lg", class: "rounded-[16px]" },
+    ],
+
     defaultVariants: {
       variant: "default",
       size: "default",
