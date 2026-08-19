@@ -67,7 +67,7 @@ export default function MenuPanel({
                 <FlexColumn
                   className={cn(
                     "gap-1 overflow-hidden px-2",
-                    "transition-all duration-400 ease-in-out",
+                    "transition-all duration-300 ease-in-out",
                     isOpen
                       ? "max-h-96 translate-x-0 pb-3 opacity-100"
                       : "pointer-events-none max-h-0 -translate-x-3 pb-0 opacity-0"

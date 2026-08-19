@@ -12,10 +12,16 @@ const MenuPanel = dynamic(() => import("./MenuPanel"), { ssr: false });
 export function MobileNavbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openItemId, setOpenItemId] = useState<number | null>(null);
+  const [mounted, setMounted] = useState(false);
 
   const toggleItem = (id: number) => {
     setOpenItemId(prev => (prev === id ? null : id));
   };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration guard, not a cascading update
+    setMounted(true);
+  }, []);
 
   // locks the scroll behaviour when menu panel is opened
   useEffect(() => {
@@ -26,7 +32,6 @@ export function MobileNavbar() {
 
   return (
     <>
-      {/* Top bar actions: CTA + hamburger/close toggle */}
       <FlexRow className="items-center gap-2 lg:hidden">
         <Button variant="default" size="md" className="w-auto">
           Get Started
@@ -53,7 +58,7 @@ export function MobileNavbar() {
         The server lacks a browser 'document', so this guard ensures
         the portal only attaches to the body on the client side.
       */}
-      {typeof document !== "undefined" &&
+      {mounted &&
         createPortal(
           <MenuPanel
             isMenuOpen={isMenuOpen}

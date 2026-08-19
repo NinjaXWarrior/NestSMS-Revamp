@@ -20,7 +20,7 @@ function NavigationMenu({
 
   //use this to disable the scroll behaviour when navbar popup triggered
   useEffect(() => {
-    document.body.style.overflow = isOpen ? "" : "";
+    document.body.style.overflow = isOpen ? "hidden" : "";
   }, [isOpen]);
 
   return (
