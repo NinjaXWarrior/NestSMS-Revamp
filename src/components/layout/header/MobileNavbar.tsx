@@ -1,0 +1,72 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
+import { createPortal } from "react-dom";
+import Icon from "@/components/common/icon";
+import { FlexRow } from "@/components/common/layout";
+import { Button } from "@/components/ui/button";
+
+const MenuPanel = dynamic(() => import("./MenuPanel"), { ssr: false });
+
+export function MobileNavbar() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [openItemId, setOpenItemId] = useState<number | null>(null);
+  const [mounted, setMounted] = useState(false);
+
+  const toggleItem = (id: number) => {
+    setOpenItemId(prev => (prev === id ? null : id));
+  };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration guard, not a cascading update
+    setMounted(true);
+  }, []);
+
+  // locks the scroll behaviour when menu panel is opened
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.body.style.overflow = isMenuOpen ? "hidden" : "";
+    }
+  }, [isMenuOpen]);
+
+  return (
+    <>
+      <FlexRow className="items-center gap-2 lg:hidden">
+        <Button variant="default" size="md" className="w-auto">
+          Get Started
+        </Button>
+
+        <button
+          type="button"
+          onClick={() => setIsMenuOpen(prev => !prev)}
+          className="flex items-center justify-center rounded-sm p-2"
+          aria-label="Toggle menu"
+          aria-expanded={isMenuOpen}
+        >
+          <Icon
+            name={isMenuOpen ? "lucide:x" : "lucide:menu"}
+            className="h-7 w-7"
+            strokeWidth={2}
+            aria-hidden="true"
+          />
+        </button>
+      </FlexRow>
+
+      {/*
+        Prevents Next.js build crashes ("document is not defined").
+        The server lacks a browser 'document', so this guard ensures
+        the portal only attaches to the body on the client side.
+      */}
+      {mounted &&
+        createPortal(
+          <MenuPanel
+            isMenuOpen={isMenuOpen}
+            openItemId={openItemId}
+            toggleItem={toggleItem}
+          />,
+          document.body
+        )}
+    </>
+  );
+}

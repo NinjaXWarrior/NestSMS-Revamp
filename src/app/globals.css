@@ -84,6 +84,10 @@
   --sidebar-ring: oklch(0.708 0 0);
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
+
+  /* primary colors palette */
+  --primary-nestsms: oklch(0.534 0.26 262.4);
+  --primary-foreground-nestsms: oklch(0.985 0 0);
 }
 
 .dark {
@@ -155,4 +159,8 @@
   @media (width >= 120rem) {
     max-width: 110rem;
   }
+}
+
+.h {
+  border: 1px solid red;
 }

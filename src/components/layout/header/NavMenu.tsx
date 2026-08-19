@@ -1,20 +1,6 @@
 "use client";
 
-import type { LucideIcon } from "lucide-react";
-import {
-  BookOpen,
-  Box,
-  Cpu,
-  Eye,
-  FileText,
-  Globe,
-  Newspaper,
-  Palette,
-  Rocket,
-  Search,
-  Shield,
-} from "lucide-react";
-
+import Image from "next/image";
 import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import {
   NavigationMenu,
@@ -25,78 +11,12 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
+import { NAV_ITEMS, NavMenuProps } from "@/constants/navbar";
 import { cn } from "@/lib/utils";
 
-type NavGroupItem = {
-  label: string;
-  description: string;
-  icon: LucideIcon;
-};
-
-type NavGroup = {
-  title: string;
-  items: NavGroupItem[];
-};
-
-type NavItem = {
-  id: number;
-  label: string;
-  subMenus?: NavGroup[];
-  link?: string;
-};
-
-const NAV_ITEMS: NavItem[] = [
-  { id: 1, label: "Products", link: "#" },
-
-  {
-    id: 2,
-    label: "Solutions",
-    subMenus: [
-      {
-        title: "Use Cases",
-        items: [
-          {
-            label: "AI Apps",
-            description: "Deploy at the speed of AI",
-            icon: Cpu,
-          },
-          {
-            label: "Composable Commerce",
-            description: "Power storefronts that convert",
-            icon: Box,
-          },
-          {
-            label: "Marketing Sites",
-            description: "Launch campaigns fast",
-            icon: Rocket,
-          },
-        ],
-      },
-      {
-        title: "Users",
-        items: [
-          {
-            label: "Platform Engineers",
-            description: "Automate away repetition",
-            icon: Cpu,
-          },
-          {
-            label: "Design Engineers",
-            description: "Deploy for every idea",
-            icon: Palette,
-          },
-        ],
-      },
-    ],
-  },
-  { id: 3, label: "Enterprise", link: "#" },
-  { id: 4, label: "Docs", link: "#" },
-  { id: 5, label: "Pricing", link: "#" },
-];
-
-export function NavMenu() {
+export function NavMenu({ onOpenChange }: NavMenuProps) {
   return (
-    <NavigationMenu>
+    <NavigationMenu onOpenChange={onOpenChange}>
       <NavigationMenuList>
         {NAV_ITEMS.map(item => (
           <NavigationMenuItem key={item.id}>
@@ -104,40 +24,58 @@ export function NavMenu() {
               <>
                 <NavigationMenuTrigger>{item.label}</NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <FlexRow className="gap-8 p-3">
-                    {item.subMenus.map(group => (
-                      <FlexColumn key={group.title} className="w-56 gap-3">
+                  <FlexRow className="justify-center gap-8 p-3">
+                    {item.subMenus.map((group, index) => (
+                      <FlexColumn key={index} className="gap-3">
                         <Text
                           variant="labelLarge"
-                          weight="medium"
+                          weight="regular"
                           className="px-2 capitalize"
                         >
                           {group.title}
                         </Text>
-                        <ul className="space-y-1">
+
+                        <ul className="grid w-full grid-cols-4 items-center justify-center gap-4">
                           {group.items.map(
-                            ({ label, description, icon: Icon }) => (
+                            ({
+                              label,
+                              description,
+                              href,
+                              icon: Icon,
+                              iconSrc,
+                            }) => (
                               <li key={label}>
                                 <NavigationMenuLink
-                                  href="#"
-                                  className="items-start gap-2.5"
+                                  href={href ?? "#"}
+                                  className="hover:bg-muted flex flex-col items-center gap-2 rounded-md p-12 text-center"
                                 >
-                                  <FlexRow className="border-border text-foreground size-8 shrink-0 items-center justify-center rounded-md border">
-                                    <Icon className="size-4" />
+                                  <FlexRow className="text-foreground bg-primary/10 size-10 shrink-0 items-center justify-center rounded-md">
+                                    {Icon ? (
+                                      <Icon className="size-5" />
+                                    ) : iconSrc ? (
+                                      <Image
+                                        src={iconSrc}
+                                        alt={`${label} icon`}
+                                        width={40}
+                                        height={40}
+                                        className="size-14"
+                                      />
+                                    ) : null}
                                   </FlexRow>
-                                  <FlexColumn>
+                                  <FlexColumn className="items-center gap-1">
                                     <Text
                                       as="span"
-                                      variant="paragraphXSmall"
+                                      variant="paragraphLarge"
                                       weight="medium"
-                                      className="text-foreground"
+                                      className="text-foreground whitespace-nowrap"
                                     >
                                       {label}
                                     </Text>
                                     <Text
                                       as="span"
-                                      variant="paragraphXSmall"
-                                      weight="medium"
+                                      variant="paragraphSmall"
+                                      weight="regular"
+                                      className="text-muted-foreground"
                                     >
                                       {description}
                                     </Text>
@@ -155,7 +93,7 @@ export function NavMenu() {
             ) : (
               <NavigationMenuLink
                 href={item.link}
-                className={cn(navigationMenuTriggerStyle(), "font-medium")}
+                className={cn(navigationMenuTriggerStyle(), "font-normal")}
               >
                 {item.label}
               </NavigationMenuLink>
