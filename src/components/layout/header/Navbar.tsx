@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Container, FlexRow } from "@/components/common/layout";
+import { FROSTED_SURFACE } from "@/constants/common-content";
 import {
   NavbarProps,
   NEST_SMS_DESKTOP_LOGO_SRC,
@@ -12,10 +13,6 @@ import {
 import { cn } from "@/lib/utils";
 import { DesktopNavbar } from "./DesktopNavbar";
 import { MobileNavbar } from "./MobileNavbar";
-
-// Single source of truth for the frosted-glass surface, used at every breakpoint.
-const FROSTED_SURFACE =
-  "bg-[#FFFFFFB3] backdrop-blur-lg backdrop-saturate-150 lg:bg-[#FFFFFF80]";
 
 export default function Navbar({ className }: NavbarProps): React.JSX.Element {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -40,7 +37,6 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
       <FlexRow
         className={cn(
           "w-full items-center justify-between py-2 lg:rounded-lg lg:px-4",
-          "lg:max-w-7xl",
           "transform-gpu transition-[backdrop-filter,background-color,transform] duration-500 ease-[cubic-bezier(0.165,0.84,0.44,1)]",
           "bg-transparent",
           isSolid && FROSTED_SURFACE
