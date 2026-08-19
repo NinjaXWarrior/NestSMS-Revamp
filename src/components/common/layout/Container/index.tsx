@@ -37,17 +37,20 @@ export interface ContainerProps
     VariantProps<typeof containerVariants> {
   // auto-generates "padding" & "fluid" prop types from the variants above
   as?: "div" | "section" | "main" | "article" | "header" | "footer"; // lets you change the rendered tag
+  ref?: React.Ref<HTMLDivElement>; // allows passing a ref to the container
 }
 
 export default function Container({
   className,
   padding,
   fluid,
+  ref,
   as: Component = "div",
   ...props
 }: ContainerProps) {
   return (
     <Component
+      ref={ref}
       className={cn(containerVariants({ padding, fluid }), className)} // cn merges classes and resolves conflicts
       {...props}
     />
