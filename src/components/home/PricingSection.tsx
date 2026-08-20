@@ -1,26 +1,16 @@
 import Link from "next/link";
 import Icon from "@/components/common/icon";
-import pricingPlansData from "@/constants/pricing-plans.json";
+import { PRICING_PLANS } from "@/constants/home";
 import { cn } from "@/lib/utils";
-import { Text } from "../common/layout";
+import { FlexColumn, Text } from "../common/layout";
 
-// --- Types ---
-interface PricingPlan {
-  id: string;
-  name: string;
-  description: string;
-  features: string[];
-  isHighlighted: boolean;
-}
-
-// --- Main Component ---
 export default function PricingSection() {
-  const plans = pricingPlansData as PricingPlan[];
+  const plans = PRICING_PLANS;
 
   return (
     <div className="py-12">
       {/* Header */}
-      <div className="mb-12 flex flex-col items-center text-center">
+      <FlexColumn className="mb-12 items-center text-center">
         <Text
           as="h2"
           variant="heading2"
@@ -33,7 +23,7 @@ export default function PricingSection() {
           Choose customized pricing tiers with affordable SMS plans for every
           business.
         </Text>
-      </div>
+      </FlexColumn>
 
       {/* Pricing Grid */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3 xl:gap-8">
@@ -41,10 +31,10 @@ export default function PricingSection() {
           const isHighlighted = plan.isHighlighted;
 
           return (
-            <div
+            <FlexColumn
               key={plan.id}
               className={cn(
-                "flex flex-col justify-between rounded-[2rem] p-8 lg:p-10",
+                "justify-between rounded-[2rem] p-8 lg:p-10",
                 isHighlighted
                   ? "bg-blue-600 text-white"
                   : "bg-gradient-to-b from-[#d5e3fc] to-[#fcf6e8] text-slate-900" // Approximates the light blue to warm cream gradient
@@ -138,7 +128,7 @@ export default function PricingSection() {
                   </Text>
                 </Link>
               </div>
-            </div>
+            </FlexColumn>
           );
         })}
       </div>

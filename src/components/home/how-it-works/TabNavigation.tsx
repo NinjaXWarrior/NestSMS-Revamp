@@ -2,28 +2,17 @@
 
 import React from "react";
 import Icon from "@/components/common/icon";
-import { Text } from "@/components/common/layout";
+import { FlexRow, Text } from "@/components/common/layout";
+import { tabs } from "@/constants/home";
 import { cn } from "@/lib/utils";
-import { WorkflowTab } from "./types";
+import { TabNavigationProps } from "@/types/home";
 
-interface TabNavigationProps {
-  activeTab: WorkflowTab;
-  onTabChange: (tab: WorkflowTab) => void;
-}
-
-const TabNavigation = ({ activeTab, onTabChange }: TabNavigationProps) => {
-  const tabs: { id: WorkflowTab; label: string; icon: string }[] = [
-    { id: "upload", label: "Upload Contacts", icon: "lucide:search" },
-    { id: "compose", label: "Compose Message", icon: "lucide:file-text" },
-    {
-      id: "sent",
-      label: "Send bulk SMS",
-      icon: "material-symbols:sms-outline-rounded",
-    },
-  ];
-
+export const TabNavigation = ({
+  activeTab,
+  onTabChange,
+}: TabNavigationProps) => {
   return (
-    <div className="mx-auto mb-6 flex w-fit max-w-full flex-wrap items-center justify-center gap-1 rounded-md bg-white/27 p-1.5 ring-black/5 backdrop-blur-md">
+    <FlexRow className="mx-auto mb-6 w-fit max-w-full flex-wrap items-center justify-center gap-1 rounded-md bg-white/27 p-1.5 ring-black/5 backdrop-blur-md">
       {tabs.map(tab => (
         <button
           key={tab.id}
@@ -42,7 +31,7 @@ const TabNavigation = ({ activeTab, onTabChange }: TabNavigationProps) => {
           </Text>
         </button>
       ))}
-    </div>
+    </FlexRow>
   );
 };
 

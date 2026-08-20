@@ -3,14 +3,10 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Icon from "@/components/common/icon";
-import { Text } from "@/components/common/layout";
+import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
+import { SAMPLE_CSV_FILES } from "@/constants/home";
 import { cn } from "@/lib/utils";
-import { SAMPLE_CSV_FILES } from "./constants";
-
-interface UploadContactsTabProps {
-  isUploading: boolean;
-  onUpload: () => void;
-}
+import { UploadContactsTabProps } from "@/types/home";
 
 const UploadContactsTab = ({
   isUploading,
@@ -46,7 +42,7 @@ const UploadContactsTab = ({
   };
 
   return (
-    <div className="animate-fadeIn mx-auto flex max-w-3xl flex-col items-center">
+    <section className="animate-fadeIn mx-auto flex max-w-3xl flex-col items-center">
       {/* Dotted Upload Drop Area */}
       <div
         className={cn(
@@ -57,8 +53,8 @@ const UploadContactsTab = ({
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
       >
-        <div className="flex flex-col items-center justify-center">
-          <div className="mb-6 flex items-center justify-center">
+        <FlexColumn className="items-center justify-center">
+          <FlexRow className="mb-6 flex items-center justify-center">
             <Image
               src="/images/home/files.svg"
               alt="Upload Icon"
@@ -66,7 +62,7 @@ const UploadContactsTab = ({
               height={60}
               className="h-auto w-auto"
             />
-          </div>
+          </FlexRow>
 
           {/* Upload Button */}
           <div className="inline-flex rounded-lg">
@@ -107,11 +103,11 @@ const UploadContactsTab = ({
               {isDragOver ? "Drop to upload" : "or drop files here"}
             </Text>
           </div>
-        </div>
+        </FlexColumn>
       </div>
 
       {/* Sample Files Selection Row (now draggable) */}
-      <div className="mt-8 flex flex-wrap items-center justify-center gap-4 rounded-xl bg-white p-4 ring-black/5">
+      <FlexRow className="mt-8 flex-wrap items-center justify-center gap-4 rounded-xl bg-white p-4 ring-black/5">
         {SAMPLE_CSV_FILES.map(file => (
           <button
             key={file.id}
@@ -138,8 +134,8 @@ const UploadContactsTab = ({
             </Text>
           </button>
         ))}
-      </div>
-    </div>
+      </FlexRow>
+    </section>
   );
 };
 

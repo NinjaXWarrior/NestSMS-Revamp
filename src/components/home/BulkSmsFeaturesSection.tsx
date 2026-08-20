@@ -6,19 +6,11 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Icon from "@/components/common/icon";
 import featuresData from "@/constants/bulk-sms-features.json";
-import { Container, Text } from "../common/layout";
+import { BulkSmsFeature } from "@/types/home";
+import { Container, FlexColumn, FlexRow, Text } from "../common/layout";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
-}
-interface BulkSmsFeature {
-  id: string;
-  cardTitle?: string;
-  previewImage: string;
-  previewBackground: string;
-  icon: string;
-  title: string;
-  description: string;
 }
 
 export default function BulkSmsFeaturesSection() {
@@ -83,14 +75,14 @@ export default function BulkSmsFeaturesSection() {
 
       {/* Horizontal Cards Viewport & Track */}
       <div className="w-full overflow-visible">
-        <div
+        <FlexRow
           ref={trackRef}
-          className="flex gap-6 will-change-transform md:gap-8 lg:gap-10"
+          className="gap-6 will-change-transform md:gap-8 lg:gap-10"
         >
           {features.map(feature => (
-            <div
+            <FlexColumn
               key={feature.id}
-              className="flex w-[320px] shrink-0 flex-col gap-6 sm:w-105 lg:w-120"
+              className="w-[320px] shrink-0 gap-6 sm:w-105 lg:w-120"
             >
               {/* Card Preview Area */}
               <div className="relative mt-auto h-full w-full">
@@ -105,7 +97,7 @@ export default function BulkSmsFeaturesSection() {
               </div>
 
               {/* Bottom Card Meta Details */}
-              <div className="flex flex-col gap-2.5 pr-2">
+              <FlexColumn className="gap-2.5 pr-2">
                 <div className="flex items-center gap-2.5">
                   <Icon
                     name={feature.icon}
@@ -127,10 +119,10 @@ export default function BulkSmsFeaturesSection() {
                 >
                   {feature.description}
                 </Text>
-              </div>
-            </div>
+              </FlexColumn>
+            </FlexColumn>
           ))}
-        </div>
+        </FlexRow>
       </div>
     </Container>
   );
