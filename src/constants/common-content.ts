@@ -10,3 +10,7 @@ export const MODAL_CLOSE_BUTTON_LABEL = "Close modal";
 export const SPINNER_LOADING_LABEL = "Loading";
 
 export const INPUT_DEFAULT_PLACEHOLDER = "Search";
+
+// Single source of truth for the frosted-glass surface
+export const FROSTED_SURFACE =
+  "bg-[#FFFFFFB3] backdrop-blur-lg backdrop-saturate-150 lg:bg-[#FFFFFF80]";
