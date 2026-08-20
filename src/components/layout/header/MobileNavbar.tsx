@@ -5,11 +5,13 @@ import dynamic from "next/dynamic";
 import { createPortal } from "react-dom";
 import Icon from "@/components/common/icon";
 import { FlexRow } from "@/components/common/layout";
+import { useLenis } from "@/components/providers/smooth-scroll";
 import { Button } from "@/components/ui/button";
 
 const MenuPanel = dynamic(() => import("./MenuPanel"), { ssr: false });
 
 export function MobileNavbar() {
+  const lenis = useLenis();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openItemId, setOpenItemId] = useState<number | null>(null);
   const [mounted, setMounted] = useState(false);
@@ -28,7 +30,12 @@ export function MobileNavbar() {
     if (typeof document !== "undefined") {
       document.body.style.overflow = isMenuOpen ? "hidden" : "";
     }
-  }, [isMenuOpen]);
+    if (isMenuOpen) {
+      lenis?.stop();
+    } else {
+      lenis?.start();
+    }
+  }, [isMenuOpen, lenis]);
 
   return (
     <>
