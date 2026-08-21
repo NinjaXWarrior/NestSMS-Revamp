@@ -5,8 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Icon from "@/components/common/icon";
-import featuresData from "@/constants/bulk-sms-features.json";
-import { BulkSmsFeature } from "@/types/home";
+import { BULK_SMS_FEATURES } from "@/constants/home";
 import { Container, FlexColumn, FlexRow, Text } from "../common/layout";
 
 if (typeof window !== "undefined") {
@@ -17,7 +16,7 @@ export default function BulkSmsFeaturesSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
-  const features = featuresData as BulkSmsFeature[];
+  const features = BULK_SMS_FEATURES;
 
   useEffect(() => {
     const section = sectionRef.current;

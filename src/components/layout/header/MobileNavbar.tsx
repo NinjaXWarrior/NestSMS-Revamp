@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { createPortal } from "react-dom";
-import Icon from "@/components/common/icon";
 import { FlexRow } from "@/components/common/layout";
 import { useLenis } from "@/components/providers/smooth-scroll";
 import { Button } from "@/components/ui/button";
+import { AnimatedMenuIcon } from "./AnimatedMenuIcon";
 
 const MenuPanel = dynamic(() => import("./MenuPanel"), { ssr: false });
 
@@ -39,7 +39,7 @@ export function MobileNavbar() {
 
   return (
     <>
-      <FlexRow className="items-center gap-2 lg:hidden">
+      <FlexRow className="items-center gap-2 md:hidden">
         <Button variant="default" size="md" className="w-auto">
           Get Started
         </Button>
@@ -51,12 +51,7 @@ export function MobileNavbar() {
           aria-label="Toggle menu"
           aria-expanded={isMenuOpen}
         >
-          <Icon
-            name={isMenuOpen ? "lucide:x" : "lucide:menu"}
-            className="h-7 w-7"
-            strokeWidth={2}
-            aria-hidden="true"
-          />
+          <AnimatedMenuIcon isOpen={isMenuOpen} className="h-7 w-7" />
         </button>
       </FlexRow>
 

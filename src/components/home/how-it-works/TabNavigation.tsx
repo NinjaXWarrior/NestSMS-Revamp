@@ -12,14 +12,14 @@ export const TabNavigation = ({
   onTabChange,
 }: TabNavigationProps) => {
   return (
-    <FlexRow className="mx-auto mb-6 w-fit max-w-full flex-wrap items-center justify-center gap-1 rounded-md bg-white/27 p-1.5 ring-black/5 backdrop-blur-md">
+    <FlexRow className="mx-auto mb-6 w-fit max-w-full flex-wrap items-center justify-center gap-1 space-x-1.5 rounded-md bg-white/27 ring-black/5 backdrop-blur-md">
       {tabs.map(tab => (
         <button
           key={tab.id}
           type="button"
           onClick={() => onTabChange(tab.id)}
           className={cn(
-            "flex items-center gap-2 rounded-lg px-5 py-2.5 transition-all duration-200 focus:outline-none",
+            "flex items-center gap-2 rounded-lg px-5 py-2.5 transition-all duration-300 ease-in-out focus:outline-none",
             activeTab === tab.id
               ? "bg-white"
               : "text-slate-600 hover:text-slate-900"

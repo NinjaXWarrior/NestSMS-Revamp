@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FlexColumn, Text } from "@/components/common/layout";
+import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import {
   AI_ICONS,
   CONTACT_INFO,
@@ -33,7 +33,7 @@ export default async function Footer({
           {/* Main Footer Content */}
           <div className="relative z-10 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
             {/* Left Column: Branding + Description + Desktop Payment + Desktop AI */}
-            <div className="col-span-1 flex flex-col gap-4 lg:col-span-4">
+            <FlexColumn className="col-span-1 gap-4 lg:col-span-4">
               {/* Logo */}
               <Link
                 href="/"
@@ -81,7 +81,7 @@ export default async function Footer({
                     Payment Gateways
                   </Text>
 
-                  <div className="mt-2 flex items-center gap-3">
+                  <FlexRow className="mt-2 items-center gap-3">
                     {PAYMENT_GATEWAYS.map(gateway => (
                       <div
                         key={gateway.alt}
@@ -96,7 +96,7 @@ export default async function Footer({
                         />
                       </div>
                     ))}
-                  </div>
+                  </FlexRow>
                 </FlexColumn>
 
                 {/* Ask AI */}
@@ -109,7 +109,7 @@ export default async function Footer({
                     Ask AI about NestSMS
                   </Text>
 
-                  <div className="mt-3 flex items-center gap-4">
+                  <FlexRow className="mt-3 items-center gap-4">
                     {AI_ICONS.map(icon => (
                       <Image
                         key={icon.alt}
@@ -120,10 +120,10 @@ export default async function Footer({
                         className="h-6 w-6 cursor-pointer object-contain transition-all"
                       />
                     ))}
-                  </div>
+                  </FlexRow>
                 </FlexColumn>
               </div>
-            </div>
+            </FlexColumn>
 
             {/* Right Columns: Navigation Links */}
             <div className="col-span-1 lg:col-span-8 lg:pl-12">
@@ -148,7 +148,7 @@ export default async function Footer({
             </div>
 
             {/* Mobile Payment + AI */}
-            <div className="col-span-1 flex flex-col gap-8 sm:hidden">
+            <FlexColumn className="col-span-1 gap-8 sm:hidden">
               {/* Payment Gateways */}
               <FlexColumn className="gap-3">
                 <Text
@@ -200,7 +200,7 @@ export default async function Footer({
                   ))}
                 </div>
               </FlexColumn>
-            </div>
+            </FlexColumn>
           </div>
 
           {/* Decorative Background Graphic - Desktop */}
