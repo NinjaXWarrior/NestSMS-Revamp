@@ -86,11 +86,11 @@ const ComposeMessageTab = ({
             Choose a template
           </Text>
           <div className="flex flex-wrap gap-3">
-            {MESSAGE_TEMPLATES.map(tpl => {
+            {MESSAGE_TEMPLATES.map((tpl, idx) => {
               const isSelected = selectedTemplate === tpl.id;
               return (
                 <button
-                  key={tpl.id}
+                  key={idx}
                   type="button"
                   onClick={() => onSelectTemplate(tpl.id)}
                   className={cn(

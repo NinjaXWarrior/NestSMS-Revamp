@@ -5,6 +5,43 @@ import socialProofData from "@/constants/social-proof.json";
 import { Text } from "../common/layout";
 import FallingText from "../reusable/FallingText";
 
+type SocialIcon = {
+  src: string;
+  name: string;
+};
+
+const iconPositionClasses = [
+  "right-[60%] bottom-40 h-16 w-16 -rotate-12 md:size-18",
+  "right-[40%] bottom-50 size-18 rotate-6",
+  "right-[20%] bottom-45 size-16 -rotate-6",
+  "right-[4%] bottom-60 size-18 rotate-12",
+];
+
+function SocialIconItem({
+  icon,
+  className,
+}: {
+  icon: SocialIcon;
+  className: string;
+}) {
+  return (
+    <div
+      className={`pointer-events-none absolute ${className} drop-shadow-lg select-none`}
+      aria-hidden="true"
+      draggable={false}
+      onDragStart={e => e.preventDefault()}
+    >
+      <Image
+        src={icon.src}
+        alt={icon.name}
+        fill
+        className="object-contain"
+        draggable={false}
+      />
+    </div>
+  );
+}
+
 export default function StayConnected() {
   const { social } = socialProofData;
 
@@ -18,45 +55,23 @@ export default function StayConnected() {
       >
         {social.title}
       </Text>
-      <div className="relative mt-auto h-55 w-full">
+
+      <div className="relative mt-auto h-full w-full">
         <FallingText
           trigger="scroll"
-          gravity={1}
-          mouseConstraintStiffness={0.9}
+          gravity={0.8}
+          mouseConstraintStiffness={0.02}
           backgroundColor="transparent"
         >
-          <div className="pointer-events-none absolute right-[60%] bottom-8 h-16 w-16 -rotate-12 drop-shadow-lg md:size-18">
-            <Image
-              src={social.icons[0].src}
-              alt={social.icons[0].name}
-              fill
-              className="object-contain"
+          {social.icons.map((icon, index) => (
+            <SocialIconItem
+              key={icon.name}
+              icon={icon}
+              className={
+                iconPositionClasses[index % iconPositionClasses.length]
+              }
             />
-          </div>
-          <div className="pointer-events-none absolute right-[40%] bottom-6 size-18 rotate-6 drop-shadow-lg">
-            <Image
-              src={social.icons[1].src}
-              alt={social.icons[1].name}
-              fill
-              className="object-contain"
-            />
-          </div>
-          <div className="pointer-events-none absolute right-[20%] bottom-7 size-16 -rotate-6 drop-shadow-lg">
-            <Image
-              src={social.icons[2].src}
-              alt={social.icons[2].name}
-              fill
-              className="object-contain"
-            />
-          </div>
-          <div className="pointer-events-none absolute right-[4%] bottom-20 size-18 rotate-12 drop-shadow-lg">
-            <Image
-              src={social.icons[3].src}
-              alt={social.icons[3].name}
-              fill
-              className="object-contain"
-            />
-          </div>
+          ))}
         </FallingText>
       </div>
     </div>

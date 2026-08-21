@@ -40,7 +40,7 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
       <FlexRow
         className={cn(
           "w-full items-center justify-between py-2 lg:rounded-lg lg:px-4",
-          "lg:max-w-7xl",
+          "",
           "transform-gpu transition-[backdrop-filter,background-color,transform] duration-500 ease-[cubic-bezier(0.165,0.84,0.44,1)]",
           "bg-transparent",
           isSolid && FROSTED_SURFACE

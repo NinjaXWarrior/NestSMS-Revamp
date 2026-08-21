@@ -1,19 +1,19 @@
 import Image from "next/image";
 import socialProofData from "@/constants/social-proof.json";
-import { Text } from "../common/layout";
+import { Container, Text } from "../common/layout";
 import StayConnected from "./StayConnected";
 
 export default function SocialProofSection() {
   const { reliability, messages, brands } = socialProofData;
 
   return (
-    <div className="py-12">
+    <Container className="py-12">
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Card 1: Social Connections */}
         <StayConnected />
 
         {/* Card 2: Reliability Stats */}
-        <div className="flex min-h-80 flex-col justify-between rounded-[2rem] bg-[#f4f5f7] p-8 lg:min-h-[360px]">
+        <div className="flex min-h-80 flex-col justify-between rounded-[2rem] bg-[#f4f5f7] p-8 lg:min-h-90">
           <div className="flex flex-col gap-2">
             <Text variant="labelLarge" weight="bold" className="text-slate-900">
               {reliability.title}
@@ -65,7 +65,7 @@ export default function SocialProofSection() {
         </div>
 
         {/* Card 3 & 4 Stack: Messages & Brands */}
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-4">
           {/* Top: Messages Delivered */}
           <div className="flex flex-1 flex-col justify-between rounded-[2rem] bg-gradient-to-br from-[#dce8fd] to-[#f2f6fb] p-8">
             <div className="flex flex-col gap-2">
@@ -109,6 +109,6 @@ export default function SocialProofSection() {
           </div>
         </div>
       </div>
-    </div>
+    </Container>
   );
 }
