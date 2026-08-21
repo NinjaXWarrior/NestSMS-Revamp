@@ -21,6 +21,7 @@ const containerVariants = cva("container", {
     fluid: {
       true: "max-w-none",
       false: "",
+      mobile: "max-sm:max-w-none max-sm:px-0",
     },
   },
   // Used when the prop isn't passed at all

@@ -30,9 +30,9 @@ export function DesktopNavbar({
       {/* Nav links — hidden below lg:, collapses on scroll */}
       <div
         className={cn(
-          "hidden overflow-hidden lg:block",
+          "hidden overflow-hidden md:block",
           "transition-[max-width,opacity] duration-500 ease-[cubic-bezier(0.165,0.84,0.44,1)]",
-          isCollapsed ? "max-w-0 opacity-0" : "max-w-[600px] opacity-100"
+          isCollapsed ? "max-w-0 opacity-0" : "max-w-150 opacity-100"
         )}
       >
         <NavMenu onOpenChange={onSubmenuOpenChange} />
@@ -41,7 +41,7 @@ export function DesktopNavbar({
       {/* Right-side actions — hidden below lg: */}
       <FlexRow
         className={cn(
-          "hidden items-center gap-4 lg:flex",
+          "hidden items-center gap-4 md:flex",
           isCollapsed && "rounded-full px-4 py-2",
           isCollapsed && FROSTED_SURFACE
         )}
