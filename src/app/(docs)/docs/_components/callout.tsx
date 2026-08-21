@@ -27,7 +27,7 @@ export function Callout({ title, children, type = "info" }: CalloutProps) {
     <aside
       className={`bg-background my-6 flex gap-3 rounded-lg border p-4 ${calloutStyles[type]}`}
     >
-      <div className={`flex-shrink-0 ${iconStyles[type]}`}>
+      <div className={`shrink-0 ${iconStyles[type]}`}>
         <CalloutIcon type={type} />
       </div>
 

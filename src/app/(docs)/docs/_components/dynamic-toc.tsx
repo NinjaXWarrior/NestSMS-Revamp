@@ -171,7 +171,7 @@ export function DynamicToc() {
       </h4>
 
       {/* Background border track */}
-      <div className="absolute top-[2.5rem] bottom-8 left-5 w-px rounded-full bg-gray-200 dark:bg-gray-800" />
+      <div className="absolute top-10 bottom-8 left-5 w-px rounded-full bg-gray-200 dark:bg-gray-800" />
 
       {/* Animated indicator - perfectly overlaps the border */}
       <div
