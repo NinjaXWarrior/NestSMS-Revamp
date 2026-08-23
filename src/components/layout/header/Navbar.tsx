@@ -66,7 +66,7 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
               width={120}
               height={32}
               priority
-              className="hidden h-5 w-auto sm:h-7 xl:block"
+              className="hidden h-5 w-auto sm:h-7 lg:block"
             />
             <Image
               src={NEST_SMS_MOBILE_LOGO_SRC}
@@ -74,7 +74,7 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
               width={120}
               height={32}
               priority
-              className="block h-7 w-auto sm:h-8 xl:hidden"
+              className="block h-7 w-auto sm:h-8 lg:hidden"
             />
           </Link>
         </FlexRow>
