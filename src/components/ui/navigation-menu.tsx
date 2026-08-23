@@ -5,6 +5,7 @@ import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/naviga
 import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import Icon from "../common/icon";
+import { useLenis } from "../providers/smooth-scroll";
 
 function NavigationMenu({
   align = "start",
@@ -17,11 +18,17 @@ function NavigationMenu({
     onOpenChange?: (open: boolean) => void;
   }) {
   const [isOpen, setIsOpen] = useState(false);
+  const lenis = useLenis();
 
-  //use this to disable the scroll behaviour when navbar popup triggered
   useEffect(() => {
-    document.body.style.overflow = isOpen ? "hidden" : "";
-  }, [isOpen]);
+    if (isOpen) {
+      lenis?.stop();
+      document.body.style.overflow = "hidden"; // still useful as a fallback for non-Lenis scroll areas
+    } else {
+      lenis?.start();
+      document.body.style.overflow = "";
+    }
+  }, [isOpen, lenis]);
 
   return (
     <NavigationMenuPrimitive.Root
@@ -107,7 +114,6 @@ function NavigationMenuContent({
       data-slot="navigation-menu-content"
       className={cn(
         "group-data-[viewport=false]/navigation-menu:bg-popover group-data-[viewport=false]/navigation-menu:text-popover-foreground group-data-[viewport=false]/navigation-menu:ring-foreground/10",
-        // unify duration + easing across all motion states
         "data-[motion^=from-]:animate-in data-[motion^=from-]:fade-in data-[motion^=from-]:duration-300 data-[motion^=from-]:ease-out",
         "data-[motion^=to-]:animate-out data-[motion^=to-]:fade-out data-[motion^=to-]:duration-200 data-[motion^=to-]:ease-in",
         "group-data-[viewport=false]/navigation-menu:data-open:animate-in group-data-[viewport=false]/navigation-menu:data-open:fade-in-0 group-data-[viewport=false]/navigation-menu:data-open:zoom-in-98 group-data-[viewport=false]/navigation-menu:data-open:duration-300",
@@ -141,7 +147,7 @@ function NavigationMenuPositioner({
         className={cn(
           // "peer" makes this element referenceable by the backdrop below
           "peer isolate z-50 h-(--positioner-height)",
-          "!right-0 !left-0 mx-auto max-w-7xl",
+          "!right-0 !left-0 container mx-auto max-w-7xl",
           "transition-[top,left,right,bottom] duration-[0.35s] ease-[cubic-bezier(0.22,1,0.36,1)] data-instant:transition-none data-[side=bottom]:before:top-[-10px] data-[side=bottom]:before:right-0 data-[side=bottom]:before:left-0",
           className
         )}
