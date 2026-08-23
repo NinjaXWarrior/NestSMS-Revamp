@@ -3,7 +3,7 @@ const config = {
   extends: ["@commitlint/config-conventional"],
   rules: {
     // Keep summaries scannable in `git log --oneline` and PR titles.
-    "header-max-length": [2, "always", 100],
+    "header-max-length": [2, "always", 150],
     "header-min-length": [2, "always", 10],
     "type-enum": [
       2,
@@ -16,6 +16,7 @@ const config = {
         "merge", // merging branches
         "docs", // documentation only changes
         "chore", // maintenance work that doesn't touch src or tests
+        "refactor", //refactor code
       ],
     ],
   },

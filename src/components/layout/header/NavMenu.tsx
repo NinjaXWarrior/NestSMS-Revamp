@@ -22,7 +22,9 @@ export function NavMenu({ onOpenChange }: NavMenuProps) {
           <NavigationMenuItem key={item.id}>
             {item.subMenus ? (
               <>
-                <NavigationMenuTrigger>{item.label}</NavigationMenuTrigger>
+                <NavigationMenuTrigger className="cursor-pointer">
+                  {item.label}
+                </NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <FlexRow className="justify-center gap-8 p-3">
                     {item.subMenus.map((group, index) => (
@@ -30,7 +32,7 @@ export function NavMenu({ onOpenChange }: NavMenuProps) {
                         <Text
                           variant="labelLarge"
                           weight="regular"
-                          className="px-2 capitalize"
+                          className="cursor-pointer px-2 capitalize"
                         >
                           {group.title}
                         </Text>

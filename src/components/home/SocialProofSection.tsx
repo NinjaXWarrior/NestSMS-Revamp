@@ -1,10 +1,10 @@
 import Image from "next/image";
-import socialProofData from "@/constants/social-proof.json";
 import { Container, Text } from "../common/layout";
+import { SOCIAL_PROOF } from "@/constants/home";
 import StayConnected from "./StayConnected";
 
 export default function SocialProofSection() {
-  const { reliability, messages, brands } = socialProofData;
+  const { reliability, messages, brands } = SOCIAL_PROOF;
 
   return (
     <Container className="py-12">

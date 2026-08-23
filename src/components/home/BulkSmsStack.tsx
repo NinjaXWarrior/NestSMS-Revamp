@@ -3,66 +3,9 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { CARDS } from "@/constants/home";
 
 gsap.registerPlugin(ScrollTrigger);
-
-type SmsCard = {
-  tag: string;
-  title: string;
-  desc: string;
-  cta: string;
-  sender: string;
-  time: string;
-  msg: string;
-};
-
-const CARDS: SmsCard[] = [
-  {
-    tag: "Promotional SMS",
-    title: "Turn comments into conversations that sell",
-    desc: "Broadcast flash sales, marketing offers, and discount campaigns across all local mobile networks to boost customer engagement and business revenue.",
-    cta: "Get started",
-    sender: "THE_ALERT",
-    time: "Today at 6:12 PM",
-    msg: "🏷️ Flash sale starts now — 30% off sitewide till midnight.",
-  },
-  {
-    tag: "Transactional SMS",
-    title: "Confirm every order the moment it happens",
-    desc: "Send instant order confirmations, payment receipts, and delivery updates so customers always know exactly where things stand.",
-    cta: "Send transactional SMS",
-    sender: "NCELL_PAY",
-    time: "Today at 2:47 PM",
-    msg: "✅ Order #4821 confirmed. Rs. 2,450 charged. Arriving Thu.",
-  },
-  {
-    tag: "OTP & Verification",
-    title: "Keep every login secure, instantly",
-    desc: "Deliver one-time passwords in under a second across NTC, Ncell, and Smart Cell, with reliable routing built for high-volume verification.",
-    cta: "Enable OTP routing",
-    sender: "VERIFY",
-    time: "Today at 9:03 AM",
-    msg: "Your verification code is 482 913. Valid for 5 minutes.",
-  },
-  {
-    tag: "Alerts & Notifications",
-    title: "Reach everyone before it matters most",
-    desc: "Push service outages, appointment reminders, and emergency alerts straight to a phone, no app or data connection required.",
-    cta: "Set up alerts",
-    sender: "CITY_ALERT",
-    time: "Today at 7:30 AM",
-    msg: "⚠️ Water supply maintenance in Baneshwor, 10 AM–2 PM.",
-  },
-  {
-    tag: "Survey & Feedback",
-    title: "Hear from customers right after they buy",
-    desc: "Trigger short feedback and rating requests after every purchase or visit, and turn replies straight into a live satisfaction score.",
-    cta: "Launch a survey",
-    sender: "FEEDBACK",
-    time: "Today at 4:16 PM",
-    msg: "How was your visit today? Reply 1–5 to rate us.",
-  },
-];
 
 export default function BulkSmsStack() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -147,9 +90,9 @@ export default function BulkSmsStack() {
       -------------------------------- */}
 
       <div className="relative mx-auto flex w-full flex-col gap-8">
-        {CARDS.map((d, i) => (
+        {CARDS.map((data, i) => (
           <div
-            key={d.tag}
+            key={data.tag}
             ref={el => {
               if (el) {
                 cardsRef.current[i] = el;
@@ -181,22 +124,22 @@ export default function BulkSmsStack() {
                   </div>
 
                   <span className="mb-5 inline-block rounded-full border-[1.4px] px-4 py-1.5 text-[13px] font-semibold">
-                    {d.tag}
+                    {data.tag}
                   </span>
 
                   <h2 className="mb-4 max-w-105 text-[clamp(24px,2.7vw,33px)] leading-[1.18] font-semibold">
-                    {d.title}
+                    {data.title}
                   </h2>
 
                   <p className="mb-7 max-w-120 text-lg leading-relaxed">
-                    {d.desc}
+                    {data.desc}
                   </p>
 
                   <a
                     href="#"
                     className="inline-block rounded-[10px] bg-[#1e40cf] px-7 py-3 text-sm font-semibold text-white no-underline shadow-[0_10px_24px_-8px_rgba(30,64,207,0.55)]"
                   >
-                    {d.cta}
+                    {data.cta}
                   </a>
                 </div>
 
@@ -211,15 +154,15 @@ export default function BulkSmsStack() {
                     </div>
 
                     <div className="mb-1.5 rounded-full bg-white/[0.08] px-3 py-1 text-[11px] font-bold tracking-wider text-[#e8eaf1]">
-                      {d.sender}
+                      {data.sender}
                     </div>
 
                     <div className="mb-auto pt-1 text-[10.5px] text-[#6b7180]">
-                      {d.time}
+                      {data.time}
                     </div>
 
                     <div className="max-w-[88%] self-start rounded-tl-2xl rounded-tr-2xl rounded-br-2xl rounded-bl-[4px] bg-[#e9ebf2] px-3.5 py-2.5 text-[12.5px] leading-snug text-[#1a2540] shadow-[0_4px_10px_rgba(0,0,0,0.25)]">
-                      {d.msg}
+                      {data.msg}
                     </div>
                   </div>
                 </div>

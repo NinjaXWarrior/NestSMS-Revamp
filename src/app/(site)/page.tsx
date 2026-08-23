@@ -2,6 +2,7 @@ import { Container } from "@/components/common/layout";
 import AdvancedFeaturesSection from "@/components/home/AdvanceFeature";
 import BulkSmsFeaturesSection from "@/components/home/BulkSmsFeaturesSection";
 import HeroSection from "@/components/home/HeroSection";
+import BulkSmsStack from "@/components/home/BulkSmsStack";
 import HowItWorksWorkflow from "@/components/home/how-it-works/HowItWorksWorkflow";
 import PricingSection from "@/components/home/PricingSection";
 import ResellerSection from "@/components/home/ResellerSection";

@@ -2,11 +2,11 @@
 
 import { useCallback, useState } from "react";
 import { Container, Text } from "@/components/common/layout";
+import { MESSAGE_TEMPLATES } from "@/constants/home";
+import { WorkflowTab } from "@/types/home";
 import ComposeMessageTab from "./ComposeMessageTab";
-import { MESSAGE_TEMPLATES } from "./constants";
 import SentTab from "./SentTab";
 import TabNavigation from "./TabNavigation";
-import { WorkflowTab } from "./types";
 import UploadContactsTab from "./UploadContactsTab";
 
 export default function HowItWorksWorkflow() {

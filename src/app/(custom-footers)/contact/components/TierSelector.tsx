@@ -1,6 +1,6 @@
 "use client";
 
-import { Text } from "@/components/common/layout";
+import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import { cn } from "@/lib/utils";
 import { TierSelectorProps } from "@/types/home";
 
@@ -10,11 +10,11 @@ export default function TierSelector({
   onSelect,
 }: TierSelectorProps) {
   return (
-    <div className="flex flex-col gap-6">
+    <FlexColumn className="gap-6">
       <Text variant="heading4" weight="semibold" className="text-slate-900">
         Select a Tier Plan<span className="ml-1 text-red-500">*</span>
       </Text>
-      <div className="flex flex-wrap items-center gap-3">
+      <FlexRow className="flex-wrap items-center gap-3">
         {tiers.map(tier => {
           const isSelected = selectedTier === tier.id;
           return (
@@ -39,7 +39,7 @@ export default function TierSelector({
             </button>
           );
         })}
-      </div>
-    </div>
+      </FlexRow>
+    </FlexColumn>
   );
 }
