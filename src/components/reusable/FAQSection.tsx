@@ -56,7 +56,7 @@ export default function FaqSection({
             <AccordionItem
               key={faq.id}
               value={faq.id}
-              className="border-b border-blue-400/30"
+              className="border-b border-white/60"
             >
               {/* 
                 Note: By default, shadcn's AccordionTrigger uses a ChevronDown icon.

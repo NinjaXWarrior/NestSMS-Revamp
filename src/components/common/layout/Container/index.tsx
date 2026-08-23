@@ -25,7 +25,7 @@ const containerVariants = cva("container", {
   },
   // Used when the prop isn't passed at all
   defaultVariants: {
-    padding: "default",
+    padding: "none",
     center: true,
     fluid: false,
   },

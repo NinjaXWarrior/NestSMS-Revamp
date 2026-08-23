@@ -32,7 +32,7 @@ const PhoneMockup = ({
             <div className="mr-2 ml-auto h-2 w-2 rounded-lg bg-slate-900" />
           </div>
         )}
-        <div className="flex items-center gap-1">
+        <div className="flex w-10 items-center gap-1">
           <Icon name="lucide:signal" className="h-3 w-3" />
           {!isAndroid && <Icon name="lucide:wifi" className="h-3 w-3" />}
           <Icon name="lucide:battery-medium" className="h-3 w-3" />
@@ -57,7 +57,12 @@ const PhoneMockup = ({
       </FlexColumn>
 
       {/* Message Bubble */}
-      <div className="rounded-2xl rounded-tl-sm bg-blue-50 p-3.5 text-xs leading-relaxed text-slate-800">
+      <div
+        className="max-h-75 overflow-auto rounded-2xl rounded-tl-sm bg-blue-50 p-3.5 text-xs leading-relaxed wrap-break-word text-slate-800"
+        style={{
+          scrollbarWidth: "thin",
+        }}
+      >
         {message}
       </div>
     </div>

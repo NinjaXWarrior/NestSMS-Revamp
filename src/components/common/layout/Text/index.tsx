@@ -21,14 +21,18 @@ const textVariants = cva("text-foreground font-sans", {
         "text-[20px] leading-7 tracking-[-0.02em] md:text-[24px] md:leading-8 lg:text-[28px] lg:leading-9",
 
       // Paragraphs: subtle step-down on mobile, sheet values from md up
+      paragraphXXLarge:
+        "text-[20px] leading-7 md:text-[22px] md:leading-7 lg:text-[22px] lg:leading-8",
+      paragraphXLarge:
+        "text-[18px] leading-7 md:text-[20px] md:leading-7 lg:text-[20px] lg:leading-8",
       paragraphLarge:
-        "text-[16px] leading-6 md:text-[17px] md:leading-6.5 lg:text-[18px] lg:leading-7",
+        "text-[16px] leading-6 md:text-[18px] md:leading-6.5 lg:text-[18px] lg:leading-7",
       paragraphMedium:
-        "text-[14px] leading-5 md:text-[15px] md:leading-5.5 lg:text-[16px] lg:leading-6",
+        "text-[14px] leading-5 md:text-[16px] md:leading-5.5 lg:text-[16px] lg:leading-6",
       paragraphSmall:
-        "text-[13px] leading-5 md:text-[13px] md:leading-5 lg:text-[14px] lg:leading-5",
+        "text-[14px] leading-5 md:text-[14px] md:leading-5 lg:text-[14px] lg:leading-5",
       paragraphXSmall:
-        "text-[11px] leading-4 md:text-[11px] md:leading-4 lg:text-[12px] lg:leading-5",
+        "text-[12px] leading-4 md:text-[12px] md:leading-4 lg:text-[12px] lg:leading-5",
 
       // Labels: usually kept small/stable, but stepped for consistency
       labelLarge:

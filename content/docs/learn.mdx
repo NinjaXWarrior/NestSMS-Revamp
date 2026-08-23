@@ -1,0 +1,405 @@
+---
+title: Bulk SMS & File Formats
+description: Complete guide for bulk SMS file formats, contact imports, and template usage with NestSMS
+---
+
+import { Callout } from "@/app/(docs)/docs/_components/callout";
+import { CodeBlock } from "@/app/(docs)/docs/_components/code-block";
+
+# Bulk SMS & File Formats
+
+Everything you need to upload contacts and send personalized messages via CSV & XLSX formats.
+
+## Send SMS through UI
+
+### Log In to Dashboard
+
+Sign in to your NestSMS dashboard with your account credentials and open the messaging workspace.
+
+### Compose a Message
+
+Go to the send page, enter your sender name, and write the message you want to deliver.
+
+### Select Recipients
+
+Add numbers manually, upload a list, or choose a saved group, then review and send.
+
+---
+
+## Bulk SMS File Format Guide
+
+### Supported Formats
+
+| Format                       | Extensions      |
+| ---------------------------- | --------------- |
+| CSV (Comma-Separated Values) | `.csv`          |
+| Excel Workbook               | `.xlsx`, `.xls` |
+
+<Callout type="info" title="Supported Formats">
+
+✓ CSV Supported  
+✓ XLSX / XLS Supported  
+✓ Template Variables
+
+</Callout>
+
+### Required Column: Phone Number
+
+Your file must contain a phone number column. The header can be any of the following (case-insensitive):
+
+- `phone`
+- `phone_number`
+- `mobile`
+- `mobile_number`
+- `cell`
+- `cell_number`
+- `telephone`
+- `contact`
+- `contact_number`
+- `number`
+- `recipient_phone`
+- `recipient_number`
+- `to`
+
+### Valid Phone Number Formats
+
+All numbers must be Nepali mobile numbers (10 digits starting with 98 or 97).
+
+| Input Format                                     | Accepted? |
+| ------------------------------------------------ | --------- |
+| `9841234567`                                     | ✓ Yes     |
+| `+9779841234567` — prefix stripped automatically | ✓ Yes     |
+| `9779841234567` — prefix stripped automatically  | ✓ Yes     |
+| `01-123456` (landline)                           | ✗ Skipped |
+| `984123` (too short)                             | ✗ Skipped |
+
+<Callout type="info" title="Note">
+
+Rows with invalid or empty phone numbers are silently skipped and reported in the response as `skipped_count`.
+
+</Callout>
+
+### Optional Column: Name
+
+If a name column is present, it is attached to each message as the recipient name. Any of these headers are accepted:
+
+- `name`
+- `full_name`
+- `first_name`
+- `recipient_name`
+- `customer_name`
+- `contact_name`
+
+---
+
+## Template Variables
+
+Any column in your file can be used as a placeholder in your message template using `{columnName}` or `{{columnName}}` syntax.
+
+Column headers are lowercased and spaces replaced with underscores. So `First Name` → `{first_name}`.
+
+### Common Aliases
+
+| Template Variable | Also Resolved From                                          |
+| ----------------- | ----------------------------------------------------------- |
+| `{name}`          | `first_name`, `full_name`, `firstname`, `fullname`          |
+| `{firstname}`     | `first_name`                                                |
+| `{lastname}`      | `last_name`                                                 |
+| `{fullname}`      | `full_name`, `name`, `first_name`                           |
+| `{phone}`         | `phone_number`, `mobile`, `mobile_number`, `contact_number` |
+| `{mobile}`        | `mobile_number`, `phone`, `phone_number`                    |
+| `{email}`         | `email_address`                                             |
+
+<Callout type="success" title="Tip">
+
+If a placeholder has no matching column in the row, it is left as-is in the message.
+
+</Callout>
+
+---
+
+## Examples
+
+### 1. Simple — No Variables
+
+Every recipient gets the same message.
+
+**File:**
+
+```csv
+phone
+9841234567
+9867654321
+```
+
+**Message Template:**
+
+```
+Your order has been placed.
+```
+
+**Result:**
+
+- `9841234567` → Your order has been placed.
+- `9867654321` → Your order has been placed.
+
+---
+
+### 2. Personalized with Name
+
+Each recipient gets a personalized greeting using `{name}`.
+
+**File:**
+
+```csv
+phone,name
+9841234567,Rishav
+9867654321,Sita
+```
+
+**Message Template:**
+
+```
+Hello {name}, your OTP is 4521.
+```
+
+**Result:**
+
+- `9841234567` → Hello Rishav, your OTP is 4521.
+- `9867654321` → Hello Sita, your OTP is 4521.
+
+---
+
+### 3. Multiple Custom Variables
+
+Payment reminders with amount and due date per recipient.
+
+**CSV:**
+
+```csv
+phone,name,amount,due_date
+9841234567,Rishav,5000,2025-04-01
+9867654321,Sita,3200,2025-04-05
+```
+
+**💬 Template:**
+
+```
+Dear {name}, your payment of Rs.{amount} is due on {due_date}.
+```
+
+**Result:**
+
+- `9841234567` → Dear Rishav, your payment of Rs.5000 is due on 2025-04-01.
+- `9867654321` → Dear Sita, your payment of Rs.3200 is due on 2025-04-05.
+
+---
+
+## Rules & Limits
+
+| Rule                         | Description                                                                                                 |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| **Header Row First**         | The first row must always be the header row                                                                 |
+| **First Sheet Only**         | Only the first sheet is read from XLSX/XLS files                                                            |
+| **Invalid Rows Are Skipped** | Rows with invalid phone numbers are skipped — they do not cause the entire batch to fail                    |
+| **No Hard Row Limit**        | No hard row limit enforced by the parser, but your account's wallet balance must cover all valid recipients |
+| **Case-Insensitive Headers** | `Phone`, `PHONE`, and `phone` all work identically                                                          |
+
+---
+
+## Contact Import File Format Guide
+
+Upload your contacts in CSV or Excel format — fast, flexible, and forgiving.
+
+### Supported File Types
+
+| Format                       | Extension |
+| ---------------------------- | --------- |
+| CSV (Comma-Separated Values) | `.csv`    |
+| Excel Workbook               | `.xlsx`   |
+| Excel 97-2003 Workbook       | `.xls`    |
+
+**File Size Limit:** Maximum file size is **50 MB**
+
+### Required Columns
+
+Your file must contain both of the following columns. Column names are case-insensitive.
+
+#### Name (REQUIRED)
+
+- `name`
+- `full_name`
+- `first_name`
+- `recipient_name`
+- `customer_name`
+- `contact_name`
+
+#### Phone (REQUIRED)
+
+- `phone`
+- `phone_number`
+- `mobile`
+- `mobile_number`
+- `cell`
+- `cell_number`
+- `telephone`
+- `contact`
+- `contact_number`
+- `number`
+- `recipient_phone`
+- `to`
+
+<Callout type="info" title="Note">
+
+Any other columns in the file are ignored and will not cause errors.
+
+</Callout>
+
+### Phone Number Format
+
+All phone numbers must be valid Nepali mobile numbers.
+
+| Format                       | Example          | Valid?    |
+| ---------------------------- | ---------------- | --------- |
+| 10 digits, starts with 98    | `9841234567`     | ✓ Valid   |
+| 10 digits, starts with 97    | `9741234567`     | ✓ Valid   |
+| With +977 country code       | `+9779841234567` | ✓ Valid   |
+| With 977 (no +)              | `9779841234567`  | ✓ Valid   |
+| Less than 10 digits          | `984123`         | ✗ Invalid |
+| Does not start with 97 or 98 | `9541234567`     | ✗ Invalid |
+| Contains letters or symbols  | `984-123-4567`   | ✗ Invalid |
+
+**Auto-Strip:** The `+977` / `977` prefix is automatically stripped before saving.
+
+### CSV Example
+
+**Basic CSV:**
+
+```csv
+name,phone
+Ram Bahadur,9841234567
+Sita Sharma,9801112233
+Hari Prasad,+9779751234567
+Krishna Thapa,9861111111
+```
+
+**With extra columns (they'll be ignored):**
+
+```csv
+name,phone,email,address
+Ram Bahadur,9841234567,ram@example.com,Kathmandu
+Sita Sharma,9801112233,sita@example.com,Pokhara
+```
+
+### Excel Example
+
+| name        | phone      |
+| ----------- | ---------- |
+| Ram Bahadur | 9841234567 |
+| Sita Sharma | 9801112233 |
+| Hari Prasad | 9751234567 |
+
+<Callout type="warning" title="Important">
+
+For Excel files, data must be on the **first sheet**. Other sheets are ignored.
+
+</Callout>
+
+### What Gets Skipped
+
+Rows are silently skipped (counted in "Skipped") if any of the following apply:
+
+| Reason                   | Description                                                   |
+| ------------------------ | ------------------------------------------------------------- |
+| **Blank Row**            | The row is completely empty                                   |
+| **Empty Name**           | The name field is missing or blank                            |
+| **Invalid Phone**        | Phone number is missing or in an invalid format               |
+| **Duplicate (Existing)** | Phone already exists in your contacts                         |
+| **Duplicate (In File)**  | Same number appears twice — only the first occurrence is kept |
+
+### Import Result
+
+After a successful import, you will see:
+
+- **✓ Created**: Number of new contacts successfully added to your list
+- **⚠ Skipped**: Rows not imported, with reasons shown per row (up to 10 displayed)
+
+---
+
+## Quick Checklist
+
+Before uploading your file, verify:
+
+- ✓ File is `.csv`, `.xlsx`, or `.xls`
+- ✓ First row is a header row
+- ✓ A name column exists (or any accepted alias)
+- ✓ A phone column exists (or any accepted alias)
+- ✓ Phone numbers are 10-digit Nepali mobile numbers (97 or 98 prefix)
+- ✓ File size is under 50 MB
+
+---
+
+## Template Usage in API
+
+Create and use reusable message templates with dynamic variables. Templates let you define a message once and reuse it with placeholders.
+
+### Creating a Template
+
+Go to **Settings → Templates → New Template** and define your message with placeholders:
+
+```
+Hello {name}, your payment of Rs.{amount} is due on {due_date}. Please pay at {link}.
+```
+
+<Callout type="success" title="Pre-Approved Templates">
+
+Templates that have been pre-approved by your carrier can bypass content filtering delays, making them ideal for OTP and transactional messages.
+
+</Callout>
+
+### Using a Template in the API
+
+Pass the `template_id` and a `variables` map instead of a raw message:
+
+```bash
+curl -X POST https://api.nestsms.com/api/v1/sms/send \
+  -H "X-API-Key: nsms_live_your_api_key" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "to": "9840123456",
+    "template_id": "tmpl_abc123",
+    "variables": {
+      "name": "Rishav",
+      "amount": "5000",
+      "due_date": "2025-09-01",
+      "link": "pay.example.com/invoice/123"
+    },
+    "sender_id": "YourBrand"
+  }'
+```
+
+The API will replace `{name}`, `{amount}`, `{due_date}`, and `{link}` with the provided values.
+
+---
+
+## Best Practices
+
+1. **Test with small batches** before sending to large lists
+2. **Validate phone numbers** before uploading
+3. **Use descriptive column names** for better template readability
+4. **Keep messages under 160 characters** to avoid multi-part SMS charges
+5. **Preview messages** before sending to verify variable replacements
+6. **Store job IDs** from API responses for delivery tracking
+
+<Callout type="success" title="Ready to Send">
+
+Your files are now properly formatted for bulk SMS campaigns!
+
+</Callout>
+
+## Next Steps
+
+- [View complete API Reference](/docs/api-reference)
+- [Generate API keys](/docs/api-keys)
+- [Integrate with frameworks](/docs/frameworks/nextjs)
+- [Setup white-label platform](/docs/developers)
