@@ -26,7 +26,24 @@ export function DocsSearch() {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [loading, setLoading] = useState(false);
+  const [pagefindReady, setPagefindReady] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  // Check if Pagefind is loaded
+  useEffect(() => {
+    const checkPagefind = setInterval(() => {
+      if (window.pagefind) {
+        setPagefindReady(true);
+        clearInterval(checkPagefind);
+        console.log("Pagefind detected and ready");
+      }
+    }, 100);
+
+    // Stop checking after 10 seconds
+    setTimeout(() => clearInterval(checkPagefind), 10000);
+
+    return () => clearInterval(checkPagefind);
+  }, []);
 
   // Keyboard shortcut (Cmd/Ctrl + K)
   useEffect(() => {
@@ -54,32 +71,42 @@ export function DocsSearch() {
 
   // Search using Pagefind
   useEffect(() => {
-    if (!query.trim()) {
+    if (!query.trim() || !pagefindReady) {
       return;
     }
 
     const search = async () => {
       setLoading(true);
       try {
-        // @ts-expect-error Pagefind is loaded from CDN and not available in TypeScript definitions
-        if (window.pagefind) {
-          // @ts-expect-error Pagefind is loaded from CDN and not available in TypeScript definitions
-          const searchResults = await window.pagefind.search(query);
-          const data: PagefindResultData[] = await Promise.all(
-            searchResults.results
-              .slice(0, 5)
-              .map((r: PagefindResult) => r.data())
-          );
-
-          setResults(
-            data.map((item: PagefindResultData) => ({
-              id: item.url,
-              url: item.url,
-              title: item.meta.title || "Untitled",
-              excerpt: item.excerpt,
-            }))
-          );
+        if (!window.pagefind) {
+          console.warn("Pagefind is not loaded yet");
+          setLoading(false);
+          return;
         }
+
+        const searchResults = await window.pagefind.search(query);
+
+        if (!searchResults || !searchResults.results) {
+          console.warn("No search results returned");
+          setResults([]);
+          setLoading(false);
+          return;
+        }
+
+        const data: PagefindResultData[] = await Promise.all(
+          (searchResults.results as PagefindResult[])
+            .slice(0, 5)
+            .map((r: PagefindResult) => r.data())
+        );
+
+        setResults(
+          data.map((item: PagefindResultData) => ({
+            id: item.url,
+            url: item.url,
+            title: item.meta.title || "Untitled",
+            excerpt: item.excerpt,
+          }))
+        );
       } catch (error) {
         console.error("Search error:", error);
         setResults([]);
@@ -90,7 +117,7 @@ export function DocsSearch() {
 
     const debounce = setTimeout(search, 300);
     return () => clearTimeout(debounce);
-  }, [query]);
+  }, [query, pagefindReady]);
 
   // ❌ removed: the "clear results when query is empty" effect
 
@@ -175,12 +202,25 @@ export function DocsSearch() {
           {/* Empty State */}
           {query && !displayLoading && displayResults.length === 0 && (
             <div className="p-12 text-center">
-              <p className="mb-2 text-gray-900 dark:text-gray-100">
-                No results found for &quot;{query}&quot;
-              </p>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
-                Try searching with different keywords
-              </p>
+              {!pagefindReady ? (
+                <>
+                  <p className="mb-2 text-gray-900 dark:text-gray-100">
+                    Loading search index...
+                  </p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                    Please wait a moment
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="mb-2 text-gray-900 dark:text-gray-100">
+                    No results found for &quot;{query}&quot;
+                  </p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                    Try searching with different keywords
+                  </p>
+                </>
+              )}
             </div>
           )}
 
