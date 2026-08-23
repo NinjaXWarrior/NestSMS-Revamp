@@ -1,12 +1,19 @@
 "use client";
 
 import Image from "next/image";
-import socialProofData from "@/constants/social-proof.json";
+import { SOCIAL_PROOF } from "@/constants/home";
 import { Text } from "../common/layout";
 import FallingText from "../reusable/FallingText";
 
+const ICON_STYLES = [
+  "right-[60%] bottom-8 h-16 w-16 -rotate-12 md:size-18",
+  "right-[40%] bottom-6 size-18 rotate-6",
+  "right-[20%] bottom-7 size-16 -rotate-6",
+  "right-[4%] bottom-20 size-18 rotate-12",
+];
+
 export default function StayConnected() {
-  const { social } = socialProofData;
+  const { social } = SOCIAL_PROOF;
 
   return (
     <div className="relative flex min-h-80 flex-col overflow-hidden rounded-[2rem] bg-[#f4f5f7] p-8 pb-0 lg:min-h-90">
@@ -25,38 +32,21 @@ export default function StayConnected() {
           mouseConstraintStiffness={0.9}
           backgroundColor="transparent"
         >
-          <div className="pointer-events-none absolute right-[60%] bottom-8 h-16 w-16 -rotate-12 drop-shadow-lg md:size-18">
-            <Image
-              src={social.icons[0].src}
-              alt={social.icons[0].name}
-              fill
-              className="object-contain"
-            />
-          </div>
-          <div className="pointer-events-none absolute right-[40%] bottom-6 size-18 rotate-6 drop-shadow-lg">
-            <Image
-              src={social.icons[1].src}
-              alt={social.icons[1].name}
-              fill
-              className="object-contain"
-            />
-          </div>
-          <div className="pointer-events-none absolute right-[20%] bottom-7 size-16 -rotate-6 drop-shadow-lg">
-            <Image
-              src={social.icons[2].src}
-              alt={social.icons[2].name}
-              fill
-              className="object-contain"
-            />
-          </div>
-          <div className="pointer-events-none absolute right-[4%] bottom-20 size-18 rotate-12 drop-shadow-lg">
-            <Image
-              src={social.icons[3].src}
-              alt={social.icons[3].name}
-              fill
-              className="object-contain"
-            />
-          </div>
+          {social.icons.map((icon, index) => (
+            <div
+              key={icon.name}
+              className={`pointer-events-none absolute drop-shadow-lg ${
+                ICON_STYLES[index] || ""
+              }`}
+            >
+              <Image
+                src={icon.src}
+                alt={icon.name}
+                fill
+                className="object-contain"
+              />
+            </div>
+          ))}
         </FallingText>
       </div>
     </div>

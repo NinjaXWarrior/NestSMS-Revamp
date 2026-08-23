@@ -2,14 +2,15 @@
 
 import * as React from "react";
 import { useState } from "react";
-import contactTiersData from "@/constants/pricing-plans.json";
+import { PRICING_PLANS } from "@/constants/home";
+import { PricingPlan } from "@/types/home";
 import FormFields from "./FormFields";
 import SubmitButton from "./SubmitButton";
 import TierSelector from "./TierSelector";
 
 export default function ContactForm() {
   const [selectedTier, setSelectedTier] = useState<string>("custom");
-  const tiers = contactTiersData as { id: string; name: string }[];
+  const tiers: Pick<PricingPlan, "id" | "name">[] = PRICING_PLANS;
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

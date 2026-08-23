@@ -2,14 +2,9 @@
 
 import React from "react";
 import Icon from "@/components/common/icon";
-import { Text } from "@/components/common/layout";
+import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import { cn } from "@/lib/utils";
-
-interface PhoneMockupProps {
-  message: string;
-  variant?: "ios" | "android";
-  className?: string;
-}
+import { PhoneMockupProps } from "@/types/home";
 
 const PhoneMockup = ({
   message,
@@ -27,7 +22,7 @@ const PhoneMockup = ({
       )}
     >
       {/* Status Bar */}
-      <div className="mb-6 flex items-center justify-between px-3 text-xs font-semibold text-slate-800">
+      <FlexRow className="mb-6 items-center justify-between px-3 text-xs font-semibold text-slate-800">
         <span>11:24</span>
         {/* Dynamic Island / Punch Hole */}
         {isAndroid ? (
@@ -42,10 +37,10 @@ const PhoneMockup = ({
           {!isAndroid && <Icon name="lucide:wifi" className="h-3 w-3" />}
           <Icon name="lucide:battery-medium" className="h-3 w-3" />
         </div>
-      </div>
+      </FlexRow>
 
       {/* Contact Header */}
-      <div className="mb-6 flex flex-col items-center">
+      <FlexColumn className="mb-6 items-center">
         <div className="flex size-12 items-center justify-center rounded-full bg-[#949ba5]">
           <Icon name="solar:user-rounded-bold" className="size-9 text-white" />
         </div>
@@ -59,7 +54,7 @@ const PhoneMockup = ({
         <Text variant="labelXSmall" className="text-slate-400">
           Today at 11:24 PM
         </Text>
-      </div>
+      </FlexColumn>
 
       {/* Message Bubble */}
       <div className="rounded-2xl rounded-tl-sm bg-blue-50 p-3.5 text-xs leading-relaxed text-slate-800">

@@ -1,26 +1,17 @@
-import * as React from "react";
 import Image from "next/image";
 import Icon from "@/components/common/icon";
-import resellerFeaturesData from "@/constants/reseller-features.json";
-import { Text } from "../common/layout";
-
-// --- Types ---
-interface ResellerFeature {
-  id: string;
-  title: string;
-  description: string;
-  icon: string;
-}
+import { RESELLER_FEATURES } from "@/constants/home";
+import { FlexColumn, Text } from "../common/layout";
 
 // --- Main Component ---
 export default function ResellerSection() {
-  const features = resellerFeaturesData as ResellerFeature[];
+  const features = RESELLER_FEATURES;
 
   return (
     <div className="py-12">
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-24">
         {/* Left Side: Text and Features List */}
-        <div className="flex flex-col">
+        <FlexColumn>
           <Text
             as="h2"
             variant="heading2"
@@ -30,7 +21,7 @@ export default function ResellerSection() {
             Launch Your Own Bulk SMS Business
           </Text>
 
-          <div className="flex flex-col">
+          <FlexColumn>
             {features.map((feature, index) => (
               <div
                 key={feature.id}
@@ -65,8 +56,8 @@ export default function ResellerSection() {
                 </div>
               </div>
             ))}
-          </div>
-        </div>
+          </FlexColumn>
+        </FlexColumn>
 
         <div className="relative flex w-full items-center justify-center overflow-hidden rounded-[2rem]">
           <Image

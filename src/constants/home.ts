@@ -1,0 +1,317 @@
+// ============================================================================
+// howitworks
+// ============================================================================
+
+import { MessageTemplate, PricingPlan, ResellerFeature, SampleCsvFile, SmsCard, SocialProofData, WhyChooseUsData, WorkflowTab } from "@/types/home";
+
+export const tabs: { id: WorkflowTab; label: string; icon: string }[] = [
+  { id: "upload", label: "Upload Contacts", icon: "lucide:search" },
+  { id: "compose", label: "Compose Message", icon: "lucide:file-text" },
+  {
+    id: "sent",
+    label: "Send bulk SMS",
+    icon: "material-symbols:sms-outline-rounded",
+  },
+];
+
+export const MESSAGE_TEMPLATES: MessageTemplate[] = [
+  {
+    id: "order-confirmation",
+    label: "Order Confirmation",
+    content:
+      "Dear customer, your order #12345 has been confirmed. Thank you for shopping with us!",
+  },
+  {
+    id: "otp",
+    label: "OTP Verification",
+    content:
+      "Your OTP is 482913. Please do not share it with anyone. Valid for 5 minutes.",
+  },
+  {
+    id: "promotion",
+    label: "Promotional Offer",
+    content:
+      "Get 20% off on all items this weekend! Use code WEEKEND20 at checkout. Hurry, offer ends soon.",
+  },
+];
+
+export const SAMPLE_CSV_FILES: SampleCsvFile[] = [
+  { id: "sample1", filename: "contacts1.csv" },
+  { id: "sample2", filename: "contacts2.csv" },
+  { id: "sample3", filename: "contacts3.csv" },
+  { id: "sample3", filename: "contacts3.csv" },
+];
+
+
+
+// =================================================================
+// AdvancedFeatures
+// =================================================================
+
+export const ADVANCE_FEATURES = [
+  {
+    id: "auto-reminder",
+    title: "Auto Reminder",
+    description:
+      "Set up automated daily, weekly, or monthly SMS reminders to alert your customers at the exact right time",
+    theme: "blue",
+    layout: "text-top",
+    pills: ["Once Every Week", "Every Week", "Every Month"],
+    image: "/images/home/auto-remainder.avif",
+  },
+  {
+    id: "campaign-sms",
+    title: "Campaign SMS",
+    description:
+      "Integrate our SMS API with your website or software to automate OTP verification, alerts, and customer communication.",
+    theme: "light",
+    layout: "image-top",
+    image: "/images/home/sms-campaign.avif",
+  },
+  {
+    id: "secure-api",
+    title: "Secure API Integration",
+    description:
+      "Schedule promotional SMS campaigns in advance to automatically reach your customers at the ideal conversion time.",
+    theme: "blue",
+    layout: "text-top",
+    image: "/images/home/api-integration.avif",
+  },
+];
+
+
+
+// =================================================================
+// BulkSmsStack
+// =================================================================
+
+export const CARDS: SmsCard[] = [
+  {
+    tag: "Promotional SMS",
+    title: "Turn comments into conversations that sell",
+    desc: "Broadcast flash sales, marketing offers, and discount campaigns across all local mobile networks to boost customer engagement and business revenue.",
+    cta: "Get started",
+    sender: "THE_ALERT",
+    time: "Today at 6:12 PM",
+    msg: "🏷️ Flash sale starts now — 30% off sitewide till midnight.",
+  },
+  {
+    tag: "Transactional SMS",
+    title: "Confirm every order the moment it happens",
+    desc: "Send instant order confirmations, payment receipts, and delivery updates so customers always know exactly where things stand.",
+    cta: "Send transactional SMS",
+    sender: "NCELL_PAY",
+    time: "Today at 2:47 PM",
+    msg: "✅ Order #4821 confirmed. Rs. 2,450 charged. Arriving Thu.",
+  },
+  {
+    tag: "OTP & Verification",
+    title: "Keep every login secure, instantly",
+    desc: "Deliver one-time passwords in under a second across NTC, Ncell, and Smart Cell, with reliable routing built for high-volume verification.",
+    cta: "Enable OTP routing",
+    sender: "VERIFY",
+    time: "Today at 9:03 AM",
+    msg: "Your verification code is 482 913. Valid for 5 minutes.",
+  },
+  {
+    tag: "Alerts & Notifications",
+    title: "Reach everyone before it matters most",
+    desc: "Push service outages, appointment reminders, and emergency alerts straight to a phone, no app or data connection required.",
+    cta: "Set up alerts",
+    sender: "CITY_ALERT",
+    time: "Today at 7:30 AM",
+    msg: "⚠️ Water supply maintenance in Baneshwor, 10 AM–2 PM.",
+  },
+  {
+    tag: "Survey & Feedback",
+    title: "Hear from customers right after they buy",
+    desc: "Trigger short feedback and rating requests after every purchase or visit, and turn replies straight into a live satisfaction score.",
+    cta: "Launch a survey",
+    sender: "FEEDBACK",
+    time: "Today at 4:16 PM",
+    msg: "How was your visit today? Reply 1–5 to rate us.",
+  },
+];
+
+
+
+// =================================================================
+// PricingSection
+// =================================================================
+
+export const PRICING_PLANS: PricingPlan[] = [
+  {
+    id: "bronze",
+    name: "Bronze",
+    description: "Best for small businesses and setups for low-volume SMS messaging",
+    features: [
+      "SMS Credits",
+      "NTC & Ncell",
+      "Web Portal",
+      "Custom ID",
+      "Custom ID",
+      "Custom ID"
+    ],
+    isHighlighted: false
+  },
+  {
+    id: "silver",
+    name: "Silver",
+    description: "Ideal for small businesses needing API integration and contact management.",
+    features: [
+      "SMS Credits",
+      "NTC & Ncell",
+      "Web Portal",
+      "Custom ID",
+      "Custom ID",
+      "Custom ID"
+    ],
+    isHighlighted: false
+  },
+  {
+    id: "gold",
+    name: "Gold",
+    description: "Great for growing teams needing multiple user seats and higher limits.",
+    features: [
+      "SMS Credits",
+      "NTC & Ncell",
+      "Web Portal",
+      "Custom ID",
+      "Custom ID",
+      "Custom ID"
+    ],
+    isHighlighted: false
+  },
+  {
+    id: "platinum",
+    name: "Platinum",
+    description: "Built for large teams with high daily limits and dashboard payments.",
+    features: [
+      "SMS Credits",
+      "NTC & Ncell",
+      "Web Portal",
+      "Custom ID",
+      "Custom ID",
+      "Custom ID"
+    ],
+    isHighlighted: false
+  },
+  {
+    id: "diamond",
+    name: "Diamond",
+    description: "Perfect for high-volume businesses that require massive SMS messaging.",
+    features: [
+      "SMS Credits",
+      "NTC & Ncell",
+      "Web Portal",
+      "Custom ID",
+      "Custom ID",
+      "Custom ID"
+    ],
+    isHighlighted: false
+  },
+  {
+    id: "custom",
+    name: "Custom",
+    description: "Designed for businesses needing custom SMS volume, limits, and pricing.",
+    features: [
+      "SMS Credits",
+      "NTC & Ncell",
+      "Web Portal",
+      "Custom ID",
+      "Custom ID",
+      "Custom ID"
+    ],
+    isHighlighted: true
+  }
+];
+
+
+
+// =================================================================
+// ResellerSection
+// =================================================================
+
+export const RESELLER_FEATURES: ResellerFeature[] = [
+  {
+    id: "dashboard",
+    title: "Reseller Dashboard",
+    description: "Add new sub-clients, distribute SMS credits, review KYC document verifications, and set retail prices to keep full profit margins.",
+    icon: "lucide:hard-drive"
+  },
+  {
+    id: "api",
+    title: "Reseller API",
+    description: "Provide your sub-clients with white-label API endpoints to trigger campaigns, send OTPs, and programmatically pull live delivery logs.",
+    icon: "lucide:code"
+  },
+  {
+    id: "white-label",
+    title: "White-Label Branding",
+    description: "Connect your custom domain, set brand colors, and upload your official company logo and favicon to deliver a branded client portal.",
+    icon: "lucide:paint-roller"
+  }
+];
+
+
+
+// =================================================================
+// SocialProofSection
+// =================================================================
+
+export const SOCIAL_PROOF: SocialProofData = {
+  social: {
+    title: "Stay Connected\nWith Us",
+    icons: [
+      { name: "LinkedIn", src: "/images/shared/social/linkedin.svg" },
+      { name: "WhatsApp", src: "/images/shared/social/whatsapp.svg" },
+      { name: "Instagram", src: "/images/shared/social/instagram.svg" },
+      { name: "Facebook", src: "/images/shared/social/facebook.svg" }
+    ]
+  },
+  reliability: {
+    title: "Commitment to Reliable Delivery",
+    stat: "99.9%",
+    avatars: [
+      "/images/avatars/user-1.jpg",
+      "/images/avatars/user-2.jpg",
+      "/images/avatars/user-3.jpg",
+      "/images/avatars/user-4.jpg"
+    ],
+    extraCount: "+6",
+    description: "Average success rate across mobile networks for all promotional broadcasts, OTPs, and system alerts."
+  },
+  messages: {
+    title: "Messages Delivered",
+    stat: "700 k+",
+    description: "Transactional and marketing SMS messages delivered by our valued clients."
+  },
+  brands: {
+    title: "Brand Associated",
+    stat: "250 +"
+  }
+};
+
+
+
+// =================================================================
+// WhyChooseUs
+// =================================================================
+
+export const WHY_CHOOSE_US_DATA: WhyChooseUsData = {
+  title: "Why Choose Nest SMS as Your Bulk SMS Service",
+  description:
+    "Connect with thousands of customers across Nepal using a bulk SMS platform built for speed and reliability. Whether you need to deliver high-volume promotional broadcasts or instant OTP, Nest SMS provides AI-powered tools, spam protection, a secure API, and transparent local pricing to help your business scale effortlessly.",
+  features: [
+    "99.9% High-Priority Delivery Success Rate",
+    "Smart AI writing & Multi-Language Support",
+    "Advanced Content Filtering & Spam Protection",
+    "Real-Time Analytics & Carrier Insights",
+    "Instant Credits Top-Ups via Local Payment",
+    "Custom Sender ID for Enhanced Brand Trust",
+  ],
+  cta: {
+    label: "Get started",
+    href: "/get-started",
+  },
+};

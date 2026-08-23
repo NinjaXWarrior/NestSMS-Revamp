@@ -2,21 +2,11 @@
 
 import React from "react";
 import Icon from "@/components/common/icon";
-import { Text } from "@/components/common/layout";
+import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
+import { MESSAGE_TEMPLATES } from "@/constants/home";
 import { cn } from "@/lib/utils";
-import { MESSAGE_TEMPLATES } from "./constants";
+import { ComposeMessageTabProps } from "@/types/home";
 import PhoneMockup from "./PhoneMockup";
-
-interface ComposeMessageTabProps {
-  message: string;
-  isNepali: boolean;
-  selectedTemplate: string;
-  isSending: boolean;
-  onMessageChange: (value: string) => void;
-  onToggleNepali: (checked: boolean) => void;
-  onSelectTemplate: (templateId: string) => void;
-  onSend: () => void;
-}
 
 const ComposeMessageTab = ({
   message,
@@ -29,10 +19,10 @@ const ComposeMessageTab = ({
   onSend,
 }: ComposeMessageTabProps) => {
   return (
-    <div className="animate-fadeIn mx-auto grid max-w-6xl grid-cols-1 items-start gap-12 lg:grid-cols-12">
+    <section className="animate-fadeIn mx-auto grid max-w-6xl grid-cols-1 items-start gap-12 lg:grid-cols-12">
       {/* Left Box: Form Control */}
       <div className="rounded-xl bg-white p-6 ring-black/5 sm:p-8 lg:col-span-7">
-        <div className="mb-4 flex items-center justify-between">
+        <FlexRow className="mb-4 items-center justify-between">
           <Text
             as="h3"
             variant="heading4"
@@ -55,7 +45,7 @@ const ComposeMessageTab = ({
               Type in Nepali
             </Text>
           </label>
-        </div>
+        </FlexRow>
 
         {/* Textarea Editor */}
         <div className="rounded-xl border border-slate-200 focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500">
@@ -66,14 +56,14 @@ const ComposeMessageTab = ({
             placeholder="Enter your message here..."
             className="w-full resize-none rounded-t-xl p-4 text-slate-800 focus:outline-none"
           />
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 p-3 text-xs text-slate-500">
+          <FlexRow className="flex-wrap items-center justify-between gap-2 border-t border-slate-200 p-3 text-xs text-slate-500">
             <span>Characters: {message.length}/918</span>
             <span>SMS Segments: 1/10</span>
             <span>Encoding: {isNepali ? "Unicode" : "GSM7"}</span>
             <span className="rounded bg-amber-100 px-2 py-0.5 font-medium text-amber-800">
               SMS Segments: 1/6
             </span>
-          </div>
+          </FlexRow>
         </div>
 
         {/* Template Selector */}
@@ -85,7 +75,7 @@ const ComposeMessageTab = ({
           >
             Choose a template
           </Text>
-          <div className="flex flex-wrap gap-3">
+          <FlexRow className="flex-wrap gap-3">
             {MESSAGE_TEMPLATES.map(tpl => {
               const isSelected = selectedTemplate === tpl.id;
               return (
@@ -106,7 +96,7 @@ const ComposeMessageTab = ({
                 </button>
               );
             })}
-          </div>
+          </FlexRow>
         </div>
 
         {/* Submit CTA */}
@@ -130,13 +120,13 @@ const ComposeMessageTab = ({
       </div>
 
       {/* Right Box: Live Preview Mockup */}
-      <div className="flex flex-col items-center lg:col-span-5">
+      <FlexColumn className="items-center lg:col-span-5">
         <Text variant="heading4" weight="bold" className="mb-4 text-slate-900">
           Preview
         </Text>
         <PhoneMockup message={message} />
-      </div>
-    </div>
+      </FlexColumn>
+    </section>
   );
 };
 
