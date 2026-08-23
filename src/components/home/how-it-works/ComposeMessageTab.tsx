@@ -105,7 +105,7 @@ const ComposeMessageTab = ({
             type="button"
             onClick={onSend}
             disabled={isSending}
-            className="flex items-center gap-2 rounded-lg bg-[#0055FF] px-6 py-4 text-white transition-colors hover:bg-blue-600 focus:outline-none"
+            className="bg-primary-nestsms flex items-center gap-2 rounded-lg px-6 py-4 text-white transition-colors hover:bg-blue-600 focus:outline-none"
           >
             <Text
               variant="labelMedium"
