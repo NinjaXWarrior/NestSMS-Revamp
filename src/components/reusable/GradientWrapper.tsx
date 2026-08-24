@@ -23,7 +23,7 @@ export default function GradientWrapper({
           aria-hidden="true"
         />
       </div>
-      <div className="relative z-20">{children}</div>
+      <div className="relative">{children}</div>
     </div>
   );
 }
