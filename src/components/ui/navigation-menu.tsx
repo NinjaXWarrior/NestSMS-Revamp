@@ -5,7 +5,6 @@ import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/naviga
 import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import Icon from "../common/icon";
-import { useLenis } from "../providers/smooth-scroll";
 
 function NavigationMenu({
   align = "start",
@@ -17,27 +16,33 @@ function NavigationMenu({
   Pick<NavigationMenuPrimitive.Positioner.Props, "align"> & {
     onOpenChange?: (open: boolean) => void;
   }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const lenis = useLenis();
+  const [value, setValue] = useState<string | null>(null);
 
   useEffect(() => {
-    if (isOpen) {
-      lenis?.stop();
-      document.body.style.overflow = "hidden"; // still useful as a fallback for non-Lenis scroll areas
-    } else {
-      lenis?.start();
-      document.body.style.overflow = "";
-    }
-  }, [isOpen, lenis]);
+    const handleScroll = () => {
+      if (value !== null) {
+        setValue(null);
+        onOpenChange?.(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [value, onOpenChange]);
 
   return (
     <NavigationMenuPrimitive.Root
-      data-slot="navigation-menu"
-      onValueChange={value => {
-        const open = value !== null;
-        setIsOpen(open);
-        onOpenChange?.(open);
+      value={value}
+      onValueChange={nextValue => {
+        setValue(nextValue);
+        onOpenChange?.(nextValue !== null);
       }}
+      data-slot="navigation-menu"
       className={cn(
         "group/navigation-menu relative flex max-w-max flex-1 items-center justify-center",
         className
@@ -155,12 +160,13 @@ function NavigationMenuPositioner({
       >
         <NavigationMenuPrimitive.Popup
           className={cn(
-            "data-[ending-style]:easing-[ease]",
-            "!w-full transform-gpu will-change-[opacity,transform,height,width]",
-            "bg-popover text-popover-foreground relative mt-4 h-(--popup-height) origin-(--transform-origin) rounded-sm",
-            "transition-[opacity,transform,width,height,scale,translate] duration-[0.65s] ease-[cubic-bezier(0.22,1,0.36,1)]",
-            "outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-200",
-            "data-starting-style:scale-95 data-starting-style:opacity-0"
+            "relative mt-4 h-(--popup-height) w-full origin-(--transform-origin)",
+            "bg-popover text-popover-foreground rounded-sm",
+            "transform-gpu will-change-[opacity,transform,height,width]",
+            "transition-[opacity,transform,width,height] duration-400 ease-in-out",
+            "outline-none",
+            "data-ending-style:opacity-0",
+            "data-starting-style:opacity-0"
           )}
         >
           <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden" />
