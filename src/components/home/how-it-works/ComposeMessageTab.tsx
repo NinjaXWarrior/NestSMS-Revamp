@@ -75,7 +75,7 @@ const ComposeMessageTab = ({
           >
             Choose a template
           </Text>
-          <div className="flex flex-wrap gap-3">
+          <FlexRow className="flex-wrap gap-3">
             {MESSAGE_TEMPLATES.map((tpl, idx) => {
               const isSelected = selectedTemplate === tpl.id;
               return (
