@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Container, FlexRow } from "@/components/common/layout";
+import { FlexRow } from "@/components/common/layout";
 import { FROSTED_SURFACE } from "@/constants/common-content";
 import {
   NavbarProps,
