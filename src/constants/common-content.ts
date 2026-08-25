@@ -13,4 +13,4 @@ export const INPUT_DEFAULT_PLACEHOLDER = "Search";
 
 // Single source of truth for the frosted-glass surface
 export const FROSTED_SURFACE =
-  "bg-[#FFFFFFB3] backdrop-blur-lg backdrop-saturate-150 lg:bg-[#FFFFFF80]";
+  "lg:backdrop-blur-lg lgbackdrop-saturate-150 lg:bg-[#FFFFFF80]";

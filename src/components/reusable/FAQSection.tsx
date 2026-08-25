@@ -3,12 +3,7 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { FaqItem } from "@/types/FAQ";
 import { Container, Text } from "../common/layout";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "../ui/accordion";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../ui/accordion";
 
 export interface FaqSectionProps extends React.HTMLAttributes<HTMLDivElement> {
   faqs: FaqItem[];
@@ -22,10 +17,7 @@ export default function FaqSection({
   ...props
 }: FaqSectionProps) {
   return (
-    <section
-      className={cn("bg-[#1a4bce] pt-16 pb-10 md:pt-24", className)}
-      {...props}
-    >
+    <section className={cn("bg-[#1a4bce] pt-16 pb-10 md:pt-24", className)} {...props}>
       <Container className="max-w-250!">
         {/* Header */}
         <div className="mb-10 flex flex-col items-center text-center">
@@ -40,27 +32,18 @@ export default function FaqSection({
               loading="lazy"
             />
           </div>
-          <Text
-            as="h2"
-            variant="displaySmall"
-            weight="bold"
-            className="text-white"
-          >
+          <Text as="h2" variant="displaySmall" weight="bold" className="text-white">
             {title}
           </Text>
         </div>
 
         {/* Accordion */}
         <Accordion className="w-full border-none">
-          {faqs.map(faq => (
-            <AccordionItem
-              key={faq.id}
-              value={faq.id}
-              className="border-b border-white/60"
-            >
-              {/* 
+          {faqs.map((faq) => (
+            <AccordionItem key={faq.id} value={faq.id} className="border-b border-white/60">
+              {/*
                 Note: By default, shadcn's AccordionTrigger uses a ChevronDown icon.
-                If you strictly want the '+' and '-' from the design, update your 
+                If you strictly want the '+' and '-' from the design, update your
                 `src/components/ui/accordion.tsx` file directly (shadcn vendored code).
               */}
               <AccordionTrigger className="py-6 text-left hover:no-underline">

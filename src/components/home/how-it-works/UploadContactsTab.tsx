@@ -9,10 +9,7 @@ import { SAMPLE_CSV_FILES } from "@/constants/home";
 import { cn } from "@/lib/utils";
 import { UploadContactsTabProps } from "@/types/home";
 
-const UploadContactsTab = ({
-  isUploading,
-  onUpload,
-}: UploadContactsTabProps) => {
+const UploadContactsTab = ({ isUploading, onUpload }: UploadContactsTabProps) => {
   const [isDragOver, setIsDragOver] = useState(false);
 
   // Handlers for the drop zone
@@ -34,10 +31,7 @@ const UploadContactsTab = ({
   };
 
   // Handler for dragging sample CSV icons
-  const handleSampleDragStart = (
-    e: React.DragEvent<HTMLButtonElement>,
-    filename: string
-  ) => {
+  const handleSampleDragStart = (e: React.DragEvent<HTMLButtonElement>, filename: string) => {
     e.dataTransfer.setData("text/plain", filename);
     e.dataTransfer.effectAllowed = "copy";
   };
@@ -48,7 +42,7 @@ const UploadContactsTab = ({
       <div
         className={cn(
           "relative w-full rounded-md border-2 border-dashed bg-white p-10 text-center backdrop-blur-sm transition-colors md:p-14",
-          isDragOver ? "border-blue-500 bg-blue-50/50" : "border-slate-300"
+          isDragOver ? "border-blue-500 bg-blue-50/50" : "border-slate-300",
         )}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
@@ -71,25 +65,21 @@ const UploadContactsTab = ({
               type="button"
               onClick={onUpload}
               disabled={isUploading}
-              className="flex items-center gap-2 rounded-l-sm bg-[#0055FF] px-6 py-4 text-white transition-colors hover:bg-blue-700 focus:outline-none"
+              className="bg-primary-nestsms flex items-center gap-2 rounded-l-sm px-6 py-4 text-white transition-colors hover:bg-blue-700 focus:outline-none"
             >
               {isUploading ? (
                 <Loader2 className="animate-spin" />
               ) : (
                 <Icon name="lucide:upload" className="h-4 w-4" />
               )}
-              <Text
-                variant="labelMedium"
-                weight="semibold"
-                className="text-white"
-              >
+              <Text variant="labelMedium" weight="semibold" className="text-white">
                 {isUploading ? "UPLOADING..." : "UPLOAD CONTACTS"}
               </Text>
             </button>
             <button
               type="button"
               onClick={onUpload}
-              className="flex items-center justify-center rounded-r-sm border-l border-blue-500 bg-[#0055FF] px-3 text-white transition-colors hover:bg-blue-700"
+              className="bg-primary-nestsms flex items-center justify-center rounded-r-sm border-l border-blue-500 px-3 text-white transition-colors hover:bg-blue-700"
               aria-label="More upload options"
             >
               <Icon name="lucide:chevron-down" className="h-4 w-4" />
@@ -119,7 +109,7 @@ const UploadContactsTab = ({
             type="button"
             onClick={onUpload}
             draggable
-            onDragStart={e => handleSampleDragStart(e, file.filename)}
+            onDragStart={(e) => handleSampleDragStart(e, file.filename)}
             className="group flex cursor-grab flex-col items-center gap-3 rounded-lg p-3 transition-colors hover:bg-blue-50 focus:outline-none active:cursor-grabbing"
             title={`Drag "${file.filename}" into the drop area or click to upload`}
           >

@@ -1,8 +1,8 @@
-import { Contact } from "@/types/Contact";
+import { IContact } from "@/types/IContact";
 
-export async function getContactById(id: string): Promise<Contact | null> {
+export async function getContactById(id: string): Promise<IContact | null> {
   // Simulate fetching contact from a database or API
-  const contacts: Contact[] = [
+  const contacts: IContact[] = [
     {
       id: "1",
       name: "John Doe",
@@ -14,5 +14,5 @@ export async function getContactById(id: string): Promise<Contact | null> {
     },
   ];
 
-  return contacts.find(contact => contact.id === id) || null;
+  return contacts.find((contact) => contact.id === id) || null;
 }

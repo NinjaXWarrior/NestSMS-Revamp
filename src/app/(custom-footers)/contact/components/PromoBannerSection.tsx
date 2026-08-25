@@ -51,19 +51,19 @@ export default function PromoBannerSection() {
 
           {/* Small blue dots */}
           <div
-            className="animate-float-dot absolute top-[37%] left-[-8%] size-4 rounded-full bg-[#0055FF]"
+            className="animate-float-dot bg-primary-nestsms absolute top-[37%] left-[-8%] size-4 rounded-full"
             style={{ animationDelay: "0.5s" }}
           />
           <div
-            className="animate-float-dot absolute top-[75%] left-[50%] size-4 rounded-full bg-[#0055FF]"
+            className="animate-float-dot bg-primary-nestsms absolute top-[75%] left-[50%] size-4 rounded-full"
             style={{ animationDelay: "1.3s" }}
           />
           <div
-            className="animate-float-dot absolute top-[10%] left-[57%] size-3 rounded-full bg-[#0055FF]"
+            className="animate-float-dot bg-primary-nestsms absolute top-[10%] left-[57%] size-3 rounded-full"
             style={{ animationDelay: "0s" }}
           />
           <div
-            className="animate-float-dot absolute top-[48%] right-[6%] size-4 rounded-full bg-[#0055FF]"
+            className="animate-float-dot bg-primary-nestsms absolute top-[48%] right-[6%] size-4 rounded-full"
             style={{ animationDelay: "0.8s" }}
           />
         </div>
@@ -77,9 +77,7 @@ export default function PromoBannerSection() {
               weight="bold"
               className="leading-[1.1] lg:text-[52px]!"
             >
-              <span className="block text-blue-600">
-                {PROMO_CONTENT.headlineBlue}
-              </span>
+              <span className="block text-blue-600">{PROMO_CONTENT.headlineBlue}</span>
               <span className="whitespace-pre-line text-slate-900">
                 {PROMO_CONTENT.headlineDark}
               </span>

@@ -2,7 +2,7 @@
 // howitworks
 // ============================================================================
 
-import { MessageTemplate, PricingPlan, ResellerFeature, SampleCsvFile, SmsCard, SocialProofData, WhyChooseUsData, WorkflowTab } from "@/types/home";
+import { BulkSmsFeature, MessageTemplate, PricingPlan, ResellerFeature, SampleCsvFile, SmsCard, SocialProofData, WhyChooseUsData, WorkflowTab } from "@/types/home";
 
 export const tabs: { id: WorkflowTab; label: string; icon: string }[] = [
   { id: "upload", label: "Upload Contacts", icon: "lucide:search" },
@@ -39,7 +39,7 @@ export const SAMPLE_CSV_FILES: SampleCsvFile[] = [
   { id: "sample1", filename: "contacts1.csv" },
   { id: "sample2", filename: "contacts2.csv" },
   { id: "sample3", filename: "contacts3.csv" },
-  { id: "sample3", filename: "contacts3.csv" },
+  { id: "sample4", filename: "contacts3.csv" },
 ];
 
 
@@ -315,3 +315,48 @@ export const WHY_CHOOSE_US_DATA: WhyChooseUsData = {
     href: "/get-started",
   },
 };
+
+
+
+// =================================================================
+// BulkSmsFeaturesSection
+// =================================================================
+
+export const BULK_SMS_FEATURES: BulkSmsFeature[] = [
+  {
+    id: "nepal-coverage",
+    cardTitle: "All Over Nepal",
+    previewImage: "/images/home/all-over-nepal.avif",
+    previewBackground: "bg-gradient-to-b from-[#eaf2ff] to-[#f4f7fb]",
+    icon: "lucide:map",
+    title: "All Over Nepal Coverage",
+    description: "Guaranteed message delivery across all 77 districts in Nepal with fast, high-priority direct channels over NTC and Ncell networks."
+  },
+  {
+    id: "security-2fa",
+    cardTitle: "Advance 2FA Security",
+    previewImage: "/images/home/advance-2fa.avif",
+    previewBackground: "bg-gradient-to-b from-[#eef4ff] to-[#f6f9fc]",
+    icon: "lucide:zap",
+    title: "Advanced Security",
+    description: "Protect your business and customer details with simple two-step authentication security, powerful data safety, and privacy controls."
+  },
+  {
+    id: "ai-assistant",
+    cardTitle: "",
+    previewImage: "/images/home/approve-sms.avif",
+    previewBackground: "bg-gradient-to-b from-[#e8e7fa] via-[#f7ebf2] to-[#faeee7]",
+    icon: "lucide:sparkles",
+    title: "Built-in AI Smart Assistant",
+    description: "Drafts promotional SMS copy, generates message drafts, and suggests campaigns based on past customer activity and profile data."
+  },
+  {
+    id: "real-time-analytics",
+    cardTitle: "Live Analytics",
+    previewImage: "/images/home/advance-reporting.avif",
+    previewBackground: "bg-gradient-to-b from-[#eaf8ff] to-[#f2f7fc]",
+    icon: "lucide:bar-chart-3",
+    title: "Real-Time Carrier Analytics",
+    description: "Track delivery receipts, open rates, and network performance in real-time across both NTC and Ncell telecom routes."
+  }
+];

@@ -5,8 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Icon from "@/components/common/icon";
-import featuresData from "@/constants/bulk-sms-features.json";
-import { BulkSmsFeature } from "@/types/home";
+import { BULK_SMS_FEATURES } from "@/constants/home";
 import { Container, FlexColumn, FlexRow, Text } from "../common/layout";
 
 if (typeof window !== "undefined") {
@@ -17,7 +16,7 @@ export default function BulkSmsFeaturesSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
-  const features = featuresData as BulkSmsFeature[];
+  const features = BULK_SMS_FEATURES;
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -41,13 +40,10 @@ export default function BulkSmsFeaturesSection() {
       invalidateOnRefresh: true,
       anticipatePin: 1,
 
-      onUpdate: self => {
+      onUpdate: (self) => {
         const scrollAmount = getScrollAmount();
         const total = scrollAmount + holdDistance;
-        const moveProgress = Math.min(
-          (self.progress * total) / scrollAmount,
-          1
-        );
+        const moveProgress = Math.min((self.progress * total) / scrollAmount, 1);
         gsap.set(track, { x: -scrollAmount * moveProgress });
       },
     });
@@ -63,27 +59,16 @@ export default function BulkSmsFeaturesSection() {
       className="relative flex w-full flex-col justify-center bg-white py-12"
     >
       <div className="mb-8 w-full shrink-0">
-        <Text
-          as="h2"
-          variant="heading2"
-          weight="bold"
-          className="text-slate-900"
-        >
+        <Text as="h2" variant="heading2" weight="bold" className="text-slate-900">
           Powerful Bulk SMS Features
         </Text>
       </div>
 
       {/* Horizontal Cards Viewport & Track */}
       <div className="w-full overflow-visible">
-        <FlexRow
-          ref={trackRef}
-          className="gap-6 will-change-transform md:gap-8 lg:gap-10"
-        >
-          {features.map(feature => (
-            <FlexColumn
-              key={feature.id}
-              className="w-[320px] shrink-0 gap-6 sm:w-105 lg:w-120"
-            >
+        <FlexRow ref={trackRef} className="gap-6 will-change-transform md:gap-8 lg:gap-10">
+          {features.map((feature) => (
+            <FlexColumn key={feature.id} className="w-[320px] shrink-0 gap-6 sm:w-105 lg:w-120">
               {/* Card Preview Area */}
               <div className="relative mt-auto h-full w-full">
                 <Image
@@ -99,10 +84,7 @@ export default function BulkSmsFeaturesSection() {
               {/* Bottom Card Meta Details */}
               <FlexColumn className="gap-2.5 pr-2">
                 <div className="flex items-center gap-2.5">
-                  <Icon
-                    name={feature.icon}
-                    className="h-5 w-5 shrink-0 text-slate-800"
-                  />
+                  <Icon name={feature.icon} className="h-5 w-5 shrink-0 text-slate-800" />
                   <Text
                     as="h4"
                     variant="paragraphLarge"
@@ -113,10 +95,7 @@ export default function BulkSmsFeaturesSection() {
                   </Text>
                 </div>
 
-                <Text
-                  variant="paragraphMedium"
-                  className="text-lg leading-relaxed text-gray-600"
-                >
+                <Text variant="paragraphMedium" className="text-lg leading-relaxed text-gray-600">
                   {feature.description}
                 </Text>
               </FlexColumn>
