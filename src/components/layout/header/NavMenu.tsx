@@ -69,7 +69,7 @@ export function NavMenu({ onOpenChange }: NavMenuProps) {
                                       as="span"
                                       variant="paragraphLarge"
                                       weight="medium"
-                                      className="text-foreground whitespace-nowrap"
+                                      className="text-foreground xl:whitespace-nowrap"
                                     >
                                       {label}
                                     </Text>

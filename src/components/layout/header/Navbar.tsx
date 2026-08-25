@@ -30,23 +30,23 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
   }, []);
 
   const isCollapsed = isScrolled && !isExpanded;
-  const isSolid = (isScrolled || isSubmenuOpen) && !isCollapsed;
 
   return (
     <Container
       className={cn(
         "fixed inset-x-0 top-0 z-50",
-        "flex justify-center lg:rounded-md lg:p-2",
+        "flex justify-center",
         "max-lg:bg-[#FFFFFFB3] max-lg:backdrop-blur-lg max-lg:backdrop-saturate-150",
+        "md:m-2 md:rounded-lg",
         className
       )}
     >
       <FlexRow
         className={cn(
-          "w-full items-center justify-between py-3 lg:rounded-lg lg:px-4",
+          "w-full items-center justify-between px-2 py-3 md:m-2 md:rounded-lg lg:px-4",
           "transform-gpu transition-[background-color,backdrop-filter,transform,width,margin] duration-500 ease-[cubic-bezier(0.165,0.84,0.44,1)]",
           "bg-transparent",
-          isSolid && FROSTED_SURFACE,
+          !isCollapsed && FROSTED_SURFACE,
           isCollapsed && "lg:ml-auto lg:w-auto lg:justify-end lg:gap-4"
         )}
       >

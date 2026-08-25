@@ -16,21 +16,33 @@ function NavigationMenu({
   Pick<NavigationMenuPrimitive.Positioner.Props, "align"> & {
     onOpenChange?: (open: boolean) => void;
   }) {
-  const [isOpen, setIsOpen] = useState(false);
+  const [value, setValue] = useState<string | null>(null);
 
-  //use this to disable the scroll behaviour when navbar popup triggered
   useEffect(() => {
-    document.body.style.overflow = isOpen ? "hidden" : "";
-  }, [isOpen]);
+    const handleScroll = () => {
+      if (value !== null) {
+        setValue(null);
+        onOpenChange?.(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [value, onOpenChange]);
 
   return (
     <NavigationMenuPrimitive.Root
-      data-slot="navigation-menu"
-      onValueChange={value => {
-        const open = value !== null;
-        setIsOpen(open);
-        onOpenChange?.(open);
+      value={value}
+      onValueChange={nextValue => {
+        setValue(nextValue);
+        onOpenChange?.(nextValue !== null);
       }}
+      data-slot="navigation-menu"
       className={cn(
         "group/navigation-menu relative flex max-w-max flex-1 items-center justify-center",
         className
@@ -107,7 +119,6 @@ function NavigationMenuContent({
       data-slot="navigation-menu-content"
       className={cn(
         "group-data-[viewport=false]/navigation-menu:bg-popover group-data-[viewport=false]/navigation-menu:text-popover-foreground group-data-[viewport=false]/navigation-menu:ring-foreground/10",
-        // unify duration + easing across all motion states
         "data-[motion^=from-]:animate-in data-[motion^=from-]:fade-in data-[motion^=from-]:duration-300 data-[motion^=from-]:ease-out",
         "data-[motion^=to-]:animate-out data-[motion^=to-]:fade-out data-[motion^=to-]:duration-200 data-[motion^=to-]:ease-in",
         "group-data-[viewport=false]/navigation-menu:data-open:animate-in group-data-[viewport=false]/navigation-menu:data-open:fade-in-0 group-data-[viewport=false]/navigation-menu:data-open:zoom-in-98 group-data-[viewport=false]/navigation-menu:data-open:duration-300",
@@ -141,7 +152,7 @@ function NavigationMenuPositioner({
         className={cn(
           // "peer" makes this element referenceable by the backdrop below
           "peer isolate z-50 h-(--positioner-height)",
-          "!right-0 !left-0 mx-auto max-w-7xl",
+          "!right-0 !left-0 container mx-auto max-w-7xl",
           "transition-[top,left,right,bottom] duration-[0.35s] ease-[cubic-bezier(0.22,1,0.36,1)] data-instant:transition-none data-[side=bottom]:before:top-[-10px] data-[side=bottom]:before:right-0 data-[side=bottom]:before:left-0",
           className
         )}
@@ -149,12 +160,13 @@ function NavigationMenuPositioner({
       >
         <NavigationMenuPrimitive.Popup
           className={cn(
-            "data-[ending-style]:easing-[ease]",
-            "!w-full transform-gpu will-change-[opacity,transform,height,width]",
-            "bg-popover text-popover-foreground relative mt-4 h-(--popup-height) origin-(--transform-origin) rounded-sm",
-            "transition-[opacity,transform,width,height,scale,translate] duration-[0.65s] ease-[cubic-bezier(0.22,1,0.36,1)]",
-            "outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-200",
-            "data-starting-style:scale-95 data-starting-style:opacity-0"
+            "relative mt-4 h-(--popup-height) w-full origin-(--transform-origin)",
+            "bg-popover text-popover-foreground rounded-sm",
+            "transform-gpu will-change-[opacity,transform,height,width]",
+            "transition-[opacity,transform,width,height] duration-400 ease-in-out",
+            "outline-none",
+            "data-ending-style:opacity-0",
+            "data-starting-style:opacity-0"
           )}
         >
           <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden" />

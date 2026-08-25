@@ -70,7 +70,7 @@ const UploadContactsTab = ({
               type="button"
               onClick={onUpload}
               disabled={isUploading}
-              className="flex items-center gap-2 rounded-l-sm bg-[#0055FF] px-6 py-4 text-white transition-colors hover:bg-blue-700 focus:outline-none"
+              className="bg-primary-nestsms flex items-center gap-2 rounded-l-sm px-6 py-4 text-white transition-colors hover:bg-blue-700 focus:outline-none"
             >
               <Icon name="lucide:upload" className="h-4 w-4" />
               <Text
@@ -84,7 +84,7 @@ const UploadContactsTab = ({
             <button
               type="button"
               onClick={onUpload}
-              className="flex items-center justify-center rounded-r-sm border-l border-blue-500 bg-[#0055FF] px-3 text-white transition-colors hover:bg-blue-700"
+              className="bg-primary-nestsms flex items-center justify-center rounded-r-sm border-l border-blue-500 px-3 text-white transition-colors hover:bg-blue-700"
               aria-label="More upload options"
             >
               <Icon name="lucide:chevron-down" className="h-4 w-4" />
