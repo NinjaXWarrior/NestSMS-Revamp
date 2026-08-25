@@ -6,7 +6,7 @@ export default function SmsInfoSections() {
   return (
     <div className="flex flex-col gap-10 lg:col-span-8">
       {/* Article 1: How to Use */}
-      <article>
+      <article id="how-to-use">
         <Text
           as="h3"
           variant="heading3"
@@ -45,7 +45,7 @@ export default function SmsInfoSections() {
       </article>
 
       {/* Article 2: GSM vs Unicode */}
-      <article>
+      <article id="gsm-vs-unicode">
         <Text
           as="h3"
           variant="heading3"
@@ -119,7 +119,7 @@ export default function SmsInfoSections() {
       </article>
 
       {/* Article 3: How Nest SMS Helps */}
-      <article>
+      <article id="how-nest-sms-helps">
         <Text
           as="h3"
           variant="heading3"
@@ -140,7 +140,7 @@ export default function SmsInfoSections() {
       </article>
 
       {/* Article 4: Hidden Unicode */}
-      <article>
+      <article id="what-triggers-unicode">
         <Text
           as="h3"
           variant="heading3"

@@ -1,9 +1,10 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CARDS } from "@/constants/home";
+import { Text } from "../common/layout";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,85 +12,106 @@ export default function BulkSmsStack() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const cardsRef = useRef<HTMLDivElement[]>([]);
 
-  useLayoutEffect(() => {
-    const section = sectionRef.current;
-
-    if (!section) return;
-
+  useEffect(() => {
     const cards = cardsRef.current;
+    const total = cards.length;
+    if (!total) return;
 
     const ctx = gsap.context(() => {
-      /*
-       * Each card naturally stays in the document flow.
-       *
-       * CSS sticky handles the stacking.
-       * GSAP only handles the scale effect.
-       */
-
-      cards.forEach((card, index) => {
-        if (index === 0) return;
-
-        const previousCard = cards[index - 1];
-
-        gsap.fromTo(
-          previousCard,
-          {
-            scale: 1,
-          },
-          {
-            scale: 0.9,
-            ease: "none",
-
-            scrollTrigger: {
-              trigger: card,
-
-              /*
-               * Start scaling the previous card
-               * when the next card starts approaching it.
-               */
-              start: "top 70%",
-
-              /*
-               * Finish when the next card reaches
-               * the sticky position.
-               */
-              end: "top 110px",
-
-              scrub: true,
-
-              invalidateOnRefresh: true,
-            },
-          }
-        );
+      // Base stacked state — matches your original inline style values.
+      // zIndex here is set ONCE and never touched again: index i+1 is
+      // already the correct front-to-back order for every state of
+      // the animation, so no runtime z-index swapping is needed.
+      cards.forEach((card, i) => {
+        gsap.set(card, {
+          top: `${i * 1}rem`,
+          scale: 1 + i * 0.05, // grows with i (front card = largest)
+          y: 0,
+          rotate: 0,
+          opacity: 1,
+          zIndex: i + 1,
+          transformOrigin: "50% 0%",
+        });
       });
-    }, section);
 
-    return () => {
-      ctx.revert();
-    };
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top top",
+          end: () => `+=${(total - 1) * window.innerHeight * 0.9}`,
+          scrub: 1,
+          pin: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          // markers: true,
+        },
+      });
+
+      const frontSlotTop = (total - 1) * 1.5;
+      const frontSlotScale = 1 + (total - 1) * 0.05;
+
+      // step 0..total-2: at each step, the card CURRENTLY at the front
+      // (highest original index still in the stack) falls away, and
+      // every card behind it grows up by one slot to close the gap.
+      for (let step = 0; step < total - 1; step++) {
+        const frontIndex = total - 1 - step; // original array index at front right now
+        const label = step;
+
+        // the falling card is always at the front slot right before it falls
+        tl.to(
+          cards[frontIndex],
+          {
+            top: `${frontSlotTop}rem`, // stays fixed at front slot as it starts falling
+            y: "+=200%",
+            rotate: frontIndex % 2 === 0 ? -8 : 8,
+            scale: frontSlotScale * 0.9,
+            duration: 1,
+            ease: "power2.inOut",
+          },
+          label
+        );
+
+        // remaining cards each move up one slot (grow bigger, move further down)
+        for (let j = 0; j < frontIndex; j++) {
+          const targetSlot = j + step + 1;
+          tl.to(
+            cards[j],
+            {
+              // top: `${targetSlot * 1.5}rem`,
+              scale: 1 + targetSlot * 0.05,
+              duration: 1,
+              ease: "power2.inOut",
+            },
+            label
+          );
+        }
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative overflow-visible">
+    <section ref={sectionRef} className="relative overflow-visible py-12">
       {/* --------------------------------
           Section Heading
       -------------------------------- */}
 
-      <div className="px-6 pb-16 text-center">
-        <h1 className="mb-3.5 text-[clamp(30px,4.4vw,50px)] leading-tight font-bold tracking-tight text-[#1a2540]">
+      <div className="px-6 pb-10 text-center">
+        <Text
+          as="h2"
+          variant={"heading2"}
+          className="mb-2 text-[clamp(30px,4.4vw,50px)] leading-tight font-bold tracking-tight text-[#1a2540]"
+        >
           Types of Bulk SMS You Can Send in Nepal
-        </h1>
+        </Text>
 
         <p className="m-0 text-[18px] text-[#5b6478]">
           Send every type of message your business needs across all of Nepal.
         </p>
       </div>
 
-      {/* --------------------------------
-          Cards
-      -------------------------------- */}
-
-      <div className="relative mx-auto flex w-full flex-col gap-8">
+      <div className="relative mx-auto flex min-h-[66vh] w-full flex-col gap-8">
         {CARDS.map((data, i) => (
           <div
             key={data.tag}
@@ -98,18 +120,15 @@ export default function BulkSmsStack() {
                 cardsRef.current[i] = el;
               }
             }}
-            className="sticky top-[100px] z-10 w-full"
-            style={{
-              zIndex: i + 1,
-            }}
+            className="absolute z-10 w-full will-change-transform"
           >
-            <div className="relative mx-auto w-full max-w-7xl px-6">
+            <div className="relative mx-auto w-full max-w-5xl px-6">
               <div
                 className={`relative grid w-full grid-cols-1 items-center gap-8 rounded-[22px] md:grid-cols-[1.05fr_0.95fr] ${
                   i % 2 === 0
                     ? "bg-[linear-gradient(180deg,#AACEFF_-34.5%,#FFF8EB_99.95%)]"
                     : "bg-[#0842C5] text-white"
-                } min-h-105 overflow-hidden p-9 text-left md:p-13`}
+                } min-h-105 overflow-hidden p-9 text-left md:p-6`}
               >
                 {/* --------------------------------
                     Left Content
@@ -127,9 +146,13 @@ export default function BulkSmsStack() {
                     {data.tag}
                   </span>
 
-                  <h2 className="mb-4 max-w-105 text-[clamp(24px,2.7vw,33px)] leading-[1.18] font-semibold">
+                  <Text
+                    as="h3"
+                    variant={"heading3"}
+                    className="mb-4 max-w-105 text-[clamp(24px,2.7vw,33px)] leading-[1.18] font-semibold"
+                  >
                     {data.title}
-                  </h2>
+                  </Text>
 
                   <p className="mb-7 max-w-120 text-lg leading-relaxed">
                     {data.desc}
@@ -148,7 +171,7 @@ export default function BulkSmsStack() {
                 -------------------------------- */}
 
                 <div className="relative flex h-full items-center justify-center">
-                  <div className="mt-1.5 flex h-[320px] w-[170px] flex-col items-center rounded-[34px] bg-[#0e1320] px-4 py-5 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] md:mt-0 md:h-[400px] md:w-[210px]">
+                  <div className="mt-1.5 flex h-[320px] w-[170px] flex-col items-center rounded-[24px] bg-[#0e1320] px-4 py-5 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] md:mt-0 md:h-[350px] md:w-[180px]">
                     <div className="mb-2.5 flex h-11 w-11 items-center justify-center rounded-full bg-[#4a5169] text-xl text-[#c9cede]">
                       ☺
                     </div>

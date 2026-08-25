@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Icon from "@/components/common/icon";
 
 const sidebarSections = [
   {
@@ -57,14 +58,18 @@ export function DocsSidebar() {
       {/* Bottom Navigation */}
       <div className="border-t border-gray-200 pt-6 dark:border-gray-800">
         <nav className="space-y-2.5">
-          <SidebarBottomItem icon={<DocsIcon />} href="/docs" label="Docs" />
           <SidebarBottomItem
-            icon={<CodeIcon />}
+            icon={<Icon name="reicon:doc-text" />}
+            href="/docs"
+            label="Docs"
+          />
+          <SidebarBottomItem
+            icon={<Icon name="bi:code-slash" />}
             href="/docs/developers"
             label="Developers"
           />
           <SidebarBottomItem
-            icon={<LearnIcon />}
+            icon={<Icon name="bytesize:video" />}
             href="/docs/learn"
             label="Learn"
           />
@@ -91,51 +96,5 @@ function SidebarBottomItem({
       {icon}
       <span>{label}</span>
     </Link>
-  );
-}
-
-function DocsIcon() {
-  return (
-    <svg
-      className="h-4 w-4"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-    >
-      <rect x="6" y="4" width="12" height="16" rx="1" />
-      <path d="M9 8h6M9 11h6M9 14h4" />
-    </svg>
-  );
-}
-
-function CodeIcon() {
-  return (
-    <svg
-      className="h-4 w-4"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-    >
-      <path d="m8 9-4 3 4 3" />
-      <path d="m16 9 4 3-4 3" />
-      <path d="m14 5-4 14" />
-    </svg>
-  );
-}
-
-function LearnIcon() {
-  return (
-    <svg
-      className="h-4 w-4"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-    >
-      <rect x="4" y="5" width="16" height="14" rx="2" />
-      <path d="m9 9 6 3-6 3V9Z" />
-    </svg>
   );
 }

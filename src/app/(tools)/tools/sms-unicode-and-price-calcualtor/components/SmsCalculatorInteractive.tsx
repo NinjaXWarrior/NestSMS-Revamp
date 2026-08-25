@@ -22,7 +22,7 @@ export default function SmsCalculatorInteractive() {
   return (
     <div>
       {/* Calculator Row */}
-      <div className="mb-12 flex w-full items-end justify-between gap-12 xl:gap-20">
+      <div className="mb-12 flex w-full flex-col items-center justify-center gap-12 lg:flex-row lg:items-end lg:justify-between xl:gap-20">
         <MessageComposer
           message={message}
           onMessageChange={setMessage}

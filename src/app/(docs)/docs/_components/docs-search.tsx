@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Icon from "@/components/common/icon";
 
 interface SearchResult {
   id: string;
@@ -132,7 +133,7 @@ export function DocsSearch() {
         className="flex w-full max-w-md items-center gap-2 rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-600 transition-colors hover:border-blue-500 hover:text-gray-900 xl:min-w-xs dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:border-blue-500 dark:hover:text-gray-100"
         aria-label="Search documentation"
       >
-        <SearchIcon />
+        <Icon name="akar-icons:search" />
         <span className="flex-1 text-left text-sm">Search docs...</span>
         <kbd className="flex items-center justify-center rounded border border-gray-300 bg-gray-100 px-2 pt-1 pb-0.5 text-xs font-semibold dark:border-gray-600 dark:bg-gray-700">
           ⌘K
@@ -154,7 +155,7 @@ export function DocsSearch() {
         <div className="mx-4 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-2xl dark:border-gray-800 dark:bg-gray-900">
           {/* Search Input */}
           <div className="flex items-center gap-3 border-b border-gray-200 p-4 dark:border-gray-800">
-            <SearchIcon />
+            <Icon name="akar-icons:search" />
             <input
               ref={inputRef}
               type="text"
@@ -253,20 +254,5 @@ export function DocsSearch() {
         </div>
       </div>
     </>
-  );
-}
-
-function SearchIcon() {
-  return (
-    <svg
-      className="size-4 text-gray-400"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-    >
-      <circle cx="11" cy="11" r="8" />
-      <path d="m21 21-4.35-4.35" />
-    </svg>
   );
 }
