@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Icon from "@/components/common/icon";
 
 interface CodeTabsProps {
   npm?: string;
@@ -55,16 +56,7 @@ export function CodeTabs({ npm, yarn, pnpm, bun }: CodeTabsProps) {
           onClick={copyCode}
           aria-label="Copy code"
         >
-          <svg
-            className="h-4 w-4"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.7"
-          >
-            <rect x="8" y="8" width="11" height="11" rx="2" />
-            <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
-          </svg>
+          <Icon name="clarity:copy-line" className="h-4 w-4" />
         </button>
       </div>
     </div>

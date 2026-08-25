@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { Loader2 } from "lucide-react";
 import Icon from "@/components/common/icon";
 import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import { SAMPLE_CSV_FILES } from "@/constants/home";
@@ -72,7 +73,11 @@ const UploadContactsTab = ({
               disabled={isUploading}
               className="flex items-center gap-2 rounded-l-sm bg-[#0055FF] px-6 py-4 text-white transition-colors hover:bg-blue-700 focus:outline-none"
             >
-              <Icon name="lucide:upload" className="h-4 w-4" />
+              {isUploading ? (
+                <Loader2 className="animate-spin" />
+              ) : (
+                <Icon name="lucide:upload" className="h-4 w-4" />
+              )}
               <Text
                 variant="labelMedium"
                 weight="semibold"
@@ -108,9 +113,9 @@ const UploadContactsTab = ({
 
       {/* Sample Files Selection Row (now draggable) */}
       <FlexRow className="mt-8 flex-wrap items-center justify-center gap-4 rounded-xl bg-white p-4 ring-black/5">
-        {SAMPLE_CSV_FILES.map(file => (
+        {SAMPLE_CSV_FILES.map((file, idx) => (
           <button
-            key={file.id}
+            key={idx}
             type="button"
             onClick={onUpload}
             draggable

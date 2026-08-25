@@ -63,8 +63,8 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
             <Image
               src={NEST_SMS_DESKTOP_LOGO_SRC}
               alt="Nest SMS Logo"
-              width={120}
-              height={32}
+              width={2500}
+              height={100}
               priority
               className="hidden h-5 w-auto sm:h-7 lg:block"
             />

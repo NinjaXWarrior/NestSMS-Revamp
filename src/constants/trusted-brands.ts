@@ -6,6 +6,4 @@ export const TRUSTED_BRANDS = [
   { id: "brand-5", name: "Harrys", logo: "/temporary/trustedby.png" },
   { id: "brand-6", name: "Amazon Music", logo: "/temporary/trustedby.png" },
   { id: "brand-7", name: "Upside", logo: "/temporary/trustedby.png" },
-  { id: "brand-8", name: "Hulu", logo: "/temporary/trustedby.png" },
-  { id: "brand-9", name: "Free Finds", logo: "/temporary/trustedby.png" },
 ];

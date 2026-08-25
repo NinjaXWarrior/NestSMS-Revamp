@@ -11,7 +11,7 @@ interface CharacterGridProps {
 
 export default function CharacterGrid({ analyzed }: CharacterGridProps) {
   return (
-    <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm sm:p-8">
+    <div className="rounded-xl border-slate-100 bg-white p-4 shadow sm:p-8 lg:rounded-2xl">
       <div className="flex flex-wrap gap-1.5 font-mono">
         {analyzed.map((item, idx) => (
           <div

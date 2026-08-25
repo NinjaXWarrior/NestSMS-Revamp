@@ -86,7 +86,7 @@
   --foreground: oklch(0.145 0 0);
 
   /* primary colors palette */
-  --primary-nestsms: oklch(0.534 0.26 262.4);
+  --primary-nestsms: #0ea5e9;
   --primary-foreground-nestsms: oklch(0.985 0 0);
 }
 

@@ -20,8 +20,8 @@ export default function MessageComposer({
   analysis,
 }: MessageComposerProps) {
   return (
-    <div className="flex h-full flex-1 flex-col rounded-3xl bg-white p-6 shadow ring-1 ring-black/5 sm:p-8 lg:col-span-8">
-      <div className="mb-4 flex items-center justify-between">
+    <div className="flex h-full flex-1 flex-col rounded-xl bg-white p-4 shadow ring-1 ring-black/5 sm:p-8 lg:col-span-8 lg:rounded-3xl">
+      <div className="mb-2 flex items-center justify-between lg:mb-4">
         <Text
           as="h3"
           variant="heading4"
@@ -35,13 +35,13 @@ export default function MessageComposer({
         </Text>
       </div>
 
-      <div className="w-full overflow-hidden rounded-xl border border-slate-200 focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500">
+      <div className="w-full overflow-hidden rounded-lg border border-slate-200 focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500 lg:rounded-xl">
         <textarea
-          rows={10}
+          rows={4}
           value={message}
           onChange={e => onMessageChange(e.target.value)}
           placeholder="Enter your message here..."
-          className="w-full resize-none rounded-t-xl p-4 text-slate-800 focus:outline-none"
+          className="min-h-50 w-full resize-none rounded-t-xl p-4 text-slate-800 focus:outline-none lg:min-h-53 xl:min-h-65"
         />
 
         {/* Dynamic Stats Bar */}
@@ -72,7 +72,7 @@ export default function MessageComposer({
             <button
               key={tpl.id}
               onClick={() => onTemplateClick(tpl.content)}
-              className="rounded-lg border border-slate-200 bg-white px-4 py-3 text-base text-slate-700 transition-colors hover:border-[#88D880]/30 hover:bg-[#88D880]/30 focus:bg-[#88D880]/30 focus:ring-2 focus:ring-[#88D880] focus:outline-none"
+              className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-base text-slate-700 transition-colors hover:border-[#88D880]/30 hover:bg-[#88D880]/30 focus:bg-[#88D880]/30 focus:ring-2 focus:ring-[#88D880] focus:outline-none lg:py-3"
             >
               <Text variant="labelMedium" weight="medium" className="inherit">
                 {tpl.label}
