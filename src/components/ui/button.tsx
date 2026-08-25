@@ -6,14 +6,15 @@ import Icon from "@/components/common/icon";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
+  // ... (keep the base styles the same)
   "group/button focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 inline-flex shrink-0 items-center justify-center rounded-[7px] border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-all duration-300 ease-in-out outline-none select-none focus-visible:ring-2 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default:
-          "text-primary-foreground bg-[#0055FF] shadow-[0px_2px_6px_0px_#1018280F] hover:bg-[#0055FF]/90",
+          "text-primary-foreground-nestsms bg-primary-nestsms hover:bg-primary-nestsms/90 shadow-[0px_2px_6px_0px_#1018280F]",
         rounded:
-          "bg-[#0055FF] text-white shadow-[0px_2px_6px_0px_#1018280F] hover:bg-[#0055FF]/90",
+          "bg-primary-nestsms hover:bg-primary-nestsms/90 text-white shadow-[0px_2px_6px_0px_#1018280F]",
         outline:
           "border-border hover:bg-input/50 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:bg-input/30",
         secondary:
@@ -55,7 +56,7 @@ const buttonVariants = cva(
       variant: "default",
       size: "default",
     },
-  }
+  },
 );
 
 // Icon pixel size per button size — kept in sync with the `size-*` fallback
@@ -121,12 +122,7 @@ function Button({
   // predictable gap between them (button-level `gap-*` only matters when
   // there's more than one direct child, which isn't the case here).
   const content = icon ? (
-    <span
-      className={cn(
-        "inline-flex items-center",
-        contentGap[resolvedSize] ?? "gap-1.5"
-      )}
-    >
+    <span className={cn("inline-flex items-center", contentGap[resolvedSize] ?? "gap-1.5")}>
       {iconPosition === "start" && iconElement}
       {children}
       {iconPosition === "end" && iconElement}
@@ -147,10 +143,7 @@ function Button({
         target={target ?? "_self"}
         rel={target && target !== "_self" ? "noopener noreferrer" : undefined}
         className={classes}
-        {...(props as Omit<
-          React.ComponentProps<typeof Link>,
-          "href" | "target" | "className"
-        >)}
+        {...(props as Omit<React.ComponentProps<typeof Link>, "href" | "target" | "className">)}
       >
         {content}
       </Link>
