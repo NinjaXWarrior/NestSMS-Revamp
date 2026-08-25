@@ -11,11 +11,7 @@ import {
 import { cn } from "@/lib/utils";
 import NavigationColumn from "./NavigationColumn";
 
-export default async function Footer({
-  invertColors = false,
-}: {
-  invertColors?: boolean;
-}) {
+export default async function Footer({ invertColors = false }: { invertColors?: boolean }) {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -26,7 +22,7 @@ export default async function Footer({
       <div
         className={cn(
           "relative mx-auto overflow-hidden rounded-xl bg-white p-4 py-8 sm:p-8 md:rounded-3xl 2xl:pt-14",
-          invertColors ? "bg-[#1a4bce] text-white" : "bg-white"
+          invertColors ? "bg-[#1a4bce] text-white" : "bg-white",
         )}
       >
         <div className="container">
@@ -45,7 +41,7 @@ export default async function Footer({
                   src={cn(
                     invertColors
                       ? "/images/shared/logo/white-logo.svg"
-                      : "/images/shared/logo/nestsms-logo.svg"
+                      : "/images/shared/logo/nestsms-logo.svg",
                   )}
                   alt="Nest SMS Logo"
                   width={160}
@@ -58,15 +54,11 @@ export default async function Footer({
               {/* Description */}
               <Text
                 variant="paragraphMedium"
-                className={cn(
-                  "pr-4",
-                  invertColors ? "text-white/80" : "text-gray-600"
-                )}
+                className={cn("pr-4", invertColors ? "text-white/80" : "text-gray-600")}
               >
-                Nest SMS is your go-to solution for bulk SMS services, designed
-                to enhance your communication strategy. With our innovative
-                platform, you can effortlessly connect with your audience and
-                drive engagement like never before.
+                Nest SMS is your go-to solution for bulk SMS services, designed to enhance your
+                communication strategy. With our innovative platform, you can effortlessly connect
+                with your audience and drive engagement like never before.
               </Text>
 
               {/* Desktop Payment + AI */}
@@ -82,7 +74,7 @@ export default async function Footer({
                   </Text>
 
                   <FlexRow className="mt-2 items-center gap-3">
-                    {PAYMENT_GATEWAYS.map(gateway => (
+                    {PAYMENT_GATEWAYS.map((gateway) => (
                       <div
                         key={gateway.alt}
                         className="flex items-center justify-center rounded-full bg-white px-4 py-2 shadow-sm"
@@ -110,7 +102,7 @@ export default async function Footer({
                   </Text>
 
                   <FlexRow className="mt-3 items-center gap-4">
-                    {AI_ICONS.map(icon => (
+                    {AI_ICONS.map((icon) => (
                       <Image
                         key={icon.alt}
                         src={icon.src}
@@ -160,7 +152,7 @@ export default async function Footer({
                 </Text>
 
                 <div className="mt-1 flex items-center gap-3">
-                  {PAYMENT_GATEWAYS.map(gateway => (
+                  {PAYMENT_GATEWAYS.map((gateway) => (
                     <div
                       key={gateway.alt}
                       className="flex items-center justify-center rounded-full bg-white px-2 py-2 shadow-sm sm:px-4"
@@ -188,7 +180,7 @@ export default async function Footer({
                 </Text>
 
                 <div className="mt-1 flex items-center gap-4">
-                  {AI_ICONS.map(icon => (
+                  {AI_ICONS.map((icon) => (
                     <Image
                       key={icon.alt}
                       src={icon.src}
@@ -234,24 +226,21 @@ export default async function Footer({
             </Text>
 
             {/* Legal Navigation */}
-            <nav
-              aria-label="Legal navigation"
-              className="flex items-center gap-6"
-            >
-              {LEGAL_LINKS.map(link => (
+            <nav aria-label="Legal navigation" className="flex items-center gap-6">
+              {LEGAL_LINKS.map((link) => (
                 <Link
                   key={link.label}
                   href={link.href}
                   className={cn(
                     "rounded transition-colors focus:ring-2 focus:ring-blue-500 focus:outline-none",
-                    invertColors ? "hover:text-white" : "hover:text-gray-900"
+                    invertColors ? "hover:text-white" : "hover:text-gray-900",
                   )}
                 >
                   <Text
                     variant="paragraphSmall"
                     className={cn(
                       invertColors ? "text-white/70" : "text-gray-500",
-                      invertColors ? "hover:text-white" : "hover:text-gray-900"
+                      invertColors ? "hover:text-white" : "hover:text-gray-900",
                     )}
                   >
                     {link.label}

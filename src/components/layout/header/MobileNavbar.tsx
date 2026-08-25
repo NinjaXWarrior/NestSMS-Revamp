@@ -17,7 +17,7 @@ export function MobileNavbar() {
   const [mounted, setMounted] = useState(false);
 
   const toggleItem = (id: number) => {
-    setOpenItemId(prev => (prev === id ? null : id));
+    setOpenItemId((prev) => (prev === id ? null : id));
   };
 
   useEffect(() => {
@@ -46,7 +46,7 @@ export function MobileNavbar() {
 
         <button
           type="button"
-          onClick={() => setIsMenuOpen(prev => !prev)}
+          onClick={() => setIsMenuOpen((prev) => !prev)}
           className="flex items-center justify-center rounded-sm p-2"
           aria-label="Toggle menu"
           aria-expanded={isMenuOpen}
@@ -62,12 +62,8 @@ export function MobileNavbar() {
       */}
       {mounted &&
         createPortal(
-          <MenuPanel
-            isMenuOpen={isMenuOpen}
-            openItemId={openItemId}
-            toggleItem={toggleItem}
-          />,
-          document.body
+          <MenuPanel isMenuOpen={isMenuOpen} openItemId={openItemId} toggleItem={toggleItem} />,
+          document.body,
         )}
     </>
   );

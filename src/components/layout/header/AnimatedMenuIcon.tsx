@@ -21,9 +21,7 @@ export function AnimatedMenuIcon({ isOpen, className }: AnimatedMenuIconProps) {
         style={{
           transformBox: "fill-box",
           transformOrigin: "center",
-          transform: isOpen
-            ? "translateY(6px) rotate(45deg)"
-            : "translateY(0) rotate(0deg)",
+          transform: isOpen ? "translateY(6px) rotate(45deg)" : "translateY(0) rotate(0deg)",
         }}
         className="transition-transform duration-300 ease-out"
       />
@@ -46,9 +44,7 @@ export function AnimatedMenuIcon({ isOpen, className }: AnimatedMenuIconProps) {
         style={{
           transformBox: "fill-box",
           transformOrigin: "center",
-          transform: isOpen
-            ? "translateY(-6px) rotate(-45deg)"
-            : "translateY(0) rotate(0deg)",
+          transform: isOpen ? "translateY(-6px) rotate(-45deg)" : "translateY(0) rotate(0deg)",
         }}
         className="transition-transform duration-300 ease-out"
       />

@@ -37,7 +37,7 @@ export default function TrustedBrandsSection({
         stopOnInteraction: false,
         stopOnMouseEnter: true,
       }),
-    ]
+    ],
   );
 
   return (
@@ -62,7 +62,7 @@ export default function TrustedBrandsSection({
           On desktop (lg+), it wraps and centers its items statically.
         */}
         <div className="mx-auto flex gap-4 lg:max-w-184 lg:flex-wrap lg:justify-center lg:gap-6">
-          {brands.map(brand => (
+          {brands.map((brand) => (
             <div key={brand.id} className="min-w-0 flex-[0_0_auto] pb-1">
               {/* Brand Logo Pill */}
               <div className="flex h-14 w-36 items-center justify-center rounded-[2rem] bg-white px-6 shadow-[0_4px_16px_0_#1018281a] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_8px_24px_0_#10182826] sm:h-16 sm:w-40">

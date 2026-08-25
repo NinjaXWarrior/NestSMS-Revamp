@@ -6,12 +6,7 @@ import { JOURNEY_IMAGE, JOURNEY_MILESTONES } from "@/constants/about";
 export default function JourneySection() {
   return (
     <Container as="section" padding="default" className="py-12">
-      <Text
-        as="h2"
-        variant="heading2"
-        weight="bold"
-        className="mb-10 text-center text-slate-900"
-      >
+      <Text as="h2" variant="heading2" weight="bold" className="mb-10 text-center text-slate-900">
         Our Journey
       </Text>
 
@@ -39,7 +34,7 @@ export default function JourneySection() {
 
       {/* Milestones hang off a rail that runs under the image. */}
       <ol className="mt-10 border-t border-slate-200">
-        {JOURNEY_MILESTONES.map(milestone => (
+        {JOURNEY_MILESTONES.map((milestone) => (
           <li key={milestone.id} className="relative pt-8">
             <span
               className="bg-primary-nestsms absolute -top-1.5 left-0 size-3 rounded-full"
@@ -65,10 +60,7 @@ export default function JourneySection() {
                   {milestone.ctaLabel}
                 </Button>
               </FlexColumn>
-              <Text
-                variant="paragraphSmall"
-                className="leading-relaxed text-slate-600"
-              >
+              <Text variant="paragraphSmall" className="leading-relaxed text-slate-600">
                 {milestone.description}
               </Text>
             </Grid>

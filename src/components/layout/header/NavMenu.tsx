@@ -18,7 +18,7 @@ export function NavMenu({ onOpenChange }: NavMenuProps) {
   return (
     <NavigationMenu onOpenChange={onOpenChange}>
       <NavigationMenuList>
-        {NAV_ITEMS.map(item => (
+        {NAV_ITEMS.map((item) => (
           <NavigationMenuItem key={item.id}>
             {item.subMenus ? (
               <>
@@ -38,54 +38,46 @@ export function NavMenu({ onOpenChange }: NavMenuProps) {
                         </Text>
 
                         <ul className="grid w-full grid-cols-4 items-center justify-center gap-4">
-                          {group.items.map(
-                            ({
-                              label,
-                              description,
-                              href,
-                              icon: Icon,
-                              iconSrc,
-                            }) => (
-                              <li key={label}>
-                                <NavigationMenuLink
-                                  href={href ?? "#"}
-                                  className="hover:bg-muted flex flex-col items-center gap-2 rounded-md p-12 text-center"
-                                >
-                                  <FlexRow className="text-foreground bg-primary/10 size-10 shrink-0 items-center justify-center rounded-md">
-                                    {Icon ? (
-                                      <Icon className="size-5" />
-                                    ) : iconSrc ? (
-                                      <Image
-                                        src={iconSrc}
-                                        alt={`${label} icon`}
-                                        width={40}
-                                        height={40}
-                                        className="size-14"
-                                      />
-                                    ) : null}
-                                  </FlexRow>
-                                  <FlexColumn className="items-center gap-1">
-                                    <Text
-                                      as="span"
-                                      variant="paragraphLarge"
-                                      weight="medium"
-                                      className="text-foreground xl:whitespace-nowrap"
-                                    >
-                                      {label}
-                                    </Text>
-                                    <Text
-                                      as="span"
-                                      variant="paragraphSmall"
-                                      weight="regular"
-                                      className="text-muted-foreground"
-                                    >
-                                      {description}
-                                    </Text>
-                                  </FlexColumn>
-                                </NavigationMenuLink>
-                              </li>
-                            )
-                          )}
+                          {group.items.map(({ label, description, href, icon: Icon, iconSrc }) => (
+                            <li key={label}>
+                              <NavigationMenuLink
+                                href={href ?? "#"}
+                                className="hover:bg-muted flex flex-col items-center gap-2 rounded-md p-12 text-center"
+                              >
+                                <FlexRow className="text-foreground bg-primary/10 size-10 shrink-0 items-center justify-center rounded-md">
+                                  {Icon ? (
+                                    <Icon className="size-5" />
+                                  ) : iconSrc ? (
+                                    <Image
+                                      src={iconSrc}
+                                      alt={`${label} icon`}
+                                      width={40}
+                                      height={40}
+                                      className="size-14"
+                                    />
+                                  ) : null}
+                                </FlexRow>
+                                <FlexColumn className="items-center gap-1">
+                                  <Text
+                                    as="span"
+                                    variant="paragraphLarge"
+                                    weight="medium"
+                                    className="text-foreground xl:whitespace-nowrap"
+                                  >
+                                    {label}
+                                  </Text>
+                                  <Text
+                                    as="span"
+                                    variant="paragraphSmall"
+                                    weight="regular"
+                                    className="text-muted-foreground"
+                                  >
+                                    {description}
+                                  </Text>
+                                </FlexColumn>
+                              </NavigationMenuLink>
+                            </li>
+                          ))}
                         </ul>
                       </FlexColumn>
                     ))}

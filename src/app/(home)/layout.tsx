@@ -3,11 +3,7 @@ import Navbar from "@/components/layout/header/Navbar";
 import FaqSection from "@/components/reusable/FAQSection";
 import { GENERAL_FAQS } from "@/constants/faq-content";
 
-export default function SiteLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Navbar />

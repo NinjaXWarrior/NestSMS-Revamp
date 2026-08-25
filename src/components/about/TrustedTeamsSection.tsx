@@ -24,9 +24,8 @@ export default function TrustedTeamsSection() {
         <TrustedBrandsSection
           title={
             <>
-              Already Helping{" "}
-              <span className="text-primary-nestsms">Hundreds</span> of Teams.
-              Why Not Yours?
+              Already Helping <span className="text-primary-nestsms">Hundreds</span> of Teams. Why
+              Not Yours?
             </>
           }
         />

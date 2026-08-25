@@ -38,7 +38,7 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
         "flex justify-center",
         "max-lg:bg-[#FFFFFFB3] max-lg:backdrop-blur-lg max-lg:backdrop-saturate-150",
         "md:m-2 md:rounded-lg",
-        className
+        className,
       )}
     >
       <FlexRow
@@ -47,24 +47,22 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
           "transform-gpu transition-[background-color,backdrop-filter,transform,width,margin] duration-500 ease-[cubic-bezier(0.165,0.84,0.44,1)]",
           "bg-transparent",
           !isCollapsed && FROSTED_SURFACE,
-          isCollapsed && "lg:ml-auto lg:w-auto lg:justify-end lg:gap-4"
+          isCollapsed && "lg:ml-auto lg:w-auto lg:justify-end lg:gap-4",
         )}
       >
         <FlexRow
           className={cn(
             "shrink-0 items-center overflow-hidden",
             "transition-[max-width,opacity,margin] duration-500 ease-[cubic-bezier(0.165,0.84,0.44,1)]",
-            isCollapsed
-              ? "lg:-ml-4 lg:max-w-0 lg:opacity-0"
-              : "lg:max-w-[220px] lg:opacity-100"
+            isCollapsed ? "lg:-ml-4 lg:max-w-0 lg:opacity-0" : "lg:max-w-[220px] lg:opacity-100",
           )}
         >
           <Link href="/" className="shrink-0">
             <Image
               src={NEST_SMS_DESKTOP_LOGO_SRC}
               alt="Nest SMS Logo"
-              width={120}
-              height={32}
+              width={2500}
+              height={100}
               priority
               className="hidden h-5 w-auto sm:h-7 lg:block"
             />

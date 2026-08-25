@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { Container, Text } from "../common/layout";
 import { SOCIAL_PROOF } from "@/constants/home";
+import { Container, Text } from "../common/layout";
 import StayConnected from "./StayConnected";
 
 export default function SocialProofSection() {

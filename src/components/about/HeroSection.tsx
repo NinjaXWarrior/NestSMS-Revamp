@@ -1,9 +1,4 @@
-import {
-  Container,
-  FlexColumn,
-  FlexRow,
-  Text,
-} from "@/components/common/layout";
+import { Container, FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import { Button } from "@/components/ui/button";
 import { ABOUT_HERO } from "@/constants/about";
 import PhotoStack from "./PhotoStack";
@@ -28,22 +23,14 @@ export default function HeroSection() {
           >
             {title}
           </Text>
-          <Text
-            variant="paragraphMedium"
-            className="max-w-xl text-balance text-slate-700"
-          >
+          <Text variant="paragraphMedium" className="max-w-xl text-balance text-slate-700">
             {description}
           </Text>
           <FlexRow className="flex-wrap justify-center" gap={3}>
             <Button size="md" href={primaryCta.href}>
               {primaryCta.label}
             </Button>
-            <Button
-              variant="outline"
-              size="md"
-              href={secondaryCta.href}
-              className="bg-white"
-            >
+            <Button variant="outline" size="md" href={secondaryCta.href} className="bg-white">
               {secondaryCta.label}
             </Button>
           </FlexRow>

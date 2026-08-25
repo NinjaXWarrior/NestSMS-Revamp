@@ -23,25 +23,17 @@ const ComposeMessageTab = ({
       {/* Left Box: Form Control */}
       <div className="rounded-xl bg-white p-6 ring-black/5 sm:p-8 lg:col-span-7">
         <FlexRow className="mb-4 items-center justify-between">
-          <Text
-            as="h3"
-            variant="heading4"
-            weight="medium"
-            className="text-slate-900"
-          >
+          <Text as="h3" variant="heading4" weight="medium" className="text-slate-900">
             Message
           </Text>
           <label className="flex cursor-pointer items-center gap-2">
             <input
               type="checkbox"
               checked={isNepali}
-              onChange={e => onToggleNepali(e.target.checked)}
+              onChange={(e) => onToggleNepali(e.target.checked)}
               className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
             />
-            <Text
-              variant="paragraphSmall"
-              className="text-slate-700 select-none"
-            >
+            <Text variant="paragraphSmall" className="text-slate-700 select-none">
               Type in Nepali
             </Text>
           </label>
@@ -52,7 +44,7 @@ const ComposeMessageTab = ({
           <textarea
             rows={8}
             value={message}
-            onChange={e => onMessageChange(e.target.value)}
+            onChange={(e) => onMessageChange(e.target.value)}
             placeholder="Enter your message here..."
             className="w-full resize-none rounded-t-xl p-4 text-slate-800 focus:outline-none"
           />
@@ -68,14 +60,10 @@ const ComposeMessageTab = ({
 
         {/* Template Selector */}
         <div className="mt-8">
-          <Text
-            variant="labelLarge"
-            weight="bold"
-            className="mb-3 text-slate-900"
-          >
+          <Text variant="labelLarge" weight="bold" className="mb-3 text-slate-900">
             Choose a template
           </Text>
-          <FlexRow className="flex-wrap gap-3">
+          <FlexRow className="flex flex-wrap gap-3">
             {MESSAGE_TEMPLATES.map((tpl, idx) => {
               const isSelected = selectedTemplate === tpl.id;
               return (
@@ -87,7 +75,7 @@ const ComposeMessageTab = ({
                     "rounded-lg border px-4 py-2.5 text-left transition-all",
                     isSelected
                       ? "border-emerald-500 bg-emerald-50/40 text-emerald-900"
-                      : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                      : "border-slate-200 bg-white text-slate-700 hover:border-slate-300",
                   )}
                 >
                   <Text variant="paragraphSmall" weight="medium">
@@ -107,11 +95,7 @@ const ComposeMessageTab = ({
             disabled={isSending}
             className="bg-primary-nestsms flex items-center gap-2 rounded-lg px-6 py-4 text-white transition-colors hover:bg-blue-600 focus:outline-none"
           >
-            <Text
-              variant="labelMedium"
-              weight="semibold"
-              className="text-white"
-            >
+            <Text variant="labelMedium" weight="semibold" className="text-white">
               {isSending ? "Sending..." : "Send SMS"}
             </Text>
             <Icon name="lucide:arrow-right" className="h-4 w-4" />

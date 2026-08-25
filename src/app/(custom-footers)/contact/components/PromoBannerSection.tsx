@@ -77,9 +77,7 @@ export default function PromoBannerSection() {
               weight="bold"
               className="leading-[1.1] lg:text-[52px]!"
             >
-              <span className="block text-blue-600">
-                {PROMO_CONTENT.headlineBlue}
-              </span>
+              <span className="block text-blue-600">{PROMO_CONTENT.headlineBlue}</span>
               <span className="whitespace-pre-line text-slate-900">
                 {PROMO_CONTENT.headlineDark}
               </span>

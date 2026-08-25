@@ -3,7 +3,6 @@ import { fontGeist } from "@/lib/fonts";
 import { LocaleProvider } from "@/lib/i18n/LocaleProvider";
 import { cn } from "@/lib/utils";
 import "./globals.css";
-import SmoothScroll from "@/components/providers/smooth-scroll";
 
 export const metadata: Metadata = {
   title: "Nest SMS | Bulk SMS Service in Nepal | SMS Marketing Platform",
@@ -19,9 +18,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={cn("h-full", "antialiased", fontGeist.variable)}>
       <body className="flex min-h-full flex-col">
-        <SmoothScroll>
-          <LocaleProvider>{children}</LocaleProvider>
-        </SmoothScroll>
+        {/* <SmoothScroll> */}
+        <LocaleProvider>{children}</LocaleProvider>
+        {/* </SmoothScroll> */}
       </body>
     </html>
   );

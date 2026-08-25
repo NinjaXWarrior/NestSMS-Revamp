@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 export default function PhotoStack() {
   return (
     <FlexRow className="w-full items-start justify-center">
-      {ABOUT_PHOTOS.map(photo => (
+      {ABOUT_PHOTOS.map((photo) => (
         <div
           key={photo.src}
           className={cn(
@@ -28,7 +28,7 @@ export default function PhotoStack() {
             "transition-[transform,translate,scale,rotate,box-shadow] duration-500 ease-out",
             "hover:z-40 hover:-translate-y-2 hover:scale-[1.06] hover:rotate-0",
             "hover:shadow-[0_20px_44px_-10px_#0f172a80]",
-            photo.className
+            photo.className,
           )}
         >
           <Image

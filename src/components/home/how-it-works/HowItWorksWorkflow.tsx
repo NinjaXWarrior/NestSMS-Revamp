@@ -24,7 +24,7 @@ export default function HowItWorksWorkflow() {
     setTimeout(() => {
       setIsUploading(false);
       setActiveTab("compose");
-    }, 600);
+    }, 2000);
   }, []);
 
   // Step 2: Select template
