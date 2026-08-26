@@ -1,5 +1,5 @@
+import Image from "next/image";
 import Link from "next/link";
-import Icon from "@/components/common/icon";
 import { Container, Text } from "@/components/common/layout";
 import { CONTACTS } from "@/constants/contact";
 
@@ -72,7 +72,14 @@ export default function LocationSection() {
                   aria-label={`Follow us on ${link.platform}`}
                   className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-600 text-white transition-transform hover:scale-110 hover:bg-slate-700 focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 focus:outline-none"
                 >
-                  <Icon name={link.icon} className="h-5 w-5" />
+                  <Image
+                    src={link.src}
+                    alt=""
+                    width={20}
+                    height={20}
+                    className="h-5 w-5"
+                    aria-hidden="true"
+                  />
                 </Link>
               ))}
             </div>

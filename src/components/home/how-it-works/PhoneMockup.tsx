@@ -42,7 +42,7 @@ const PhoneMockup = ({
       {/* Contact Header */}
       <FlexColumn className="mb-6 items-center">
         <div className="flex size-12 items-center justify-center rounded-full bg-[#949ba5]">
-          <Icon name="solar:user-rounded-bold" className="size-9 text-white" />
+          <Icon name="lucide:user-round" className="size-9 text-white" />
         </div>
         <Text
           variant="labelSmall"

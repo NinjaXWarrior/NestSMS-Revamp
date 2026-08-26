@@ -1,8 +1,8 @@
-# Project Template
+# Nest SMS
 
-A [Next.js](https://nextjs.org) starter template — App Router, TypeScript, Tailwind CSS v4,
-and a [shadcn](https://ui.shadcn.com)-based component system — pre-wired with linting,
-formatting, and commit/PR conventions so new projects start clean.
+Marketing site for Nest SMS, a bulk SMS platform for Nepal — App Router, TypeScript,
+Tailwind CSS v4, and a [shadcn](https://ui.shadcn.com)-based component system, with linting,
+formatting, and commit/PR conventions wired in.
 
 > **Note:** This project pins a modified build of Next.js. Before writing code that touches
 > Next.js APIs, check `node_modules/next/dist/docs/` — conventions may differ from what you
@@ -13,8 +13,10 @@ formatting, and commit/PR conventions so new projects start clean.
 - **Framework:** [Next.js 16](https://nextjs.org) (App Router, React Compiler enabled)
 - **UI:** [React 19](https://react.dev), [shadcn](https://ui.shadcn.com) components on
   [Base UI](https://base-ui.com), [Tailwind CSS v4](https://tailwindcss.com)
-- **Forms:** [React Hook Form](https://react-hook-form.com)
-- **Icons:** [lucide-react](https://lucide.dev)
+- **Animation:** [GSAP](https://gsap.com) (scroll-driven sections), [Lenis](https://lenis.darkroom.engineering) (smooth scroll)
+- **Icons:** [Iconify](https://iconify.design) via `@/components/common/icon`, with
+  [lucide-react](https://lucide.dev) bundled for the hot path; `src/components/ui/*` ships
+  [hugeicons](https://hugeicons.com)
 - **Language:** TypeScript (strict mode)
 - **Package manager:** [Bun](https://bun.sh)
 

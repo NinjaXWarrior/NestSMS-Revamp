@@ -7,3 +7,14 @@ export interface Contact {
   createdAt: Date;
   updatedAt: Date;
 }
+
+/** Fields collected by the contact page's "Get a Quote" form. */
+export interface ContactFormValues {
+  fullName: string;
+  organisation: string;
+  email: string;
+  phone: string;
+  message: string;
+  /** Id of the selected pricing plan, or "custom". */
+  tier: string;
+}

@@ -63,7 +63,8 @@ export type MenuPanelProps = {
 export type SocialLink = {
   label: string;
   href: string;
-  icon: string;
+  /** Monochrome white brand mark under public/images/shared/social/. */
+  src: string;
 };
 
 // ---------- Desktop nav ----------
@@ -144,20 +145,24 @@ export const MOBILE_NAV_ITEMS: MobileNavItem[] = [
 
 // ---------- Social links ----------
 export const SOCIAL_LINKS: SocialLink[] = [
-  { label: "X", href: "https://x.com", icon: "simple-icons:x" },
+  {
+    label: "X",
+    href: "https://x.com",
+    src: "/images/shared/social/x-glyph.svg",
+  },
   {
     label: "Instagram",
     href: "https://instagram.com",
-    icon: "simple-icons:instagram",
+    src: "/images/shared/social/instagram-glyph.svg",
   },
   {
     label: "LinkedIn",
     href: "https://linkedin.com",
-    icon: "simple-icons:linkedin",
+    src: "/images/shared/social/linkedin-glyph.svg",
   },
   {
     label: "Facebook",
     href: "https://facebook.com",
-    icon: "simple-icons:facebook",
+    src: "/images/shared/social/facebook-glyph.svg",
   },
 ];

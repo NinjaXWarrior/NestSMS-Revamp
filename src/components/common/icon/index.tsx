@@ -1,36 +1,88 @@
-"use client";
-
-import { Icon as IconifyIcon } from "@iconify/react";
 import {
+  AlertTriangle,
   ArrowRight,
+  BarChart3,
+  BatteryMedium,
+  Check,
   ChevronDown,
+  ChevronLeft,
   ChevronRight,
-  Menu,
+  CircleDollarSign,
+  Code,
+  FileText,
+  HardDrive,
+  HelpCircle,
+  Info,
+  Landmark,
+  Library,
+  LoaderCircle,
+  Map,
+  MessageSquare,
+  MessageSquareText,
+  PaintRoller,
+  Phone,
+  Play,
+  Quote,
   Search,
+  Signal,
+  Sparkles,
+  Star,
+  Upload,
+  UserRound,
+  Wifi,
   X,
+  Zap,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * Icons that are used frequently and need to render immediately.
+ * Every icon this app renders, keyed by the `lucide:name` id used at call sites.
  *
- * Instead of asking Iconify to resolve these icons at runtime,
- * we import them directly from lucide-react.
+ * Adding an icon means adding a line here — that is deliberate. Icons ship in
+ * the bundle only if they are imported, so an unlisted name is a build-time
+ * decision rather than a runtime fetch.
  *
- * This helps avoid a small delay when the icon first appears,
- * especially after a page refresh.
- *
- * The key matches the naming convention already used by Iconify,
- * e.g. "lucide:menu".
+ * Brand marks (X, Instagram, LinkedIn, Facebook) are not in Lucide and are not
+ * here: they are static SVG files under `public/images/shared/social/`,
+ * rendered with `next/image`.
  */
-const lucideIcons = {
-  "lucide:menu": Menu,
-  "lucide:x": X,
-  "lucide:search": Search,
-  "lucide:chevron-down": ChevronDown,
-  "lucide:chevron-right": ChevronRight,
+const icons = {
+  "lucide:alert-triangle": AlertTriangle,
   "lucide:arrow-right": ArrowRight,
+  "lucide:bar-chart-3": BarChart3,
+  "lucide:battery-medium": BatteryMedium,
+  "lucide:check": Check,
+  "lucide:chevron-down": ChevronDown,
+  "lucide:chevron-left": ChevronLeft,
+  "lucide:chevron-right": ChevronRight,
+  "lucide:circle-dollar-sign": CircleDollarSign,
+  "lucide:code": Code,
+  "lucide:file-text": FileText,
+  "lucide:hard-drive": HardDrive,
+  "lucide:help-circle": HelpCircle,
+  "lucide:info": Info,
+  "lucide:landmark": Landmark,
+  "lucide:library": Library,
+  "lucide:loader-circle": LoaderCircle,
+  "lucide:map": Map,
+  "lucide:message-square": MessageSquare,
+  "lucide:message-square-text": MessageSquareText,
+  "lucide:paint-roller": PaintRoller,
+  "lucide:phone": Phone,
+  "lucide:play": Play,
+  "lucide:quote": Quote,
+  "lucide:search": Search,
+  "lucide:signal": Signal,
+  "lucide:sparkles": Sparkles,
+  "lucide:star": Star,
+  "lucide:upload": Upload,
+  "lucide:user-round": UserRound,
+  "lucide:wifi": Wifi,
+  "lucide:x": X,
+  "lucide:zap": Zap,
 } as const;
+
+export type IconName = keyof typeof icons;
 
 interface IconProps extends Omit<
   React.HTMLAttributes<HTMLSpanElement>,
@@ -40,6 +92,13 @@ interface IconProps extends Omit<
   strokeWidth?: number;
   className?: string;
   size?: number;
+  /**
+   * Only set this for icons meant to read as solid (star ratings, play).
+   * Passing it unconditionally would override Lucide's own `fill="none"`
+   * default with `undefined`, dropping the attribute and letting SVG's spec
+   * default — black — fill every outline icon.
+   */
+  fill?: string;
   onClick?: () => void;
 }
 
@@ -49,25 +108,21 @@ export default function Icon({
   className,
   onClick,
   size,
+  fill,
   ...rest
 }: IconProps) {
-  /**
-   * Try to find the requested icon in our locally imported
-   * Lucide icon collection.
-   *
-   * `keyof typeof lucideIcons` represents all valid keys:
-   *
-   * "lucide:menu"
-   * | "lucide:x"
-   * | "lucide:search"
-   * | ...
-   *
-   * `as` is only a TypeScript type assertion. It does not
-   * change the value at runtime.
-   *
-   * If the icon isn't in `lucideIcons`, this will be `undefined`.
-   */
-  const LucideIcon = lucideIcons[name as keyof typeof lucideIcons];
+  const LucideIcon = icons[name as IconName];
+
+  if (!LucideIcon) {
+    // A typo'd or unmigrated name renders nothing, which is silent in
+    // production. Say so in development instead of leaving a blank gap.
+    if (process.env.NODE_ENV !== "production") {
+      console.warn(
+        `Icon: unknown name "${name}". Add it to the icons map in src/components/common/icon/index.tsx.`
+      );
+    }
+    return null;
+  }
 
   return (
     <span
@@ -76,31 +131,12 @@ export default function Icon({
       onClick={onClick}
       {...rest}
     >
-      {/*
-        If the icon exists in our local Lucide collection,
-        render the imported React component directly.
-
-        This avoids Iconify's runtime icon resolution.
-      */}
-      {LucideIcon ? (
-        <LucideIcon
-          strokeWidth={strokeWidth}
-          size={size}
-          className={cn("select-none", className)}
-        />
-      ) : (
-        /*
-          If the icon isn't one of our locally imported Lucide icons,
-          fall back to Iconify.
-        */
-        <IconifyIcon
-          icon={name}
-          strokeWidth={strokeWidth}
-          width={size}
-          height={size}
-          className={cn("select-none", className)}
-        />
-      )}
+      <LucideIcon
+        strokeWidth={strokeWidth}
+        size={size}
+        className={cn("select-none", className)}
+        {...(fill ? { fill } : {})}
+      />
     </span>
   );
 }

@@ -24,7 +24,8 @@ export function TestimonialSlide({
           {/* Play Button Overlay */}
           <div className="absolute z-10 flex h-16 w-16 items-center justify-center md:h-20 md:w-20">
             <Icon
-              name="mdi:play"
+              name="lucide:play"
+              fill="currentColor"
               className="h-16 w-16 text-gray-300 md:h-20 md:w-20"
             />
           </div>
@@ -33,7 +34,8 @@ export function TestimonialSlide({
         {/* Right Side: Content */}
         <div className="flex flex-col justify-center py-4 pr-4 lg:py-8 xl:col-span-3">
           <Icon
-            name="fa6-solid:quote-left"
+            name="lucide:quote"
+            fill="currentColor"
             className="mb-6 h-10 w-10 text-blue-600"
           />
 
@@ -52,7 +54,8 @@ export function TestimonialSlide({
             {Array.from({ length: 5 }).map((_, i) => (
               <Icon
                 key={i}
-                name="mdi:star"
+                name="lucide:star"
+                fill="currentColor"
                 className={
                   i < testimonial.rating
                     ? "size-4.5 text-[#FEB100] 2xl:size-5"

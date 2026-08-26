@@ -152,9 +152,12 @@ export default function MenuPanel({
                 aria-label={social.label}
                 className="flex size-10 items-center justify-center rounded-full bg-black"
               >
-                <Icon
-                  name={social.icon}
-                  className="h-4 w-4 text-white"
+                <Image
+                  src={social.src}
+                  alt=""
+                  width={16}
+                  height={16}
+                  className="h-4 w-4"
                   aria-hidden="true"
                 />
               </Link>
