@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { FlexRow } from "@/components/common/layout";
+import { Container, FlexRow } from "@/components/common/layout";
 import { FROSTED_SURFACE } from "@/constants/common-content";
 import {
   NavbarProps,
@@ -32,7 +32,7 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
   const isCollapsed = isScrolled && !isExpanded;
 
   return (
-    <div
+    <Container
       className={cn(
         "fixed inset-x-0 top-0 z-50",
         "flex justify-center",
@@ -63,8 +63,8 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
             <Image
               src={NEST_SMS_DESKTOP_LOGO_SRC}
               alt="Nest SMS Logo"
-              width={120}
-              height={32}
+              width={250}
+              height={320}
               priority
               className="hidden h-5 w-auto sm:h-7 lg:block"
             />
@@ -86,6 +86,6 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
         />
         <MobileNavbar />
       </FlexRow>
-    </div>
+    </Container>
   );
 }

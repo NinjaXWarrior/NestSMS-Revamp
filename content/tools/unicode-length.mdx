@@ -1,0 +1,60 @@
+---
+title: SMS Unicode Checker & Character Analyzer
+description: Check GSM vs Unicode encoding, detect emoji and non-GSM symbols, view multi-part message splits, and test your SMS copy in real time.
+tocTitle: On this page
+---
+
+## How to use the SMS Unicode checker
+
+<Steps>
+  1. Type or paste your message into the box above. Write it in English or
+  Nepali, or pick one of the pre-built templates to start from. 2. Watch the
+  counters update live. They track total characters, the encoding detected,
+  remaining space in the current segment, and how many segments you will be
+  billed for. 3. Review the panel below the counter to see which exact
+  characters pushed the message into Unicode, and rewrite them if you want to
+  stay on GSM-7.
+</Steps>
+
+That is it. Nest SMS's live checker and phone preview give you a complete view of how your message will land on your recipients' handsets before you spend a single credit.
+
+## GSM vs Unicode encoding: what's the difference?
+
+Every SMS is transmitted using one of two alphabets, and your message content alone decides which one. The choice is not a setting you pick - it is forced by the characters you type.
+
+### GSM-7
+
+GSM-7 is the standard SMS encoding for basic English text and numbers. A single message allows up to 160 characters before splitting into multiple parts. It is the cheapest way to send, and the default for any message that stays inside the standard Latin alphabet.
+
+### Unicode (UCS-2)
+
+Unicode is used for non-Latin scripts like Nepali Devanagari and for emoji. Because non-Latin alphabets require more data, a single Unicode SMS allows only 70 characters.
+
+<Callout type="warn">
+  One Unicode character converts the **entire** message, not just that
+  character. A single emoji in a 300-character English broadcast doubles its
+  cost.
+</Callout>
+
+| Feature               | GSM-7                                                          | Unicode (UCS-2)                                                  |
+| --------------------- | -------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Character limit       | 160 before segmentation                                        | 70 characters per message                                        |
+| Multipart split limit | Splits into 153-character segments                             | Splits into 67-character segments                                |
+| Supported content     | Standard English text, numbers, basic symbols                  | Nepali Devanagari text, non-English scripts, emoji               |
+| Cost impact           | Most cost-effective for longer English campaigns               | Higher credit usage due to shorter character limits              |
+| Important notes       | Extended symbols `[ ] ^ { } \| ~ €` count as 2 characters each | A single non-GSM character switches the whole message to Unicode |
+
+## What triggers hidden Unicode in your SMS?
+
+The frustrating cases are the ones you cannot see. A message that looks like plain English can still be billed as Unicode, usually because of a character that was pasted in rather than typed.
+
+- **Smart quotes and dashes.** Word processors silently replace `'` with `'` and `-` with `-`. Neither replacement exists in GSM-7.
+- **Emoji.** Every emoji forces Unicode, and most cost two units rather than one because they are stored as a surrogate pair.
+- **Non-breaking spaces.** Copied from a web page, these look identical to a normal space but are not in the GSM-7 alphabet.
+- **Accented characters outside the GSM set.** `é` and `à` are fine; `ā` and `ł` are not.
+
+Paste your copy into the checker above and the analyser will name the exact offending characters, so you can swap them out and drop back to 160-character segments.
+
+## How Nest SMS's Unicode calculator helps
+
+Nest SMS's checker gives you the encoding, the segment count, and the per-character breakdown in one place, so nothing about your bill is a surprise. Rather than discovering after a campaign that every message counted double, you see the split before you send - and you get the chance to rewrite the two or three characters responsible.

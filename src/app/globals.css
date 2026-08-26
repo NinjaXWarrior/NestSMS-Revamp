@@ -44,6 +44,11 @@
   /* primary colors palette */
   --primary-nestsms: oklch(0.534 0.26 262.4);
   --primary-foreground-nestsms: oklch(0.985 0 0);
+
+  /* SMS character analyser: one colour per GSM 03.38 character class. */
+  --sms-character-standard: #bae6fd;
+  --sms-character-extended: #93c5fd;
+  --sms-character-non-gsm: #fef08a;
 }
 
 .dark {
@@ -126,6 +131,10 @@
   /* Add your custom nestsms colors here */
   --color-primary-nestsms: var(--primary-nestsms);
   --color-primary-foreground-nestsms: var(--primary-foreground-nestsms);
+
+  --color-sms-character-standard: var(--sms-character-standard);
+  --color-sms-character-extended: var(--sms-character-extended);
+  --color-sms-character-non-gsm: var(--sms-character-non-gsm);
 }
 
 @layer base {

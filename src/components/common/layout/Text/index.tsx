@@ -68,7 +68,9 @@ export interface TextProps
   extends
     Omit<React.HTMLAttributes<HTMLElement>, "color">,
     VariantProps<typeof textVariants> {
-  as?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "span" | "div";
+  as?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "span" | "div" | "label";
+  /** Only meaningful with `as="label"`; ties the label to a form control. */
+  htmlFor?: string;
 }
 
 export default function Text({

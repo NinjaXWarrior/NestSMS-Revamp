@@ -13,16 +13,20 @@ const PhoneMockup = ({
 }: PhoneMockupProps) => {
   const isAndroid = variant === "android";
 
+  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    e.stopPropagation();
+  };
+
   return (
     <div
       className={cn(
-        "relative aspect-9/17 w-70 rounded-[44px] border-10 border-slate-900 bg-white p-3 shadow-2xl",
+        "relative flex aspect-9/17 h-[500px] w-70 flex-col overflow-hidden rounded-[44px] border-10 border-slate-900 bg-white p-3 shadow-2xl",
         isAndroid && "rounded-[36px] border-8 border-slate-800",
         className
       )}
     >
       {/* Status Bar */}
-      <FlexRow className="mb-6 items-center justify-between px-3 text-xs font-semibold text-slate-800">
+      <FlexRow className="mb-4 shrink-0 items-center justify-between px-3 text-xs font-semibold text-slate-800">
         <span>11:24</span>
         {/* Dynamic Island / Punch Hole */}
         {isAndroid ? (
@@ -40,7 +44,7 @@ const PhoneMockup = ({
       </FlexRow>
 
       {/* Contact Header */}
-      <FlexColumn className="mb-6 items-center">
+      <FlexColumn className="mb-4 shrink-0 items-center">
         <div className="flex size-12 items-center justify-center rounded-full bg-[#949ba5]">
           <Icon name="lucide:user-round" className="size-9 text-white" />
         </div>
@@ -56,9 +60,15 @@ const PhoneMockup = ({
         </Text>
       </FlexColumn>
 
-      {/* Message Bubble */}
-      <div className="rounded-2xl rounded-tl-sm bg-blue-50 p-3.5 text-xs leading-relaxed text-slate-800">
-        {message}
+      {/* Message Container Area */}
+      <div className="flex min-h-0 w-full flex-1 flex-col items-start overflow-hidden">
+        {/* Message Bubble */}
+        <div
+          onWheel={handleWheel}
+          className="max-h-full w-full touch-pan-y [scrollbar-width:none] overflow-y-auto overscroll-contain rounded-2xl rounded-tl-sm bg-blue-50 p-3.5 text-xs leading-relaxed break-all whitespace-pre-line text-slate-800 [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {message}
+        </div>
       </div>
     </div>
   );
