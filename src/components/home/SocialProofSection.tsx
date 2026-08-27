@@ -78,7 +78,7 @@ export default function SocialProofSection() {
           </div>
 
           {/* Bottom: Brands Associated */}
-          <div className="flex items-center justify-between rounded-[2rem] bg-blue-600 px-8 py-6 shadow-sm">
+          <div className="bg-primary flex items-center justify-between rounded-[2rem] px-8 py-6 shadow-sm">
             <Text variant="paragraphMedium" className="text-blue-100">
               {brands.title}
             </Text>

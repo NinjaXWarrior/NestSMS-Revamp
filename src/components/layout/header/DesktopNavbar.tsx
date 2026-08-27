@@ -23,7 +23,7 @@ export function DesktopNavbar({ onSubmenuOpenChange, isCollapsed, onExpand }: De
       <div
         className={cn(
           "hidden overflow-hidden md:block",
-          "transition-[max-width,opacity] duration-500 ease-[cubic-bezier(0.165,0.84,0.44,1)]",
+          "transition-[max-width,opacity]  duration-500 ease-[cubic-bezier(0.165,0.84,0.44,1)]",
           isCollapsed ? "max-w-0 opacity-0" : "max-w-150 opacity-100",
         )}
       >

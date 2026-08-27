@@ -7,7 +7,7 @@ export default function SubmitButton() {
     <div>
       <Button
         type="submit"
-        className="group flex h-12 items-center gap-2 rounded-full bg-blue-600 px-8 transition-colors hover:bg-blue-700"
+        className="group bg-primary hover:bg-primary flex h-12 items-center gap-2 rounded-full px-8 transition-colors"
       >
         <Text variant="labelMedium" weight="semibold" className="text-white">
           Get a Quote

@@ -44,7 +44,7 @@ export default function MessageComposer({
           <span>Characters: {analysis.charCount}</span>
           <span>SMS Segments: {analysis.segments}</span>
           <span
-            className={cn("font-semibold", analysis.isUnicode ? "text-amber-600" : "text-blue-600")}
+            className={cn("font-semibold", analysis.isUnicode ? "text-amber-600" : "text-primary")}
           >
             Encoding: {analysis.isUnicode ? "Unicode (UCS-2)" : "GSM-7"}
           </span>

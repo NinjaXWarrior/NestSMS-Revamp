@@ -54,7 +54,7 @@ const textVariants = cva("text-foreground font-sans", {
     },
     color: {
       default: "",
-      brand: "text-blue-600",
+      brand: "text-primary",
       muted: "text-muted-foreground",
       error: "text-destructive",
     },

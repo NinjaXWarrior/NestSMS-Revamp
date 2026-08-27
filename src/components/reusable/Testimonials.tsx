@@ -5,7 +5,8 @@ import useEmblaCarousel from "embla-carousel-react";
 import { REVIEWS } from "@/constants/reviews";
 import { Testimonial } from "@/types/Carousel";
 import Icon from "../common/icon";
-import { Text } from "../common/layout";
+import { Container, Text } from "../common/layout";
+import { Button } from "../ui/button";
 import { TestimonialSlide } from "./TestimonialSlide";
 
 export default function TestimonialCarousel() {
@@ -23,7 +24,7 @@ export default function TestimonialCarousel() {
   const testimonials = REVIEWS as Testimonial[];
 
   return (
-    <div className="py-12">
+    <Container className="py-12">
       {/* Header */}
       <div className="mb-6 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
         <div className="flex flex-col gap-2">
@@ -37,20 +38,22 @@ export default function TestimonialCarousel() {
 
         {/* Navigation Buttons */}
         <div className="flex gap-4">
-          <button
+          <Button
             onClick={scrollPrev}
             aria-label="Previous testimonial"
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-gray-200 bg-white transition-colors hover:bg-gray-50 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none"
+            className="size-12 rounded-full"
+            variant={"outline"}
           >
-            <Icon name="lucide:chevron-left" className="h-5 w-5 text-gray-600" />
-          </button>
-          <button
+            <Icon name="lucide:chevron-left" className="size-6 text-gray-600" />
+          </Button>
+          <Button
             onClick={scrollNext}
             aria-label="Next testimonial"
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-gray-200 bg-white transition-colors hover:bg-gray-50 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none"
+            className="size-12 rounded-full"
+            variant={"outline"}
           >
-            <Icon name="lucide:chevron-right" className="h-5 w-5 text-gray-600" />
-          </button>
+            <Icon name="lucide:chevron-right" className="size-6 text-gray-600" />
+          </Button>
         </div>
       </div>
 
@@ -62,6 +65,6 @@ export default function TestimonialCarousel() {
           ))}
         </div>
       </div>
-    </div>
+    </Container>
   );
 }

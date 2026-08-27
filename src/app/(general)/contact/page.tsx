@@ -1,6 +1,8 @@
 import Footer from "@/components/layout/footer/Footer";
 import Navbar from "@/components/layout/header/Navbar";
+import FaqSection from "@/components/reusable/FAQSection";
 import GradientWrapper from "@/components/reusable/GradientWrapper";
+import { GENERAL_FAQS } from "@/constants/faq-content";
 import HeroSection from "./components/HeroSection";
 import KnowledgeBaseSection from "./components/KnowledgeBaseSection";
 import LocationSection from "./components/LocationSection";
@@ -16,7 +18,8 @@ export default function page() {
       </GradientWrapper>
       <KnowledgeBaseSection />
       <PromoBannerSection />
-      <Footer invertColors={true} />
+      <FaqSection faqs={GENERAL_FAQS} />
+      <Footer />
     </>
   );
 }

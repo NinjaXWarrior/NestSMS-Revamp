@@ -84,12 +84,13 @@ export default function TranslatorInterface() {
             onClick={() => setCorrectionsOnly(!correctionsOnly)}
             className={cn(
               "relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none",
-              correctionsOnly ? "bg-blue-600" : "bg-slate-300",
+              correctionsOnly ? "bg-primary" : "bg-slate-300",
             )}
           >
             <span
               className={cn(
                 "inline-block h-4 w-4 transform rounded-full bg-white transition-transform",
+                correctionsOnly ? "translate-x-4.5" : "translate-x-0.5",
                 correctionsOnly ? "translate-x-4.5" : "translate-x-0.5",
               )}
             />
@@ -111,6 +112,7 @@ export default function TranslatorInterface() {
               aria-label="Swap languages"
             >
               <Icon name="lucide:arrow-right-left" className="h-4 w-4 text-slate-500" />
+              <Icon name="lucide:arrow-right-left" className="h-4 w-4 text-slate-500" />
             </button>
             <Text variant="labelMedium" weight="medium" className="text-slate-700">
               {targetLang}
@@ -125,7 +127,7 @@ export default function TranslatorInterface() {
         <div className="flex min-h-62.5 flex-col p-6 lg:min-h-80">
           <textarea
             value={sourceText}
-            onChange={(e) => setSourceText(e.target.value)}
+              onChange={(e) => setSourceText(e.target.value)}
             placeholder="Type or paste your text here&#10;&#10;Enter text English or Nepali to translate instantly."
             className="w-full flex-1 resize-none bg-transparent text-lg text-slate-800 placeholder:text-slate-400 focus:outline-none"
           />

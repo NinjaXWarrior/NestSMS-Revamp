@@ -1,4 +1,3 @@
-import { Container } from "@/components/common/layout";
 import AdvancedFeaturesSection from "@/components/home/AdvanceFeature";
 import BulkSmsStack from "@/components/home/BulkSmsStack";
 import HeroSection from "@/components/home/HeroSection";
@@ -18,13 +17,11 @@ export default function Homepage() {
       <SocialProofSection />
       <BulkSmsStack />
       <HowItWorksWorkflow />
-      <Container className="overflow-hidden py-8">
-        <PricingSection />
-        <ResellerSection />
-        <AdvancedFeaturesSection />
-        <WhyChooseUsSection />
-        <TestimonialCarousel />
-      </Container>
+      <PricingSection />
+      <ResellerSection />
+      <AdvancedFeaturesSection />
+      <WhyChooseUsSection />
+      <TestimonialCarousel />
     </div>
   );
 }

@@ -19,19 +19,18 @@ export function TestimonialSlide({ testimonial }: { testimonial: Testimonial }) 
           ) : null}
           {/* Play Button Overlay */}
           <div className="absolute z-10 flex h-16 w-16 items-center justify-center md:h-20 md:w-20">
-            <Icon
-              name="lucide:play"
-              fill="currentColor"
-              className="h-16 w-16 text-gray-300 md:h-20 md:w-20"
-            />
+            <Icon name="mdi:play" className="h-16 w-16 text-gray-300 md:h-20 md:w-20" />
           </div>
         </div>
 
         {/* Right Side: Content */}
         <div className="flex flex-col justify-center py-4 pr-4 lg:py-8 xl:col-span-3">
-          <Icon name="lucide:quote" fill="currentColor" className="mb-6 h-10 w-10 text-blue-600" />
+          <Icon name="fa6-solid:quote-left" className="text-primary mb-6 h-10 w-10" />
 
-          <Text variant="paragraphLarge" className="mb-8 text-gray-800 lg:mb-12">
+          <Text
+            variant="paragraphLarge"
+            className="mb-8 leading-snug! text-gray-800 lg:mb-12 lg:text-2xl"
+          >
             {testimonial.quote}
           </Text>
 
@@ -57,7 +56,7 @@ export function TestimonialSlide({ testimonial }: { testimonial: Testimonial }) 
           {/* Author Details & Logo */}
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-1">
-              <Text variant="paragraphLarge" weight="semibold" color="brand">
+              <Text variant="paragraphLarge" weight="semibold" color="brand" className="">
                 {testimonial.authorName}
               </Text>
               <Text variant="paragraphSmall" className="text-[#111111]">

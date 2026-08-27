@@ -61,7 +61,7 @@ export default function TrustedBrandsSection({
           On mobile/tablet, it's an unwrapped flex row (for sliding).
           On desktop (lg+), it wraps and centers its items statically.
         */}
-        <div className="mx-auto flex gap-4 lg:max-w-184 lg:flex-wrap lg:justify-center lg:gap-6">
+        <div className="mx-auto flex gap-4 pb-2 lg:flex-wrap lg:justify-center lg:gap-6">
           {brands.map((brand) => (
             <div key={brand.id} className="min-w-0 flex-[0_0_auto] pb-1">
               {/* Brand Logo Pill */}

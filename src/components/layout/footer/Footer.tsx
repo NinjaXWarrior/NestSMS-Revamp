@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import Icon from "@/components/common/icon";
 import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import {
-  AI_ICONS,
   CONTACT_INFO,
   FOOTER_NAVIGATION,
   LEGAL_LINKS,
@@ -15,14 +15,11 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer
-      aria-label="Site footer"
-      className={cn("p-4 sm:p-8", invertColors ? "" : "bg-[#1a4bce]")}
-    >
+    <footer aria-label="Site footer" className={cn("p-4 sm:p-8", invertColors ? "" : "bg-primary")}>
       <div
         className={cn(
           "relative mx-auto overflow-hidden rounded-xl bg-white p-4 py-8 sm:p-8 md:rounded-3xl 2xl:pt-14",
-          invertColors ? "bg-[#1a4bce] text-white" : "bg-white",
+          invertColors ? "bg-primary text-white" : "bg-white",
         )}
       >
         <div className="container">
@@ -92,7 +89,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                 </FlexColumn>
 
                 {/* Ask AI */}
-                <FlexColumn className="mt-5 gap-3">
+                <FlexColumn className="mt-6 gap-3 lg:mt-8">
                   <Text
                     variant="labelLarge"
                     weight="bold"
@@ -101,17 +98,24 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                     Ask AI about NestSMS
                   </Text>
 
-                  <FlexRow className="mt-3 items-center gap-4">
-                    {AI_ICONS.map((icon) => (
-                      <Image
-                        key={icon.alt}
-                        src={icon.src}
-                        alt={icon.alt}
-                        width={24}
-                        height={24}
-                        className="h-6 w-6 cursor-pointer object-contain transition-all"
-                      />
-                    ))}
+                  <FlexRow className="mt-2 items-center gap-4">
+                    <Icon
+                      name="arcticons:openai-chatgpt"
+                      className="h-6 w-6 cursor-pointer object-contain"
+                    />
+                    <Icon
+                      name="logos:claude-icon"
+                      className="h-6 w-6 cursor-pointer object-contain"
+                    />
+                    <Icon
+                      name="ant-design:perplexity-filled"
+                      className="h-6 w-6 cursor-pointer object-contain"
+                    />
+                    <Icon
+                      name="vscode-icons:file-type-gemini"
+                      className="size-7 cursor-pointer object-contain"
+                    />
+                    <Icon name="bxl:grok" className="size-8 cursor-pointer object-contain" />
                   </FlexRow>
                 </FlexColumn>
               </div>
@@ -180,16 +184,24 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                 </Text>
 
                 <div className="mt-1 flex items-center gap-4">
-                  {AI_ICONS.map((icon) => (
-                    <Image
-                      key={icon.alt}
-                      src={icon.src}
-                      alt={icon.alt}
-                      width={24}
-                      height={24}
-                      className="h-6 w-6 cursor-pointer object-contain"
-                    />
-                  ))}
+                  <Icon
+                    name="arcticons:openai-chatgpt"
+                    className="h-6 w-6 cursor-pointer object-contain"
+                  />
+                  <Icon
+                    name="logos:claude-icon"
+                    className="h-6 w-6 cursor-pointer object-contain"
+                  />
+                  <Icon
+                    name="ant-design:perplexity-filled"
+                    className="h-6 w-6 cursor-pointer object-contain"
+                  />
+                  <Icon
+                    name="vscode-icons:file-type-gemini"
+                    className="h-6 w-6 cursor-pointer object-contain"
+                  />
+
+                  <Icon name="bxl:grok" className="h-6 w-6 cursor-pointer object-contain" />
                 </div>
               </FlexColumn>
             </FlexColumn>

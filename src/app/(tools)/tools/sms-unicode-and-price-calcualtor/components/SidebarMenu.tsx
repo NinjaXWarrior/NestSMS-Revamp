@@ -22,7 +22,7 @@ export default function SidebarMenu() {
             <li key={i}>
               <a
                 href="#"
-                className="group flex items-center gap-2 text-slate-600 transition-colors hover:text-blue-600"
+                className="group hover:text-primary flex items-center gap-2 text-slate-600 transition-colors"
               >
                 <Text variant="paragraphSmall" className="inherit">
                   {link}
