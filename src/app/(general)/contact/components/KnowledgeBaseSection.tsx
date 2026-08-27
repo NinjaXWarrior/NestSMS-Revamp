@@ -38,12 +38,7 @@ export default function KnowledgeBaseSection() {
     <Container as="section" className="bg-white py-12">
       {/* Header & Search */}
       <div className="mx-auto mb-16 flex max-w-3xl flex-col items-center text-center">
-        <Text
-          as="h2"
-          variant="displaySmall"
-          weight="bold"
-          className="mb-10 text-slate-900"
-        >
+        <Text as="h2" variant="displaySmall" weight="bold" className="mb-10 text-slate-900">
           Nest SMS Help & Knowledge Base
         </Text>
 
@@ -63,7 +58,7 @@ export default function KnowledgeBaseSection() {
 
       {/* Grid Layout */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {cards.map(card => (
+        {cards.map((card) => (
           <div
             key={card.id}
             className="flex min-h-55 flex-col rounded-2xl border border-slate-100 bg-white p-8 shadow-sm transition-shadow hover:shadow-md"
@@ -75,12 +70,7 @@ export default function KnowledgeBaseSection() {
 
             {/* Content Area */}
             <div className="mb-8 flex flex-1 flex-col gap-2">
-              <Text
-                as="h3"
-                variant="heading4"
-                weight="bold"
-                className="text-slate-900"
-              >
+              <Text as="h3" variant="heading4" weight="bold" className="text-slate-900">
                 {card.title}
               </Text>
               <Text variant="paragraphMedium" className="text-slate-600">
@@ -99,27 +89,18 @@ export default function KnowledgeBaseSection() {
                         key={idx}
                         className="relative h-7 w-7 overflow-hidden rounded-full border-2 border-white bg-slate-200"
                       >
-                        <Image
-                          src={avatar}
-                          alt="Author avatar"
-                          fill
-                          className="object-cover"
-                        />
+                        <Image src={avatar} alt="Author avatar" fill className="object-cover" />
                       </div>
                     ))}
                     <div className="relative z-10 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-blue-50 text-blue-600">
-                      <span className="text-[9px] font-bold">
-                        {card.extraAvatarLabel}
-                      </span>
+                      <span className="text-[9px] font-bold">{card.extraAvatarLabel}</span>
                     </div>
                   </div>
 
                   {/* Meta Text */}
                   <Text variant="labelMedium" className="text-slate-500">
-                    {card.authorCount}{" "}
-                    {card.authorCount === 1 ? "author" : "authors"}{" "}
-                    <span className="mx-1">•</span> {card.itemsCount}{" "}
-                    {card.itemsLabel}
+                    {card.authorCount} {card.authorCount === 1 ? "author" : "authors"}{" "}
+                    <span className="mx-1">•</span> {card.itemsCount} {card.itemsLabel}
                   </Text>
                 </div>
               ) : (
@@ -127,11 +108,7 @@ export default function KnowledgeBaseSection() {
                   href={card.href}
                   className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 transition-colors hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none"
                 >
-                  <Text
-                    variant="labelMedium"
-                    weight="semibold"
-                    className="text-white"
-                  >
+                  <Text variant="labelMedium" weight="semibold" className="text-white">
                     {card.buttonText}
                   </Text>
                 </Link>

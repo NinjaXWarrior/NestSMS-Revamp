@@ -13,12 +13,7 @@ export default function LocationSection() {
         <div className="flex flex-col gap-10 md:gap-12 lg:pr-10">
           {/* Location Block */}
           <div className="flex flex-col gap-3">
-            <Text
-              as="h3"
-              variant="heading4"
-              weight="semibold"
-              className="text-slate-800"
-            >
+            <Text as="h3" variant="heading4" weight="semibold" className="text-slate-800">
               {location.title}
             </Text>
             <Text variant="paragraphLarge" className="text-slate-600">
@@ -28,12 +23,7 @@ export default function LocationSection() {
 
           {/* Direct Contact Block */}
           <div className="flex flex-col gap-3">
-            <Text
-              as="h3"
-              variant="heading4"
-              weight="semibold"
-              className="text-slate-800"
-            >
+            <Text as="h3" variant="heading4" weight="semibold" className="text-slate-800">
               {contact.title}
             </Text>
             <div className="flex flex-col gap-1.5">
@@ -54,16 +44,11 @@ export default function LocationSection() {
 
           {/* Social Media Block */}
           <div className="flex flex-col gap-4">
-            <Text
-              as="h3"
-              variant="heading4"
-              weight="semibold"
-              className="text-slate-800"
-            >
+            <Text as="h3" variant="heading4" weight="semibold" className="text-slate-800">
               {socials.title}
             </Text>
             <div className="flex items-center gap-3">
-              {socials.links.map(link => (
+              {socials.links.map((link) => (
                 <Link
                   key={link.platform}
                   href={link.href}

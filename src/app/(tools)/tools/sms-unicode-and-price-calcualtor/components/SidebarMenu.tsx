@@ -1,6 +1,6 @@
 // app/sms-calculator/SidebarMenu.tsx
 import { Text } from "@/components/common/layout";
-import contentData from "@/constants/sms-calculator-content.json";
+import contentData from "@/data/sms-calculator-content.json";
 
 export default function SidebarMenu() {
   return (

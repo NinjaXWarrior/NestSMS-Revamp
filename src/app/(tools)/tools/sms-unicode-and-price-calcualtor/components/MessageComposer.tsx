@@ -2,7 +2,7 @@
 "use client";
 
 import { Text } from "@/components/common/layout";
-import contentData from "@/constants/sms-calculator-content.json";
+import contentData from "@/data/sms-calculator-content.json";
 import { cn } from "@/lib/utils";
 import { analyzeSmsMessage } from "@/utils/sms-utils";
 
@@ -22,12 +22,7 @@ export default function MessageComposer({
   return (
     <div className="flex h-full flex-1 flex-col rounded-xl bg-white p-4 shadow ring-1 ring-black/5 sm:p-8 lg:col-span-8 lg:rounded-3xl">
       <div className="mb-2 flex items-center justify-between lg:mb-4">
-        <Text
-          as="h3"
-          variant="heading4"
-          weight="bold"
-          className="text-slate-900"
-        >
+        <Text as="h3" variant="heading4" weight="bold" className="text-slate-900">
           Message
         </Text>
         <Text variant="paragraphSmall" className="text-slate-500">
@@ -39,7 +34,7 @@ export default function MessageComposer({
         <textarea
           rows={4}
           value={message}
-          onChange={e => onMessageChange(e.target.value)}
+          onChange={(e) => onMessageChange(e.target.value)}
           placeholder="Enter your message here..."
           className="min-h-50 w-full resize-none rounded-t-xl p-4 text-slate-800 focus:outline-none lg:min-h-53 xl:min-h-65"
         />
@@ -49,10 +44,7 @@ export default function MessageComposer({
           <span>Characters: {analysis.charCount}</span>
           <span>SMS Segments: {analysis.segments}</span>
           <span
-            className={cn(
-              "font-semibold",
-              analysis.isUnicode ? "text-amber-600" : "text-blue-600"
-            )}
+            className={cn("font-semibold", analysis.isUnicode ? "text-amber-600" : "text-blue-600")}
           >
             Encoding: {analysis.isUnicode ? "Unicode (UCS-2)" : "GSM-7"}
           </span>
@@ -60,15 +52,11 @@ export default function MessageComposer({
       </div>
 
       <div className="mt-8">
-        <Text
-          variant="labelLarge"
-          weight="bold"
-          className="mb-3 text-slate-900"
-        >
+        <Text variant="labelLarge" weight="bold" className="mb-3 text-slate-900">
           Choose a template
         </Text>
         <div className="flex flex-wrap gap-2.5">
-          {contentData.templates.map(tpl => (
+          {contentData.templates.map((tpl) => (
             <button
               key={tpl.id}
               onClick={() => onTemplateClick(tpl.content)}

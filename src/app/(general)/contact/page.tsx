@@ -9,10 +9,7 @@ import PromoBannerSection from "./components/PromoBannerSection";
 export default function page() {
   return (
     <>
-      <GradientWrapper
-        rootClassName="py-5"
-        src="/temporary/contact-gradient.png"
-      >
+      <GradientWrapper rootClassName="py-5" src="/temporary/contact-gradient.png">
         <Navbar />
         <HeroSection />
         <LocationSection />

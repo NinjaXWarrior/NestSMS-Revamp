@@ -4,15 +4,13 @@
 import { useMemo, useState } from "react";
 import { Text } from "@/components/common/layout";
 import PhoneMockup from "@/components/home/how-it-works/PhoneMockup";
-import contentData from "@/constants/sms-calculator-content.json";
+import contentData from "@/data/sms-calculator-content.json";
 import { analyzeSmsMessage } from "@/utils/sms-utils";
 import CharacterGrid from "./CharacterGrid";
 import MessageComposer from "./MessageComposer";
 
 export default function SmsCalculatorInteractive() {
-  const [message, setMessage] = useState<string>(
-    contentData.templates[0].content
-  );
+  const [message, setMessage] = useState<string>(contentData.templates[0].content);
   const analysis = useMemo(() => analyzeSmsMessage(message), [message]);
 
   const handleTemplateClick = (content: string) => {
@@ -32,11 +30,7 @@ export default function SmsCalculatorInteractive() {
 
         {/* Right Box: Phone Preview (reuse PhoneMockup) */}
         <div className="flex flex-col items-center lg:col-span-4 xl:min-w-[30%]">
-          <Text
-            variant="heading4"
-            weight="bold"
-            className="mb-4 text-slate-900"
-          >
+          <Text variant="heading4" weight="bold" className="mb-4 text-slate-900">
             Preview
           </Text>
           <PhoneMockup message={message} />
@@ -45,12 +39,7 @@ export default function SmsCalculatorInteractive() {
 
       {/* Detailed View Section */}
       <div className="mb-16">
-        <Text
-          as="h3"
-          variant="heading3"
-          weight="bold"
-          className="mb-6 text-slate-900"
-        >
+        <Text as="h3" variant="heading3" weight="bold" className="mb-6 text-slate-900">
           Detailed view
         </Text>
 
