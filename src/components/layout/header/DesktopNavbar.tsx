@@ -6,11 +6,7 @@ import { Menu } from "lucide-react";
 import { FlexRow, Text } from "@/components/common/layout";
 import { Button } from "@/components/ui/button";
 import { FROSTED_SURFACE } from "@/constants/common-content";
-import {
-  PHONE_DISPLAY,
-  PHONE_HREF,
-  WHATSAPP_LOGO_SRC,
-} from "@/constants/navbar";
+import { PHONE_DISPLAY, PHONE_HREF, WHATSAPP_LOGO_SRC } from "@/constants/navbar";
 import { cn } from "@/lib/utils";
 import { NavMenu } from "./NavMenu";
 
@@ -20,11 +16,7 @@ interface DesktopNavbarProps {
   onExpand: () => void;
 }
 
-export function DesktopNavbar({
-  onSubmenuOpenChange,
-  isCollapsed,
-  onExpand,
-}: DesktopNavbarProps) {
+export function DesktopNavbar({ onSubmenuOpenChange, isCollapsed, onExpand }: DesktopNavbarProps) {
   return (
     <>
       {/* Nav links — hidden below lg:, collapses on scroll */}
@@ -43,7 +35,7 @@ export function DesktopNavbar({
         className={cn(
           "hidden items-center gap-4 md:flex",
           isCollapsed && "rounded-full px-4 py-2",
-          isCollapsed && FROSTED_SURFACE
+          isCollapsed && FROSTED_SURFACE,
         )}
       >
         <Link href={PHONE_HREF} className="flex items-center gap-1">
@@ -79,7 +71,7 @@ export function DesktopNavbar({
             "overflow-hidden",
             isCollapsed
               ? "max-w-10 scale-100 opacity-100"
-              : "pointer-events-none max-w-0 scale-75 opacity-0"
+              : "pointer-events-none max-w-0 scale-75 opacity-0",
           )}
         >
           <Menu className="size-5" />

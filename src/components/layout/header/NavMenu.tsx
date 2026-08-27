@@ -18,7 +18,7 @@ export function NavMenu({ onOpenChange }: NavMenuProps) {
   return (
     <NavigationMenu onOpenChange={onOpenChange}>
       <NavigationMenuList>
-        {NAV_ITEMS.map(item => (
+        {NAV_ITEMS.map((item) => (
           <NavigationMenuItem key={item.id}>
             {item.subMenus ? (
               <>

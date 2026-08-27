@@ -56,7 +56,7 @@ const buttonVariants = cva(
       variant: "default",
       size: "default",
     },
-  }
+  },
 );
 
 // Icon pixel size per button size — kept in sync with the `size-*` fallback
@@ -122,12 +122,7 @@ function Button({
   // predictable gap between them (button-level `gap-*` only matters when
   // there's more than one direct child, which isn't the case here).
   const content = icon ? (
-    <span
-      className={cn(
-        "inline-flex items-center",
-        contentGap[resolvedSize] ?? "gap-1.5"
-      )}
-    >
+    <span className={cn("inline-flex items-center", contentGap[resolvedSize] ?? "gap-1.5")}>
       {iconPosition === "start" && iconElement}
       {children}
       {iconPosition === "end" && iconElement}
@@ -148,10 +143,7 @@ function Button({
         target={target ?? "_self"}
         rel={target && target !== "_self" ? "noopener noreferrer" : undefined}
         className={classes}
-        {...(props as Omit<
-          React.ComponentProps<typeof Link>,
-          "href" | "target" | "className"
-        >)}
+        {...(props as Omit<React.ComponentProps<typeof Link>, "href" | "target" | "className">)}
       >
         {content}
       </Link>

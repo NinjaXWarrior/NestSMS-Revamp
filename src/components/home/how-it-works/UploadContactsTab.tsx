@@ -2,16 +2,14 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { Loader2 } from "lucide-react";
 import Icon from "@/components/common/icon";
 import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import { SAMPLE_CSV_FILES } from "@/constants/home";
 import { cn } from "@/lib/utils";
 import { UploadContactsTabProps } from "@/types/home";
 
-const UploadContactsTab = ({
-  isUploading,
-  onUpload,
-}: UploadContactsTabProps) => {
+const UploadContactsTab = ({ isUploading, onUpload }: UploadContactsTabProps) => {
   const [isDragOver, setIsDragOver] = useState(false);
 
   // Handlers for the drop zone
@@ -33,10 +31,7 @@ const UploadContactsTab = ({
   };
 
   // Handler for dragging sample CSV icons
-  const handleSampleDragStart = (
-    e: React.DragEvent<HTMLButtonElement>,
-    filename: string
-  ) => {
+  const handleSampleDragStart = (e: React.DragEvent<HTMLButtonElement>, filename: string) => {
     e.dataTransfer.setData("text/plain", filename);
     e.dataTransfer.effectAllowed = "copy";
   };
@@ -47,7 +42,7 @@ const UploadContactsTab = ({
       <div
         className={cn(
           "relative w-full rounded-md border-2 border-dashed bg-white p-10 text-center backdrop-blur-sm transition-colors md:p-14",
-          isDragOver ? "border-blue-500 bg-blue-50/50" : "border-slate-300"
+          isDragOver ? "border-blue-500 bg-blue-50/50" : "border-slate-300",
         )}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
@@ -72,12 +67,12 @@ const UploadContactsTab = ({
               disabled={isUploading}
               className="bg-primary-nestsms flex items-center gap-2 rounded-l-sm px-6 py-4 text-white transition-colors hover:bg-blue-700 focus:outline-none"
             >
-              <Icon name="lucide:upload" className="h-4 w-4" />
-              <Text
-                variant="labelMedium"
-                weight="semibold"
-                className="text-white"
-              >
+              {isUploading ? (
+                <Loader2 className="animate-spin" />
+              ) : (
+                <Icon name="lucide:upload" className="h-4 w-4" />
+              )}
+              <Text variant="labelMedium" weight="semibold" className="text-white">
                 {isUploading ? "UPLOADING..." : "UPLOAD CONTACTS"}
               </Text>
             </button>
@@ -108,13 +103,13 @@ const UploadContactsTab = ({
 
       {/* Sample Files Selection Row (now draggable) */}
       <FlexRow className="mt-8 flex-wrap items-center justify-center gap-4 rounded-xl bg-white p-4 ring-black/5">
-        {SAMPLE_CSV_FILES.map(file => (
+        {SAMPLE_CSV_FILES.map((file, idx) => (
           <button
-            key={file.id}
+            key={idx}
             type="button"
             onClick={onUpload}
             draggable
-            onDragStart={e => handleSampleDragStart(e, file.filename)}
+            onDragStart={(e) => handleSampleDragStart(e, file.filename)}
             className="group flex cursor-grab flex-col items-center gap-3 rounded-lg p-3 transition-colors hover:bg-blue-50 focus:outline-none active:cursor-grabbing"
             title={`Drag "${file.filename}" into the drop area or click to upload`}
           >

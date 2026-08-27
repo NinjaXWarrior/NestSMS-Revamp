@@ -7,10 +7,7 @@ import { tabs } from "@/constants/home";
 import { cn } from "@/lib/utils";
 import { TabNavigationProps } from "@/types/home";
 
-export const TabNavigation = ({
-  activeTab,
-  onTabChange,
-}: TabNavigationProps) => {
+export const TabNavigation = ({ activeTab, onTabChange }: TabNavigationProps) => {
   return (
     <FlexRow className="mx-auto mb-6 w-fit max-w-full flex-wrap items-center justify-center gap-1 space-x-1.5 rounded-md bg-white/27 ring-black/5 backdrop-blur-md">
       {tabs.map(tab => (

@@ -54,9 +54,7 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
           className={cn(
             "shrink-0 items-center overflow-hidden",
             "transition-[max-width,opacity,margin] duration-500 ease-[cubic-bezier(0.165,0.84,0.44,1)]",
-            isCollapsed
-              ? "lg:-ml-4 lg:max-w-0 lg:opacity-0"
-              : "lg:max-w-[220px] lg:opacity-100"
+            isCollapsed ? "lg:-ml-4 lg:max-w-0 lg:opacity-0" : "lg:max-w-[220px] lg:opacity-100",
           )}
         >
           <Link href="/" className="shrink-0">

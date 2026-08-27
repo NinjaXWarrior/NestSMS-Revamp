@@ -1,0 +1,35 @@
+import TrustedBrandsSection from "@/components/home/TrustedBrands";
+
+/**
+ * The brand wall on its blue band. The envelope line-art is a full-bleed
+ * decorative layer behind the card — white art on transparent, so the blue
+ * shows through and the opacity alone sets how loud it reads. It repeats at a
+ * fixed 520px rather than `bg-cover`, which blew the envelopes up to poster
+ * size on a section this wide and short — change that one length to retune the
+ * texture's density.
+ *
+ * ponytail: served as a CSS background rather than through `next/image` on
+ * purpose — the optimizer's non-WebP fallback is JPEG, which has no alpha
+ * channel and would turn this into a solid block. Same treatment the contact
+ * hero gives its cloud pattern.
+ */
+export default function TrustedTeamsSection() {
+  return (
+    <section className="relative overflow-hidden bg-[#1a4bce] px-4 py-8 md:px-8 md:py-12">
+      <div
+        className="pointer-events-none absolute inset-0 bg-[url('/images/shared/patterns/envelopes.webp')] bg-size-[520px_auto] bg-repeat opacity-[0.07]"
+        aria-hidden="true"
+      />
+      <div className="relative mx-auto max-w-300 rounded-[2rem] bg-white px-4 py-6 md:rounded-[2.5rem] md:px-10 md:py-10">
+        <TrustedBrandsSection
+          title={
+            <>
+              Already Helping <span className="text-primary-nestsms">Hundreds</span> of Teams. Why
+              Not Yours?
+            </>
+          }
+        />
+      </div>
+    </section>
+  );
+}

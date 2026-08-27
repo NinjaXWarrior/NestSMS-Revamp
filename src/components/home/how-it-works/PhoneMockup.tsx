@@ -36,7 +36,7 @@ const PhoneMockup = ({
             <div className="mr-2 ml-auto h-2 w-2 rounded-lg bg-slate-900" />
           </div>
         )}
-        <div className="flex items-center gap-1">
+        <div className="flex w-10 items-center gap-1">
           <Icon name="lucide:signal" className="h-3 w-3" />
           {!isAndroid && <Icon name="lucide:wifi" className="h-3 w-3" />}
           <Icon name="lucide:battery-medium" className="h-3 w-3" />

@@ -25,11 +25,12 @@ export default function StayConnected() {
       >
         {social.title}
       </Text>
-      <div className="relative mt-auto h-55 w-full">
+
+      <div className="relative mt-auto h-full w-full">
         <FallingText
           trigger="scroll"
-          gravity={1}
-          mouseConstraintStiffness={0.9}
+          gravity={0.8}
+          mouseConstraintStiffness={0.02}
           backgroundColor="transparent"
         >
           {social.icons.map((icon, index) => (

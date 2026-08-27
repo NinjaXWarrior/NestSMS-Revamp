@@ -24,7 +24,7 @@ export default function HowItWorksWorkflow() {
     setTimeout(() => {
       setIsUploading(false);
       setActiveTab("compose");
-    }, 600);
+    }, 2000);
   }, []);
 
   // Step 2: Select template
@@ -68,7 +68,7 @@ export default function HowItWorksWorkflow() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#e3eeff] via-[#edf4ff] to-[#f7faff] py-16 md:py-24">
+    <section className="relative my-12 overflow-hidden bg-gradient-to-b from-[#e3eeff] via-[#edf4ff] to-[#f7faff] py-16">
       {/* Background Soft Glows */}
       <div className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-lg bg-blue-200/40 blur-3xl" />
       <div className="pointer-events-none absolute top-1/2 left-0 h-[300px] w-full bg-gradient-to-r from-teal-200/20 via-pink-200/20 to-indigo-200/20 blur-2xl" />
