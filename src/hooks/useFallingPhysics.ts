@@ -23,7 +23,7 @@ export function useFallingPhysics(
     backgroundColor,
     wireframes,
     hasChildren,
-  }: FallingPhysicsOptions
+  }: FallingPhysicsOptions,
 ) {
   useEffect(() => {
     if (!enabled) return;
@@ -49,8 +49,7 @@ export function useFallingPhysics(
     canvasContainer.style.width = `${width}px`;
     canvasContainer.style.height = `${height}px`;
 
-    const { Engine, Render, World, Bodies, Runner, Mouse, MouseConstraint } =
-      Matter;
+    const { Engine, Render, World, Bodies, Runner, Mouse, MouseConstraint } = Matter;
 
     const engine = Engine.create();
     engine.world.gravity.y = gravity;
@@ -71,40 +70,16 @@ export function useFallingPhysics(
       render: { fillStyle: "transparent" },
     } as const;
 
-    const floor = Bodies.rectangle(
-      width / 2,
-      height + 25,
-      width,
-      50,
-      boundaryOptions
-    );
-    const leftWall = Bodies.rectangle(
-      -25,
-      height / 2,
-      50,
-      height,
-      boundaryOptions
-    );
-    const rightWall = Bodies.rectangle(
-      width + 25,
-      height / 2,
-      50,
-      height,
-      boundaryOptions
-    );
-    const ceiling = Bodies.rectangle(
-      width / 2,
-      -25,
-      width,
-      50,
-      boundaryOptions
-    );
+    const floor = Bodies.rectangle(width / 2, height + 25, width, 50, boundaryOptions);
+    const leftWall = Bodies.rectangle(-25, height / 2, 50, height, boundaryOptions);
+    const rightWall = Bodies.rectangle(width + 25, height / 2, 50, height, boundaryOptions);
+    const ceiling = Bodies.rectangle(width / 2, -25, width, 50, boundaryOptions);
 
     const elements = hasChildren
       ? Array.from(content.children)
       : Array.from(content.querySelectorAll("span"));
 
-    const bodies = elements.map(elem => {
+    const bodies = elements.map((elem) => {
       const node = elem as HTMLElement;
       const rect = node.getBoundingClientRect();
 

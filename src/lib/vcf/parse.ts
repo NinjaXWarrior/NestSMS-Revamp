@@ -31,7 +31,7 @@ function unfold(text: string): string {
 /** Reverses vCard value escaping (`\,` `\;` `\\` `\n`). */
 function unescapeValue(value: string): string {
   return value.replace(/\\([,;\\nN])/g, (_match, char) =>
-    char === "n" || char === "N" ? "\n" : char
+    char === "n" || char === "N" ? "\n" : char,
   );
 }
 
@@ -42,13 +42,7 @@ function splitLine(line: string): { property: string; value: string } | null {
 
   // Parameters (`;TYPE=CELL`) and any group prefix (`item1.TEL`) are noise for
   // the three fields this tool exports.
-  const property = line
-    .slice(0, separator)
-    .split(";")[0]
-    .split(".")
-    .pop()!
-    .trim()
-    .toUpperCase();
+  const property = line.slice(0, separator).split(";")[0].split(".").pop()!.trim().toUpperCase();
 
   return { property, value: line.slice(separator + 1).trim() };
 }
@@ -109,12 +103,12 @@ function escapeCsvField(field: string): string {
  * one row the uploader has to split by hand.
  */
 export function contactsToCsv(contacts: VcfContact[]): string {
-  const rows = contacts.flatMap(contact =>
-    contact.phones.map(phone => [contact.name, phone, contact.email])
+  const rows = contacts.flatMap((contact) =>
+    contact.phones.map((phone) => [contact.name, phone, contact.email]),
   );
 
   return [CSV_HEADERS, ...rows]
-    .map(row => row.map(field => escapeCsvField(field ?? "")).join(","))
+    .map((row) => row.map((field) => escapeCsvField(field ?? "")).join(","))
     .join("\r\n");
 }
 

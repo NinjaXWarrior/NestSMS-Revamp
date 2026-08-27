@@ -17,44 +17,27 @@ export default function ConversionResults({
   onDownloadAll,
   onReset,
 }: ConversionResultsProps) {
-  const downloadable = results.filter(result => !result.error);
+  const downloadable = results.filter((result) => !result.error);
 
   return (
     <FlexColumn className="w-full gap-6">
-      <Text
-        as="h2"
-        variant="heading4"
-        weight="semibold"
-        className="text-center text-slate-900"
-      >
+      <Text as="h2" variant="heading4" weight="semibold" className="text-center text-slate-900">
         Conversion completed
       </Text>
 
       <FlexColumn className="gap-3">
-        {results.map(result => (
+        {results.map((result) => (
           <FlexRow
             key={result.id}
             className="flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-xl bg-slate-50 px-4 py-3"
           >
             <FlexRow className="min-w-0 flex-1 items-center gap-3">
-              <Icon
-                name="lucide:file-text"
-                className="size-5 shrink-0 text-blue-600"
-              />
-              <Text
-                variant="paragraphSmall"
-                className="truncate text-slate-800"
-              >
+              <Icon name="lucide:file-text" className="size-5 shrink-0 text-blue-600" />
+              <Text variant="paragraphSmall" className="truncate text-slate-800">
                 {result.sourceName}
               </Text>
-              <Icon
-                name="lucide:arrow-right"
-                className="size-4 shrink-0 text-slate-400"
-              />
-              <Text
-                variant="paragraphSmall"
-                className="truncate text-slate-800"
-              >
+              <Icon name="lucide:arrow-right" className="size-4 shrink-0 text-slate-400" />
+              <Text variant="paragraphSmall" className="truncate text-slate-800">
                 {result.csvName}
               </Text>
             </FlexRow>

@@ -20,7 +20,7 @@ export function CodeTabs({ npm, yarn, pnpm, bun }: CodeTabsProps) {
 
   const [active, setActive] = useState(tabs[0]?.key || "npm");
 
-  const currentCode = tabs.find(tab => tab.key === active)?.code || "";
+  const currentCode = tabs.find((tab) => tab.key === active)?.code || "";
 
   async function copyCode() {
     await navigator.clipboard.writeText(currentCode);
@@ -30,7 +30,7 @@ export function CodeTabs({ npm, yarn, pnpm, bun }: CodeTabsProps) {
     <div className="my-6 overflow-hidden rounded-lg border border-gray-200 dark:border-gray-800">
       {/* Tab Headers */}
       <div className="flex border-b border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-gray-900">
-        {tabs.map(tab => (
+        {tabs.map((tab) => (
           <button
             key={tab.key}
             className={`border-b-2 px-4 py-2.5 text-sm font-medium transition-colors ${
@@ -56,7 +56,7 @@ export function CodeTabs({ npm, yarn, pnpm, bun }: CodeTabsProps) {
           onClick={copyCode}
           aria-label="Copy code"
         >
-          <Icon name="clarity:copy-line" className="h-4 w-4" />
+          <Icon name="lucide:copy" className="h-4 w-4" />
         </button>
       </div>
     </div>

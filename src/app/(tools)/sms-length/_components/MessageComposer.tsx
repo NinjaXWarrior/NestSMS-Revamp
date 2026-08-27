@@ -1,8 +1,5 @@
 import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
-import {
-  MAX_CONCATENATED_SEGMENTS,
-  SMS_LENGTH_PLACEHOLDER,
-} from "@/constants/sms-tools";
+import { MAX_CONCATENATED_SEGMENTS, SMS_LENGTH_PLACEHOLDER } from "@/constants/sms-tools";
 import {
   GSM_MULTIPART_CAPACITY,
   GSM_SINGLE_CAPACITY,
@@ -44,8 +41,7 @@ export default function MessageComposer({
   // Past one part every segment pays the 7-unit reassembly header, so the
   // ceiling is six *multipart* segments, not six standalone ones.
   const totalCapacity =
-    MAX_CONCATENATED_SEGMENTS *
-    (isUnicode ? UCS2_MULTIPART_CAPACITY : GSM_MULTIPART_CAPACITY);
+    MAX_CONCATENATED_SEGMENTS * (isUnicode ? UCS2_MULTIPART_CAPACITY : GSM_MULTIPART_CAPACITY);
 
   return (
     <FlexColumn className="gap-4">
@@ -71,7 +67,7 @@ export default function MessageComposer({
               "rounded-full px-3 py-1",
               analysis.segments > MAX_CONCATENATED_SEGMENTS
                 ? "bg-red-100 text-red-700"
-                : "bg-amber-50 text-amber-800"
+                : "bg-amber-50 text-amber-800",
             )}
           >
             Concatenated limit: {analysis.segments}/{MAX_CONCATENATED_SEGMENTS}
@@ -83,16 +79,13 @@ export default function MessageComposer({
         <textarea
           id="sms-length-message"
           value={message}
-          onChange={event => onMessageChange(event.target.value)}
+          onChange={(event) => onMessageChange(event.target.value)}
           placeholder={SMS_LENGTH_PLACEHOLDER}
           className={`h-40 w-full touch-pan-y resize-y ${TEXTAREA_SCROLL_CLASSES} p-4 text-slate-800 placeholder:text-slate-400 focus:outline-none`}
         />
 
         <FlexRow className="flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-slate-200 bg-white px-4 py-3">
-          <Stat
-            label="Characters"
-            value={`${analysis.usedUnits}/${totalCapacity}`}
-          />
+          <Stat label="Characters" value={`${analysis.usedUnits}/${totalCapacity}`} />
           <Stat label="Segment" value={String(analysis.segments)} />
           <Stat label="Spare Space" value={String(analysis.remainingUnits)} />
           <Stat label="Encoding" value={analysis.encoding} />
@@ -101,9 +94,8 @@ export default function MessageComposer({
 
       {analysis.segments > MAX_CONCATENATED_SEGMENTS && (
         <Text variant="paragraphSmall" className="text-red-700">
-          This message is longer than {MAX_CONCATENATED_SEGMENTS} segments.
-          Handsets may drop the parts past the limit — trim the copy or split it
-          into two sends.
+          This message is longer than {MAX_CONCATENATED_SEGMENTS} segments. Handsets may drop the
+          parts past the limit — trim the copy or split it into two sends.
         </Text>
       )}
     </FlexColumn>

@@ -38,7 +38,7 @@ function NavigationMenu({
   return (
     <NavigationMenuPrimitive.Root
       value={value}
-      onValueChange={nextValue => {
+      onValueChange={(nextValue) => {
         setValue(nextValue);
         onOpenChange?.(nextValue !== null);
       }}
@@ -160,7 +160,7 @@ function NavigationMenuPositioner({
             "transition-[opacity,transform,width,height] duration-400 ease-in-out",
             "outline-none",
             "data-ending-style:opacity-0",
-            "data-starting-style:opacity-0"
+            "data-starting-style:opacity-0",
           )}
         >
           <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden" />

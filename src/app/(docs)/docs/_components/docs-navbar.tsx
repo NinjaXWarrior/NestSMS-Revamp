@@ -38,9 +38,7 @@ export function DocsNavbar() {
               alt="Nest SMS logo"
             />
 
-            <span className="ml-1 text-sm font-medium text-[#606D78]">
-              v1.0
-            </span>
+            <span className="ml-1 text-sm font-medium text-[#606D78]">v1.0</span>
           </Link>
           <Link
             href="/docs"
@@ -53,9 +51,7 @@ export function DocsNavbar() {
               alt="Nest SMS logo"
             />
 
-            <span className="ml-1 text-sm font-medium text-[#606D78]">
-              v1.0
-            </span>
+            <span className="ml-1 text-sm font-medium text-[#606D78]">v1.0</span>
           </Link>
 
           {/* Navigation Tabs */}
@@ -102,9 +98,9 @@ export function DocsNavbar() {
             aria-label="Toggle theme"
           >
             {theme === "light" ? (
-              <Icon name="ant-design:sun-outlined" className="h-5 w-5" />
+              <Icon name="lucide:sun" className="h-5 w-5" />
             ) : (
-              <Icon name="bx:moon" className="h-5 w-5" />
+              <Icon name="lucide:moon" className="h-5 w-5" />
             )}
           </button>
 
@@ -113,7 +109,7 @@ export function DocsNavbar() {
             className="rounded-md p-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 md:hidden dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100"
             aria-label="Open menu"
           >
-            <Icon name="cil:hamburger-menu" className="h-5 w-5" />
+            <Icon name="lucide:menu" className="h-5 w-5" />
           </button>
         </div>
       </div>

@@ -23,13 +23,13 @@ export function analyzeSmsMessage(text: string): SmsAnalysis {
   // Use Array.from to correctly handle surrogate pairs (emojis) as single characters in the grid
   const chars = Array.from(text);
 
-  const analyzed: AnalyzedChar[] = chars.map(char => {
+  const analyzed: AnalyzedChar[] = chars.map((char) => {
     if (GSM_BASIC.includes(char)) return { char, type: "gsm" };
     if (GSM_EXT.includes(char)) return { char, type: "gsm-ext" };
     return { char, type: "unicode" };
   });
 
-  const isUnicode = analyzed.some(a => a.type === "unicode");
+  const isUnicode = analyzed.some((a) => a.type === "unicode");
 
   let charCount = 0;
   if (isUnicode) {
@@ -38,7 +38,7 @@ export function analyzeSmsMessage(text: string): SmsAnalysis {
     charCount = text.length;
   } else {
     // In GSM, basic chars are 1, extensions are 2.
-    analyzed.forEach(a => {
+    analyzed.forEach((a) => {
       charCount += a.type === "gsm-ext" ? 2 : 1;
     });
   }

@@ -38,9 +38,7 @@ export function Callout({
     <aside
       className={cn(
         "my-8 rounded-xl border-l-4 px-5 py-4 text-slate-700",
-        type === "warn"
-          ? "border-amber-400 bg-amber-50"
-          : "border-blue-500 bg-blue-50"
+        type === "warn" ? "border-amber-400 bg-amber-50" : "border-blue-500 bg-blue-50",
       )}
     >
       {children}

@@ -8,12 +8,7 @@ import PhoneMockup from "@/components/home/how-it-works/PhoneMockup";
 export default function PreviewDetails({ message }: { message: string }) {
   return (
     <FlexColumn className="gap-6">
-      <Text
-        as="h2"
-        variant="heading4"
-        weight="semibold"
-        className="text-slate-900"
-      >
+      <Text as="h2" variant="heading4" weight="semibold" className="text-slate-900">
         Preview Details
       </Text>
 

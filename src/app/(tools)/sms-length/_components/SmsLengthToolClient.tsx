@@ -19,9 +19,7 @@ import PricePanel from "./PricePanel";
  */
 export default function SmsLengthToolClient() {
   const [message, setMessage] = useState(SMS_TEMPLATES[0].body);
-  const [activeTemplateId, setActiveTemplateId] = useState<string | null>(
-    SMS_TEMPLATES[0].id
-  );
+  const [activeTemplateId, setActiveTemplateId] = useState<string | null>(SMS_TEMPLATES[0].id);
   const [pricePerSms, setPricePerSms] = useState(PRICE_PER_SMS_OPTIONS[0]);
   const [monthlyVolume, setMonthlyVolume] = useState(DEFAULT_MONTHLY_VOLUME);
 
@@ -33,7 +31,7 @@ export default function SmsLengthToolClient() {
         <FlexColumn className="gap-8">
           <MessageComposer
             message={message}
-            onMessageChange={newMessage => {
+            onMessageChange={(newMessage) => {
               setMessage(newMessage);
               setActiveTemplateId(null);
             }}

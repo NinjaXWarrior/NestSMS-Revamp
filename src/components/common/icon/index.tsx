@@ -1,14 +1,18 @@
 import {
   AlertTriangle,
   ArrowRight,
+  ArrowRightLeft,
   BarChart3,
   BatteryMedium,
   Check,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
+  CircleCheck,
   CircleDollarSign,
   Code,
+  Copy,
   FileText,
   HardDrive,
   HelpCircle,
@@ -17,18 +21,24 @@ import {
   Library,
   LoaderCircle,
   Map,
+  Menu,
   MessageSquare,
   MessageSquareText,
+  Moon,
   PaintRoller,
   Phone,
   Play,
   Quote,
+  Redo,
   Search,
   Signal,
   Sparkles,
   Star,
+  Sun,
+  Undo,
   Upload,
   UserRound,
+  Video,
   Wifi,
   X,
   Zap,
@@ -49,13 +59,17 @@ import { cn } from "@/lib/utils";
 const icons = {
   "lucide:alert-triangle": AlertTriangle,
   "lucide:arrow-right": ArrowRight,
+  "lucide:arrow-right-left": ArrowRightLeft,
   "lucide:bar-chart-3": BarChart3,
   "lucide:battery-medium": BatteryMedium,
   "lucide:check": Check,
   "lucide:chevron-down": ChevronDown,
   "lucide:chevron-left": ChevronLeft,
   "lucide:chevron-right": ChevronRight,
+  "lucide:chevron-up": ChevronUp,
+  "lucide:circle-check": CircleCheck,
   "lucide:circle-dollar-sign": CircleDollarSign,
+  "lucide:copy": Copy,
   "lucide:code": Code,
   "lucide:file-text": FileText,
   "lucide:hard-drive": HardDrive,
@@ -65,18 +79,24 @@ const icons = {
   "lucide:library": Library,
   "lucide:loader-circle": LoaderCircle,
   "lucide:map": Map,
+  "lucide:menu": Menu,
   "lucide:message-square": MessageSquare,
   "lucide:message-square-text": MessageSquareText,
+  "lucide:moon": Moon,
   "lucide:paint-roller": PaintRoller,
   "lucide:phone": Phone,
   "lucide:play": Play,
   "lucide:quote": Quote,
+  "lucide:redo": Redo,
   "lucide:search": Search,
   "lucide:signal": Signal,
   "lucide:sparkles": Sparkles,
   "lucide:star": Star,
+  "lucide:sun": Sun,
+  "lucide:undo": Undo,
   "lucide:upload": Upload,
   "lucide:user-round": UserRound,
+  "lucide:video": Video,
   "lucide:wifi": Wifi,
   "lucide:x": X,
   "lucide:zap": Zap,
@@ -84,10 +104,7 @@ const icons = {
 
 export type IconName = keyof typeof icons;
 
-interface IconProps extends Omit<
-  React.HTMLAttributes<HTMLSpanElement>,
-  "onClick"
-> {
+interface IconProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, "onClick"> {
   name: string;
   strokeWidth?: number;
   className?: string;
@@ -118,19 +135,14 @@ export default function Icon({
     // production. Say so in development instead of leaving a blank gap.
     if (process.env.NODE_ENV !== "production") {
       console.warn(
-        `Icon: unknown name "${name}". Add it to the icons map in src/components/common/icon/index.tsx.`
+        `Icon: unknown name "${name}". Add it to the icons map in src/components/common/icon/index.tsx.`,
       );
     }
     return null;
   }
 
   return (
-    <span
-      role="presentation"
-      className="flex h-fit items-center"
-      onClick={onClick}
-      {...rest}
-    >
+    <span role="presentation" className="flex h-fit items-center" onClick={onClick} {...rest}>
       <LucideIcon
         strokeWidth={strokeWidth}
         size={size}

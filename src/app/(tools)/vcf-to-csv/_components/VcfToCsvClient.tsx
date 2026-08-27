@@ -40,9 +40,7 @@ async function convertFile(file: File): Promise<ConversionResult> {
 
 /** Hands the browser a CSV to save, then releases the object URL. */
 function downloadCsv({ csv, csvName }: ConversionResult) {
-  const url = URL.createObjectURL(
-    new Blob([csv], { type: "text/csv;charset=utf-8" })
-  );
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
   const anchor = document.createElement("a");
   anchor.href = url;
   anchor.download = csvName;
@@ -81,28 +79,26 @@ export default function VcfToCsvClient() {
   return (
     <FlexColumn className="gap-3">
       <div
-        onDragOver={event => {
+        onDragOver={(event) => {
           event.preventDefault();
           setIsDragging(true);
         }}
         onDragLeave={() => setIsDragging(false)}
-        onDrop={event => {
+        onDrop={(event) => {
           event.preventDefault();
           setIsDragging(false);
           void handleFiles(event.dataTransfer.files);
         }}
         className={cn(
           "rounded-2xl border-2 border-dashed bg-white px-6 py-12 transition-colors",
-          isDragging ? "border-blue-500 bg-blue-50/60" : "border-slate-300"
+          isDragging ? "border-blue-500 bg-blue-50/60" : "border-slate-300",
         )}
       >
         {results.length > 0 ? (
           <ConversionResults
             results={results}
             onDownload={downloadCsv}
-            onDownloadAll={() =>
-              results.filter(result => !result.error).forEach(downloadCsv)
-            }
+            onDownloadAll={() => results.filter((result) => !result.error).forEach(downloadCsv)}
             onReset={reset}
           />
         ) : (
@@ -123,7 +119,7 @@ export default function VcfToCsvClient() {
               accept=".vcf,text/vcard"
               multiple
               className="sr-only"
-              onChange={event => void handleFiles(event.target.files)}
+              onChange={(event) => void handleFiles(event.target.files)}
             />
             <div className="inline-flex rounded-lg">
               <button
@@ -133,11 +129,7 @@ export default function VcfToCsvClient() {
                 className="bg-primary-nestsms flex items-center gap-2 rounded-l-sm px-6 py-4 text-white transition-colors hover:bg-blue-700 focus:outline-none"
               >
                 <Icon name="lucide:upload" className="h-4 w-4" />
-                <Text
-                  variant="labelMedium"
-                  weight="semibold"
-                  className="text-white"
-                >
+                <Text variant="labelMedium" weight="semibold" className="text-white">
                   {isConverting ? "UPLOADING..." : "UPLOAD CONTACTS"}
                 </Text>
               </button>
@@ -165,8 +157,8 @@ export default function VcfToCsvClient() {
       </div>
 
       <Text variant="paragraphSmall" className="text-center text-slate-500">
-        Your files are converted in your browser and never uploaded. By using
-        this tool you agree to our{" "}
+        Your files are converted in your browser and never uploaded. By using this tool you agree to
+        our{" "}
         <Link href="/terms" className="underline underline-offset-2">
           Terms of Service
         </Link>{" "}

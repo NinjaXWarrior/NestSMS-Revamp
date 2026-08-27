@@ -18,10 +18,7 @@ const sidebarItems = [
 export default function SmsCalculatorPage() {
   return (
     <>
-      <GradientWrapper
-        rootClassName="py-5"
-        src="/temporary/contact-gradient.png"
-      >
+      <GradientWrapper rootClassName="py-5" src="/temporary/contact-gradient.png">
         <Navbar />
         <Container className="relative z-10 pt-16 md:pt-24">
           <SmsCalculatorHeader />
@@ -32,10 +29,7 @@ export default function SmsCalculatorPage() {
         {/* Bottom content: articles + sidebar */}
         <div className="grid w-full grid-cols-1 gap-16 lg:grid-cols-12">
           <SmsInfoSections />
-          <ImprovedScrollSpySidebar
-            items={sidebarItems}
-            className="lg:col-span-4"
-          />
+          <ImprovedScrollSpySidebar items={sidebarItems} className="lg:col-span-4" />
         </div>
       </Container>
       <Footer />

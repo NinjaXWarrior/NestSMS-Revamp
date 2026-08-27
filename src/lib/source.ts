@@ -1,4 +1,5 @@
-import { toolDocs } from "../../.source/server";
+import { loader } from "fumadocs-core/source";
+import { docs, toolDocs } from "../../.source/server";
 
 /**
  * Looks up a tool page's compiled MDX by its route segment.
@@ -10,7 +11,19 @@ import { toolDocs } from "../../.source/server";
  * Returns `undefined` when no `.mdx` matches, so callers can `notFound()`.
  */
 export function getToolDoc(slug: string) {
-  return toolDocs.find(doc => doc.info.path === `${slug}.mdx`);
+  return toolDocs.find((doc) => doc.info.path === `${slug}.mdx`);
 }
 
 export type ToolDoc = NonNullable<ReturnType<typeof getToolDoc>>;
+
+/**
+ * The `/docs` site: page tree, page lookup, and slugs.
+ *
+ * Order and grouping come from the `meta.json` files in `content/docs`; the
+ * loader turns them plus the MDX frontmatter into `docsSource.pageTree`, which
+ * the sidebar renders, and `docsSource.getPage(slug)`, which the route uses.
+ */
+export const docsSource = loader({
+  baseUrl: "/docs",
+  source: docs.toFumadocsSource(),
+});

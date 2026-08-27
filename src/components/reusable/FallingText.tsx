@@ -32,12 +32,7 @@ export default function FallingText({
   const canvasContainerRef = useRef<HTMLDivElement>(null);
 
   const [isTriggered, setIsTriggered] = useState(trigger === "auto");
-  const inView = useInViewTrigger(
-    containerRef,
-    0.2,
-    "0px 0px -10% 0px",
-    trigger === "scroll"
-  );
+  const inView = useInViewTrigger(containerRef, 0.2, "0px 0px -10% 0px", trigger === "scroll");
 
   const shouldRun = trigger === "scroll" ? inView : isTriggered;
 
@@ -46,8 +41,8 @@ export default function FallingText({
 
     const words = text.split(" ");
     contentRef.current.innerHTML = words
-      .map(word => {
-        const isHighlighted = highlightWords.some(hw => word.startsWith(hw));
+      .map((word) => {
+        const isHighlighted = highlightWords.some((hw) => word.startsWith(hw));
         return `<span class="inline-block mx-0.5 select-none ${
           isHighlighted ? "text-cyan-500 font-bold" : ""
         }">${word}</span>`;
@@ -94,10 +89,7 @@ export default function FallingText({
         {children ?? null}
       </div>
 
-      <div
-        ref={canvasContainerRef}
-        className="pointer-events-none absolute top-0 left-0 z-0"
-      />
+      <div ref={canvasContainerRef} className="pointer-events-none absolute top-0 left-0 z-0" />
     </div>
   );
 }

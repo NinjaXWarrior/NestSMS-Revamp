@@ -1,4 +1,4 @@
-import { defineCollections, defineConfig } from "fumadocs-mdx/config";
+import { defineCollections, defineConfig, defineDocs } from "fumadocs-mdx/config";
 import { z } from "zod";
 
 /**
@@ -20,6 +20,20 @@ export const toolDocs = defineCollections({
     /** Heading shown above the table of contents rail. */
     tocTitle: z.string().default("On this page"),
   }),
+});
+
+/**
+ * The long-form documentation site at `/docs`.
+ *
+ * Ordering and grouping come from the `meta.json` files that sit beside the
+ * MDX; page titles come from each file's frontmatter. `README.md` is a guide
+ * for whoever edits this folder, not a page, so the glob only takes `.mdx`.
+ */
+export const docs = defineDocs({
+  dir: "content/docs",
+  docs: {
+    files: ["**/*.mdx"],
+  },
 });
 
 export default defineConfig();

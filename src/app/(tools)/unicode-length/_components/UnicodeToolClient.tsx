@@ -7,9 +7,7 @@ import UnicodeChecker from "./UnicodeChecker";
 
 export default function UnicodeToolClient() {
   const [message, setMessage] = useState(SMS_TEMPLATES[0].body);
-  const [activeTemplateId, setActiveTemplateId] = useState<string | null>(
-    SMS_TEMPLATES[0].id
-  );
+  const [activeTemplateId, setActiveTemplateId] = useState<string | null>(SMS_TEMPLATES[0].id);
 
   const handleTemplateSelect = (body: string, templateId: string) => {
     setMessage(body);

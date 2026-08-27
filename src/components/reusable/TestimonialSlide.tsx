@@ -3,11 +3,7 @@ import { Testimonial } from "@/types/Carousel";
 import Icon from "../common/icon";
 import { Text } from "../common/layout";
 
-export function TestimonialSlide({
-  testimonial,
-}: {
-  testimonial: Testimonial;
-}) {
+export function TestimonialSlide({ testimonial }: { testimonial: Testimonial }) {
   return (
     <div className="min-w-0 flex-[0_0_100%]">
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16 xl:grid-cols-5">
@@ -33,16 +29,9 @@ export function TestimonialSlide({
 
         {/* Right Side: Content */}
         <div className="flex flex-col justify-center py-4 pr-4 lg:py-8 xl:col-span-3">
-          <Icon
-            name="lucide:quote"
-            fill="currentColor"
-            className="mb-6 h-10 w-10 text-blue-600"
-          />
+          <Icon name="lucide:quote" fill="currentColor" className="mb-6 h-10 w-10 text-blue-600" />
 
-          <Text
-            variant="paragraphLarge"
-            className="mb-8 text-gray-800 lg:mb-12"
-          >
+          <Text variant="paragraphLarge" className="mb-8 text-gray-800 lg:mb-12">
             {testimonial.quote}
           </Text>
 

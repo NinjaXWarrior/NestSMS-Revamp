@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 /** Cell background per character class, keyed off the shared legend. */
 const CELL_CLASS_BY_KIND = Object.fromEntries(
-  CHARACTER_LEGEND.map(entry => [entry.kind, entry.className])
+  CHARACTER_LEGEND.map((entry) => [entry.kind, entry.className]),
 ) as Record<CharacterKind, string>;
 
 /**
@@ -21,17 +21,12 @@ export default function CharacterGrid({ message }: { message: string }) {
       ...counts,
       [item.kind]: (counts[item.kind] ?? 0) + 1,
     }),
-    {}
+    {},
   );
 
   return (
     <FlexColumn className="gap-6">
-      <Text
-        as="h2"
-        variant="heading4"
-        weight="semibold"
-        className="px-8 text-slate-900"
-      >
+      <Text as="h2" variant="heading4" weight="semibold" className="px-8 text-slate-900">
         Detailed view
       </Text>
 
@@ -48,7 +43,7 @@ export default function CharacterGrid({ message }: { message: string }) {
             <Text variant="paragraphSmall" className="sr-only">
               {`${characters.length} characters: ` +
                 CHARACTER_LEGEND.map(
-                  entry => `${countByKind[entry.kind] ?? 0} ${entry.kind}`
+                  (entry) => `${countByKind[entry.kind] ?? 0} ${entry.kind}`,
                 ).join(", ")}
             </Text>
 
@@ -68,14 +63,10 @@ export default function CharacterGrid({ message }: { message: string }) {
                     key={index}
                     className={cn(
                       "flex h-9 w-8 items-center justify-center rounded font-mono text-xs text-slate-800",
-                      CELL_CLASS_BY_KIND[item.kind]
+                      CELL_CLASS_BY_KIND[item.kind],
                     )}
                   >
-                    {isSpace ? (
-                      <span className="text-slate-400"> </span>
-                    ) : (
-                      item.character
-                    )}
+                    {isSpace ? <span className="text-slate-400"> </span> : item.character}
                   </div>
                 );
               })}
@@ -85,11 +76,9 @@ export default function CharacterGrid({ message }: { message: string }) {
       </div>
 
       <FlexRow className="mx-8 flex-wrap gap-x-10 gap-y-4">
-        {CHARACTER_LEGEND.map(entry => (
+        {CHARACTER_LEGEND.map((entry) => (
           <FlexRow key={entry.kind} className="max-w-xs items-start gap-3">
-            <div
-              className={cn("mt-0.5 size-7 shrink-0 rounded", entry.className)}
-            />
+            <div className={cn("mt-0.5 size-7 shrink-0 rounded", entry.className)} />
             <Text variant="paragraphSmall" className="text-slate-600">
               {entry.description}
             </Text>

@@ -40,25 +40,18 @@ export default function UnicodeChecker({
           <textarea
             id="sms-message"
             value={message}
-            onChange={event => onMessageChange(event.target.value)}
+            onChange={(event) => onMessageChange(event.target.value)}
             placeholder={UNICODE_CHECKER_PLACEHOLDER}
             className={`h-64 w-full touch-pan-y resize-y scrollbar-none ${TEXTAREA_SCROLL_CLASSES} rounded-xl border border-slate-200 bg-white p-4 text-slate-800 [-ms-overflow-style:none] placeholder:text-slate-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none [&::-webkit-scrollbar]:hidden`}
           />
         </FlexColumn>
 
         <EncodingStats analysis={analysis} />
-        <TemplatePicker
-          activeTemplateId={activeTemplateId}
-          onSelect={onTemplateSelect}
-        />
+        <TemplatePicker activeTemplateId={activeTemplateId} onSelect={onTemplateSelect} />
       </FlexColumn>
 
       <FlexColumn className="items-center gap-3">
-        <Text
-          variant="labelMedium"
-          weight="semibold"
-          className="text-slate-900"
-        >
+        <Text variant="labelMedium" weight="semibold" className="text-slate-900">
           Preview
         </Text>
         <PhoneMockup message={message} className="w-64 shrink-0" />

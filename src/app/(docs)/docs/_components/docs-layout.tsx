@@ -1,22 +1,22 @@
 import type { ReactNode } from "react";
-import { AdaptiveLayout } from "./adaptive-layout";
+import { docsSource } from "@/lib/source";
 import { DocsNavbar } from "./docs-navbar";
 import { DocsSidebar } from "./docs-sidebar";
-import { PagefindLoader } from "./pagefind-loader";
+import { ScrollableSidebar } from "./scrollable-sidebar";
 
-interface DocsLayoutProps {
-  children: ReactNode;
-  sidebar?: ReactNode;
-}
-
-export function DocsLayout({ children, sidebar }: DocsLayoutProps) {
+export function DocsLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <PagefindLoader />
       <DocsNavbar />
-      <AdaptiveLayout sidebar={sidebar ?? <DocsSidebar />}>
-        {children}
-      </AdaptiveLayout>
+      <div className="container mx-auto grid grid-cols-1 lg:grid-cols-[280px_1fr]">
+        <aside className="dark:bg-background hidden border-r border-gray-200 bg-white lg:block dark:border-gray-800">
+          <ScrollableSidebar>
+            <DocsSidebar tree={docsSource.pageTree} />
+          </ScrollableSidebar>
+        </aside>
+
+        <main className="dark:bg-background min-w-0 bg-white">{children}</main>
+      </div>
     </>
   );
 }

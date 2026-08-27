@@ -27,12 +27,7 @@ export default function UnicodeLengthPage() {
       <section className="bg-linear-to-b from-blue-100 via-blue-50 to-white pt-32 pb-16">
         <div className="flex flex-col items-center justify-center">
           <FlexColumn className="items-center gap-4 text-center">
-            <Text
-              as="h1"
-              variant="displaySmall"
-              weight="semibold"
-              className="text-slate-900"
-            >
+            <Text as="h1" variant="displaySmall" weight="semibold" className="text-slate-900">
               {doc.title}
             </Text>
             <Text variant="paragraphLarge" className="max-w-2xl text-slate-600">

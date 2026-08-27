@@ -6,13 +6,13 @@ This directory contains the MDX documentation files for NestSMS.
 
 ```
 content/docs/
-├── _meta.js                 # Root navigation configuration
+├── meta.json                # Root navigation configuration
 ├── index.mdx               # Homepage (/docs)
 ├── api-keys.mdx            # API Keys guide
 ├── local-development.mdx   # Local development setup
 ├── migrating-api-keys.mdx  # Migration guide
 └── frameworks/
-    ├── _meta.js            # Framework navigation
+    ├── meta.json           # Framework navigation
     ├── nextjs.mdx          # Next.js integration
     ├── react.mdx           # React integration
     ├── vue.mdx             # Vue integration
@@ -38,15 +38,15 @@ import { Callout } from "@/app/(docs)/docs/_components/callout";
 Your content here...
 ```
 
-### 2. Update _meta.js
+### 2. Update meta.json
 
-Add your page to the navigation in `_meta.js`:
+List your page in `meta.json` where you want it to appear. The title comes from
+the page's own frontmatter, so it is not repeated here:
 
-```js
-export default {
-  "your-page": "Your Page Title",
-  // ... other pages
-};
+```json
+{
+  "pages": ["index", "your-page", "..."]
+}
 ```
 
 ### 3. File naming
@@ -101,24 +101,20 @@ Standalone copy button:
 
 ## Navigation Structure
 
-The `_meta.js` files control the sidebar navigation:
+The `meta.json` files control the sidebar navigation:
 
-```js
-export default {
-  index: "Home", // Maps to index.mdx
-  "api-keys": "API Keys", // Maps to api-keys.mdx
-
-  frameworks: {
-    // Folder with nested pages
-    title: "Frameworks",
-  },
-
-  "---": {
-    // Separator
-    type: "separator",
-  },
-};
+```json
+{
+  "title": "Frameworks",
+  "pages": ["index", "api-keys", "frameworks", "---", "..."]
+}
 ```
+
+- `"index"` maps to `index.mdx`, `"api-keys"` to `api-keys.mdx`, and so on.
+- `"frameworks"` is a folder; its heading comes from the `title` in
+  `frameworks/meta.json`.
+- `"---"` draws a separator. `"---Section---"` draws a titled one.
+- `"..."` appends every page not listed above it.
 
 ## Frontmatter
 
@@ -143,11 +139,13 @@ This will:
 
 1. Build the Next.js application
 2. Generate static HTML for all docs pages
-3. Index content with Pagefind for search
+3. Build the search index from the same pages
 
 ## Search
 
-Search is powered by Pagefind and automatically indexes all built documentation pages. No configuration needed!
+Search is served by `/api/search`, which fumadocs builds from the same pages
+the sidebar lists. A new page becomes searchable as soon as its MDX lands here
+— there is no separate index step.
 
 ## Best Practices
 
@@ -155,21 +153,14 @@ Search is powered by Pagefind and automatically indexes all built documentation 
 2. **Use headings**: Proper heading hierarchy (h2, h3, h4)
 3. **Add examples**: Show code examples for complex concepts
 4. **Link related pages**: Use internal links to guide users
-5. **Update \_meta.js**: Keep navigation organized
+5. **Update meta.json**: Keep navigation organized
 6. **Test locally**: Run `npm run dev` to preview changes
 
 ## Styling
 
-Documentation styles are in `src/app/(docs)/docs/styles/docs.css`. The system uses CSS custom properties for theming:
-
-```css
-:root {
-  --docs-bg: #ffffff;
-  --docs-text: #1a1a1a;
-  --docs-active: #0066ff;
-  /* ... more variables */
-}
-```
+Prose styling lives in `src/app/(docs)/docs/_components/mdx.tsx`, which maps
+each MDX element onto the site's design vocabulary. Change it there rather than
+reaching for classes inside a page.
 
 ## Deployment
 
@@ -178,11 +169,11 @@ The documentation is deployed as part of the main NestSMS website. After buildin
 For optimal performance:
 
 - Documentation pages are statically generated at build time
-- Search index is generated post-build with Pagefind
+- The search index is built from the page tree, not from the rendered HTML
 - All assets are optimized and cached
 
 ## Need Help?
 
 - Check existing pages for examples
 - Review the component source in `src/app/(docs)/docs/_components/`
-- Refer to [Nextra documentation](https://nextra.site/)
+- Refer to [Fumadocs documentation](https://fumadocs.dev/)

@@ -31,7 +31,7 @@ export default function ImprovedScrollSpySidebar({
 
     const updateActiveSection = () => {
       const sectionElements = items
-        .map(item => document.getElementById(item.id))
+        .map((item) => document.getElementById(item.id))
         .filter((el): el is HTMLElement => el !== null);
 
       // Find the section that's currently visible in the viewport
@@ -43,8 +43,7 @@ export default function ImprovedScrollSpySidebar({
       const documentHeight = document.documentElement.scrollHeight;
 
       // Check if we're near the bottom of the page (within 100px)
-      const isNearBottom =
-        scrollPosition + windowHeight >= documentHeight - 100;
+      const isNearBottom = scrollPosition + windowHeight >= documentHeight - 100;
 
       if (isNearBottom) {
         // If near bottom, activate the last section
@@ -118,8 +117,7 @@ export default function ImprovedScrollSpySidebar({
 
     if (element) {
       const yOffset = -80;
-      const y =
-        element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
 
       window.scrollTo({ top: y, behavior: "smooth" });
       setActiveId(id);
@@ -156,24 +154,22 @@ export default function ImprovedScrollSpySidebar({
           />
 
           <ul className="relative flex flex-col gap-3">
-            {items.map(item => {
+            {items.map((item) => {
               const isActive = activeId === item.id;
               return (
                 <li
                   key={item.id}
-                  ref={el => {
+                  ref={(el) => {
                     itemRefs.current[item.id] = el;
                   }}
                 >
                   <a
                     href={`#${item.id}`}
-                    onClick={e => handleClick(e, item.id)}
+                    onClick={(e) => handleClick(e, item.id)}
                     aria-current={isActive ? "true" : undefined}
                     className={cn(
                       "group flex items-center gap-2 transition-colors duration-200",
-                      isActive
-                        ? "font-medium text-blue-600"
-                        : "text-slate-600 hover:text-blue-600"
+                      isActive ? "font-medium text-blue-600" : "text-slate-600 hover:text-blue-600",
                     )}
                   >
                     <Text variant="paragraphSmall" className="inherit">

@@ -2,10 +2,7 @@ import Link from "next/link";
 import Input from "@/components/common/FormUI/Input";
 import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import { Button } from "@/components/ui/button";
-import {
-  DEFAULT_MONTHLY_VOLUME,
-  PRICE_PER_SMS_OPTIONS,
-} from "@/constants/sms-tools";
+import { DEFAULT_MONTHLY_VOLUME, PRICE_PER_SMS_OPTIONS } from "@/constants/sms-tools";
 import { calculateSmsCost, formatRupees } from "@/lib/sms/pricing";
 
 /** One right-aligned figure in the cost summary. */
@@ -49,12 +46,7 @@ export default function PricePanel({
 
   return (
     <FlexColumn className="h-full justify-center gap-6 rounded-2xl bg-blue-100/60 p-6 lg:p-8">
-      <Text
-        as="h2"
-        variant="heading4"
-        weight="semibold"
-        className="text-center text-slate-900"
-      >
+      <Text as="h2" variant="heading4" weight="semibold" className="text-center text-slate-900">
         Check SMS Price
       </Text>
 
@@ -71,10 +63,10 @@ export default function PricePanel({
           <select
             id="price-per-sms"
             value={pricePerSms}
-            onChange={event => onPriceChange(Number(event.target.value))}
+            onChange={(event) => onPriceChange(Number(event.target.value))}
             className="h-10 w-28 rounded-lg border-[1.5px] border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-blue-500 focus:outline-none"
           >
-            {PRICE_PER_SMS_OPTIONS.map(price => (
+            {PRICE_PER_SMS_OPTIONS.map((price) => (
               <option key={price} value={price}>
                 {price.toFixed(2)}
               </option>
@@ -98,7 +90,7 @@ export default function PricePanel({
             inputMode="numeric"
             value={monthlyVolume}
             placeholder={String(DEFAULT_MONTHLY_VOLUME)}
-            onChange={event => onVolumeChange(Number(event.target.value))}
+            onChange={(event) => onVolumeChange(Number(event.target.value))}
             className="w-28 border-slate-200 bg-white"
           />
         </FlexRow>
@@ -110,25 +102,14 @@ export default function PricePanel({
         <Text variant="paragraphMedium" className="text-slate-700">
           Annual Cost (Incl. VAT)
         </Text>
-        <Text
-          as="p"
-          variant="heading2"
-          weight="bold"
-          className="text-slate-900"
-        >
+        <Text as="p" variant="heading2" weight="bold" className="text-slate-900">
           Rs {formatRupees(cost.annualInclVat)}
         </Text>
       </FlexColumn>
 
       <FlexColumn className="gap-2">
-        <CostRow
-          label="Monthly Cost (Ex VAT)"
-          value={`Rs ${formatRupees(cost.monthlyExVat)}`}
-        />
-        <CostRow
-          label="Annual Cost (Ex VAT)"
-          value={`Rs ${formatRupees(cost.annualExVat)}`}
-        />
+        <CostRow label="Monthly Cost (Ex VAT)" value={`Rs ${formatRupees(cost.monthlyExVat)}`} />
+        <CostRow label="Annual Cost (Ex VAT)" value={`Rs ${formatRupees(cost.annualExVat)}`} />
         <CostRow
           label="Billed segments / month"
           value={cost.monthlyCredits.toLocaleString("en-NP")}

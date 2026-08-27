@@ -21,7 +21,7 @@
  */
 const GSM_BASIC_CHARACTERS = new Set(
   "@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?" +
-    "¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà"
+    "¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà",
 );
 
 /**
@@ -93,7 +93,7 @@ function toCharacters(message: string): string[] {
 function packIntoSegments(
   unitCosts: number[],
   singleCapacity: number,
-  multipartCapacity: number
+  multipartCapacity: number,
 ): { segments: number; usedUnits: number; segmentCapacity: number } {
   const usedUnits = unitCosts.reduce((total, cost) => total + cost, 0);
 
@@ -145,9 +145,7 @@ export interface MessageBreakdown {
 export function breakDownMessage(message: string): MessageBreakdown {
   const characters = toCharacters(message);
   const rawKinds = characters.map(classifyCharacter);
-  const encoding: SmsEncoding = rawKinds.includes("non-gsm")
-    ? "UCS-2"
-    : "GSM-7";
+  const encoding: SmsEncoding = rawKinds.includes("non-gsm") ? "UCS-2" : "GSM-7";
 
   return {
     encoding,
@@ -174,16 +172,14 @@ export function analyzeMessage(message: string): SmsAnalysis {
   const { encoding, characters } = breakDownMessage(message);
 
   const nonGsmCharacters = [
-    ...new Set(
-      characters.filter(item => item.kind === "non-gsm").map(i => i.character)
-    ),
+    ...new Set(characters.filter((item) => item.kind === "non-gsm").map((i) => i.character)),
   ];
-  const unitCosts = characters.map(item => item.units);
+  const unitCosts = characters.map((item) => item.units);
 
   const { segments, usedUnits, segmentCapacity } = packIntoSegments(
     unitCosts,
     encoding === "UCS-2" ? UCS2_SINGLE_CAPACITY : GSM_SINGLE_CAPACITY,
-    encoding === "UCS-2" ? UCS2_MULTIPART_CAPACITY : GSM_MULTIPART_CAPACITY
+    encoding === "UCS-2" ? UCS2_MULTIPART_CAPACITY : GSM_MULTIPART_CAPACITY,
   );
 
   return {

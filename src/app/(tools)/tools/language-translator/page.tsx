@@ -19,10 +19,7 @@ const sidebarItems = [
 export default function TranslatorPage() {
   return (
     <>
-      <GradientWrapper
-        rootClassName="py-5"
-        src="/temporary/contact-gradient.png"
-      >
+      <GradientWrapper rootClassName="py-5" src="/temporary/contact-gradient.png">
         <Navbar />
         <Container className="relative z-10 pt-16 md:pt-24">
           <TranslatorHeader />
@@ -34,10 +31,7 @@ export default function TranslatorPage() {
         <AIFeatureHighlight />
         <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-16 lg:grid-cols-12">
           <TranslatorInfoSections />
-          <ImprovedScrollSpySidebar
-            items={sidebarItems}
-            className="lg:col-span-4"
-          />
+          <ImprovedScrollSpySidebar items={sidebarItems} className="lg:col-span-4" />
         </div>
       </Container>
 

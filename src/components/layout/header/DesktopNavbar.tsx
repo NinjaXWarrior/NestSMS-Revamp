@@ -24,7 +24,7 @@ export function DesktopNavbar({ onSubmenuOpenChange, isCollapsed, onExpand }: De
         className={cn(
           "hidden overflow-hidden md:block",
           "transition-[max-width,opacity] duration-500 ease-[cubic-bezier(0.165,0.84,0.44,1)]",
-          isCollapsed ? "max-w-0 opacity-0" : "max-w-150 opacity-100"
+          isCollapsed ? "max-w-0 opacity-0" : "max-w-150 opacity-100",
         )}
       >
         <NavMenu onOpenChange={onSubmenuOpenChange} />

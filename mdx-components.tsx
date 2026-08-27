@@ -27,41 +27,25 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
 
     // Style other elements
     h1: ({ children, ...props }) => (
-      <h1
-        id={String(children).toLowerCase().replace(/\s+/g, "-")}
-        {...props}
-        className="text-2xl!"
-      >
+      <h1 id={String(children).toLowerCase().replace(/\s+/g, "-")} {...props} className="text-2xl!">
         {children}
       </h1>
     ),
 
     h2: ({ children, ...props }) => (
-      <h2
-        id={String(children).toLowerCase().replace(/\s+/g, "-")}
-        {...props}
-        className="text-xl!"
-      >
+      <h2 id={String(children).toLowerCase().replace(/\s+/g, "-")} {...props} className="text-xl!">
         {children}
       </h2>
     ),
 
     h3: ({ children, ...props }) => (
-      <h3
-        id={String(children).toLowerCase().replace(/\s+/g, "-")}
-        {...props}
-        className="text-lg!"
-      >
+      <h3 id={String(children).toLowerCase().replace(/\s+/g, "-")} {...props} className="text-lg!">
         {children}
       </h3>
     ),
 
     p: ({ children, ...props }) => (
-      <p
-        id={String(children).toLowerCase().replace(/\s+/g, "-")}
-        {...props}
-        className="text-base!"
-      >
+      <p id={String(children).toLowerCase().replace(/\s+/g, "-")} {...props} className="text-base!">
         {children}
       </p>
     ),
@@ -135,7 +119,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       </blockquote>
     ),
 
-    hr: props => (
+    hr: (props) => (
       <hr
         style={{
           margin: "48px 0",

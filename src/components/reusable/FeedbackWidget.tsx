@@ -32,14 +32,9 @@ const feedbackOptions = [
   },
 ];
 
-export default function FeedbackWidget({
-  docSlug,
-  docTitle,
-}: FeedbackWidgetProps) {
+export default function FeedbackWidget({ docSlug, docTitle }: FeedbackWidgetProps) {
   const [submitted, setSubmitted] = useState(false);
-  const [hoveredRating, setHoveredRating] = useState<FeedbackRating | null>(
-    null
-  );
+  const [hoveredRating, setHoveredRating] = useState<FeedbackRating | null>(null);
 
   const handleSelect = (rating: FeedbackRating) => {
     setSubmitted(true);

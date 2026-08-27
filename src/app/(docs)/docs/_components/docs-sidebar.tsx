@@ -2,81 +2,93 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { Node, Root } from "fumadocs-core/page-tree";
 import Icon from "@/components/common/icon";
 
-const sidebarSections = [
-  {
-    title: "Getting Started",
-    items: [
-      { label: "Introduction", href: "/docs" },
-      { label: "API Keys", href: "/docs/api-keys" },
-      // { label: "Local Development", href: "/docs/local-development" },
-      // { label: "Migrating API Keys", href: "/docs/migrating-api-keys" },
-    ],
-  },
-  {
-    title: "Framework Quickstarts",
-    items: [
-      { label: "Next.js", href: "/docs/frameworks/nextjs" },
-      { label: "React", href: "/docs/frameworks/react" },
-      { label: "Vue", href: "/docs/frameworks/vue" },
-      { label: "Python", href: "/docs/frameworks/python" },
-    ],
-  },
-];
-
-export function DocsSidebar() {
+/**
+ * The left-hand navigation.
+ *
+ * Every entry comes from `docsSource.pageTree`, which fumadocs builds from the
+ * `meta.json` files in `content/docs` — so adding a page to that folder and
+ * listing it in `meta.json` is all it takes to appear here. Nothing about the
+ * navigation is duplicated in this file.
+ */
+export function DocsSidebar({ tree }: { tree: Root }) {
   const pathname = usePathname();
 
   return (
     <div className="space-y-6 pb-6">
-      {/* Navigation Sections */}
-      {sidebarSections.map(section => (
-        <div key={section.title}>
-          <h3 className="mb-3 text-sm font-semibold tracking-wider text-[#1F2937] dark:text-gray-200">
-            {section.title}
-          </h3>
-          <ul className="space-y-2.5">
-            {section.items.map(item => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className={`block text-sm font-medium transition-colors ${
-                    pathname === item.href
-                      ? "text-black dark:text-blue-500"
-                      : "text-[#4B5563]/80 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+      <TreeNodes nodes={tree.children} pathname={pathname} />
 
       {/* Bottom Navigation */}
       <div className="border-t border-gray-200 pt-6 dark:border-gray-800">
         <nav className="space-y-2.5">
+          <SidebarBottomItem icon={<Icon name="lucide:file-text" />} href="/docs" label="Docs" />
           <SidebarBottomItem
-            icon={<Icon name="reicon:doc-text" />}
-            href="/docs"
-            label="Docs"
-          />
-          <SidebarBottomItem
-            icon={<Icon name="bi:code-slash" />}
+            icon={<Icon name="lucide:code" />}
             href="/docs/developers"
             label="Developers"
           />
-          <SidebarBottomItem
-            icon={<Icon name="bytesize:video" />}
-            href="/docs/learn"
-            label="Learn"
-          />
+          <SidebarBottomItem icon={<Icon name="lucide:video" />} href="/docs/learn" label="Learn" />
         </nav>
       </div>
     </div>
   );
+}
+
+/**
+ * Renders the tree as titled groups, in the order `meta.json` declares.
+ *
+ * A folder becomes a heading with its pages beneath. A separator starts a new
+ * group that collects the loose pages that follow it. Loose pages before any
+ * folder or separator fall under "Getting Started", which is what the old
+ * hand-written navigation called them.
+ */
+function TreeNodes({ nodes, pathname }: { nodes: Node[]; pathname: string | null }) {
+  const groups: { title: React.ReactNode; items: Node[] }[] = [
+    { title: "Getting Started", items: [] },
+  ];
+
+  for (const node of nodes) {
+    if (node.type === "folder") {
+      groups.push({ title: node.name, items: node.children });
+      groups.push({ title: null, items: [] });
+    } else if (node.type === "separator") {
+      groups.push({ title: node.name ?? null, items: [] });
+    } else {
+      groups.at(-1)!.items.push(node);
+    }
+  }
+
+  return groups
+    .filter((group) => group.items.length > 0)
+    .map((group, index) => (
+      <div key={index}>
+        {group.title && (
+          <h3 className="mb-3 text-sm font-semibold tracking-wider text-[#1F2937] dark:text-gray-200">
+            {group.title}
+          </h3>
+        )}
+        <ul className="space-y-2.5">
+          {group.items.map((item) =>
+            item.type === "page" ? (
+              <li key={item.url}>
+                <Link
+                  href={item.url}
+                  className={`block text-sm font-medium transition-colors ${
+                    pathname === item.url
+                      ? "text-black dark:text-blue-500"
+                      : "text-[#4B5563]/80 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100"
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              </li>
+            ) : null,
+          )}
+        </ul>
+      </div>
+    ));
 }
 
 function SidebarBottomItem({

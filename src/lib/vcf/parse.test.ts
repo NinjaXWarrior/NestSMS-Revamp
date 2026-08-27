@@ -33,8 +33,7 @@ describe("parseVcf", () => {
   });
 
   test("rejoins a folded line", () => {
-    const folded =
-      "BEGIN:VCARD\r\nFN:Ramesh\r\n  Bahadur\r\nTEL:9801111111\r\nEND:VCARD";
+    const folded = "BEGIN:VCARD\r\nFN:Ramesh\r\n  Bahadur\r\nTEL:9801111111\r\nEND:VCARD";
 
     expect(parseVcf(folded)[0].name).toBe("Ramesh Bahadur");
   });

@@ -1,9 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import {
-  analyzeMessage,
-  breakDownMessage,
-  classifyCharacter,
-} from "./encoding";
+import { analyzeMessage, breakDownMessage, classifyCharacter } from "./encoding";
 
 describe("classifyCharacter", () => {
   test("separates the three GSM-7 cases", () => {
@@ -72,8 +68,8 @@ describe("breakDownMessage", () => {
   test("marks a euro sign as a two-slot character while still GSM-7", () => {
     const { encoding, characters } = breakDownMessage("a€");
     expect(encoding).toBe("GSM-7");
-    expect(characters.map(item => item.kind)).toEqual(["standard", "extended"]);
-    expect(characters.map(item => item.units)).toEqual([1, 2]);
+    expect(characters.map((item) => item.kind)).toEqual(["standard", "extended"]);
+    expect(characters.map((item) => item.units)).toEqual([1, 2]);
   });
 
   test("stops calling it a two-slot character once UCS-2 takes over", () => {
@@ -81,8 +77,8 @@ describe("breakDownMessage", () => {
     // any other character — so it must no longer be shown as "extended".
     const { encoding, characters } = breakDownMessage("€न");
     expect(encoding).toBe("UCS-2");
-    expect(characters.map(item => item.kind)).toEqual(["standard", "non-gsm"]);
-    expect(characters.map(item => item.units)).toEqual([1, 1]);
+    expect(characters.map((item) => item.kind)).toEqual(["standard", "non-gsm"]);
+    expect(characters.map((item) => item.units)).toEqual([1, 1]);
   });
 
   test("keeps an emoji whole and charges it two units", () => {
@@ -97,10 +93,7 @@ describe("breakDownMessage", () => {
 
   test("per-character units always sum to the analysed total", () => {
     for (const message of ["hello", "a€b", "नमस्ते 😀", "[Brand Name]"]) {
-      const total = breakDownMessage(message).characters.reduce(
-        (sum, item) => sum + item.units,
-        0
-      );
+      const total = breakDownMessage(message).characters.reduce((sum, item) => sum + item.units, 0);
       expect(total).toBe(analyzeMessage(message).usedUnits);
     }
   });

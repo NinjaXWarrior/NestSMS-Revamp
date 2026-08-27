@@ -16,11 +16,7 @@ interface ScrollSpySidebarProps {
   className?: string;
 }
 
-export default function ScrollSpySidebar({
-  items,
-  title,
-  className,
-}: ScrollSpySidebarProps) {
+export default function ScrollSpySidebar({ items, title, className }: ScrollSpySidebarProps) {
   const { activeId } = useScrollSpy();
   const listRef = useRef<HTMLUListElement>(null);
   const [indicatorStyle, setIndicatorStyle] = useState({
@@ -30,7 +26,7 @@ export default function ScrollSpySidebar({
 
   useLayoutEffect(() => {
     if (!activeId || !listRef.current) return;
-    const activeIndex = items.findIndex(item => item.id === activeId);
+    const activeIndex = items.findIndex((item) => item.id === activeId);
     if (activeIndex === -1) return;
 
     const activeElement = listRef.current.children[activeIndex] as HTMLElement;
@@ -69,7 +65,7 @@ export default function ScrollSpySidebar({
           )}
 
           <ul ref={listRef} className="flex flex-col gap-3">
-            {items.map(item => {
+            {items.map((item) => {
               const isActive = activeId === item.id;
               return (
                 <li key={item.id}>
@@ -78,9 +74,7 @@ export default function ScrollSpySidebar({
                     aria-current={isActive ? "true" : undefined}
                     className={cn(
                       "group flex items-center gap-2 transition-colors",
-                      isActive
-                        ? "font-medium text-blue-600"
-                        : "text-slate-600 hover:text-blue-600"
+                      isActive ? "font-medium text-blue-600" : "text-slate-600 hover:text-blue-600",
                     )}
                   >
                     <Text variant="paragraphSmall" className="inherit">

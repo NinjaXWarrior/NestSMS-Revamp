@@ -31,26 +31,15 @@ export default function ResellerSection() {
               >
                 {/* Icon Wrapper */}
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-slate-100/80">
-                  <Icon
-                    name={feature.icon}
-                    className="h-6 w-6 text-slate-700"
-                  />
+                  <Icon name={feature.icon} className="h-6 w-6 text-slate-700" />
                 </div>
 
                 {/* Content */}
                 <div className="flex flex-col gap-2.5">
-                  <Text
-                    as="h3"
-                    variant="heading4"
-                    weight="semibold"
-                    className="text-slate-900"
-                  >
+                  <Text as="h3" variant="heading4" weight="semibold" className="text-slate-900">
                     {feature.title}
                   </Text>
-                  <Text
-                    variant="paragraphMedium"
-                    className="leading-relaxed text-gray-700"
-                  >
+                  <Text variant="paragraphMedium" className="leading-relaxed text-gray-700">
                     {feature.description}
                   </Text>
                 </div>

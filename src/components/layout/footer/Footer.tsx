@@ -74,7 +74,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                   </Text>
 
                   <FlexRow className="mt-2 items-center gap-3">
-                    {PAYMENT_GATEWAYS.map(gateway => (
+                    {PAYMENT_GATEWAYS.map((gateway) => (
                       <div
                         key={gateway.alt}
                         className="flex items-center justify-center rounded-full bg-white px-4 py-2 shadow-sm"
@@ -102,7 +102,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                   </Text>
 
                   <FlexRow className="mt-3 items-center gap-4">
-                    {AI_ICONS.map(icon => (
+                    {AI_ICONS.map((icon) => (
                       <Image
                         key={icon.alt}
                         src={icon.src}

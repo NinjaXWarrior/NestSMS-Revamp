@@ -19,8 +19,7 @@ export function CodeBlock({
 }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
 
-  const codeContent =
-    typeof children === "string" ? children : extractTextContent(children);
+  const codeContent = typeof children === "string" ? children : extractTextContent(children);
 
   async function copyCode() {
     await navigator.clipboard.writeText(codeContent);
@@ -33,14 +32,10 @@ export function CodeBlock({
       {(filename || language) && (
         <div className="flex items-center justify-between border-b border-gray-200 bg-gray-50 px-4 py-3 dark:border-gray-800 dark:bg-gray-900">
           {filename && (
-            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-              {filename}
-            </span>
+            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{filename}</span>
           )}
           {!filename && language && (
-            <span className="text-sm font-medium text-gray-600 dark:text-gray-400">
-              {language}
-            </span>
+            <span className="text-sm font-medium text-gray-600 dark:text-gray-400">{language}</span>
           )}
           <button
             className="rounded-md p-1.5 text-gray-600 transition-colors hover:bg-gray-200 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100"
@@ -82,17 +77,15 @@ function extractTextContent(node: ReactNode): string {
   if (typeof node === "number") return String(node);
   if (Array.isArray(node)) return node.map(extractTextContent).join("");
   if (node && typeof node === "object" && "props" in node) {
-    return extractTextContent(
-      (node.props as { children?: ReactNode }).children
-    );
+    return extractTextContent((node.props as { children?: ReactNode }).children);
   }
   return "";
 }
 
 function CopyIcon() {
-  return <Icon name="clarity:copy-line" className="h-4 w-4" />;
+  return <Icon name="lucide:copy" className="h-4 w-4" />;
 }
 
 function CheckIcon() {
-  return <Icon name="clarity:check-line" className="h-4 w-4" />;
+  return <Icon name="lucide:check" className="h-4 w-4" />;
 }

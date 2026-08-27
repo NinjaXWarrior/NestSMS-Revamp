@@ -31,12 +31,8 @@ export default function EncodingStats({ analysis }: { analysis: SmsAnalysis }) {
   // A Nepali message is non-GSM from end to end, so listing every offender
   // would print the whole alphabet. Naming a handful makes the point; the rest
   // become a count.
-  const shownCharacters = analysis.nonGsmCharacters.slice(
-    0,
-    MAX_LISTED_NON_GSM_CHARACTERS
-  );
-  const hiddenCharacterCount =
-    analysis.nonGsmCharacters.length - shownCharacters.length;
+  const shownCharacters = analysis.nonGsmCharacters.slice(0, MAX_LISTED_NON_GSM_CHARACTERS);
+  const hiddenCharacterCount = analysis.nonGsmCharacters.length - shownCharacters.length;
 
   return (
     <FlexColumn className="gap-4">
@@ -53,9 +49,7 @@ export default function EncodingStats({ analysis }: { analysis: SmsAnalysis }) {
             weight="semibold"
             className={cn(
               "rounded-full px-3 py-1",
-              isUnicode
-                ? "bg-amber-100 text-amber-800"
-                : "bg-blue-100 text-blue-700"
+              isUnicode ? "bg-amber-100 text-amber-800" : "bg-blue-100 text-blue-700",
             )}
           >
             {analysis.encoding}
@@ -66,11 +60,8 @@ export default function EncodingStats({ analysis }: { analysis: SmsAnalysis }) {
       {analysis.nonGsmCharacters.length > 0 && (
         <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3">
           <Text variant="paragraphSmall" className="text-amber-900">
-            These characters forced Unicode, cutting each segment to{" "}
-            {analysis.segmentCapacity} characters:{" "}
-            <span className="font-mono font-semibold">
-              {shownCharacters.join(" ")}
-            </span>
+            These characters forced Unicode, cutting each segment to {analysis.segmentCapacity}{" "}
+            characters: <span className="font-mono font-semibold">{shownCharacters.join(" ")}</span>
             {hiddenCharacterCount > 0 && ` and ${hiddenCharacterCount} more`}
           </Text>
         </div>

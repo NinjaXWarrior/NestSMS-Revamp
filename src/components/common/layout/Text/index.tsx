@@ -37,16 +37,14 @@ const textVariants = cva("text-foreground font-sans", {
       // Labels: usually kept small/stable, but stepped for consistency
       labelLarge:
         "text-[14px] leading-4 md:text-[15px] md:leading-4.5 lg:text-[16px] lg:leading-4.5",
-      labelMedium:
-        "text-[13px] leading-4 md:text-[13px] md:leading-4 lg:text-[14px] lg:leading-4",
+      labelMedium: "text-[13px] leading-4 md:text-[13px] md:leading-4 lg:text-[14px] lg:leading-4",
       labelSmall:
         "text-[11px] leading-3.5 md:text-[11px] md:leading-3.5 lg:text-[12px] lg:leading-4",
       labelXSmall:
         "text-[10px] leading-3.5 md:text-[10px] md:leading-3.5 lg:text-[10px] lg:leading-3.5",
 
       overline: "text-[13px] leading-5 tracking-wide uppercase lg:text-[14px]",
-      overlineSmall:
-        "text-[11px] leading-4 tracking-wide uppercase lg:text-[12px]",
+      overlineSmall: "text-[11px] leading-4 tracking-wide uppercase lg:text-[12px]",
     },
     weight: {
       regular: "font-normal",
@@ -69,9 +67,7 @@ const textVariants = cva("text-foreground font-sans", {
 });
 
 export interface TextProps
-  extends
-    Omit<React.HTMLAttributes<HTMLElement>, "color">,
-    VariantProps<typeof textVariants> {
+  extends Omit<React.HTMLAttributes<HTMLElement>, "color">, VariantProps<typeof textVariants> {
   as?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "span" | "div" | "label";
   /** Only meaningful with `as="label"`; ties the label to a form control. */
   htmlFor?: string;
@@ -86,9 +82,6 @@ export default function Text({
   ...props
 }: TextProps) {
   return (
-    <Component
-      className={cn(textVariants({ variant, weight, color }), className)}
-      {...props}
-    />
+    <Component className={cn(textVariants({ variant, weight, color }), className)} {...props} />
   );
 }

@@ -36,7 +36,7 @@ export default function ContactForm() {
       <TierSelector
         tiers={tiers}
         selectedTier={selectedTier}
-        onSelect={tier => setValue("tier", tier)}
+        onSelect={(tier) => setValue("tier", tier)}
       />
       <SubmitButton />
     </form>

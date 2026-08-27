@@ -23,11 +23,7 @@ export interface SmsCost {
  * Cost is driven by *segments*, not messages — the whole point of the length
  * calculator is that one character over the limit doubles this number.
  */
-export function calculateSmsCost({
-  pricePerSms,
-  monthlyVolume,
-  segments,
-}: SmsCostInput): SmsCost {
+export function calculateSmsCost({ pricePerSms, monthlyVolume, segments }: SmsCostInput): SmsCost {
   // An empty message still bills as one segment the moment it is sent, and a
   // zero here would quote the customer Rs 0 for a campaign.
   const billedSegments = Math.max(1, segments);
