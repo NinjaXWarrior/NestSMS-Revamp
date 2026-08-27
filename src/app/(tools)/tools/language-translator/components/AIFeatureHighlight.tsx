@@ -25,19 +25,13 @@ export default function AIFeatureHighlight() {
         </Text>
         <ul className="flex flex-col gap-3">
           <li className="flex items-center gap-2">
-            <Icon
-              name="lucide:check-circle-2"
-              className="h-5 w-5 text-slate-700"
-            />
+            <Icon name="lucide:circle-check" className="h-5 w-5 text-slate-700" />
             <Text variant="paragraphMedium" className="text-slate-700">
               Instant bi-directional translation between English and Nepali
             </Text>
           </li>
           <li className="flex items-center gap-2">
-            <Icon
-              name="lucide:check-circle-2"
-              className="h-5 w-5 text-slate-700"
-            />
+            <Icon name="lucide:circle-check" className="h-5 w-5 text-slate-700" />
             <Text variant="paragraphMedium" className="text-slate-700">
               Natural language phrasing optimized for clear messaging
             </Text>

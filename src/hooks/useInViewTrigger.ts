@@ -6,7 +6,7 @@ export function useInViewTrigger<T extends HTMLElement>(
   ref: RefObject<T | null>,
   threshold = 1.5,
   rootMargin = "0px 0px -1% 0px",
-  enabled = true
+  enabled = true,
 ) {
   const [inView, setInView] = useState(false);
 
@@ -21,7 +21,7 @@ export function useInViewTrigger<T extends HTMLElement>(
           observer.disconnect();
         }
       },
-      { threshold, rootMargin }
+      { threshold, rootMargin },
     );
 
     observer.observe(element);

@@ -68,7 +68,7 @@ export default function BulkSmsStack() {
             duration: 1,
             ease: "power2.inOut",
           },
-          label
+          label,
         );
 
         // remaining cards each move up one slot (grow bigger, move further down)
@@ -82,7 +82,7 @@ export default function BulkSmsStack() {
               duration: 1,
               ease: "power2.inOut",
             },
-            label
+            label,
           );
         }
       }
@@ -115,7 +115,7 @@ export default function BulkSmsStack() {
         {CARDS.map((data, i) => (
           <div
             key={data.tag}
-            ref={el => {
+            ref={(el) => {
               if (el) {
                 cardsRef.current[i] = el;
               }
@@ -154,9 +154,7 @@ export default function BulkSmsStack() {
                     {data.title}
                   </Text>
 
-                  <p className="mb-7 max-w-120 text-lg leading-relaxed">
-                    {data.desc}
-                  </p>
+                  <p className="mb-7 max-w-120 text-lg leading-relaxed">{data.desc}</p>
 
                   <a
                     href="#"
@@ -180,9 +178,7 @@ export default function BulkSmsStack() {
                       {data.sender}
                     </div>
 
-                    <div className="mb-auto pt-1 text-[10.5px] text-[#6b7180]">
-                      {data.time}
-                    </div>
+                    <div className="mb-auto pt-1 text-[10.5px] text-[#6b7180]">{data.time}</div>
 
                     <div className="max-w-[88%] self-start rounded-tl-2xl rounded-tr-2xl rounded-br-2xl rounded-bl-[4px] bg-[#e9ebf2] px-3.5 py-2.5 text-[12.5px] leading-snug text-[#1a2540] shadow-[0_4px_10px_rgba(0,0,0,0.25)]">
                       {data.msg}

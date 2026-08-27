@@ -14,50 +14,37 @@ import {
 } from "@/constants/navbar";
 import { cn } from "@/lib/utils";
 
-export default function MenuPanel({
-  isMenuOpen,
-  openItemId,
-  toggleItem,
-}: MenuPanelProps) {
+export default function MenuPanel({ isMenuOpen, openItemId, toggleItem }: MenuPanelProps) {
   return (
     <div
       className={cn(
         "fixed inset-x-0 bottom-0 z-40 overflow-y-auto lg:hidden",
         "top-15 bg-[#F3F4F6] px-4 pt-4 pb-8",
         "transition-all duration-300 ease-in-out",
-        isMenuOpen
-          ? "translate-y-0 opacity-100"
-          : "pointer-events-none -translate-y-3 opacity-0"
+        isMenuOpen ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-3 opacity-0",
       )}
     >
       <FlexColumn className="gap-3">
-        {MOBILE_NAV_ITEMS.map(item => {
+        {MOBILE_NAV_ITEMS.map((item) => {
           const isOpen = openItemId === item.id;
 
           if (item.subItems) {
             return (
-              <div
-                key={item.id}
-                className="overflow-hidden rounded-[8px] bg-white shadow-xs"
-              >
+              <div key={item.id} className="overflow-hidden rounded-[8px] bg-white shadow-xs">
                 <button
                   type="button"
                   onClick={() => toggleItem(item.id)}
                   className="flex w-full items-center justify-between px-4 py-5 text-left"
                   aria-expanded={isOpen}
                 >
-                  <Text
-                    variant="labelLarge"
-                    weight="medium"
-                    className="uppercase"
-                  >
+                  <Text variant="labelLarge" weight="medium" className="uppercase">
                     {item.label}
                   </Text>
                   <Icon
                     name="lucide:chevron-down"
                     className={cn(
                       "h-4 w-4 transition-transform duration-300",
-                      isOpen && "rotate-180"
+                      isOpen && "rotate-180",
                     )}
                     aria-hidden="true"
                   />
@@ -70,11 +57,11 @@ export default function MenuPanel({
                     "transition-all duration-300 ease-in-out",
                     isOpen
                       ? "max-h-96 translate-x-0 pb-3 opacity-100"
-                      : "pointer-events-none max-h-0 -translate-x-3 pb-0 opacity-0"
+                      : "pointer-events-none max-h-0 -translate-x-3 pb-0 opacity-0",
                   )}
                 >
                   <div className="overflow-hidden">
-                    {item.subItems.map(sub => (
+                    {item.subItems.map((sub) => (
                       <Link
                         key={sub.label}
                         href={sub.href ?? "#"}
@@ -143,7 +130,7 @@ export default function MenuPanel({
             Connect with us
           </Text>
           <FlexRow className="gap-3">
-            {SOCIAL_LINKS.map(social => (
+            {SOCIAL_LINKS.map((social) => (
               <Link
                 key={social.label}
                 href={social.href}
@@ -152,9 +139,12 @@ export default function MenuPanel({
                 aria-label={social.label}
                 className="flex size-10 items-center justify-center rounded-full bg-black"
               >
-                <Icon
-                  name={social.icon}
-                  className="h-4 w-4 text-white"
+                <Image
+                  src={social.src}
+                  alt=""
+                  width={16}
+                  height={16}
+                  className="h-4 w-4"
                   aria-hidden="true"
                 />
               </Link>

@@ -40,7 +40,7 @@ export default function FaqSection({
         {/* Accordion */}
         <Accordion className="w-full border-none">
           {faqs.map((faq) => (
-            <AccordionItem key={faq.id} value={faq.id} className="border-b border-white/60">
+            <AccordionItem key={faq.id} value={faq.id} className="border-b border-blue-400/30">
               {/*
                 Note: By default, shadcn's AccordionTrigger uses a ChevronDown icon.
                 If you strictly want the '+' and '-' from the design, update your

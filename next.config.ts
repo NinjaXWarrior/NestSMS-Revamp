@@ -1,22 +1,12 @@
 import type { NextConfig } from "next";
-import nextra from "nextra";
-
-const withNextra = nextra({
-  latex: true,
-  search: {
-    codeblocks: false,
-  },
-});
+import { createMDX } from "fumadocs-mdx/next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   reactCompiler: true,
-
-  experimental: {
-    optimizePackageImports: ["nextra", "nextra-theme-docs"],
-  },
 
   pageExtensions: ["js", "jsx", "ts", "tsx", "md", "mdx"],
 };
 
-export default withNextra(nextConfig);
+const withMDX = createMDX();
+
+export default withMDX(nextConfig);

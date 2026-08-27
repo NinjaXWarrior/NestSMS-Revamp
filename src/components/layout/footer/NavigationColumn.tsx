@@ -21,7 +21,7 @@ export default function NavigationColumn({
         {title}
       </Text>
       <ul className="flex flex-col gap-2 sm:gap-3">
-        {links.map(link => (
+        {links.map((link) => (
           <li key={link.label}>
             <Link
               href={link.href}

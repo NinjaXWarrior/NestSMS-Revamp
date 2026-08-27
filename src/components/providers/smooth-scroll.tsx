@@ -1,14 +1,7 @@
 // components/providers/smooth-scroll.tsx
 "use client";
 
-import {
-  createContext,
-  ReactNode,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { createContext, ReactNode, useContext, useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
@@ -29,7 +22,7 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
   useEffect(() => {
     const lenis = new Lenis({
       duration: 0.8,
-      easing: t => 1 - Math.pow(1 - t, 3),
+      easing: (t) => 1 - Math.pow(1 - t, 3),
       smoothWheel: true,
     });
 
@@ -50,9 +43,5 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
     };
   }, []);
 
-  return (
-    <LenisContext.Provider value={lenisInstance}>
-      {children}
-    </LenisContext.Provider>
-  );
+  return <LenisContext.Provider value={lenisInstance}>{children}</LenisContext.Provider>;
 }

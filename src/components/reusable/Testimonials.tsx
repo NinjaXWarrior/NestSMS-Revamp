@@ -30,12 +30,7 @@ export default function TestimonialCarousel() {
           <Text variant="paragraphSmall" className="text-gray-500">
             Real Feedback from Happy Clients
           </Text>
-          <Text
-            as="h2"
-            variant="heading2"
-            weight="bold"
-            className="text-slate-900"
-          >
+          <Text as="h2" variant="heading2" weight="bold" className="text-slate-900">
             What Our Clients Say
           </Text>
         </div>
@@ -47,20 +42,14 @@ export default function TestimonialCarousel() {
             aria-label="Previous testimonial"
             className="flex h-12 w-12 items-center justify-center rounded-full border border-gray-200 bg-white transition-colors hover:bg-gray-50 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none"
           >
-            <Icon
-              name="lucide:chevron-left"
-              className="h-5 w-5 text-gray-600"
-            />
+            <Icon name="lucide:chevron-left" className="h-5 w-5 text-gray-600" />
           </button>
           <button
             onClick={scrollNext}
             aria-label="Next testimonial"
             className="flex h-12 w-12 items-center justify-center rounded-full border border-gray-200 bg-white transition-colors hover:bg-gray-50 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none"
           >
-            <Icon
-              name="lucide:chevron-right"
-              className="h-5 w-5 text-gray-600"
-            />
+            <Icon name="lucide:chevron-right" className="h-5 w-5 text-gray-600" />
           </button>
         </div>
       </div>
@@ -68,7 +57,7 @@ export default function TestimonialCarousel() {
       {/* Carousel Viewport */}
       <div className="overflow-hidden" ref={emblaRef}>
         <div className="flex touch-pan-y">
-          {testimonials.map(testimonial => (
+          {testimonials.map((testimonial) => (
             <TestimonialSlide key={testimonial.id} testimonial={testimonial} />
           ))}
         </div>

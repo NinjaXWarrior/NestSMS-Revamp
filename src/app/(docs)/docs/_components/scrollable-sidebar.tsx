@@ -60,10 +60,7 @@ export function ScrollableSidebar({ children }: ScrollableSidebarProps) {
         const scrollSpeed = 1.2; // Adjust for faster/slower scrolling
         const targetScroll = Math.max(
           0,
-          Math.min(
-            scrollHeight - clientHeight,
-            scrollTop + e.deltaY * scrollSpeed
-          )
+          Math.min(scrollHeight - clientHeight, scrollTop + e.deltaY * scrollSpeed),
         );
 
         smoothScroll(targetScroll);

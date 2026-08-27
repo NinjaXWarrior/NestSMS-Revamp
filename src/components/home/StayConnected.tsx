@@ -36,16 +36,9 @@ export default function StayConnected() {
           {social.icons.map((icon, index) => (
             <div
               key={icon.name}
-              className={`pointer-events-none absolute drop-shadow-lg ${
-                ICON_STYLES[index] || ""
-              }`}
+              className={`pointer-events-none absolute drop-shadow-lg ${ICON_STYLES[index] || ""}`}
             >
-              <Image
-                src={icon.src}
-                alt={icon.name}
-                fill
-                className="object-contain"
-              />
+              <Image src={icon.src} alt={icon.name} fill className="object-contain" />
             </div>
           ))}
         </FallingText>

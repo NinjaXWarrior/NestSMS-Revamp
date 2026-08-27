@@ -11,23 +11,17 @@ export default function PricingSection() {
     <div className="py-12">
       {/* Header */}
       <FlexColumn className="mb-12 items-center text-center">
-        <Text
-          as="h2"
-          variant="heading2"
-          weight="bold"
-          className="mb-4 text-slate-900"
-        >
+        <Text as="h2" variant="heading2" weight="bold" className="mb-4 text-slate-900">
           Flexible Bulk SMS Pricing in Nepal
         </Text>
         <Text variant="paragraphMedium" className="text-gray-600">
-          Choose customized pricing tiers with affordable SMS plans for every
-          business.
+          Choose customized pricing tiers with affordable SMS plans for every business.
         </Text>
       </FlexColumn>
 
       {/* Pricing Grid */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3 xl:gap-8">
-        {plans.map(plan => {
+        {plans.map((plan) => {
           const isHighlighted = plan.isHighlighted;
 
           return (
@@ -37,7 +31,7 @@ export default function PricingSection() {
                 "justify-between rounded-[2rem] p-8 lg:p-10",
                 isHighlighted
                   ? "bg-blue-600 text-white"
-                  : "bg-gradient-to-b from-[#d5e3fc] to-[#fcf6e8] text-slate-900" // Approximates the light blue to warm cream gradient
+                  : "bg-gradient-to-b from-[#d5e3fc] to-[#fcf6e8] text-slate-900", // Approximates the light blue to warm cream gradient
               )}
             >
               <div>
@@ -47,10 +41,7 @@ export default function PricingSection() {
                     as="h3"
                     variant="heading3"
                     weight="bold"
-                    className={cn(
-                      "mb-3",
-                      isHighlighted ? "text-white" : "text-slate-900"
-                    )}
+                    className={cn("mb-3", isHighlighted ? "text-white" : "text-slate-900")}
                   >
                     {plan.name}
                   </Text>
@@ -58,7 +49,7 @@ export default function PricingSection() {
                     variant="paragraphMedium"
                     className={cn(
                       "leading-relaxed",
-                      isHighlighted ? "text-blue-100" : "text-gray-600"
+                      isHighlighted ? "text-blue-100" : "text-gray-600",
                     )}
                   >
                     {plan.description}
@@ -75,15 +66,13 @@ export default function PricingSection() {
                         index !== plan.features.length - 1 &&
                           (isHighlighted
                             ? "border-b border-blue-500"
-                            : "border-b border-gray-200/60")
+                            : "border-b border-gray-200/60"),
                       )}
                     >
                       <Text
                         variant="paragraphLarge"
                         weight="medium"
-                        className={
-                          isHighlighted ? "text-white" : "text-slate-800"
-                        }
+                        className={isHighlighted ? "text-white" : "text-slate-800"}
                       >
                         {feature}
                       </Text>
@@ -92,15 +81,12 @@ export default function PricingSection() {
                       <div
                         className={cn(
                           "flex size-6 items-center justify-center rounded-[4px]",
-                          isHighlighted ? "bg-white" : "bg-black"
+                          isHighlighted ? "bg-white" : "bg-black",
                         )}
                       >
                         <Icon
                           name="lucide:check"
-                          className={cn(
-                            "h-3 w-3",
-                            isHighlighted ? "text-blue-600" : "text-white"
-                          )}
+                          className={cn("h-3 w-3", isHighlighted ? "text-blue-600" : "text-white")}
                         />
                       </div>
                     </li>
@@ -114,9 +100,7 @@ export default function PricingSection() {
                   href={`/get-started?plan=${plan.id}`}
                   className={cn(
                     "flex w-full items-center justify-center rounded-full py-3.5 capitalize transition-transform hover:scale-[1.02] focus:ring-2 focus:ring-offset-2 focus:outline-none",
-                    isHighlighted
-                      ? "bg-white focus:ring-white"
-                      : "bg-black focus:ring-black"
+                    isHighlighted ? "bg-white focus:ring-white" : "bg-black focus:ring-black",
                   )}
                 >
                   <Text

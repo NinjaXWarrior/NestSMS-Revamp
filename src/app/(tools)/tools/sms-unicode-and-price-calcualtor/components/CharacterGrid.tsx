@@ -21,7 +21,7 @@ export default function CharacterGrid({ analyzed }: CharacterGridProps) {
               item.type === "gsm" && "bg-slate-100 text-slate-700",
               item.type === "gsm-ext" && "bg-blue-200 font-bold text-blue-900",
               item.type === "unicode" &&
-                "border border-yellow-300 bg-yellow-200 font-bold text-yellow-900"
+                "border border-yellow-300 bg-yellow-200 font-bold text-yellow-900",
             )}
             title={item.char === "\n" ? "Newline" : item.char}
           >

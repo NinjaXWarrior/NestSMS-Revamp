@@ -11,10 +11,7 @@ export default function Spinner({ className }: SpinnerProps) {
     <div role="status" className="flex items-center">
       <Icon
         name="lucide:loader-circle"
-        className={cn(
-          "text-primary animate-spin cursor-default lg:text-lg",
-          className
-        )}
+        className={cn("text-primary animate-spin cursor-default lg:text-lg", className)}
       />
       <span className="sr-only">{SPINNER_LOADING_LABEL}</span>
     </div>

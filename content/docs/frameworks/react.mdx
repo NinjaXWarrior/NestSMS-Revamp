@@ -117,7 +117,7 @@ export function SMSForm() {
           <input
             type="tel"
             value={phone}
-            onChange={e => setPhone(e.target.value)}
+            onChange={(e) => setPhone(e.target.value)}
             placeholder="9840123456"
             required
             className="w-full rounded-lg border px-3 py-2"
@@ -128,16 +128,14 @@ export function SMSForm() {
           <label className="mb-1 block text-sm font-medium">Message</label>
           <textarea
             value={message}
-            onChange={e => setMessage(e.target.value)}
+            onChange={(e) => setMessage(e.target.value)}
             placeholder="Your message here..."
             required
             maxLength={720}
             rows={4}
             className="w-full rounded-lg border px-3 py-2"
           />
-          <p className="mt-1 text-sm text-gray-500">
-            {message.length}/720 characters
-          </p>
+          <p className="mt-1 text-sm text-gray-500">{message.length}/720 characters</p>
         </div>
 
         <button
@@ -152,9 +150,7 @@ export function SMSForm() {
       {result && (
         <div
           className={`mt-4 rounded-lg p-4 ${
-            result.success
-              ? "bg-green-100 text-green-800"
-              : "bg-red-100 text-red-800"
+            result.success ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"
           }`}
         >
           {result.success ? (
@@ -193,10 +189,7 @@ export function useSMS() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const sendSMS = async ({
-    to,
-    message,
-  }: SendSMSParams): Promise<SMSResult> => {
+  const sendSMS = async ({ to, message }: SendSMSParams): Promise<SMSResult> => {
     setLoading(true);
     setError(null);
 
@@ -258,14 +251,14 @@ export function SMSFormWithHook() {
       <input
         type="tel"
         value={phone}
-        onChange={e => setPhone(e.target.value)}
+        onChange={(e) => setPhone(e.target.value)}
         placeholder="9840123456"
         required
       />
 
       <textarea
         value={message}
-        onChange={e => setMessage(e.target.value)}
+        onChange={(e) => setMessage(e.target.value)}
         placeholder="Your message"
         required
       />
@@ -346,7 +339,7 @@ export function OTPVerification() {
         <input
           type="tel"
           value={phone}
-          onChange={e => setPhone(e.target.value)}
+          onChange={(e) => setPhone(e.target.value)}
           placeholder="9840123456"
         />
         <button onClick={sendOTP} disabled={loading}>
@@ -363,7 +356,7 @@ export function OTPVerification() {
       <input
         type="text"
         value={otp}
-        onChange={e => setOtp(e.target.value)}
+        onChange={(e) => setOtp(e.target.value)}
         placeholder="123456"
         maxLength={6}
       />
@@ -413,13 +406,13 @@ function SMSComponent() {
     sendSMS.mutate(
       { to: "9840123456", message: "Hello!" },
       {
-        onSuccess: data => {
+        onSuccess: (data) => {
           console.log("SMS sent:", data.job_id);
         },
-        onError: error => {
+        onError: (error) => {
           console.error("Error:", error);
         },
-      }
+      },
     );
   };
 

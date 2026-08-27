@@ -10,7 +10,7 @@ export const tabs: { id: WorkflowTab; label: string; icon: string }[] = [
   {
     id: "sent",
     label: "Send bulk SMS",
-    icon: "material-symbols:sms-outline-rounded",
+    icon: "lucide:message-square-text",
   },
 ];
 
@@ -273,10 +273,10 @@ export const SOCIAL_PROOF: SocialProofData = {
     title: "Commitment to Reliable Delivery",
     stat: "99.9%",
     avatars: [
-      "/images/avatars/user-1.jpg",
-      "/images/avatars/user-2.jpg",
-      "/images/avatars/user-3.jpg",
-      "/images/avatars/user-4.jpg"
+      "/images/avatars/user-1.svg",
+      "/images/avatars/user-2.svg",
+      "/images/avatars/user-3.svg",
+      "/images/avatars/user-4.svg"
     ],
     extraCount: "+6",
     description: "Average success rate across mobile networks for all promotional broadcasts, OTPs, and system alerts."

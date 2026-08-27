@@ -13,12 +13,7 @@ export default function AdvancedFeaturesSection() {
     <div className="py-12">
       {/* Header Area */}
       <FlexColumn className="mb-10 items-start justify-between gap-4 md:flex-row md:items-end lg:mb-12">
-        <Text
-          as="h2"
-          variant="heading2"
-          weight="bold"
-          className="text-slate-900"
-        >
+        <Text as="h2" variant="heading2" weight="bold" className="text-slate-900">
           Advanced Features of Nest SMS
         </Text>
         <Link
@@ -41,7 +36,7 @@ export default function AdvancedFeaturesSection() {
 
       {/* Grid Layout */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
-        {features.map(feature => {
+        {features.map((feature) => {
           const isBlue = feature.theme === "blue";
 
           return (
@@ -51,41 +46,26 @@ export default function AdvancedFeaturesSection() {
                 "relative min-h-115 w-full overflow-hidden rounded-[2rem]",
                 isBlue
                   ? "bg-blue-600"
-                  : "bg-linear-to-b from-blue-50 via-gray-50/50 to-orange-50/50 ring-1 ring-gray-100"
+                  : "bg-linear-to-b from-blue-50 via-gray-50/50 to-orange-50/50 ring-1 ring-gray-100",
               )}
             >
               {/* Layout: Text at the Top */}
               {feature.layout === "text-top" && (
                 <>
                   <FlexColumn className="gap-3 p-8 pb-0 lg:p-10 lg:pb-0">
-                    <Text
-                      as="h3"
-                      variant="heading3"
-                      weight="bold"
-                      className="text-white"
-                    >
+                    <Text as="h3" variant="heading3" weight="bold" className="text-white">
                       {feature.title}
                     </Text>
-                    <Text
-                      variant="paragraphMedium"
-                      className="leading-relaxed text-blue-50"
-                    >
+                    <Text variant="paragraphMedium" className="leading-relaxed text-blue-50">
                       {feature.description}
                     </Text>
 
                     {/* Optional Pills (Auto Reminder specific) */}
                     {feature.pills && (
                       <div className="mt-2 flex flex-wrap gap-2">
-                        {feature.pills.map(pill => (
-                          <div
-                            key={pill}
-                            className="rounded-full bg-white px-3.5 py-1.5 shadow-sm"
-                          >
-                            <Text
-                              variant="labelXSmall"
-                              weight="semibold"
-                              className="text-gray-900"
-                            >
+                        {feature.pills.map((pill) => (
+                          <div key={pill} className="rounded-full bg-white px-3.5 py-1.5 shadow-sm">
+                            <Text variant="labelXSmall" weight="semibold" className="text-gray-900">
                               {pill}
                             </Text>
                           </div>
@@ -126,18 +106,10 @@ export default function AdvancedFeaturesSection() {
                   </div>
 
                   <FlexColumn className="mt-auto gap-3 p-8 pt-0 lg:p-10 lg:pt-0">
-                    <Text
-                      as="h3"
-                      variant="heading3"
-                      weight="bold"
-                      className="text-slate-900"
-                    >
+                    <Text as="h3" variant="heading3" weight="bold" className="text-slate-900">
                       {feature.title}
                     </Text>
-                    <Text
-                      variant="paragraphMedium"
-                      className="leading-relaxed text-gray-600"
-                    >
+                    <Text variant="paragraphMedium" className="leading-relaxed text-gray-600">
                       {feature.description}
                     </Text>
                   </FlexColumn>

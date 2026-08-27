@@ -32,10 +32,7 @@ export default function ToolTip({
 }: ToolTipProps) {
   return (
     <FlexColumn
-      className={cn(
-        "w-fit cursor-pointer items-center justify-center select-none",
-        className
-      )}
+      className={cn("w-fit cursor-pointer items-center justify-center select-none", className)}
       tabIndex={0}
       onClick={(e: React.MouseEvent) => {
         if (stopPropagation) {
@@ -48,10 +45,7 @@ export default function ToolTip({
           <TooltipTrigger onClick={onClick}>
             <Icon
               name={name}
-              className={cn(
-                "text-muted-foreground hover:text-primary",
-                iconClassName
-              )}
+              className={cn("text-muted-foreground hover:text-primary", iconClassName)}
             />
           </TooltipTrigger>
           {message && (
@@ -59,7 +53,7 @@ export default function ToolTip({
               className={cn(
                 "bg-popover text-popover-foreground max-w-xs rounded px-[15px] py-[10px] text-sm leading-none select-none",
                 "shadow-[hsl(206_22%_7%_/_35%)_0px_10px_38px_-10px,_hsl(206_22%_7%_/_20%)_0px_10px_20px_-15px]",
-                "will-change-[transform,opacity]"
+                "will-change-[transform,opacity]",
               )}
               side={side}
               sideOffset={5}

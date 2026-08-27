@@ -8,12 +8,7 @@ interface InputLabelProps {
   disabled?: boolean;
 }
 
-export default function InputLabel({
-  label,
-  tooltipMessage,
-  asterisk,
-  disabled,
-}: InputLabelProps) {
+export default function InputLabel({ label, tooltipMessage, asterisk, disabled }: InputLabelProps) {
   return (
     <div
       className={cn("flex h-5 items-center", {
@@ -23,9 +18,7 @@ export default function InputLabel({
       <p className="text-foreground">{label}</p>
       {asterisk ? <span className="text-destructive">&nbsp;*</span> : null}
       <div className="ml-1">
-        {tooltipMessage ? (
-          <ToolTip name="lucide:info" message={tooltipMessage} />
-        ) : null}
+        {tooltipMessage ? <ToolTip name="lucide:info" message={tooltipMessage} /> : null}
       </div>
     </div>
   );

@@ -4,7 +4,7 @@ import React from "react";
 import Icon from "@/components/common/icon";
 import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import { MESSAGE_TEMPLATES } from "@/constants/home";
-import { cn } from "@/lib/utils";
+import { cn, TEXTAREA_SCROLL_CLASSES } from "@/lib/utils";
 import { ComposeMessageTabProps } from "@/types/home";
 import PhoneMockup from "./PhoneMockup";
 
@@ -46,7 +46,7 @@ const ComposeMessageTab = ({
             value={message}
             onChange={(e) => onMessageChange(e.target.value)}
             placeholder="Enter your message here..."
-            className="w-full resize-none rounded-t-xl p-4 text-slate-800 focus:outline-none"
+            className={`w-full touch-pan-y resize-none rounded-t-xl ${TEXTAREA_SCROLL_CLASSES} p-4 text-slate-800 focus:outline-none`}
           />
           <FlexRow className="flex-wrap items-center justify-between gap-2 border-t border-slate-200 p-3 text-xs text-slate-500">
             <span>Characters: {message.length}/918</span>

@@ -1,53 +1,44 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getBreadcrumbItems } from "fumadocs-core/breadcrumb";
+import { DocsBreadcrumbs, docsMdxComponents } from "@/app/(docs)/docs/_components";
+import TableOfContents from "@/components/docs/TableOfContents";
+import { docsSource } from "@/lib/source";
 
-async function getMDXModule(slug: string[]) {
-  const mdxPath = slug.length === 0 ? "index" : slug.join("/");
+type PageProps = { params: Promise<{ mdxPath?: string[] }> };
 
-  try {
-    const mdxModule = await import(
-      `../../../../../content/docs/${mdxPath}.mdx`
-    );
-    return mdxModule;
-  } catch (error) {
-    console.error(
-      `Failed to load MDX file: content/docs/${mdxPath}.mdx`,
-      error
-    );
-    return null;
-  }
+export function generateStaticParams() {
+  return docsSource.generateParams("mdxPath");
 }
 
-export async function generateStaticParams() {
-  return [
-    { mdxPath: [] }, // /docs
-    { mdxPath: ["api-keys"] }, // /docs/api-keys
-    { mdxPath: ["local-development"] },
-    { mdxPath: ["migrating-api-keys"] },
-    { mdxPath: ["frameworks", "nextjs"] },
-    { mdxPath: ["frameworks", "react"] },
-    { mdxPath: ["frameworks", "vue"] },
-  ];
-}
-
-export default async function DocsPage({
-  params,
-}: {
-  params: Promise<{ mdxPath?: string[] }>;
-}) {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { mdxPath } = await params;
-  const slug = mdxPath ?? [];
+  const page = docsSource.getPage(mdxPath);
+  if (!page) return {};
 
-  const mdxModule = await getMDXModule(slug);
+  return { title: page.data.title, description: page.data.description };
+}
 
-  if (!mdxModule) {
-    notFound();
-  }
+export default async function DocsPage({ params }: PageProps) {
+  const { mdxPath } = await params;
+  const page = docsSource.getPage(mdxPath);
 
-  const { default: MDXContent, ...metadata } = mdxModule;
+  if (!page) notFound();
+
+  const MdxContent = page.data.body;
+  const breadcrumbs = getBreadcrumbItems(page.url, docsSource.pageTree);
 
   return (
-    <>
-      <MDXContent {...metadata} />
-    </>
+    <div className="mx-auto max-w-6xl px-6 py-8 md:px-8 lg:py-12">
+      <div className="grid gap-12 xl:grid-cols-[minmax(0,1fr)_250px]">
+        <article className="docs-content min-w-0">
+          <DocsBreadcrumbs items={breadcrumbs} />
+          <MdxContent components={docsMdxComponents} />
+        </article>
+        <aside className="hidden xl:block">
+          <TableOfContents toc={page.data.toc} title="On this page" />
+        </aside>
+      </div>
+    </div>
   );
 }

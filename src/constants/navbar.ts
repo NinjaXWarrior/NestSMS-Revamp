@@ -63,7 +63,8 @@ export type MenuPanelProps = {
 export type SocialLink = {
   label: string;
   href: string;
-  icon: string;
+  /** Monochrome white brand mark under public/images/shared/social/. */
+  src: string;
 };
 
 // ---------- Desktop nav ----------
@@ -78,25 +79,25 @@ export const NAV_ITEMS: NavItem[] = [
           {
             label: "SMS Length & Pricing Calculator",
             description: "Character count, encoding & segment usage",
-            href: "/tools/sms-unicode-and-price-calcualtor/",
+            href: "/sms-length/",
             iconSrc: "/images/shared/navbar/cash_icon.svg",
           },
           {
             label: "Unicode Character Calculator",
             description: "Character count, encoding & segment usage",
-            href: "/tools/unicode-length/",
+            href: "/unicode-length/",
             iconSrc: "/images/shared/navbar/calculation_icon.svg",
           },
           {
             label: "VCF to CSV",
             description: "Character count, encoding & segment usage",
-            href: "/tools/vcf-to-csv/",
+            href: "/vcf-to-csv/",
             iconSrc: "/images/shared/navbar/document_icon.svg",
           },
           {
             label: "Language Translator",
             description: "Character count, encoding & segment usage",
-            href: "/tools/language-translator/",
+            href: "/language-translator/",
             iconSrc: "/images/shared/navbar/translate_icon.svg",
           },
         ],
@@ -144,20 +145,24 @@ export const MOBILE_NAV_ITEMS: MobileNavItem[] = [
 
 // ---------- Social links ----------
 export const SOCIAL_LINKS: SocialLink[] = [
-  { label: "X", href: "https://x.com", icon: "simple-icons:x" },
+  {
+    label: "X",
+    href: "https://x.com",
+    src: "/images/shared/social/x-glyph.svg",
+  },
   {
     label: "Instagram",
     href: "https://instagram.com",
-    icon: "simple-icons:instagram",
+    src: "/images/shared/social/instagram-glyph.svg",
   },
   {
     label: "LinkedIn",
     href: "https://linkedin.com",
-    icon: "simple-icons:linkedin",
+    src: "/images/shared/social/linkedin-glyph.svg",
   },
   {
     label: "Facebook",
     href: "https://facebook.com",
-    icon: "simple-icons:facebook",
+    src: "/images/shared/social/facebook-glyph.svg",
   },
 ];

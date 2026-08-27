@@ -9,12 +9,8 @@ export function LocaleSwitcher() {
 
   return (
     <div className="flex gap-2">
-      {locales.map(l => (
-        <Button
-          key={l}
-          variant={l === locale ? "default" : "outline"}
-          onClick={() => setLocale(l)}
-        >
+      {locales.map((l) => (
+        <Button key={l} variant={l === locale ? "default" : "outline"} onClick={() => setLocale(l)}>
           {l}
         </Button>
       ))}

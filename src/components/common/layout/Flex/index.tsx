@@ -1,13 +1,7 @@
 import { cn, gapToRem } from "@/lib/utils";
 import { FlexContainerProps } from "../types";
 
-export default function Flex({
-  className = "",
-  children,
-  gap,
-  md,
-  ...rest
-}: FlexContainerProps) {
+export default function Flex({ className = "", children, gap, md, ...rest }: FlexContainerProps) {
   let newClassNames = "";
   if (md) newClassNames += "md:flex-row ";
 

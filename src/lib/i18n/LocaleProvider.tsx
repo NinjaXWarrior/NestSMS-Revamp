@@ -18,9 +18,7 @@ export function LocaleProvider({
   const [locale, setLocale] = React.useState(initialLocale);
   const value = React.useMemo(() => ({ locale, setLocale }), [locale]);
 
-  return (
-    <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>
-  );
+  return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
 }
 
 export const useLocale = () => React.useContext(LocaleContext);

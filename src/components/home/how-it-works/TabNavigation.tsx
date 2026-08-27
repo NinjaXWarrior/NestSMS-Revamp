@@ -17,7 +17,7 @@ export const TabNavigation = ({ activeTab, onTabChange }: TabNavigationProps) =>
           onClick={() => onTabChange(tab.id)}
           className={cn(
             "flex items-center gap-2 rounded-lg px-5 py-2.5 transition-all duration-300 ease-in-out focus:outline-none",
-            activeTab === tab.id ? "bg-white" : "text-slate-600 hover:text-slate-900",
+            activeTab === tab.id ? "bg-white" : "text-slate-600",
           )}
         >
           <Icon name={tab.icon} className="h-4 w-4" />

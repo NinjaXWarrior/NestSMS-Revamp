@@ -36,29 +36,17 @@ export default function SocialProofSection() {
                   key={i}
                   className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-white bg-gray-200"
                 >
-                  <Image
-                    src={avatar}
-                    alt={`User ${i + 1}`}
-                    fill
-                    className="object-cover"
-                  />
+                  <Image src={avatar} alt={`User ${i + 1}`} fill className="object-cover" />
                 </div>
               ))}
               <div className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-blue-100">
-                <Text
-                  variant="labelSmall"
-                  weight="bold"
-                  className="text-blue-600"
-                >
+                <Text variant="labelSmall" weight="bold" className="text-blue-600">
                   {reliability.extraCount}
                 </Text>
               </div>
             </div>
 
-            <Text
-              variant="paragraphSmall"
-              className="max-w-[280px] leading-relaxed text-gray-700"
-            >
+            <Text variant="paragraphSmall" className="max-w-[280px] leading-relaxed text-gray-700">
               {reliability.description}
             </Text>
           </div>
@@ -69,11 +57,7 @@ export default function SocialProofSection() {
           {/* Top: Messages Delivered */}
           <div className="flex flex-1 flex-col justify-between rounded-[2rem] bg-gradient-to-br from-[#dce8fd] to-[#f2f6fb] p-8">
             <div className="flex flex-col gap-2">
-              <Text
-                variant="labelLarge"
-                weight="bold"
-                className="text-slate-900"
-              >
+              <Text variant="labelLarge" weight="bold" className="text-slate-900">
                 {messages.title}
               </Text>
               <Text
@@ -98,12 +82,7 @@ export default function SocialProofSection() {
             <Text variant="paragraphMedium" className="text-blue-100">
               {brands.title}
             </Text>
-            <Text
-              as="p"
-              variant="heading2"
-              weight="bold"
-              className="tracking-tight text-white"
-            >
+            <Text as="p" variant="heading2" weight="bold" className="tracking-tight text-white">
               {brands.stat}
             </Text>
           </div>

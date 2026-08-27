@@ -32,13 +32,7 @@ First, create a backend API endpoint (see [Node.js integration](/docs/frameworks
     <form @submit.prevent="handleSubmit">
       <div class="form-group">
         <label for="phone">Phone Number</label>
-        <input
-          id="phone"
-          v-model="phone"
-          type="tel"
-          placeholder="9840123456"
-          required
-        />
+        <input id="phone" v-model="phone" type="tel" placeholder="9840123456" required />
       </div>
 
       <div class="form-group">
@@ -192,10 +186,7 @@ export function useSMS() {
   const loading = ref(false);
   const error = ref<string | null>(null);
 
-  const sendSMS = async ({
-    to,
-    message,
-  }: SendSMSParams): Promise<SMSResult> => {
+  const sendSMS = async ({ to, message }: SendSMSParams): Promise<SMSResult> => {
     loading.value = true;
     error.value = null;
 
@@ -403,13 +394,7 @@ const verifyOTP = async () => {
     <form @submit.prevent="handleSubmit">
       <div class="form-group">
         <label for="phone">Phone Number</label>
-        <input
-          id="phone"
-          v-model="phone"
-          type="tel"
-          placeholder="9840123456"
-          required
-        />
+        <input id="phone" v-model="phone" type="tel" placeholder="9840123456" required />
       </div>
 
       <div class="form-group">
@@ -521,9 +506,7 @@ export const smsService = {
       return response.data;
     } catch (error) {
       if (axios.isAxiosError(error)) {
-        throw new Error(
-          error.response?.data?.error || "Failed to check status"
-        );
+        throw new Error(error.response?.data?.error || "Failed to check status");
       }
       throw error;
     }
@@ -541,11 +524,7 @@ export const smsService = {
 
     <form @submit.prevent="handleSubmit">
       <input v-model="phone" type="tel" placeholder="9840123456" required />
-      <textarea
-        v-model="message"
-        placeholder="Your message"
-        required
-      ></textarea>
+      <textarea v-model="message" placeholder="Your message" required></textarea>
       <button type="submit" :disabled="pending">
         {{ pending ? "Sending..." : "Send SMS" }}
       </button>

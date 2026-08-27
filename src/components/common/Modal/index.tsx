@@ -40,8 +40,7 @@ export default function Modal({
       unmountOnExit
       classNames={{
         enter: "opacity-0 scale-95",
-        enterActive:
-          "opacity-100 scale-100 transition-all ease-in duration-150",
+        enterActive: "opacity-100 scale-100 transition-all ease-in duration-150",
         enterDone: "opacity-100 scale-100",
         exit: "opacity-50 scale-75 transition-all ease-out duration-150",
         exitActive: "opacity-0 scale-50",
@@ -52,7 +51,7 @@ export default function Modal({
         className={cn(
           "h-modal fixed inset-0 flex h-screen w-screen justify-center overflow-x-hidden overflow-y-auto bg-black/80 p-4 md:inset-0 md:h-full",
           show && "",
-          `z-[${zIndex}]`
+          `z-[${zIndex}]`,
         )}
         style={{ zIndex }}
       >
@@ -62,22 +61,20 @@ export default function Modal({
               <div
                 className={cn(
                   "bg-popover text-popover-foreground relative max-h-[calc(100vh-4rem)] w-[32rem] overflow-hidden rounded-lg shadow",
-                  className
+                  className,
                 )}
               >
                 <div
                   className={cn(
                     "flex items-start justify-between rounded-t-[20px] px-6",
                     !subtitle && title && "pt-5",
-                    subtitle && "py-5"
+                    subtitle && "py-5",
                   )}
                 >
                   {headerContent || (
                     <div className="space-y-1">
                       <FlexRow gap={2} className="items-center">
-                        {Icon && (
-                          <IconGlyph name={Icon} className="text-destructive" />
-                        )}
+                        {Icon && <IconGlyph name={Icon} className="text-destructive" />}
                         <h5 className="font-bold">{title}</h5>
                       </FlexRow>
                       {subtitle && <p className="text-sm">{subtitle}</p>}
@@ -90,13 +87,8 @@ export default function Modal({
                       className="text-foreground hover:bg-muted hover:text-foreground ml-auto inline-flex items-center rounded-lg bg-transparent py-1 text-sm"
                       onClick={onClose}
                     >
-                      <IconGlyph
-                        name="lucide:x"
-                        className="text-muted-foreground"
-                      />
-                      <span className="sr-only">
-                        {MODAL_CLOSE_BUTTON_LABEL}
-                      </span>
+                      <IconGlyph name="lucide:x" className="text-muted-foreground" />
+                      <span className="sr-only">{MODAL_CLOSE_BUTTON_LABEL}</span>
                     </button>
                   )}
                 </div>

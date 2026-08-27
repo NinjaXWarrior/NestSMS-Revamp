@@ -30,18 +30,10 @@ export default function WhyChooseUsSection() {
         {/* Right Side: Content */}
         <FlexColumn className="gap-6 lg:gap-4">
           <FlexColumn className="gap-3">
-            <Text
-              as="h2"
-              variant="heading2"
-              weight="bold"
-              className="pr-4 text-slate-900 lg:pr-12"
-            >
+            <Text as="h2" variant="heading2" weight="bold" className="pr-4 text-slate-900 lg:pr-12">
               {title}
             </Text>
-            <Text
-              variant="paragraphMedium"
-              className="leading-relaxed text-gray-600"
-            >
+            <Text variant="paragraphMedium" className="leading-relaxed text-gray-600">
               {description}
             </Text>
           </FlexColumn>

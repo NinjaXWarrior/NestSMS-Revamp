@@ -17,13 +17,7 @@ export default function PromptDialog({
   children,
 }: PromptDialogProps) {
   return (
-    <Modal
-      show={show}
-      Icon={iconName}
-      title={title}
-      onClose={onClose}
-      zIndex={111111}
-    >
+    <Modal show={show} Icon={iconName} title={title} onClose={onClose} zIndex={111111}>
       {children}
     </Modal>
   );

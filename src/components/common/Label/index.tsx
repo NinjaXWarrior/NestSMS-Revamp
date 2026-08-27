@@ -8,12 +8,7 @@ interface LabelProps {
   className?: string;
 }
 
-export default function Label({
-  children,
-  htmlFor,
-  required,
-  className,
-}: LabelProps) {
+export default function Label({ children, htmlFor, required, className }: LabelProps) {
   return (
     <label
       className={cn("text-foreground text-sm font-medium", className)}

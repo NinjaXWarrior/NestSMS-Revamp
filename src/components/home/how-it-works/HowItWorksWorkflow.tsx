@@ -11,8 +11,7 @@ import UploadContactsTab from "./UploadContactsTab";
 
 export default function HowItWorksWorkflow() {
   const [activeTab, setActiveTab] = useState<WorkflowTab>("upload");
-  const [selectedTemplate, setSelectedTemplate] =
-    useState<string>("order-confirmation");
+  const [selectedTemplate, setSelectedTemplate] = useState<string>("order-confirmation");
   const [message, setMessage] = useState<string>(MESSAGE_TEMPLATES[0].content);
   const [isNepali, setIsNepali] = useState<boolean>(false);
   const [isUploading, setIsUploading] = useState<boolean>(false);
@@ -30,7 +29,7 @@ export default function HowItWorksWorkflow() {
   // Step 2: Select template
   const handleSelectTemplate = useCallback((templateId: string) => {
     setSelectedTemplate(templateId);
-    const found = MESSAGE_TEMPLATES.find(t => t.id === templateId);
+    const found = MESSAGE_TEMPLATES.find((t) => t.id === templateId);
     if (found) {
       setMessage(found.content);
     }
@@ -76,12 +75,7 @@ export default function HowItWorksWorkflow() {
       <Container className="relative z-10">
         {/* Section Heading */}
         <div className="mb-10 text-center">
-          <Text
-            as="h2"
-            variant="displaySmall"
-            weight="bold"
-            className="text-slate-900"
-          >
+          <Text as="h2" variant="displaySmall" weight="bold" className="text-slate-900">
             How to Send Bulk SMS in Nepal?
           </Text>
         </div>
@@ -91,20 +85,14 @@ export default function HowItWorksWorkflow() {
 
         {/* Dynamic Subtitle */}
         <div className="mx-auto mb-12 max-w-2xl text-center">
-          <Text
-            variant="paragraphMedium"
-            className="leading-relaxed text-[#111827]"
-          >
+          <Text variant="paragraphMedium" className="leading-relaxed text-[#111827]">
             {getSubtitle()}
           </Text>
         </div>
 
         {/* Tab Content */}
         {activeTab === "upload" && (
-          <UploadContactsTab
-            isUploading={isUploading}
-            onUpload={handleUploadInteraction}
-          />
+          <UploadContactsTab isUploading={isUploading} onUpload={handleUploadInteraction} />
         )}
 
         {activeTab === "compose" && (
