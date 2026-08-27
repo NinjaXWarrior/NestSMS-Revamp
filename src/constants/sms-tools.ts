@@ -65,3 +65,20 @@ export const CHARACTER_LEGEND: {
       "Non-GSM character that forces the message to use Unicode.",
   },
 ];
+
+/**
+ * Carriers stop reassembling a concatenated SMS after six parts, so this is the
+ * ceiling the "Concatenated limit" badge counts against.
+ */
+export const MAX_CONCATENATED_SEGMENTS = 6;
+
+/** Nepal VAT, applied on top of the ex-VAT price the calculator quotes. */
+export const VAT_RATE = 0.13;
+
+/** Rs per SMS, ex VAT. Volume discounts move a customer down this list. */
+export const PRICE_PER_SMS_OPTIONS = [0.8, 0.75, 0.7, 0.65, 0.6, 0.55];
+
+export const DEFAULT_MONTHLY_VOLUME = 5000;
+
+export const SMS_LENGTH_PLACEHOLDER =
+  "Type or paste your SMS here to see characters, segments, spare space, and cost in real time.";

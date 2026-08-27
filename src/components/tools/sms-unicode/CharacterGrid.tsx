@@ -60,17 +60,22 @@ export default function CharacterGrid({ message }: { message: string }) {
                   return <div key={index} className="basis-full" />;
                 }
 
+                // A space costs a character like any other, so it gets a cell;
+                // ␣ marks it without looking like typed punctuation.
                 const isSpace = item.character === " ";
                 return (
                   <div
                     key={index}
                     className={cn(
                       "flex h-9 w-8 items-center justify-center rounded font-mono text-xs text-slate-800",
-                      // Spaces stay blank so word boundaries remain readable.
-                      isSpace ? "bg-transparent" : CELL_CLASS_BY_KIND[item.kind]
+                      CELL_CLASS_BY_KIND[item.kind]
                     )}
                   >
-                    {isSpace ? "" : item.character}
+                    {isSpace ? (
+                      <span className="text-slate-400"> </span>
+                    ) : (
+                      item.character
+                    )}
                   </div>
                 );
               })}

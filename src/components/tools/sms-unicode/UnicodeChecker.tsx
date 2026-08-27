@@ -44,7 +44,7 @@ export default function UnicodeChecker({
               e.stopPropagation();
             }}
             placeholder={UNICODE_CHECKER_PLACEHOLDER}
-            className="h-64 w-full resize-y overflow-y-scroll overscroll-contain rounded-xl border border-slate-200 bg-white p-4 text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+            className="h-64 w-full touch-pan-y resize-y [scrollbar-width:none] overflow-y-auto overscroll-contain rounded-xl border border-slate-200 bg-white p-4 text-slate-800 [-ms-overflow-style:none] placeholder:text-slate-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none [&::-webkit-scrollbar]:hidden"
           />
         </FlexColumn>
 

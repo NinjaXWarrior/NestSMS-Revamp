@@ -32,13 +32,13 @@ const GSM_BASIC_CHARACTERS = new Set(
 const GSM_EXTENDED_CHARACTERS = new Set("\f^{}\\[~]|€");
 
 /** Septets available in a standalone GSM-7 message. */
-const GSM_SINGLE_CAPACITY = 160;
+export const GSM_SINGLE_CAPACITY = 160;
 /** Septets per part once a GSM-7 message splits (7 go to the UDH header). */
-const GSM_MULTIPART_CAPACITY = 153;
+export const GSM_MULTIPART_CAPACITY = 153;
 /** UTF-16 code units available in a standalone UCS-2 message. */
-const UCS2_SINGLE_CAPACITY = 70;
+export const UCS2_SINGLE_CAPACITY = 70;
 /** UTF-16 code units per part once a UCS-2 message splits. */
-const UCS2_MULTIPART_CAPACITY = 67;
+export const UCS2_MULTIPART_CAPACITY = 67;
 
 export type SmsEncoding = "GSM-7" | "UCS-2";
 
