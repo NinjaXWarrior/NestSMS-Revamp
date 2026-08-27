@@ -10,7 +10,7 @@ import {
   UCS2_SINGLE_CAPACITY,
   type SmsAnalysis,
 } from "@/lib/sms/encoding";
-import { cn } from "@/lib/utils";
+import { cn, TEXTAREA_SCROLL_CLASSES } from "@/lib/utils";
 
 /** One "Label: value" pair in the strip under the message box. */
 function Stat({ label, value }: { label: string; value: string }) {
@@ -84,11 +84,8 @@ export default function MessageComposer({
           id="sms-length-message"
           value={message}
           onChange={event => onMessageChange(event.target.value)}
-          onWheel={event => {
-            event.stopPropagation();
-          }}
           placeholder={SMS_LENGTH_PLACEHOLDER}
-          className="h-40 w-full resize-y overflow-y-auto overscroll-contain p-4 text-slate-800 placeholder:text-slate-400 focus:outline-none"
+          className={`h-40 w-full touch-pan-y resize-y ${TEXTAREA_SCROLL_CLASSES} p-4 text-slate-800 placeholder:text-slate-400 focus:outline-none`}
         />
 
         <FlexRow className="flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-slate-200 bg-white px-4 py-3">

@@ -4,8 +4,8 @@ import { Container, FlexColumn, Text } from "@/components/common/layout";
 import { mdxComponents } from "@/components/docs/MdxComponents";
 import TableOfContents from "@/components/docs/TableOfContents";
 import FeedbackWidget from "@/components/reusable/FeedbackWidget";
-import UnicodeToolClient from "@/components/tools/sms-unicode/UnicodeToolClient";
 import { getToolDoc } from "@/lib/source";
+import UnicodeToolClient from "./_components/UnicodeToolClient";
 
 const SLUG = "unicode-length";
 

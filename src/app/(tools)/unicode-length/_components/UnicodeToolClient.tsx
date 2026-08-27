@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import CharacterGrid from "@/components/tools/sms-unicode/CharacterGrid";
-import UnicodeChecker from "@/components/tools/sms-unicode/UnicodeChecker";
 import { SMS_TEMPLATES } from "@/constants/sms-tools";
+import CharacterGrid from "./CharacterGrid";
+import UnicodeChecker from "./UnicodeChecker";
 
 export default function UnicodeToolClient() {
   const [message, setMessage] = useState(SMS_TEMPLATES[0].body);

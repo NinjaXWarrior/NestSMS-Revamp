@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import SmsLengthToolClient from "@/app/(tools)/sms-length/_components/SmsLengthToolClient";
 import { Container, FlexColumn, Text } from "@/components/common/layout";
 import { mdxComponents } from "@/components/docs/MdxComponents";
 import TableOfContents from "@/components/docs/TableOfContents";
 import FeedbackWidget from "@/components/reusable/FeedbackWidget";
-import SmsLengthToolClient from "@/components/tools/sms-length/SmsLengthToolClient";
 import { getToolDoc } from "@/lib/source";
 
 const SLUG = "sms-length";

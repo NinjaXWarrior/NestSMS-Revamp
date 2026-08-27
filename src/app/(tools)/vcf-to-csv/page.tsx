@@ -4,8 +4,8 @@ import { Container, FlexColumn, Text } from "@/components/common/layout";
 import { mdxComponents } from "@/components/docs/MdxComponents";
 import TableOfContents from "@/components/docs/TableOfContents";
 import FeedbackWidget from "@/components/reusable/FeedbackWidget";
-import VcfToCsvClient from "@/components/tools/vcf-to-csv/VcfToCsvClient";
 import { getToolDoc } from "@/lib/source";
+import VcfToCsvClient from "./_components/VcfToCsvClient";
 
 const SLUG = "vcf-to-csv";
 

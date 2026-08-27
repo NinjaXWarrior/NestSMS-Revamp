@@ -1,6 +1,6 @@
 import * as React from "react";
 import Icon from "@/components/common/icon";
-import { cn } from "@/lib/utils";
+import { cn, TEXTAREA_SCROLL_CLASSES } from "@/lib/utils";
 
 interface UnderlineInputProps extends React.InputHTMLAttributes<
   HTMLInputElement | HTMLTextAreaElement
@@ -34,7 +34,9 @@ export default function UnderlineInput({
           error
             ? "border-red-500 focus:border-red-600"
             : "border-slate-400 focus:border-blue-600",
-          Component === "textarea" ? "h-24 resize-none" : "h-12",
+          Component === "textarea"
+            ? `h-24 touch-pan-y resize-none ${TEXTAREA_SCROLL_CLASSES}`
+            : "h-12",
           className
         )}
         {...props}
