@@ -20,11 +20,7 @@ export default function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-10">
       <FormFields />
-      <TierSelector
-        tiers={tiers}
-        selectedTier={selectedTier}
-        onSelect={setSelectedTier}
-      />
+      <TierSelector tiers={tiers} selectedTier={selectedTier} onSelect={setSelectedTier} />
       <SubmitButton />
     </form>
   );

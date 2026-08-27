@@ -11,20 +11,15 @@ export default function HeroSection() {
           {/* Left Column */}
           <div className="flex flex-col gap-8">
             <div className="flex flex-col gap-4">
-              <Text
-                as="h2"
-                variant="displaySmall"
-                weight="bold"
-                className="text-slate-900"
-              >
+              <Text as="h2" variant="displaySmall" weight="bold" className="text-slate-900">
                 Connect with Nest SMS
               </Text>
               <Text
                 variant="paragraphMedium"
                 className="max-w-xl text-xl leading-relaxed text-slate-800"
               >
-                Reach out to our team for expert support, account assistance,
-                and customized bulk SMS solutions for your business.
+                Reach out to our team for expert support, account assistance, and customized bulk
+                SMS solutions for your business.
               </Text>
             </div>
             <div className="relative aspect-square w-full max-w-137.5 overflow-hidden rounded-2xl shadow-lg">
