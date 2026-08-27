@@ -48,7 +48,7 @@ export default function PricePanel({
   const cost = calculateSmsCost({ pricePerSms, monthlyVolume, segments });
 
   return (
-    <FlexColumn className="h-full gap-6 rounded-2xl bg-blue-100/60 p-6 lg:p-8">
+    <FlexColumn className="h-full justify-center gap-6 rounded-2xl bg-blue-100/60 p-6 lg:p-8">
       <Text
         as="h2"
         variant="heading4"
@@ -58,7 +58,7 @@ export default function PricePanel({
         Check SMS Price
       </Text>
 
-      <FlexColumn className="gap-4">
+      <FlexColumn className="items-center justify-center gap-4">
         <FlexRow className="flex-wrap items-center justify-between gap-3">
           <Text
             as="label"
@@ -66,13 +66,13 @@ export default function PricePanel({
             variant="paragraphSmall"
             className="text-slate-700"
           >
-            Price Per SMS (Rs. Ex VAT):
+            Price Per SMS (Rs.Ex VAT):
           </Text>
           <select
             id="price-per-sms"
             value={pricePerSms}
             onChange={event => onPriceChange(Number(event.target.value))}
-            className="h-10 rounded-lg border-[1.5px] border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-blue-500 focus:outline-none"
+            className="h-10 w-28 rounded-lg border-[1.5px] border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-blue-500 focus:outline-none"
           >
             {PRICE_PER_SMS_OPTIONS.map(price => (
               <option key={price} value={price}>
@@ -103,6 +103,8 @@ export default function PricePanel({
           />
         </FlexRow>
       </FlexColumn>
+
+      <div className="h-px w-full bg-gray-300" />
 
       <FlexColumn className="gap-1 text-center">
         <Text variant="paragraphMedium" className="text-slate-700">

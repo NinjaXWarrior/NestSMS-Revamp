@@ -29,7 +29,7 @@ export default function SmsLengthToolClient() {
 
   return (
     <FlexColumn className="gap-12">
-      <div className="grid gap-6 rounded-3xl bg-white/80 p-6 backdrop-blur-sm lg:grid-cols-[minmax(0,1fr)_360px] lg:p-8">
+      <div className="grid gap-6 rounded-3xl bg-white/80 p-6 backdrop-blur-sm lg:grid-cols-[minmax(0,1fr)_400px] lg:p-8">
         <FlexColumn className="gap-8">
           <MessageComposer
             message={message}
