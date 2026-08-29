@@ -1,5 +1,5 @@
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 function Accordion({ className, ...props }: AccordionPrimitive.Root.Props) {
@@ -37,12 +37,7 @@ function AccordionTrigger({ className, children, ...props }: AccordionPrimitive.
         <ChevronDown
           strokeWidth={2}
           data-slot="accordion-trigger-icon"
-          className="pointer-events-none shrink-0 text-white! group-aria-expanded/accordion-trigger:hidden"
-        />
-        <ChevronUp
-          strokeWidth={2}
-          data-slot="accordion-trigger-icon"
-          className="pointer-events-none hidden shrink-0 text-white! group-aria-expanded/accordion-trigger:inline"
+          className="pointer-events-none shrink-0 text-white! transition-transform duration-300 ease-in-out group-aria-expanded/accordion-trigger:rotate-180"
         />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>

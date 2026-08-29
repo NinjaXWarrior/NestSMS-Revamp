@@ -5,10 +5,10 @@ import FaqSection from "@/components/reusable/FAQSection";
 import GradientWrapper from "@/components/reusable/GradientWrapper";
 import ImprovedScrollSpySidebar from "@/components/reusable/ImprovedScrollSpySidebar";
 import { GENERAL_FAQS } from "@/constants/faq-content";
-import AIFeatureHighlight from "./components/AIFeatureHighlight";
-import TranslatorHeader from "./components/TranslatorHeader";
-import TranslatorInfoSections from "./components/TranslatorInfoSections";
-import TranslatorInterface from "./components/TranslatorInterface";
+import AIFeatureHighlight from "./_components/AIFeatureHighlight";
+import TranslatorHeader from "./_components/TranslatorHeader";
+import TranslatorInfoSections from "./_components/TranslatorInfoSections";
+import TranslatorInterface from "./_components/TranslatorInterface";
 
 const sidebarItems = [
   { id: "how-to-use", label: "How to Use" },
