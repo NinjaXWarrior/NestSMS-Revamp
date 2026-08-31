@@ -5,11 +5,65 @@
       "title": "Browse by team",
       "isOpen": true,
       "items": [
-        { "id": "bulk-sms", "label": "Bulk SMS" },
-        { "id": "custom-sender", "label": "Custom Sender ID" },
-        { "id": "sms-campaign", "label": "SMS Campaign", "badge": "New" },
-        { "id": "live-analytics", "label": "Live Analytics" },
-        { "id": "dynamic-templates", "label": "Dynamic Templates" }
+        {
+          "id": "bulk-sms",
+          "label": "Bulk SMS",
+          "href": "/features/bulk-sms",
+          "searchKeywords": ["bulk", "sms", "message", "send", "broadcast", "mass", "multiple"]
+        },
+        {
+          "id": "custom-sender",
+          "label": "Custom Sender ID",
+          "href": "/features/custom-sender-id",
+          "searchKeywords": ["custom", "sender", "id", "name", "brand", "identity", "personalize"]
+        },
+        {
+          "id": "sms-campaign",
+          "label": "SMS Campaign",
+          "badge": "New",
+          "href": "/features/sms-campaign",
+          "searchKeywords": [
+            "sms",
+            "campaign",
+            "marketing",
+            "promotion",
+            "broadcast",
+            "schedule",
+            "automated"
+          ]
+        },
+        {
+          "id": "live-analytics",
+          "label": "Live Analytics",
+          "href": "/features/live-analytics",
+          "searchKeywords": [
+            "live",
+            "analytics",
+            "statistics",
+            "reports",
+            "dashboard",
+            "metrics",
+            "data",
+            "tracking",
+            "realtime",
+            "insights"
+          ]
+        },
+        {
+          "id": "dynamic-templates",
+          "label": "Dynamic Templates",
+          "href": "/features/dynamic-templates",
+          "searchKeywords": [
+            "dynamic",
+            "templates",
+            "message",
+            "format",
+            "personalize",
+            "variable",
+            "placeholder",
+            "custom"
+          ]
+        }
       ]
     },
     {
@@ -18,8 +72,36 @@
       "badge": "New",
       "isOpen": true,
       "items": [
-        { "id": "reseller-dashboard", "label": "Reseller Dashboard" },
-        { "id": "reseller-api", "label": "Reseller Api" }
+        {
+          "id": "reseller-dashboard",
+          "label": "Reseller Dashboard",
+          "href": "/features/reseller-dashboard",
+          "searchKeywords": [
+            "reseller",
+            "dashboard",
+            "partner",
+            "white-label",
+            "manage",
+            "client",
+            "panel",
+            "control"
+          ]
+        },
+        {
+          "id": "reseller-api",
+          "label": "Reseller Api",
+          "href": "/features/reseller-api",
+          "searchKeywords": [
+            "reseller",
+            "api",
+            "integration",
+            "partner",
+            "developer",
+            "endpoint",
+            "rest",
+            "webhook"
+          ]
+        }
       ]
     },
     {
@@ -28,9 +110,56 @@
       "badge": "New",
       "isOpen": true,
       "items": [
-        { "id": "ai-sms-gen", "label": "AI SMS Generation" },
-        { "id": "content-filter", "label": "Content Filtering" },
-        { "id": "lang-translation", "label": "Language Translation" }
+        {
+          "id": "ai-sms-gen",
+          "label": "AI SMS Generation",
+          "href": "/features/ai-sms-generation",
+          "searchKeywords": [
+            "ai",
+            "artificial",
+            "intelligence",
+            "sms",
+            "generation",
+            "auto",
+            "smart",
+            "generate",
+            "content",
+            "gpt",
+            "machine learning"
+          ]
+        },
+        {
+          "id": "content-filter",
+          "label": "Content Filtering",
+          "href": "/features/content-filtering",
+          "searchKeywords": [
+            "content",
+            "filter",
+            "filtering",
+            "spam",
+            "moderation",
+            "check",
+            "validation",
+            "block",
+            "prevent"
+          ]
+        },
+        {
+          "id": "lang-translation",
+          "label": "Language Translation",
+          "href": "/features/language-translation",
+          "searchKeywords": [
+            "language",
+            "translation",
+            "translate",
+            "multilingual",
+            "localization",
+            "convert",
+            "nepali",
+            "english",
+            "hindi"
+          ]
+        }
       ]
     },
     {
@@ -38,9 +167,54 @@
       "title": "Security & others",
       "isOpen": true,
       "items": [
-        { "id": "adv-security", "label": "Advanced Security" },
-        { "id": "payment-system", "label": "Built-in Payment System" },
-        { "id": "url-shortener", "label": "URL Shortener" }
+        {
+          "id": "adv-security",
+          "label": "Advanced Security",
+          "href": "/features/advanced-security",
+          "searchKeywords": [
+            "security",
+            "advanced",
+            "protection",
+            "encryption",
+            "secure",
+            "safety",
+            "auth",
+            "authentication",
+            "authorization"
+          ]
+        },
+        {
+          "id": "payment-system",
+          "label": "Built-in Payment System",
+          "href": "/features/built-in-payment-system",
+          "searchKeywords": [
+            "payment",
+            "billing",
+            "transaction",
+            "gateway",
+            "credit",
+            "pay",
+            "purchase",
+            "esewa",
+            "khalti",
+            "recharge"
+          ]
+        },
+        {
+          "id": "url-shortener",
+          "label": "URL Shortener",
+          "href": "/features/url-shortener",
+          "searchKeywords": [
+            "url",
+            "shortener",
+            "link",
+            "short",
+            "shorten",
+            "redirect",
+            "tracking",
+            "bitly"
+          ]
+        }
       ]
     }
   ],
@@ -52,29 +226,228 @@
     "image": "/images/features/dashboard.avif"
   },
   "bulkSmsSection": {
-    "title": "Bulk SMS Service\nin Nepal",
+    "title": "Bulk SMS Service in Nepal",
     "description": "Reach customers across Nepal with reliable SMS delivery. From marketing campaigns to OTP alerts, Nest SMS guarantees fast delivery on NTC and Ncell networks.",
-    "mapImage": "/images/sections/nepal-map-features.png",
+    "mapImage": "/images/features/sms-service-in-nepal.avif",
     "subFeatures": [
       {
-        "icon": "lucide:zap",
+        "icon": "/images/icons/zap.svg",
         "title": "Instant Bulk Sending",
         "description": "Import thousands of contacts via Excel or CSV and send out promotional or transactional campaigns without delivery delays across all networks."
       },
       {
-        "icon": "lucide:calendar",
+        "icon": "/images/icons/calendar.svg",
         "title": "Schedule Campaigns",
         "description": "Plan ahead by setting SMS broadcasts to send automatically during peak engagement hours, upcoming weekend sales, or major festival dates in Nepal."
       },
       {
-        "icon": "lucide:bar-chart-2",
+        "icon": "/images/icons/baord.svg",
+        "title": "Delivery Reports",
+        "description": "Track campaign performance in real time with detailed metrics on delivered messages, pending dispatches, carrier responses, and credit consumption."
+      }
+    ]
+  },
+  "customSenderSection": {
+    "title": "Custom Sender ID",
+    "description": "Reach customers across Nepal with reliable SMS delivery. From marketing campaigns to OTP alerts, Nest SMS guarantees fast delivery on NTC and Ncell networks.",
+    "mapImage": "/images/features/custom-sender-id.avif",
+    "subFeatures": [
+      {
+        "icon": "/images/icons/zap.svg",
+        "title": "Instant Bulk Sending",
+        "description": "Import thousands of contacts via Excel or CSV and send out promotional or transactional campaigns without delivery delays across all networks."
+      },
+      {
+        "icon": "/images/icons/calendar.svg",
+        "title": "Schedule Campaigns",
+        "description": "Plan ahead by setting SMS broadcasts to send automatically during peak engagement hours, upcoming weekend sales, or major festival dates in Nepal."
+      },
+      {
+        "icon": "/images/icons/baord.svg",
+        "title": "Delivery Reports",
+        "description": "Track campaign performance in real time with detailed metrics on delivered messages, pending dispatches, carrier responses, and credit consumption."
+      }
+    ]
+  },
+  "liveAnalyticsSection": {
+    "title": "Live Analytics",
+    "description": "Reach customers across Nepal with reliable SMS delivery. From marketing campaigns to OTP alerts, Nest SMS guarantees fast delivery on NTC and Ncell networks.",
+    "mapImage": "/images/features/live-analytics.avif",
+    "subFeatures": [
+      {
+        "icon": "/images/icons/zap.svg",
+        "title": "Instant Bulk Sending",
+        "description": "Import thousands of contacts via Excel or CSV and send out promotional or transactional campaigns without delivery delays across all networks."
+      },
+      {
+        "icon": "/images/icons/calendar.svg",
+        "title": "Schedule Campaigns",
+        "description": "Plan ahead by setting SMS broadcasts to send automatically during peak engagement hours, upcoming weekend sales, or major festival dates in Nepal."
+      },
+      {
+        "icon": "/images/icons/baord.svg",
+        "title": "Delivery Reports",
+        "description": "Track campaign performance in real time with detailed metrics on delivered messages, pending dispatches, carrier responses, and credit consumption."
+      }
+    ]
+  },
+  "dynamicTemplatesSection": {
+    "title": "Dynamic Templates",
+    "description": "Reach customers across Nepal with reliable SMS delivery. From marketing campaigns to OTP alerts, Nest SMS guarantees fast delivery on NTC and Ncell networks.",
+    "mapImage": "/images/features/dynamic-templates.avif",
+    "subFeatures": [
+      {
+        "icon": "/images/icons/zap.svg",
+        "title": "Instant Bulk Sending",
+        "description": "Import thousands of contacts via Excel or CSV and send out promotional or transactional campaigns without delivery delays across all networks."
+      },
+      {
+        "icon": "/images/icons/calendar.svg",
+        "title": "Schedule Campaigns",
+        "description": "Plan ahead by setting SMS broadcasts to send automatically during peak engagement hours, upcoming weekend sales, or major festival dates in Nepal."
+      },
+      {
+        "icon": "/images/icons/baord.svg",
+        "title": "Delivery Reports",
+        "description": "Track campaign performance in real time with detailed metrics on delivered messages, pending dispatches, carrier responses, and credit consumption."
+      }
+    ]
+  },
+  "resellerApiSection": {
+    "title": "Reseller API",
+    "description": "Reach customers across Nepal with reliable SMS delivery. From marketing campaigns to OTP alerts, Nest SMS guarantees fast delivery on NTC and Ncell networks.",
+    "mapImage": "/images/features/reseller-api.avif",
+    "subFeatures": [
+      {
+        "icon": "/images/icons/zap.svg",
+        "title": "Instant Bulk Sending",
+        "description": "Import thousands of contacts via Excel or CSV and send out promotional or transactional campaigns without delivery delays across all networks."
+      },
+      {
+        "icon": "/images/icons/calendar.svg",
+        "title": "Schedule Campaigns",
+        "description": "Plan ahead by setting SMS broadcasts to send automatically during peak engagement hours, upcoming weekend sales, or major festival dates in Nepal."
+      },
+      {
+        "icon": "/images/icons/baord.svg",
+        "title": "Delivery Reports",
+        "description": "Track campaign performance in real time with detailed metrics on delivered messages, pending dispatches, carrier responses, and credit consumption."
+      }
+    ]
+  },
+  "languageTranslationSection": {
+    "title": "Language Translation",
+    "description": "Reach customers across Nepal with reliable SMS delivery. From marketing campaigns to OTP alerts, Nest SMS guarantees fast delivery on NTC and Ncell networks.",
+    "mapImage": "/images/features/language-translation.avif",
+    "subFeatures": [
+      {
+        "icon": "/images/icons/zap.svg",
+        "title": "Instant Bulk Sending",
+        "description": "Import thousands of contacts via Excel or CSV and send out promotional or transactional campaigns without delivery delays across all networks."
+      },
+      {
+        "icon": "/images/icons/calendar.svg",
+        "title": "Schedule Campaigns",
+        "description": "Plan ahead by setting SMS broadcasts to send automatically during peak engagement hours, upcoming weekend sales, or major festival dates in Nepal."
+      },
+      {
+        "icon": "/images/icons/baord.svg",
+        "title": "Delivery Reports",
+        "description": "Track campaign performance in real time with detailed metrics on delivered messages, pending dispatches, carrier responses, and credit consumption."
+      }
+    ]
+  },
+  "advanceSecuritySection": {
+    "title": "Advanced Security",
+    "description": "Reach customers across Nepal with reliable SMS delivery. From marketing campaigns to OTP alerts, Nest SMS guarantees fast delivery on NTC and Ncell networks.",
+    "mapImage": "/images/features/advanced-security.avif",
+    "subFeatures": [
+      {
+        "icon": "/images/icons/zap.svg",
+        "title": "Instant Bulk Sending",
+        "description": "Import thousands of contacts via Excel or CSV and send out promotional or transactional campaigns without delivery delays across all networks."
+      },
+      {
+        "icon": "/images/icons/calendar.svg",
+        "title": "Schedule Campaigns",
+        "description": "Plan ahead by setting SMS broadcasts to send automatically during peak engagement hours, upcoming weekend sales, or major festival dates in Nepal."
+      },
+      {
+        "icon": "/images/icons/baord.svg",
+        "title": "Delivery Reports",
+        "description": "Track campaign performance in real time with detailed metrics on delivered messages, pending dispatches, carrier responses, and credit consumption."
+      }
+    ]
+  },
+  "buildinPaymentSystem": {
+    "title": "Built-in Payment  System",
+    "description": "Reach customers across Nepal with reliable SMS delivery. From marketing campaigns to OTP alerts, Nest SMS guarantees fast delivery on NTC and Ncell networks.",
+    "mapImage": "/images/features/built-in-payments.avif",
+    "subFeatures": [
+      {
+        "icon": "/images/icons/zap.svg",
+        "title": "Instant Bulk Sending",
+        "description": "Import thousands of contacts via Excel or CSV and send out promotional or transactional campaigns without delivery delays across all networks."
+      },
+      {
+        "icon": "/images/icons/calendar.svg",
+        "title": "Schedule Campaigns",
+        "description": "Plan ahead by setting SMS broadcasts to send automatically during peak engagement hours, upcoming weekend sales, or major festival dates in Nepal."
+      },
+      {
+        "icon": "/images/icons/baord.svg",
+        "title": "Delivery Reports",
+        "description": "Track campaign performance in real time with detailed metrics on delivered messages, pending dispatches, carrier responses, and credit consumption."
+      }
+    ]
+  },
+  "urlShortnerSection": {
+    "title": "URL Shortener",
+    "description": "Reach customers across Nepal with reliable SMS delivery. From marketing campaigns to OTP alerts, Nest SMS guarantees fast delivery on NTC and Ncell networks.",
+    "mapImage": "/images/features/url-shortener.avif",
+    "subFeatures": [
+      {
+        "icon": "/images/icons/zap.svg",
+        "title": "Instant Bulk Sending",
+        "description": "Import thousands of contacts via Excel or CSV and send out promotional or transactional campaigns without delivery delays across all networks."
+      },
+      {
+        "icon": "/images/icons/calendar.svg",
+        "title": "Schedule Campaigns",
+        "description": "Plan ahead by setting SMS broadcasts to send automatically during peak engagement hours, upcoming weekend sales, or major festival dates in Nepal."
+      },
+      {
+        "icon": "/images/icons/baord.svg",
+        "title": "Delivery Reports",
+        "description": "Track campaign performance in real time with detailed metrics on delivered messages, pending dispatches, carrier responses, and credit consumption."
+      }
+    ]
+  },
+  "resellerDashboardSection": {
+    "title": "Reseller Dashboard",
+    "description": "Reach customers across Nepal with reliable SMS delivery. From marketing campaigns to OTP alerts, Nest SMS guarantees fast delivery on NTC and Ncell networks.",
+    "mapImage": "/images/features/url-shortener.avif",
+    "subFeatures": [
+      {
+        "icon": "/images/icons/zap.svg",
+        "title": "Instant Bulk Sending",
+        "description": "Import thousands of contacts via Excel or CSV and send out promotional or transactional campaigns without delivery delays across all networks."
+      },
+      {
+        "icon": "/images/icons/calendar.svg",
+        "title": "Schedule Campaigns",
+        "description": "Plan ahead by setting SMS broadcasts to send automatically during peak engagement hours, upcoming weekend sales, or major festival dates in Nepal."
+      },
+      {
+        "icon": "/images/icons/baord.svg",
         "title": "Delivery Reports",
         "description": "Track campaign performance in real time with detailed metrics on delivered messages, pending dispatches, carrier responses, and credit consumption."
       }
     ]
   },
   "gettingStartedSection": {
-    "title": "How To Get Started\nWith Bulk SMS?",
-    "description": "Get started in minutes by importing your contact list, creating your message campaign, and launching it."
+    "title": "How To Get Started With Bulk SMS?",
+    "description": "Get started in minutes by importing your contact list, creating your message campaign, and launching it.",
+    "video": "/video/bulk-sms.mp4"
   }
 }

@@ -15,10 +15,10 @@ export function SidebarAccordionGroup({ group, onToggle }: SidebarAccordionGroup
       {/* Group Header */}
       <button
         onClick={() => onToggle(group.id)}
-        className="flex w-full items-center justify-between py-0 text-left focus:outline-none"
+        className="flex w-full items-center justify-between py-0 pr-2 text-left focus:outline-none"
       >
         <div className="flex items-center gap-3">
-          <Text variant="paragraphMedium" className="text-[#6B7280] font-medium">
+          <Text variant="paragraphMedium" className="font-medium text-[#6B7280] capitalize">
             {group.title}
           </Text>
           <Icon
@@ -30,7 +30,7 @@ export function SidebarAccordionGroup({ group, onToggle }: SidebarAccordionGroup
           />
         </div>
         {group.badge && (
-          <span className="rounded-full bg-[#1da1f2] px-2 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase">
+          <span className="bg-primary rounded-full px-2 py-1 text-[12px] font-bold tracking-wide text-white uppercase">
             {group.badge}
           </span>
         )}
@@ -38,7 +38,7 @@ export function SidebarAccordionGroup({ group, onToggle }: SidebarAccordionGroup
 
       {/* Group Items */}
       {group.isOpen && (
-        <ul className="mt-2 flex flex-col gap-1 pl-2">
+        <ul className="mt-2 flex flex-col gap-2 pl-2">
           {group.items.map((item) => (
             <SidebarAccordionItem key={item.id} item={item} />
           ))}

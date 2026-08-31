@@ -4,6 +4,8 @@ export interface SidebarItem {
   id: string;
   label: string;
   badge?: string;
+  href: string;
+  searchKeywords?: string[];
 }
 
 export interface SidebarGroup {
@@ -38,4 +40,5 @@ export interface BulkSmsSectionData {
 export interface GettingStartedData {
   title: string;
   description: string;
+  video: string;
 }

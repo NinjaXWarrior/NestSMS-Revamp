@@ -16,7 +16,7 @@ import { MobileNavbar } from "./MobileNavbar";
 
 export default function Navbar({ className }: NavbarProps): React.JSX.Element {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isSubmenuOpen, setIsSubmenuOpen] = useState(false);
+  // const [isSubmenuOpen, setIsSubmenuOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
 
   useEffect(() => {
@@ -37,22 +37,22 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
         "fixed inset-x-0 top-0 z-50",
         "flex justify-center",
         "max-lg:bg-[#FFFFFFB3] max-lg:backdrop-blur-lg max-lg:backdrop-saturate-150",
-        "md:m-2 md:rounded-lg w-full ",
+        "md:m-2 md:rounded-lg",
         className,
       )}
     >
       <FlexRow
         className={cn(
-          "w-full  items-center justify-between px-2 py-3 md:m-2 md:rounded-lg lg:px-0",
+          "w-full items-center justify-between px-2 py-3 md:m-2 md:rounded-lg lg:px-4",
           "transform-gpu transition-[background-color,backdrop-filter,transform,width,margin] duration-500 ease-[cubic-bezier(0.165,0.84,0.44,1)]",
           "bg-transparent",
           !isCollapsed && FROSTED_SURFACE,
-          isCollapsed && "lg:ml-auto lg:w-auto lg:justify-end lg:gap-4 ",
+          isCollapsed && "lg:ml-auto lg:w-auto lg:justify-end lg:gap-4",
         )}
       >
         <FlexRow
           className={cn(
-            "shrink-0 items-center overflow-hidden ",
+            "shrink-0 items-center overflow-hidden",
             "transition-[max-width,opacity,margin] duration-500 ease-[cubic-bezier(0.165,0.84,0.44,1)]",
             isCollapsed ? "lg:-ml-4 lg:max-w-0 lg:opacity-0" : "lg:max-w-[220px] lg:opacity-100",
           )}
@@ -78,7 +78,7 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
         </FlexRow>
 
         <DesktopNavbar
-          onSubmenuOpenChange={setIsSubmenuOpen}
+          // onSubmenuOpenChange={setIsSubmenuOpen}
           isCollapsed={isCollapsed}
           onExpand={() => setIsExpanded(true)}
         />
