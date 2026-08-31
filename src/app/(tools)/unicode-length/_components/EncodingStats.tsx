@@ -49,7 +49,7 @@ export default function EncodingStats({ analysis }: { analysis: SmsAnalysis }) {
             weight="semibold"
             className={cn(
               "rounded-full px-3 py-1",
-              isUnicode ? "bg-amber-100 text-amber-800" : "bg-blue-100 text-blue-700",
+              isUnicode ? "bg-amber-100 text-amber-800" : "text-primary bg-blue-100",
             )}
           >
             {analysis.encoding}

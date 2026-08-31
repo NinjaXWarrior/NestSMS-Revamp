@@ -25,7 +25,7 @@ export default function FaqPage() {
 
   return (
     <main className="bg-slate-50/50 pb-24">
-      <Container className="max-w-3xl! pt-16">
+      <Container className="max-w-7xl! pt-28">
         <FlexColumn className="gap-1">
           <Text variant="labelMedium" className="text-slate-500">
             All Collections &nbsp;›&nbsp; FAQ

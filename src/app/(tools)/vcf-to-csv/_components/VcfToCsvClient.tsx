@@ -126,7 +126,7 @@ export default function VcfToCsvClient() {
                 type="button"
                 onClick={() => inputRef.current?.click()}
                 disabled={isConverting}
-                className="bg-primary-nestsms flex items-center gap-2 rounded-l-sm px-6 py-4 text-white transition-colors hover:bg-blue-700 focus:outline-none"
+                className="bg-primary-nestsms bg-primary flex items-center gap-2 rounded-l-sm px-6 py-4 text-white transition-colors focus:outline-none"
               >
                 <Icon name="lucide:upload" className="h-4 w-4" />
                 <Text variant="labelMedium" weight="semibold" className="text-white">
@@ -136,7 +136,7 @@ export default function VcfToCsvClient() {
               <button
                 type="button"
                 onClick={() => inputRef.current?.click()}
-                className="bg-primary-nestsms flex items-center justify-center rounded-r-sm border-l border-blue-500 px-3 text-white transition-colors hover:bg-blue-700"
+                className="bg-primary-nestsms bg-primary flex items-center justify-center rounded-r-sm border-l border-gray-200/30 px-3 text-white transition-colors"
                 aria-label="More upload options"
               >
                 <Icon name="lucide:chevron-down" className="h-4 w-4" />

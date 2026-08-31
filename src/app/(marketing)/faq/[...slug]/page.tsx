@@ -30,7 +30,7 @@ export default async function FaqDetailPage({ params }: PageProps) {
 
   return (
     <main className="bg-slate-50/50 pb-24">
-      <Container className="max-w-3xl! pt-16">
+      <Container className="max-w-7xl! pt-16">
         <Link
           href="/faq"
           className="mb-8 inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-slate-700"
@@ -40,7 +40,7 @@ export default async function FaqDetailPage({ params }: PageProps) {
         </Link>
 
         <FlexColumn className="gap-1">
-          <Text variant="labelMedium" className="text-blue-600">
+          <Text variant="labelMedium" className="text-primary">
             {doc.category}
           </Text>
           <Text as="h1" variant="heading2" weight="semibold" className="mt-2 text-slate-900">
