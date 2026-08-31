@@ -127,7 +127,7 @@ export default function TranslatorInterface() {
         <div className="flex min-h-62.5 flex-col p-6 lg:min-h-80">
           <textarea
             value={sourceText}
-              onChange={(e) => setSourceText(e.target.value)}
+            onChange={(e) => setSourceText(e.target.value)}
             placeholder="Type or paste your text here&#10;&#10;Enter text English or Nepali to translate instantly."
             className="w-full flex-1 resize-none bg-transparent text-lg text-slate-800 placeholder:text-slate-400 focus:outline-none"
           />

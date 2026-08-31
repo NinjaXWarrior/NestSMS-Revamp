@@ -14,6 +14,8 @@ interface FallingTextProps {
   gravity?: number;
   mouseConstraintStiffness?: number;
   fontSize?: string;
+  /** If true and children are provided, they start at the top and fall down. Default: false */
+  startFromTop?: boolean;
 }
 
 export default function FallingText({
@@ -26,6 +28,7 @@ export default function FallingText({
   gravity = 1,
   mouseConstraintStiffness = 0.08,
   fontSize = "1rem",
+  startFromTop = false,
 }: FallingTextProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -57,6 +60,7 @@ export default function FallingText({
     backgroundColor,
     wireframes,
     hasChildren: Boolean(children),
+    startFromTop, // Pass through
   });
 
   const handleTrigger = () => {
@@ -89,7 +93,7 @@ export default function FallingText({
         {children ?? null}
       </div>
 
-      <div ref={canvasContainerRef} className="pointer-events-none absolute top-0 left-0 z-0" />
+      <div ref={canvasContainerRef} className="pointer-events-none absolute inset-0 z-0" />
     </div>
   );
 }
