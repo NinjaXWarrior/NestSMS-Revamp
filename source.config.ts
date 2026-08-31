@@ -36,4 +36,16 @@ export const docs = defineDocs({
   },
 });
 
-export default defineConfig();
+export default defineConfig({
+  mdxOptions: {
+    rehypeCodeOptions: {
+      // Restricts Shiki code highlighting to essential languages (drastically speeds up AST parsing)
+      langs: ["ts", "tsx", "js", "jsx", "json", "bash", "css", "html", "yaml"],
+      inline: "tailing-curly-colon",
+      themes: {
+        light: "github-light",
+        dark: "github-dark",
+      },
+    },
+  },
+});

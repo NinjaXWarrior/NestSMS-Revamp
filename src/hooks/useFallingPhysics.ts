@@ -10,6 +10,8 @@ interface FallingPhysicsOptions {
   backgroundColor: string;
   wireframes: boolean;
   hasChildren: boolean;
+  /** If true, children start at the top of the canvas and fall down. Default: false */
+  startFromTop?: boolean;
 }
 
 export function useFallingPhysics(
@@ -23,6 +25,7 @@ export function useFallingPhysics(
     backgroundColor,
     wireframes,
     hasChildren,
+    startFromTop = false,
   }: FallingPhysicsOptions,
 ) {
   useEffect(() => {
@@ -84,7 +87,11 @@ export function useFallingPhysics(
       const rect = node.getBoundingClientRect();
 
       const x = rect.left - contentRect.left + rect.width / 2;
-      const y = rect.top - contentRect.top + rect.height / 2;
+      // If startFromTop is true, place elements at the top of the canvas
+      // Otherwise use their original DOM position
+      const y = startFromTop
+        ? rect.height / 2 + 10 // Start near top (10px padding from top)
+        : rect.top - contentRect.top + rect.height / 2;
 
       const body = Bodies.rectangle(x, y, rect.width || 1, rect.height || 1, {
         render: { fillStyle: "transparent" },
@@ -162,6 +169,7 @@ export function useFallingPhysics(
     backgroundColor,
     wireframes,
     hasChildren,
+    startFromTop,
     containerRef,
     contentRef,
     canvasRef,
