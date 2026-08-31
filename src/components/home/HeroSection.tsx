@@ -7,14 +7,8 @@ import { Button } from "../ui/button";
 export default function HeroSection() {
   return (
     <FlexColumn className="relative min-h-[95vh] items-center justify-center overflow-hidden lg:max-h-screen">
-      <div className="absolute inset-0 bg-[#D4E7FE]">
-        {/* <Image 
-          src="/temporary/contact-gradient.png"
-          alt="Hero Background"
-          fill
-          className="object-cover object-center"
-        /> */}
-      </div>
+      <div className="absolute inset-0 bg-[#D4E7FE]" />
+
       <FlexColumn className="relative z-20 items-center justify-center gap-4 pt-35">
         <Text as="h1" variant="heading1" className="max-w-2xl text-center xl:text-[52px]!">
           Best Bulk SMS Service Provider in Nepal
@@ -26,8 +20,8 @@ export default function HeroSection() {
         </Text>
 
         <Flex className="" gap={4} md={"true"}>
-          <Button>Get Started</Button>
-          <Button variant="outline" className="border-black!">
+          <Button size={"lg"}>Get Started</Button>
+          <Button variant="outline" size={"lg"} className="border-black!">
             Learn More
           </Button>
         </Flex>
@@ -66,27 +60,14 @@ export default function HeroSection() {
           className="absolute inset-0 top-[15%]! h-full w-full rounded-lg object-cover object-top"
         />
 
-        <div className="mt-20 flex items-end justify-center -space-x-35!">
-          <div className="max-w-[320px]">
-            <Image
-              src="/images/home/left.png"
-              alt="Hero Image"
-              width={800}
-              height={800}
-              className="relative z-10 h-auto w-full max-w-[320px]"
-            />
-          </div>
-
-          <div className="relative z-20 max-w-[320px]">
-            <div className="absolute inset-[5%] rotate-x-15 overflow-hidden rounded-4xl bg-white"></div>
-            <Image
-              src="/images/home/right.png"
-              alt="Hero Image"
-              width={800}
-              height={800}
-              className="relative z-10 h-auto w-full max-w-[320px]"
-            />
-          </div>
+        <div className="flex items-end justify-center lg:mt-15 2xl:mt-20">
+          <Image
+            src="/images/home/nestsms.avif"
+            alt="Hero Image"
+            width={800}
+            height={800}
+            className="relative z-10 h-auto w-full max-w-120 2xl:max-w-150"
+          />
         </div>
       </div>
     </FlexColumn>
