@@ -16,7 +16,7 @@ import { MobileNavbar } from "./MobileNavbar";
 
 export default function Navbar({ className }: NavbarProps): React.JSX.Element {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isSubmenuOpen, setIsSubmenuOpen] = useState(false);
+  // const [isSubmenuOpen, setIsSubmenuOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
 
   useEffect(() => {
@@ -78,7 +78,7 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
         </FlexRow>
 
         <DesktopNavbar
-          onSubmenuOpenChange={setIsSubmenuOpen}
+          // onSubmenuOpenChange={setIsSubmenuOpen}
           isCollapsed={isCollapsed}
           onExpand={() => setIsExpanded(true)}
         />

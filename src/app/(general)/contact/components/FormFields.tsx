@@ -15,45 +15,10 @@ export default function FormFields({ register, errors }: FormFieldsProps) {
         Share us your details<span className="ml-1 text-red-500">*</span>
       </Text>
       <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
-        <UnderlineInput
-          type="text"
-          placeholder="Full Name*"
-          error={errors.fullName?.message}
-          {...register("fullName", { required: "Full name is required" })}
-        />
-        <UnderlineInput
-          type="text"
-          placeholder="Organisation*"
-          error={errors.organisation?.message}
-          {...register("organisation", {
-            required: "Organisation is required",
-          })}
-        />
-        <UnderlineInput
-          type="email"
-          placeholder="Email*"
-          error={errors.email?.message}
-          {...register("email", {
-            required: "Email is required",
-            pattern: {
-              value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-              message: "Enter a valid email address",
-            },
-          })}
-        />
-        <UnderlineInput
-          type="tel"
-          placeholder="Phone Number*"
-          rightIcon="lucide:chevron-down"
-          error={errors.phone?.message}
-          {...register("phone", {
-            required: "Phone number is required",
-            pattern: {
-              value: /^[\d+\-\s()]{7,}$/,
-              message: "Enter a valid phone number",
-            },
-          })}
-        />
+        <UnderlineInput type="text" name="fullName" placeholder="Full Name*" required />
+        <UnderlineInput type="text" name="organisation" placeholder="Organisation*" required />
+        <UnderlineInput type="email" name="email" placeholder="Email*" required />
+        <UnderlineInput type="tel" name="phone" placeholder="Phone Number*" required />
         <div className="sm:col-span-2">
           <UnderlineInput
             as="textarea"

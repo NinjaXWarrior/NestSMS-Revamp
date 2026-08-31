@@ -37,7 +37,7 @@ export default function JourneySection() {
         {JOURNEY_MILESTONES.map((milestone) => (
           <li key={milestone.id} className="relative pt-8">
             <span
-              className="bg-primary-nestsms absolute -top-1.5 left-0 size-3 rounded-full"
+              className="bg-primary absolute -top-1.5 left-0 size-3 rounded-full"
               aria-hidden="true"
             />
             <Grid cols={2} gap={6} className="max-md:grid-cols-1">

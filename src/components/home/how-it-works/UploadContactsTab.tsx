@@ -65,7 +65,7 @@ const UploadContactsTab = ({ isUploading, onUpload }: UploadContactsTabProps) =>
               type="button"
               onClick={onUpload}
               disabled={isUploading}
-              className="bg-primary-nestsms flex items-center gap-2 rounded-l-sm px-6 py-4 text-white transition-colors hover:bg-blue-700 focus:outline-none"
+              className="bg-primary hover:bg-primary/80 flex items-center gap-2 rounded-l-sm px-6 py-4 text-white transition-colors focus:outline-none"
             >
               {isUploading ? (
                 <Loader2 className="animate-spin" />
@@ -79,7 +79,7 @@ const UploadContactsTab = ({ isUploading, onUpload }: UploadContactsTabProps) =>
             <button
               type="button"
               onClick={onUpload}
-              className="bg-primary-nestsms flex items-center justify-center rounded-r-sm border-l border-blue-500 px-3 text-white transition-colors hover:bg-blue-700"
+              className="bg-primary hover:bg-primary/80 flex items-center justify-center rounded-r-sm border-l border-blue-500 px-3 text-white transition-colors"
               aria-label="More upload options"
             >
               <Icon name="lucide:chevron-down" className="h-4 w-4" />
@@ -123,7 +123,7 @@ const UploadContactsTab = ({ isUploading, onUpload }: UploadContactsTabProps) =>
             <Text
               variant="paragraphMedium"
               weight="medium"
-              className="text-slate-700 group-hover:text-blue-600"
+              className="group-hover:text-primary text-slate-700"
             >
               {file.filename}
             </Text>

@@ -15,14 +15,15 @@ export function DocsBreadcrumbs({ items }: { items: BreadcrumbItem[] }) {
         <span key={index} className="flex items-center gap-2">
           {item.url ? (
             <Link
-              href={item.url}
-              className="transition-colors hover:text-blue-600 dark:hover:text-blue-400"
+              href={item.href}
+              className="hover:text-primary transition-colors dark:hover:text-blue-400"
             >
               {item.name}
             </Link>
           ) : (
-            <span className="text-gray-900 dark:text-gray-100">{item.name}</span>
+            <span className="text-gray-900 dark:text-gray-100">{item.label}</span>
           )}
+          {index < items.length - 1 && <span className="text-gray-400 dark:text-gray-600">/</span>}
           {index < items.length - 1 && <span className="text-gray-400 dark:text-gray-600">/</span>}
         </span>
       ))}

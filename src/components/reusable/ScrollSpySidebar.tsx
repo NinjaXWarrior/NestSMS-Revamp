@@ -74,7 +74,7 @@ export default function ScrollSpySidebar({ items, title, className }: ScrollSpyS
                     aria-current={isActive ? "true" : undefined}
                     className={cn(
                       "group flex items-center gap-2 transition-colors",
-                      isActive ? "font-medium text-blue-600" : "text-slate-600 hover:text-blue-600",
+                      isActive ? "text-primary font-medium" : "hover:text-primary text-slate-600",
                     )}
                   >
                     <Text variant="paragraphSmall" className="inherit">

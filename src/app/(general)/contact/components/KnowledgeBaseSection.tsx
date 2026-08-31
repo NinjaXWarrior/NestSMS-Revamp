@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Icon from "@/components/common/icon";
-import { Container, Text } from "@/components/common/layout";
+import { Text } from "@/components/common/layout";
 import { KNOWLEDGE_BASE } from "@/constants/contact";
 
 // --- Types ---
@@ -35,7 +35,7 @@ export default function KnowledgeBaseSection() {
   const cards = KNOWLEDGE_BASE as KnowledgeBaseItem[];
 
   return (
-    <Container as="section" className="bg-white py-12">
+    <div className="mx-auto max-w-7xl! bg-white px-4 py-12 sm:px-6">
       {/* Header & Search */}
       <div className="mx-auto mb-16 flex max-w-3xl flex-col items-center text-center">
         <Text as="h2" variant="displaySmall" weight="bold" className="mb-10 text-slate-900">
@@ -45,12 +45,12 @@ export default function KnowledgeBaseSection() {
         {/* Search Input */}
         <div className="relative w-full">
           <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-5">
-            <Icon name="lucide:search" className="h-5 w-5 text-slate-400" />
+            <Icon name="lucide:search" className="size-5 text-slate-400 lg:size-6" />
           </div>
           <input
             type="text"
             placeholder="Search for articles..."
-            className="w-full rounded-xl border border-slate-200 bg-white py-4 pr-6 pl-14 text-slate-900 shadow-sm transition-colors placeholder:text-slate-500 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+            className="w-full rounded-md border border-slate-200 bg-white py-4 pr-6 pl-14 text-slate-900 transition-colors placeholder:text-slate-500 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
             aria-label="Search the knowledge base"
           />
         </div>
@@ -61,16 +61,16 @@ export default function KnowledgeBaseSection() {
         {cards.map((card) => (
           <div
             key={card.id}
-            className="flex min-h-55 flex-col rounded-2xl border border-slate-100 bg-white p-8 shadow-sm transition-shadow hover:shadow-md"
+            className="border-border hover:border-primary flex min-h-55 cursor-pointer flex-col rounded-[8px] border bg-white p-8"
           >
             {/* Card Icon */}
-            <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+            <div className="text-primary mb-5 flex h-10 w-10 items-center justify-center rounded-sm bg-blue-50">
               <Icon name={card.icon} className="h-5 w-5" />
             </div>
 
             {/* Content Area */}
-            <div className="mb-8 flex flex-1 flex-col gap-2">
-              <Text as="h3" variant="heading4" weight="bold" className="text-slate-900">
+            <div className="mb-8 flex flex-1 flex-col gap-1">
+              <Text as="h3" variant="heading4" weight="medium" className="text-xl! text-[#1A1A1A]!">
                 {card.title}
               </Text>
               <Text variant="paragraphMedium" className="text-slate-600">
@@ -89,10 +89,15 @@ export default function KnowledgeBaseSection() {
                         key={idx}
                         className="relative h-7 w-7 overflow-hidden rounded-full border-2 border-white bg-slate-200"
                       >
-                        <Image src={avatar} alt="Author avatar" fill className="object-cover" />
+                        <Image
+                          src={"/temporary/review.jpeg"}
+                          alt="Author avatar"
+                          fill
+                          className="size-20 object-cover"
+                        />
                       </div>
                     ))}
-                    <div className="relative z-10 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-blue-50 text-blue-600">
+                    <div className="text-primary relative z-10 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-blue-50">
                       <span className="text-[9px] font-bold">{card.extraAvatarLabel}</span>
                     </div>
                   </div>
@@ -106,7 +111,7 @@ export default function KnowledgeBaseSection() {
               ) : (
                 <Link
                   href={card.href}
-                  className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 transition-colors hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none"
+                  className="bg-primary hover:bg-primary/80 inline-flex items-center justify-center rounded-md px-5 py-2.5 transition-colors focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none lg:py-3"
                 >
                   <Text variant="labelMedium" weight="semibold" className="text-white">
                     {card.buttonText}
@@ -117,6 +122,6 @@ export default function KnowledgeBaseSection() {
           </div>
         ))}
       </div>
-    </Container>
+    </div>
   );
 }

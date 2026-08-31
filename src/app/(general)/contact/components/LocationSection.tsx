@@ -7,7 +7,7 @@ export default function LocationSection() {
   const { location, contact, socials, map } = CONTACTS;
 
   return (
-    <Container as="section" className="py-12">
+    <Container as="section" className="relative z-99 w-full py-12">
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
         {/* Left Column: Contact Details */}
         <div className="flex flex-col gap-10 md:gap-12 lg:pr-10">
@@ -55,7 +55,7 @@ export default function LocationSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Follow us on ${link.platform}`}
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-600 text-white transition-transform hover:scale-110 hover:bg-slate-700 focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 focus:outline-none"
+                  className="hover:bg-primary flex h-10 w-10 items-center justify-center rounded-full bg-slate-600 text-white focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 focus:outline-none"
                 >
                   <Image
                     src={link.src}

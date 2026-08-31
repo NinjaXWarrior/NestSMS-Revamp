@@ -17,7 +17,7 @@ export default function FaqSection({
   ...props
 }: FaqSectionProps) {
   return (
-    <section className={cn("bg-[#1a4bce] pt-16 pb-10 md:pt-24", className)} {...props}>
+    <section className={cn("bg-primary pt-16 pb-10 md:pt-24", className)} {...props}>
       <Container className="max-w-250!">
         {/* Header */}
         <div className="mb-10 flex flex-col items-center text-center">

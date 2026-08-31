@@ -84,12 +84,13 @@ export default function TranslatorInterface() {
             onClick={() => setCorrectionsOnly(!correctionsOnly)}
             className={cn(
               "relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none",
-              correctionsOnly ? "bg-blue-600" : "bg-slate-300",
+              correctionsOnly ? "bg-primary" : "bg-slate-300",
             )}
           >
             <span
               className={cn(
                 "inline-block h-4 w-4 transform rounded-full bg-white transition-transform",
+                correctionsOnly ? "translate-x-4.5" : "translate-x-0.5",
                 correctionsOnly ? "translate-x-4.5" : "translate-x-0.5",
               )}
             />
@@ -110,6 +111,7 @@ export default function TranslatorInterface() {
               className="rounded p-1 transition-colors hover:bg-slate-100 focus:outline-none"
               aria-label="Swap languages"
             >
+              <Icon name="lucide:arrow-right-left" className="h-4 w-4 text-slate-500" />
               <Icon name="lucide:arrow-right-left" className="h-4 w-4 text-slate-500" />
             </button>
             <Text variant="labelMedium" weight="medium" className="text-slate-700">

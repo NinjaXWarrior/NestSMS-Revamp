@@ -31,7 +31,7 @@ const ComposeMessageTab = ({
               type="checkbox"
               checked={isNepali}
               onChange={(e) => onToggleNepali(e.target.checked)}
-              className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+              className="text-primary h-4 w-4 rounded border-gray-300 focus:ring-blue-500"
             />
             <Text variant="paragraphSmall" className="text-slate-700 select-none">
               Type in Nepali
@@ -93,7 +93,7 @@ const ComposeMessageTab = ({
             type="button"
             onClick={onSend}
             disabled={isSending}
-            className="bg-primary-nestsms flex items-center gap-2 rounded-lg px-6 py-4 text-white transition-colors hover:bg-blue-600 focus:outline-none"
+            className="bg-primary hover:bg-primary flex items-center gap-2 rounded-lg px-6 py-4 text-white transition-colors focus:outline-none"
           >
             <Text variant="labelMedium" weight="semibold" className="text-white">
               {isSending ? "Sending..." : "Send SMS"}
