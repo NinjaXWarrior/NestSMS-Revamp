@@ -1,0 +1,109 @@
+import { AboutPhoto, JourneyMilestone, MissionVisionCard } from "@/types/about";
+
+// ============================================================================
+// HERO
+// ============================================================================
+
+export const ABOUT_HERO = {
+  title: "Connecting Brands and Customers Across Nepal",
+  description:
+    "We bridge the gap between businesses and customers with instant OTPs, high-volume messaging, and reliable SMS across Nepal.",
+  primaryCta: { label: "Explore Our Story", href: "/" },
+  secondaryCta: { label: "Get in Touch", href: "/contact" },
+};
+
+/**
+ * The hero collage, left to right.
+ *
+ * Each entry owns its own size, tilt and overlap (`-ml-*`); the tilts
+ * alternate right / left down the row. Widths and overlaps are percentages on
+ * purpose — they resolve against the collage's own width, so the arrangement
+ * keeps its shape at any size and `HeroSection`'s one max-width scales the
+ * whole thing.
+ *
+ * Hover styling (lift, straighten, jump to the front) is shared and lives in
+ * `PhotoStack`. The outer two drop below `md` so the remaining three stay
+ * large enough to read on a phone.
+ *
+ * Sources are placeholders pointing at art already in `public/` — swap the
+ * `src` values for the real team photos, the layout classes stay as they are.
+ */
+export const ABOUT_PHOTOS: AboutPhoto[] = [
+  {
+    src: "/images/about/about-hero-image3.avif",
+    alt: "Nest SMS customers across Nepal",
+    className: "z-10 aspect-3/4 w-[22%] rotate-4 max-md:hidden",
+  },
+  {
+    src: "/images/about/about-hero-image4.avif",
+    alt: "A bulk SMS campaign going out",
+    className:
+      "z-20 -ml-[4%] aspect-3/4 w-[24%] -rotate-4 max-md:ml-0 max-md:w-[34%]",
+  },
+  {
+    src: "/images/about/about-hero-image2.avif",
+    alt: "The Nest SMS team",
+    className: "z-30 -ml-[5%] aspect-3/4 w-[27%] rotate-4 max-md:w-[38%]",
+  },
+  {
+    src: "/images/about/about-hero-image1.avif",
+    alt: "The Nest SMS delivery dashboard",
+    className: "z-20 -ml-[5%] aspect-3/4 w-[24%] -rotate-4 max-md:w-[34%]",
+  },
+  {
+    src: "/images/about/about-hero-image5.avif",
+    alt: "Businesses that trust Nest SMS",
+    className: "z-10 -ml-[5%] aspect-3/4 w-[22%] rotate-4 max-md:hidden",
+  },
+];
+
+// ============================================================================
+// MISSION & VISION
+// ============================================================================
+
+export const MISSION_VISION_CARDS: MissionVisionCard[] = [
+  {
+    id: "mission",
+    eyebrow: "Our Mission",
+    heading: "Connecting Every Business in Nepal Through Smarter Messaging",
+    description:
+      "Our mission is to make business communication fast, reliable, and effortless. We empower organizations of every size with proven bulk SMS tools that help them reach the customers who matter.",
+    image: "/images/home/sms-campaign.avif",
+    imageAlt: "A team planning an SMS campaign together",
+    surfaceClassName: "bg-[#f4f5f7]",
+    ctaLabel: "Learn more",
+    ctaHref: "/contact",
+  },
+  {
+    id: "vision",
+    eyebrow: "Our Vision",
+    heading: "Every Message Delivered, Every Customer Reached",
+    description:
+      "We see a Nepal where every business, from the corner shop to the national brand, can talk to its customers instantly and affordably — no technical team required.",
+    image: "/images/home/all-over-nepal.avif",
+    imageAlt: "Messages reaching customers all over Nepal",
+    surfaceClassName: "bg-linear-to-br from-[#dce8fd] to-[#f2f6fb]",
+    ctaLabel: "Learn more",
+    ctaHref: "/contact",
+  },
+];
+
+// ============================================================================
+// JOURNEY
+// ============================================================================
+
+export const JOURNEY_IMAGE = {
+  src: "/images/home/dashboard.avif",
+  alt: "The Nest SMS platform today",
+};
+
+export const JOURNEY_MILESTONES: JourneyMilestone[] = [
+  {
+    id: "2024-present",
+    period: "2024 - Present",
+    description:
+      "Nest SMS grew from a single delivery route into the platform hundreds of Nepali businesses send from every day — bulk campaigns, OTPs, and system alerts on one panel.",
+    ctaLabel: "Learn more",
+    ctaHref: "/contact",
+  },
+];

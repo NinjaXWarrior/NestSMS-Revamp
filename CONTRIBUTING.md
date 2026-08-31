@@ -19,25 +19,25 @@ by ESLint, Prettier, Husky, and commitlint (installed via `bun install`) — the
 
 ## 2. Naming conventions
 
-| What                          | Convention                          | Example                                  |
-| ----------------------------- | ------------------------------------ | ----------------------------------------- |
-| Variables, functions          | `camelCase`, descriptive             | `getContactById`, `isLoading`             |
-| React components               | `PascalCase`                        | `ContactCard`, `Button`                   |
-| Component files                | `PascalCase.tsx` (match export)     | `ContactCard.tsx`                         |
-| Non-component files            | `camelCase.ts`                      | `contactService.ts`, `utils.ts`           |
-| Types / interfaces             | `PascalCase`, no Hungarian prefix   | `Contact` (not `IContact`)                |
-| Constants (module-level, fixed)| `UPPER_SNAKE_CASE`                  | `MAX_RETRIES`, `DEFAULT_PAGE_SIZE`        |
-| Booleans                       | prefix `is`/`has`/`should`/`can`    | `isLoading`, `hasError`, `canSubmit`      |
-| Event handlers                 | prefix `handle` (local) / `on` (prop)| `handleSubmit`, `onSubmit`                |
+| What                            | Convention                            | Example                              |
+| ------------------------------- | ------------------------------------- | ------------------------------------ |
+| Variables, functions            | `camelCase`, descriptive              | `getContactById`, `isLoading`        |
+| React components                | `PascalCase`                          | `ContactCard`, `Button`              |
+| Component files                 | `PascalCase.tsx` (match export)       | `ContactCard.tsx`                    |
+| Non-component files             | `camelCase.ts`                        | `contactService.ts`, `utils.ts`      |
+| Types / interfaces              | `PascalCase`, no Hungarian prefix     | `Contact` (not `IContact`)           |
+| Constants (module-level, fixed) | `UPPER_SNAKE_CASE`                    | `MAX_RETRIES`, `DEFAULT_PAGE_SIZE`   |
+| Booleans                        | prefix `is`/`has`/`should`/`can`      | `isLoading`, `hasError`, `canSubmit` |
+| Event handlers                  | prefix `handle` (local) / `on` (prop) | `handleSubmit`, `onSubmit`           |
 
 - No single-letter names except loop indices (`i`, `j`) or well-known math/coordinates (`x`, `y`).
 - No abbreviations that aren't universally obvious (`btn`, `cfg`, `usr`) — spell it out.
-- Name things for what they *are*, not for their type (`contact`, not `contactObj` or `data`).
+- Name things for what they _are_, not for their type (`contact`, not `contactObj` or `data`).
 - Don't reuse a variable name for a different meaning within the same scope.
 
 ### Explanatory variables
 
-Extract expressions into a named variable when the expression's *meaning* isn't obvious from
+Extract expressions into a named variable when the expression's _meaning_ isn't obvious from
 reading it, or when it's reused.
 
 ```ts
@@ -73,7 +73,19 @@ if (retries > MAX_RETRIES) { ... }
 - Don't add a prop, variant, or config flag for a single call site — inline it until a second
   real use case appears.
 
-## 4. TypeScript
+## 4. Styling & design tokens
+
+- Design tokens (colors, radius, fonts) live in `src/app/globals.css` under `:root` / `.dark`
+  and are exposed to Tailwind via `@theme inline`. Add a token there — never hardcode a hex
+  color or one-off `px` value in a component.
+- Fonts are loaded once, in `src/lib/fonts.ts` (via `next/font`), and wired to the
+  `--font-sans` / `--font-mono` tokens in `globals.css`. To swap or add a family, edit that one
+  file — don't call `next/font` from anywhere else.
+- A class used the same way in 3+ places becomes a Tailwind v4 `@utility` in `globals.css`
+  (not `@layer components`, which is v3 syntax) instead of copy-pasted class strings.
+- Always compose classes with `cn()` (`src/lib/utils.ts`), never manual string concatenation.
+
+## 5. TypeScript
 
 - `strict` mode is on — keep it that way. No `any`; use `unknown` and narrow it, or fix the type.
 - Prefer `interface` for object shapes that represent entities/props, `type` for unions,
@@ -81,7 +93,7 @@ if (retries > MAX_RETRIES) { ... }
 - Don't disable ESLint/TypeScript rules inline (`// eslint-disable`, `// @ts-ignore`) without a
   comment explaining why — and treat it as a last resort, not a shortcut.
 
-## 5. Formatting & linting
+## 6. Formatting & linting
 
 Formatting is automated — don't hand-format or bikeshed it in review.
 
@@ -92,7 +104,7 @@ Formatting is automated — don't hand-format or bikeshed it in review.
 A pre-commit hook (Husky + lint-staged) runs ESLint and Prettier automatically on staged files.
 Commits with lint errors are rejected — fix them rather than bypassing the hook.
 
-## 6. Branch naming
+## 7. Branch naming
 
 ```
 <type>/<short-kebab-description>
@@ -100,7 +112,7 @@ Commits with lint errors are rejected — fix them rather than bypassing the hoo
 
 Types: `feat`, `fix`, `hotfix`, `build`, `merge`, `docs`, `chores`. Example: `feat/contact-form-validation`.
 
-## 7. Commit rules
+## 8. Commit rules
 
 Commits must follow [Conventional Commits](https://www.conventionalcommits.org/) style, enforced
 by commitlint via a Husky `commit-msg` hook:
@@ -115,15 +127,15 @@ by commitlint via a Husky `commit-msg` hook:
 
 Allowed types: `feat`, `fix`, `hotfix`, `build`, `merge`, `docs`, `chores`.
 
-| Type     | Use for                                              |
-| -------- | ----------------------------------------------------- |
-| `feat`   | a new feature                                          |
-| `fix`    | a bug fix                                              |
-| `hotfix` | urgent production fix                                  |
-| `build`  | build system or dependency changes                     |
-| `merge`  | merging branches                                       |
-| `docs`   | documentation only changes                             |
-| `chores` | maintenance work that doesn't touch src or tests       |
+| Type     | Use for                                          |
+| -------- | ------------------------------------------------ |
+| `feat`   | a new feature                                    |
+| `fix`    | a bug fix                                        |
+| `hotfix` | urgent production fix                            |
+| `build`  | build system or dependency changes               |
+| `merge`  | merging branches                                 |
+| `docs`   | documentation only changes                       |
+| `chores` | maintenance work that doesn't touch src or tests |
 
 ```
 feat(contact): add server-side email validation
@@ -134,9 +146,9 @@ chores(deps): bump eslint to v9
 - One logical change per commit. Don't bundle an unrelated formatting pass into a feature commit.
 - Subject line: minimum 10 characters, maximum 100 characters, imperative mood
   ("add", not "added"/"adds").
-- Explain *why* in the body when the change isn't self-evident from the diff.
+- Explain _why_ in the body when the change isn't self-evident from the diff.
 
-## 8. Pull request rules
+## 9. Pull request rules
 
 - Keep PRs small and scoped to one concern — easier to review, easier to revert.
 - Fill out the [PR template](.github/PULL_REQUEST_TEMPLATE.md) completely; don't delete
@@ -150,7 +162,7 @@ chores(deps): bump eslint to v9
   and about to merge, so reviewers can see what changed between passes.
 - Squash-merge once approved, using the Conventional Commit title.
 
-## 9. First-time setup
+## 10. First-time setup
 
 ```sh
 bun install     # installs deps and activates Husky hooks via the "prepare" script

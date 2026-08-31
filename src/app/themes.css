@@ -1,0 +1,13 @@
+/* Route/section themes. Apply via <Theme name="..."> (or data-theme attr in a
+   route layout.tsx). Add a theme = add a block here + its name to ThemeName in
+   components/common/layout/Theme. */
+[data-theme="ocean"] {
+  --primary: oklch(0.55 0.15 240);
+  --primary-foreground: oklch(0.98 0 0);
+  --ring: oklch(0.55 0.15 240 / 50%);
+}
+.dark [data-theme="ocean"] {
+  --primary: oklch(0.65 0.13 240);
+  --primary-foreground: oklch(0.145 0 0);
+  --ring: oklch(0.65 0.13 240 / 50%);
+}

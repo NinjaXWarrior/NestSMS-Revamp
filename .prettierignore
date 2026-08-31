@@ -3,3 +3,8 @@ node_modules
 bun.lock
 public
 next-env.d.ts
+
+
+src/types/**
+src/constants/**
+.source

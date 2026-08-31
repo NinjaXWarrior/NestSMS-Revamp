@@ -1,0 +1,68 @@
+{
+  "templates": [
+    {
+      "id": "promo",
+      "label": "Promotional SMS",
+      "content": "Dashain Sale! Get 20% OFF on all items at [Brand Name]. Use code DASHAIN20 at checkout. Valid till Saturday."
+    },
+    {
+      "id": "transactional",
+      "label": "Transactional SMS",
+      "content": "Your order #8923 has been shipped and will be delivered today. Track here: [URL]"
+    },
+    {
+      "id": "intl",
+      "label": "International SMS",
+      "content": "Your package has been dispatched from our international warehouse. Estimated delivery: 5-7 business days."
+    },
+    {
+      "id": "otp",
+      "label": "OTP SMS",
+      "content": "Your verification code is 492015. Do not share this code with anyone."
+    },
+    {
+      "id": "unicode",
+      "label": "Unicode SMS",
+      "content": "तपाईंको अर्डर प्राप्त भयो। धन्यवाद! 😊"
+    }
+  ],
+  "table": [
+    {
+      "feature": "Character Limit",
+      "gsm": "160 characters per SMS",
+      "unicode": "70 characters per message"
+    },
+    {
+      "feature": "Multipart Split Limit",
+      "gsm": "Splits into 153 character segments",
+      "unicode": "Splits into 67 character segments"
+    },
+    {
+      "feature": "Supported Content",
+      "gsm": "Standard English letters, numbers, basic symbols",
+      "unicode": "All text (Nepali, Hindi, etc.), smart quotes, emojis"
+    },
+    {
+      "feature": "Cost Impact",
+      "gsm": "Most cost-effective for simple English text pages",
+      "unicode": "Higher credit usage due to shorter character limits"
+    },
+    {
+      "feature": "Important Notice",
+      "gsm": "Extension characters (like [, ], ^, {, }, \\, |, ~, €) count as 2 characters",
+      "unicode": "A single non-GSM character (e.g. smart quote) forces the whole message to Unicode"
+    }
+  ],
+  "sidebarLinks": [
+    "From around the workspace",
+    "Where is found in our dataset",
+    "From the admin view",
+    "From Boards",
+    "Share via email or URL",
+    "Share to specific platform (WhatsApp, Slack, etc.)",
+    "Create a Share Link",
+    "For an asset or file version",
+    "For a board or sub-board",
+    "Share with an external workspace/organization"
+  ]
+}

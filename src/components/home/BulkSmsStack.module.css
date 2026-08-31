@@ -1,0 +1,267 @@
+.root {
+  --navy: #1a2540;
+  --blue-deep: #1e40cf;
+  --blue-soft: #c7d7fb;
+  --blue-pale: #eaf0fe;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  background: linear-gradient(180deg, #f7f9ff 0%, #fdf6ec 100%);
+  color: var(--navy);
+}
+
+.head {
+  text-align: center;
+  padding: 88px 24px 40px;
+}
+
+.head h1 {
+  font-family: Georgia, "Iowan Old Style", serif;
+  font-weight: 800;
+  font-size: clamp(30px, 4.4vw, 50px);
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+  color: var(--navy);
+}
+
+.head p {
+  margin: 0;
+  font-size: 17px;
+  color: #5b6478;
+}
+
+.scrollCue {
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5b6478;
+  padding-bottom: 24px;
+  opacity: 0.7;
+}
+
+.track {
+  position: relative;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding-bottom: 20vh;
+}
+
+/* Each wrapper is a full viewport tall scroll "slot".
+   Its child sticks to the top while the slot scrolls past. */
+.cardWrapper {
+  height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.cardSticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+  transform-origin: top center;
+}
+
+.cardInner {
+  position: relative;
+  width: 100%;
+  padding: 0 24px;
+}
+
+.peekBars {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: -30px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.peekBar {
+  height: 14px;
+  border-radius: 14px 14px 0 0;
+  transform-origin: bottom center;
+}
+
+.peekBar[data-bar="0"] {
+  background: var(--blue-deep);
+}
+.peekBar[data-bar="1"] {
+  background: var(--blue-soft);
+}
+.peekBar[data-bar="2"] {
+  background: var(--blue-deep);
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 32px;
+  background: linear-gradient(160deg, var(--blue-pale) 0%, #fbf3e6 100%);
+  border-radius: 22px;
+  border: 1px solid rgba(26, 37, 64, 0.06);
+  box-shadow:
+    0 30px 60px -20px rgba(26, 37, 64, 0.28),
+    0 4px 14px rgba(26, 37, 64, 0.08);
+  padding: 52px;
+  min-height: 420px;
+  overflow: hidden;
+}
+
+.dashIcon {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 22px;
+}
+
+.dashIcon span {
+  width: 16px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--navy);
+  opacity: 0.75;
+}
+
+.dashIcon span:last-child {
+  width: 8px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1.4px solid var(--navy);
+  color: var(--navy);
+  margin-bottom: 22px;
+}
+
+.card h2 {
+  font-family: Georgia, "Iowan Old Style", serif;
+  font-size: clamp(24px, 2.7vw, 33px);
+  line-height: 1.18;
+  margin: 0 0 16px;
+  color: var(--navy);
+  max-width: 420px;
+}
+
+.desc {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: #3d4457;
+  max-width: 420px;
+  margin: 0 0 30px;
+}
+
+.cta {
+  display: inline-block;
+  background: var(--blue-deep);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14.5px;
+  padding: 13px 28px;
+  border-radius: 10px;
+  text-decoration: none;
+  box-shadow: 0 10px 24px -8px rgba(30, 64, 207, 0.55);
+}
+
+.phoneWrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.phone {
+  width: 210px;
+  height: 400px;
+  background: #0e1320;
+  border-radius: 34px;
+  padding: 20px 16px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #4a5169;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c9cede;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.sender {
+  color: #e8eaf1;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.time {
+  color: #6b7180;
+  font-size: 10.5px;
+  margin-bottom: auto;
+  padding-top: 4px;
+}
+
+.bubble {
+  align-self: flex-start;
+  background: #e9ebf2;
+  color: #1a2540;
+  font-size: 12.5px;
+  line-height: 1.45;
+  border-radius: 14px 14px 14px 4px;
+  padding: 11px 13px;
+  max-width: 88%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 760px) {
+  .card {
+    grid-template-columns: 1fr;
+    padding: 34px 26px 30px;
+    text-align: left;
+  }
+  .card h2,
+  .desc {
+    max-width: 100%;
+  }
+  .phone {
+    width: 170px;
+    height: 320px;
+    margin-top: 6px;
+  }
+  .cardWrapper {
+    height: auto;
+    min-height: 100vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardSticky {
+    transition: none !important;
+  }
+}

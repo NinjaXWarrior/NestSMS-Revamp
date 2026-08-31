@@ -1,3 +1,256 @@
-export default function Footer() {
-  return <div>Footer</div>;
+import Image from "next/image";
+import Link from "next/link";
+import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
+import {
+  AI_ICONS,
+  CONTACT_INFO,
+  FOOTER_NAVIGATION,
+  LEGAL_LINKS,
+  PAYMENT_GATEWAYS,
+} from "@/constants/footer-links";
+import { cn } from "@/lib/utils";
+import NavigationColumn from "./NavigationColumn";
+
+export default async function Footer({ invertColors = false }: { invertColors?: boolean }) {
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <footer
+      aria-label="Site footer"
+      className={cn("p-4 sm:p-8", invertColors ? "" : "bg-[#1a4bce]")}
+    >
+      <div
+        className={cn(
+          "relative mx-auto overflow-hidden rounded-xl bg-white p-4 py-8 sm:p-8 md:rounded-3xl 2xl:pt-14",
+          invertColors ? "bg-[#1a4bce] text-white" : "bg-white",
+        )}
+      >
+        <div className="container">
+          {/* Main Footer Content */}
+          <div className="relative z-10 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
+            {/* Left Column: Branding + Description + Desktop Payment + Desktop AI */}
+            <FlexColumn className="col-span-1 gap-4 lg:col-span-4">
+              {/* Logo */}
+              <Link
+                href="/"
+                aria-label="Nest SMS Homepage"
+                title="Nest SMS Homepage"
+                className="w-fit"
+              >
+                <Image
+                  src={cn(
+                    invertColors
+                      ? "/images/shared/logo/white-logo.svg"
+                      : "/images/shared/logo/nestsms-logo.svg",
+                  )}
+                  alt="Nest SMS Logo"
+                  width={160}
+                  height={40}
+                  className="h-8 w-auto object-contain lg:h-12"
+                  priority
+                />
+              </Link>
+
+              {/* Description */}
+              <Text
+                variant="paragraphMedium"
+                className={cn("pr-4", invertColors ? "text-white/80" : "text-gray-600")}
+              >
+                Nest SMS is your go-to solution for bulk SMS services, designed to enhance your
+                communication strategy. With our innovative platform, you can effortlessly connect
+                with your audience and drive engagement like never before.
+              </Text>
+
+              {/* Desktop Payment + AI */}
+              <div className="hidden sm:block">
+                {/* Payment Gateways */}
+                <FlexColumn className="mt-4 gap-3">
+                  <Text
+                    variant="labelLarge"
+                    weight="bold"
+                    className={invertColors ? "text-white" : "text-gray-900"}
+                  >
+                    Payment Gateways
+                  </Text>
+
+                  <FlexRow className="mt-2 items-center gap-3">
+                    {PAYMENT_GATEWAYS.map((gateway) => (
+                      <div
+                        key={gateway.alt}
+                        className="flex items-center justify-center rounded-full bg-white px-4 py-2 shadow-sm"
+                      >
+                        <Image
+                          src={gateway.src}
+                          alt={gateway.alt}
+                          width={130}
+                          height={130}
+                          className="h-6 w-auto object-contain"
+                        />
+                      </div>
+                    ))}
+                  </FlexRow>
+                </FlexColumn>
+
+                {/* Ask AI */}
+                <FlexColumn className="mt-5 gap-3">
+                  <Text
+                    variant="labelLarge"
+                    weight="bold"
+                    className={invertColors ? "text-white" : "text-gray-900"}
+                  >
+                    Ask AI about NestSMS
+                  </Text>
+
+                  <FlexRow className="mt-3 items-center gap-4">
+                    {AI_ICONS.map((icon) => (
+                      <Image
+                        key={icon.alt}
+                        src={icon.src}
+                        alt={icon.alt}
+                        width={24}
+                        height={24}
+                        className="h-6 w-6 cursor-pointer object-contain transition-all"
+                      />
+                    ))}
+                  </FlexRow>
+                </FlexColumn>
+              </div>
+            </FlexColumn>
+
+            {/* Right Columns: Navigation Links */}
+            <div className="col-span-1 lg:col-span-8 lg:pl-12">
+              <div className="grid gap-8 sm:grid-cols-2 sm:gap-2 md:grid-cols-4">
+                {/* Dynamic Navigation Columns */}
+                {Object.entries(FOOTER_NAVIGATION).map(([category, links]) => (
+                  <NavigationColumn
+                    key={category}
+                    title={category}
+                    links={links}
+                    invertColors={invertColors}
+                  />
+                ))}
+
+                {/* Contact */}
+                <NavigationColumn
+                  title="Contact"
+                  links={CONTACT_INFO}
+                  invertColors={invertColors}
+                />
+              </div>
+            </div>
+
+            {/* Mobile Payment + AI */}
+            <FlexColumn className="col-span-1 gap-8 sm:hidden">
+              {/* Payment Gateways */}
+              <FlexColumn className="gap-3">
+                <Text
+                  variant="labelLarge"
+                  weight="bold"
+                  className={invertColors ? "text-white" : "text-gray-900"}
+                >
+                  Payment Gateways
+                </Text>
+
+                <div className="mt-1 flex items-center gap-3">
+                  {PAYMENT_GATEWAYS.map((gateway) => (
+                    <div
+                      key={gateway.alt}
+                      className="flex items-center justify-center rounded-full bg-white px-2 py-2 shadow-sm sm:px-4"
+                    >
+                      <Image
+                        src={gateway.src}
+                        alt={gateway.alt}
+                        width={60}
+                        height={40}
+                        className="w-auto object-contain sm:h-6"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </FlexColumn>
+
+              {/* Ask AI */}
+              <FlexColumn className="gap-3">
+                <Text
+                  variant="labelLarge"
+                  weight="bold"
+                  className={invertColors ? "text-white" : "text-gray-900"}
+                >
+                  Ask AI about NestSMS
+                </Text>
+
+                <div className="mt-1 flex items-center gap-4">
+                  {AI_ICONS.map((icon) => (
+                    <Image
+                      key={icon.alt}
+                      src={icon.src}
+                      alt={icon.alt}
+                      width={24}
+                      height={24}
+                      className="h-6 w-6 cursor-pointer object-contain"
+                    />
+                  ))}
+                </div>
+              </FlexColumn>
+            </FlexColumn>
+          </div>
+
+          {/* Decorative Background Graphic - Desktop */}
+          <div className="pointer-events-none relative hidden h-32 w-full items-end justify-center opacity-40 select-none sm:flex md:mt-12 md:h-64">
+            <Image
+              src="/images/shared/footer/nestsms.svg"
+              alt="Nest SMS Background"
+              fill
+              className="object-contain object-bottom"
+              aria-hidden="true"
+            />
+          </div>
+
+          {/* Mobile Decorative NEST SMS */}
+          <div className="pointer-events-none absolute inset-0 overflow-hidden sm:hidden">
+            <div className="absolute top-[25%] right-0 -translate-y-full min-[500px]:top-[25%] min-[600px]:top-[22%]">
+              <p className="mr-6 origin-right -rotate-90 bg-linear-to-b from-[#0842C5]/30 via-[#E9EEF9]/20 to-white bg-clip-text text-[45vw] leading-none font-semibold tracking-tighter whitespace-nowrap text-transparent min-[400px]:text-[30vw]">
+                NEST SMS
+              </p>
+            </div>
+          </div>
+
+          {/* Bottom Legal / Copyright Bar */}
+          <div className="relative z-10 mt-8 flex flex-col-reverse gap-2 sm:items-center sm:justify-between sm:gap-4 md:flex-row">
+            {/* Copyright */}
+            <Text
+              variant="paragraphSmall"
+              className={invertColors ? "text-white/70" : "text-gray-500"}
+            >
+              Copyright © {currentYear}, Nest SMS Pvt. Ltd. All rights reserved.
+            </Text>
+
+            {/* Legal Navigation */}
+            <nav aria-label="Legal navigation" className="flex items-center gap-6">
+              {LEGAL_LINKS.map((link) => (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className={cn(
+                    "rounded transition-colors focus:ring-2 focus:ring-blue-500 focus:outline-none",
+                    invertColors ? "hover:text-white" : "hover:text-gray-900",
+                  )}
+                >
+                  <Text
+                    variant="paragraphSmall"
+                    className={cn(
+                      invertColors ? "text-white/70" : "text-gray-500",
+                      invertColors ? "hover:text-white" : "hover:text-gray-900",
+                    )}
+                  >
+                    {link.label}
+                  </Text>
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
 }

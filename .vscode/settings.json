@@ -1,0 +1,8 @@
+{
+  // Tailwind IntelliSense only recognizes class/className attributes by
+  // default — this teaches it that strings inside cva()/cn() are class lists.
+  "tailwindCSS.classFunctions": ["cva", "cn"],
+  "files.associations": {
+    "*.css": "tailwindcss"
+  }
+}
