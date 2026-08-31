@@ -14,7 +14,7 @@ const textVariants = cva("text-foreground font-sans", {
       displaySmall:
         "text-[32px] leading-10 font-semibold! tracking-[-0.02em] md:text-[36px] md:leading-11 lg:text-[40px] lg:leading-12 2xl:text-[44px] 2xl:leading-12",
       heading1:
-        "text-[28px] leading-9 tracking-[-0.02em] md:text-[32px] md:leading-10 lg:text-[36px] lg:leading-11 2xl:text-[40px] 2xl:leading-12",
+        "text-[32px] leading-9 tracking-[-0.02em] md:text-[32px] md:leading-10 lg:text-[36px] lg:leading-11 2xl:text-[40px] 2xl:leading-12",
       heading2:
         "text-[24px] leading-8 tracking-[-0.02em] md:text-[28px] md:leading-9 lg:text-[32px] lg:leading-10 2xl:text-[36px] 2xl:leading-11",
       heading3:

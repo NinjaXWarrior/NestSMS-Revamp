@@ -112,7 +112,6 @@ export default function TranslatorInterface() {
               aria-label="Swap languages"
             >
               <Icon name="lucide:arrow-right-left" className="h-4 w-4 text-slate-500" />
-              <Icon name="lucide:arrow-right-left" className="h-4 w-4 text-slate-500" />
             </button>
             <Text variant="labelMedium" weight="medium" className="text-slate-700">
               {targetLang}
