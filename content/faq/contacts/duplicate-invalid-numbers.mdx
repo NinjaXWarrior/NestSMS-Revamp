@@ -1,0 +1,18 @@
+---
+title: How are duplicate or invalid phone numbers handled in Nest SMS?
+category: Contact Management & List Imports
+order: 5
+---
+
+During import, Nest SMS automatically checks every number for formatting validity and duplication.
+
+## What happens automatically
+
+- **Duplicates** within the same file or against your existing contact list are merged, keeping the most recent data.
+- **Invalid numbers** (wrong length, missing country code, non-numeric characters) are flagged and excluded from the import.
+- You'll see a summary report after each import showing how many contacts were added, merged, or skipped.
+
+<Callout type="info">
+  You can download the list of skipped numbers after any import to fix and re-upload them
+  separately.
+</Callout>
