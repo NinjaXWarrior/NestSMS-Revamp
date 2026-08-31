@@ -25,7 +25,7 @@ export default function TemplatePicker({ activeTemplateId, onSelect }: TemplateP
               "rounded-full border px-4 py-2 text-sm transition-colors",
               "focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none",
               activeTemplateId === template.id
-                ? "border-blue-600 bg-blue-600 text-white"
+                ? "border-primary/80 bg-primary text-white"
                 : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50",
             )}
           >

@@ -42,7 +42,7 @@ export default function FaqSearch({ grouped }: { grouped: Record<string, FaqItem
         />
       </div>
 
-      <div className="mt-8 space-y-6">
+      <div className="mt-8 space-y-8">
         {categories.length === 0 && (
           <Text variant="paragraphMedium" className="text-slate-500">
             No articles match &ldquo;{query}&rdquo;.
@@ -50,18 +50,18 @@ export default function FaqSearch({ grouped }: { grouped: Record<string, FaqItem
         )}
 
         {categories.map(([category, items]) => (
-          <div key={category} className="rounded-xl">
-            <div className="border-b border-slate-100 px-5 py-4">
+          <div key={category} className="rounded-sm p-2 shadow-sm">
+            <div className="px-5 py-4">
               <Text variant="paragraphLarge" weight="semibold" className="text-slate-900">
                 {category}
               </Text>
             </div>
-            <div className="divide-y divide-slate-100">
+            <div className="space-y-2">
               {items.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="group flex items-center justify-between px-5 py-3.5 transition-colors hover:bg-blue-50/50"
+                  className="group flex items-center justify-between rounded-sm px-5 py-3.5 transition-colors hover:bg-blue-50/50"
                 >
                   <Text
                     variant="paragraphMedium"

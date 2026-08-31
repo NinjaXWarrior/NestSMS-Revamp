@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
  */
 export function Steps({ children }: { children?: React.ReactNode }) {
   return (
-    <div className="my-8 rounded-xl bg-blue-50/70 p-6 text-slate-700 [&_li]:pl-1 [&_li::marker]:font-semibold [&_li::marker]:text-blue-600 [&_ol]:list-decimal [&_ol]:space-y-3 [&_ol]:pl-5">
+    <div className="[&_li::marker]:text-primary my-8 rounded-xl bg-blue-50/70 p-6 text-slate-700 [&_li]:pl-1 [&_li::marker]:font-semibold [&_ol]:list-decimal [&_ol]:space-y-3 [&_ol]:pl-5">
       {children}
     </div>
   );
@@ -38,7 +38,7 @@ export function Callout({
     <aside
       className={cn(
         "my-8 rounded-xl border-l-4 px-5 py-4 text-slate-700",
-        type === "warn" ? "border-amber-400 bg-amber-50" : "border-blue-500 bg-blue-50",
+        type === "warn" ? "border-amber-400 bg-amber-50" : "border-primary bg-primary",
       )}
     >
       {children}

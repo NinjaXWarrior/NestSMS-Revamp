@@ -36,7 +36,7 @@ export default function TableOfContents({ toc, title }: TableOfContentsProps) {
               className={cn(
                 "-ml-px border-l-2 border-transparent py-1.5 text-sm text-slate-500 transition-colors",
                 "hover:text-slate-900",
-                "data-[active=true]:border-blue-600 data-[active=true]:font-medium data-[active=true]:text-blue-600",
+                "data-[active=true]:border-primary data-[active=true]:text-primary data-[active=true]:font-medium",
                 // Nested headings indent; the depth the MDX reports is 2 for h2.
                 item.depth > 2 ? "pl-7" : "pl-4",
               )}
