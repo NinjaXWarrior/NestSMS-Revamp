@@ -20,7 +20,7 @@ export function FeatureCard({ feature }: FeatureCardProps) {
           />
         </div>
         <Text
-          variant="heading5"
+          variant="heading4"
           as="h3"
           weight="semibold"
           className="text-xl font-semibold text-[#1F2937]"
