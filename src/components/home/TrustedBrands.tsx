@@ -25,7 +25,7 @@ export default function TrustedBrandsSection({
   const [emblaRef] = useEmblaCarousel(
     {
       loop: true,
-      align: "start",
+      align: "center",
       breakpoints: {
         "(min-width: 1024px)": { active: false },
       },
@@ -41,27 +41,22 @@ export default function TrustedBrandsSection({
   );
 
   return (
-    <Container as="section" className="overflow-hidden py-12">
+    <Container fluid={true} as="section" className="rounded-[2rem] bg-white py-16">
       {/* Heading */}
-      <div className="mb-8 flex justify-center">
-        <Text
-          as="h2"
-          variant="paragraphXLarge"
-          weight="semibold"
-          className="text-center text-[#404C5D]"
-        >
+      <div className="mb-10 flex justify-center">
+        <Text as="h2" variant="heading4" weight="semibold" className="text-center text-[#404C5D]">
           {title}
         </Text>
       </div>
 
       {/* Carousel Viewport */}
       <div className="w-full overflow-hidden" ref={emblaRef}>
-        {/* 
-          Track: 
+        {/*
+          Track:
           On mobile/tablet, it's an unwrapped flex row (for sliding).
           On desktop (lg+), it wraps and centers its items statically.
         */}
-        <div className="mx-auto flex gap-4 lg:max-w-184 lg:flex-wrap lg:justify-center lg:gap-6">
+        <div className="mx-auto flex items-center gap-4 lg:max-w-184 lg:flex-wrap lg:justify-center lg:gap-8">
           {brands.map((brand) => (
             <div key={brand.id} className="min-w-0 flex-[0_0_auto] pb-1">
               {/* Brand Logo Pill */}

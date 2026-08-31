@@ -1,22 +1,33 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Container } from "@/components/common/layout";
+import { mdxComponents } from "@/components/docs/MdxComponents";
+import TableOfContents from "@/components/docs/TableOfContents";
 import Footer from "@/components/layout/footer/Footer";
 import Navbar from "@/components/layout/header/Navbar";
 import FaqSection from "@/components/reusable/FAQSection";
+import FeedbackWidget from "@/components/reusable/FeedbackWidget";
 import GradientWrapper from "@/components/reusable/GradientWrapper";
-import ImprovedScrollSpySidebar from "@/components/reusable/ImprovedScrollSpySidebar";
 import { GENERAL_FAQS } from "@/constants/faq-content";
+import { getToolDoc } from "@/lib/source";
 import AIFeatureHighlight from "./_components/AIFeatureHighlight";
 import TranslatorHeader from "./_components/TranslatorHeader";
-import TranslatorInfoSections from "./_components/TranslatorInfoSections";
 import TranslatorInterface from "./_components/TranslatorInterface";
 
-const sidebarItems = [
-  { id: "how-to-use", label: "How to Use" },
-  { id: "use-cases", label: "Use Cases" },
-  { id: "why-use", label: "Why Use This Tool" },
-];
+const SLUG = "language-translation";
+
+export function generateMetadata(): Metadata {
+  const doc = getToolDoc(SLUG);
+  if (!doc) return {};
+  return { title: doc.title, description: doc.description };
+}
 
 export default function TranslatorPage() {
+  const doc = getToolDoc(SLUG);
+  if (!doc) notFound();
+
+  const MdxContent = doc.body;
+
   return (
     <>
       <GradientWrapper rootClassName="py-5" src="/temporary/contact-gradient.png">
@@ -29,9 +40,14 @@ export default function TranslatorPage() {
 
       <Container className="py-12">
         <AIFeatureHighlight />
-        <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-16 lg:grid-cols-12">
-          <TranslatorInfoSections />
-          <ImprovedScrollSpySidebar items={sidebarItems} className="lg:col-span-4" />
+        <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-12 lg:grid-cols-12">
+          <article className="lg:col-span-8">
+            <MdxContent components={mdxComponents} />
+            <FeedbackWidget docSlug={SLUG} docTitle={doc.title} />
+          </article>
+          <aside className="hidden lg:col-span-4 lg:block">
+            <TableOfContents toc={doc.toc} title={doc.tocTitle} />
+          </aside>
         </div>
       </Container>
 

@@ -1,4 +1,5 @@
 import TrustedBrandsSection from "@/components/home/TrustedBrands";
+import { Container } from "../common/layout";
 
 /**
  * The brand wall on its blue band. The envelope line-art is a full-bleed
@@ -20,7 +21,7 @@ export default function TrustedTeamsSection() {
         className="pointer-events-none absolute inset-0 bg-[url('/images/shared/patterns/envelopes.webp')] bg-size-[520px_auto] bg-repeat opacity-[0.07]"
         aria-hidden="true"
       />
-      <div className="relative mx-auto max-w-300 rounded-[2rem] bg-white px-4 py-6 md:rounded-[2.5rem] md:px-10 md:py-10">
+      <Container fluid={true} className="relative">
         <TrustedBrandsSection
           title={
             <>
@@ -29,7 +30,7 @@ export default function TrustedTeamsSection() {
             </>
           }
         />
-      </div>
+      </Container>
     </section>
   );
 }

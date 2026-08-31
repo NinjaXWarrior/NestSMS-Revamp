@@ -18,19 +18,19 @@ export default function HeroSection() {
           <Text
             as="h1"
             variant="displaySmall"
-            weight="bold"
+            weight="semibold"
             className="max-w-lg text-slate-900 md:max-w-xl"
           >
             {title}
           </Text>
-          <Text variant="paragraphMedium" className="max-w-xl text-balance text-slate-700">
+          <Text variant="paragraphLarge" weight="semibold" className="max-w-2xl text-balance">
             {description}
           </Text>
           <FlexRow className="flex-wrap justify-center" gap={3}>
             <Button size="md" href={primaryCta.href}>
               {primaryCta.label}
             </Button>
-            <Button variant="outline" size="md" href={secondaryCta.href} className="bg-white">
+            <Button variant="outline" size="md" href={secondaryCta.href} className="">
               {secondaryCta.label}
             </Button>
           </FlexRow>
