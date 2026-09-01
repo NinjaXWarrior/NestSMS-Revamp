@@ -82,6 +82,7 @@ export interface AdvancedFeature {
   layout: "text-top" | "image-top";
   pills?: string[];
   image: string;
+  bottomGradient?: boolean;
 }
 
 

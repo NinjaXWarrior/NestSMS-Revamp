@@ -40,7 +40,7 @@ export default function SocialProofSection() {
                 </div>
               ))}
               <div className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-blue-100">
-                <Text variant="labelSmall" weight="bold" className="text-blue-600">
+                <Text variant="labelSmall" weight="bold" className="text-primary">
                   {reliability.extraCount}
                 </Text>
               </div>
@@ -79,7 +79,7 @@ export default function SocialProofSection() {
           </div>
 
           {/* Bottom: Brands Associated */}
-          <div className="flex items-center justify-between rounded-[1.5rem] bg-blue-600 px-8 py-6 shadow-sm">
+          <div className="bg-primary flex items-center justify-between rounded-[1.5rem] px-8 py-6 shadow-sm">
             <Text variant="paragraphLarge" weight="semibold" className="text-blue-100">
               {brands.title}
             </Text>

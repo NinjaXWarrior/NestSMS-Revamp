@@ -48,9 +48,9 @@ export default function ResellerSection() {
           </FlexColumn>
         </FlexColumn>
 
-        <div className="relative flex w-full items-center justify-center overflow-hidden rounded-[2rem]">
+        <div className="relative flex w-full items-center justify-center overflow-hidden rounded-sm lg:rounded-[2rem]">
           <Image
-            src="/images/home/dashboard.avif" // Update to your actual image path
+            src="/images/home/reseller-dashboard.avif" // Update to your actual image path
             alt="Reseller Dashboard Interface Mockup"
             width={900}
             height={700}

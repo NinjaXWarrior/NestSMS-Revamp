@@ -13,7 +13,7 @@ export default function Flex({
 
   return (
     <div
-      className={cn("flex flex-col", newClassNames, className)}
+      className={cn("flex flex-wrap", newClassNames, className)}
       {...rest}
       style={{
         gap: gapToRem(gap),
