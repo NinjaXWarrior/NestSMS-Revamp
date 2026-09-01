@@ -20,18 +20,18 @@ export default function SearchBar({
   return (
     <div className={className}>
       <div className="relative">
-        <Search className="absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-slate-400" />
+        <Search className="absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-slate-600" />
         <input
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className="w-full rounded-sm bg-white py-4 pl-12 text-sm text-slate-700 shadow-sm ring-blue-100 outline-none focus:border-blue-100 focus:ring-1"
+          className="text-md w-full rounded-sm bg-white px-16 py-4 pl-12 text-slate-100 shadow-sm ring-blue-100 outline-none placeholder:text-slate-700 focus:border-blue-100 focus:ring-1"
         />
       </div>
 
       {showEmpty && (
-        <p className="mt-2 px-1 text-sm text-slate-400">No results for &ldquo;{value}&rdquo;</p>
+        <p className="mt-2 px-1 text-sm text-slate-900">No results for &ldquo;{value}&rdquo;</p>
       )}
     </div>
   );

@@ -12,7 +12,7 @@ interface FaqSearchProps {
 const FaqSearch = ({ value, onQueryChange }: FaqSearchProps) => {
   return (
     <section className="py-8">
-      <FlexRow className="items-center gap-6">
+      <FlexRow className="items-center gap-8">
         <SearchBar
           value={value}
           onChange={onQueryChange}

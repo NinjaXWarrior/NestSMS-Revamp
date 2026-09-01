@@ -129,25 +129,27 @@ export default function Icon({
 }: IconProps) {
   const iconData = icons[name as IconName];
 
-  if (!iconData) {
-    // A typo'd or unmigrated name renders nothing, which is silent in
-    // production. Say so in development instead of leaving a blank gap.
-    if (process.env.NODE_ENV !== "production") {
-      console.warn(
-        `Icon: unknown name "${name}". Add it to the icons map in src/components/common/icon/index.tsx.`,
-      );
-    }
-    return null;
+  if (!iconData && process.env.NODE_ENV !== "production") {
+    console.warn(
+      `Icon: "${name}" not in the pre-bundled icons map — falling back to Iconify's runtime API. ` +
+        `Add it to src/components/common/icon/index.tsx to bundle it and avoid the network fetch.`,
+    );
   }
 
   return (
-    <span role="presentation" className="flex h-fit items-center" onClick={onClick} {...rest}>
+    <span
+      role="presentation"
+      className="icon-root flex h-fit items-center"
+      onClick={onClick}
+      style={{ "--icon-stroke-width": strokeWidth } as React.CSSProperties}
+      {...rest}
+    >
       <IconifyIcon
-        icon={iconData}
+        icon={iconData ?? name}
         width={size}
         height={size}
         className={cn("select-none", className)}
-        style={{ strokeWidth, ...(fill ? { color: fill } : {}) }}
+        style={fill ? { color: fill } : undefined}
       />
     </span>
   );
