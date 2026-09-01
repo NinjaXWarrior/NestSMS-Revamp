@@ -27,10 +27,10 @@ export default function HeroSection() {
             {description}
           </Text>
           <FlexRow className="flex-wrap justify-center" gap={3}>
-            <Button size="md" href={primaryCta.href}>
+            <Button size="lg" href={primaryCta.href}>
               {primaryCta.label}
             </Button>
-            <Button variant="outline" size="md" href={secondaryCta.href} className="">
+            <Button variant="outline" size="lg" href={secondaryCta.href} className="">
               {secondaryCta.label}
             </Button>
           </FlexRow>

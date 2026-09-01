@@ -11,8 +11,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary hover:bg-primary/90 text-white shadow-[0px_2px_6px_0px_#1018280F]",
-        rounded: "bg-primary hover:bg-primary/90 text-white shadow-[0px_2px_6px_0px_#1018280F]",
+        default: "bg-primary hover:bg-primary/90 text-white",
+        rounded: "bg-primary hover:bg-primary/90 text-white",
         outline:
           "hover:bg-foreground/2 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:bg-foreground/30 ring",
         secondary:

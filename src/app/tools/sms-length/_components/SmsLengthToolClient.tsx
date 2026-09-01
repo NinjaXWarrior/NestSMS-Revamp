@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import TemplatePicker from "@/app/(tools)/unicode-length/_components/TemplatePicker";
 import { FlexColumn } from "@/components/common/layout";
 import {
   DEFAULT_MONTHLY_VOLUME,
@@ -9,6 +8,7 @@ import {
   SMS_TEMPLATES,
 } from "@/constants/sms-tools";
 import { analyzeMessage } from "@/lib/sms/encoding";
+import TemplatePicker from "../../unicode-length/_components/TemplatePicker";
 import MessageComposer from "./MessageComposer";
 import PreviewDetails from "./PreviewDetails";
 import PricePanel from "./PricePanel";

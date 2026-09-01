@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import Image from "next/image";
 import { Container, Text } from "@/components/common/layout";
 import { MESSAGE_TEMPLATES } from "@/constants/home";
 import { WorkflowTab } from "@/types/home";
@@ -67,10 +68,21 @@ export default function HowItWorksWorkflow() {
   };
 
   return (
-    <section className="relative mt-12 mb-6 overflow-hidden bg-gradient-to-b from-[#e3eeff] via-[#edf4ff] to-[#f7faff] py-16">
-      {/* Background Soft Glows */}
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-lg bg-blue-200/40 blur-3xl" />
-      <div className="pointer-events-none absolute top-1/2 left-0 h-[300px] w-full bg-gradient-to-r from-teal-200/20 via-pink-200/20 to-indigo-200/20 blur-2xl" />
+    <section className="relative mt-12 mb-6 overflow-hidden py-16">
+      <div className="absolute top-0 right-0 left-0 z-20 h-20 bg-linear-to-b from-white" />
+      <div className="absolute right-0 bottom-0 left-0 z-20 h-20 bg-linear-to-t from-white" />
+
+      <div className="absolute inset-0">
+        <div className="relative h-full w-full">
+          <Image
+            src="/images/home/background.avif"
+            alt="How it works background"
+            fill
+            className="object-cover object-center"
+            priority
+          />
+        </div>
+      </div>
 
       <Container className="relative z-10">
         {/* Section Heading */}

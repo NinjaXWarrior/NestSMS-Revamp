@@ -12,9 +12,10 @@ export const FOOTER_NAVIGATION: FooterNavigationGroups = {
     { label: "Contact us", href: "/contact/" },
   ],
   Tools: [
-    { label: "SMS length calculator", href: "/tools/sms-length/" },
-    { label: "Uni-Code SMS length calculator", href: "/tools/unicode-length/" },
-    { label: "Pricing calculator", href: "/tools/pricing/" },
+    { label: "VCF to CSV", href: "/tools/vcf-to-csv/" },
+    { label: "Language translator", href: "/tools/language-translator/" },
+    { label: "SMS length calculator", href: "/tools/tools/sms-length/" },
+    { label: "UniCode length calculator", href: "/tools/unicode-length/" },
   ],
 };
 
