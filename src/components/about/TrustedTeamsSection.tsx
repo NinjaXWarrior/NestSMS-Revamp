@@ -16,21 +16,25 @@ import { Container } from "../common/layout";
  */
 export default function TrustedTeamsSection() {
   return (
-    <section className="relative overflow-hidden bg-[#1a4bce] px-4 py-8 md:px-8 md:py-12">
+    <section className="relative overflow-hidden bg-[#1a4bce] py-8 md:py-12">
       <div
         className="pointer-events-none absolute inset-0 bg-[url('/images/shared/patterns/envelopes.webp')] bg-size-[520px_auto] bg-repeat opacity-[0.07]"
         aria-hidden="true"
       />
-      <Container fluid={true} className="relative">
-        <TrustedBrandsSection
-          title={
-            <>
-              Already Helping <span className="text-primary-nestsms">Hundreds</span> of Teams. Why
-              Not Yours?
-            </>
-          }
-          containerClassName="lg:max-w-200 lg:gap-8 lg:justify-between"
-        />
+      <Container>
+        <Container fluid={true} className="! rounded-xl bg-white">
+          <TrustedBrandsSection
+            title={
+              <span className="font-medium">
+                Already Helping <span className="text-primary">Hundreds</span> of Teams. Why Not
+                Yours?
+              </span>
+            }
+            containerClassName="lg:max-w-150 lg:grid! lg:grid-cols-3 lg:gap-8 items-center"
+            cardClassName="flex justify-center items-center"
+            headerContainerClassName="lg:mb-10!"
+          />
+        </Container>
       </Container>
     </section>
   );

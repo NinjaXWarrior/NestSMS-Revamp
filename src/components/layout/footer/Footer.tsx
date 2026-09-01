@@ -43,7 +43,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                   alt="Nest SMS Logo"
                   width={160}
                   height={40}
-                  className="h-8 w-auto object-contain lg:h-12"
+                  className="relative z-20 h-8 w-auto cursor-pointer object-contain lg:h-10"
                   priority
                 />
               </Link>
@@ -122,7 +122,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
             </FlexColumn>
 
             {/* Right Columns: Navigation Links */}
-            <div className="col-span-1 lg:col-span-8 lg:pl-12">
+            <div className="col-span-1 lg:col-span-8 lg:pl-4">
               <div className="grid gap-8 sm:grid-cols-2 sm:gap-2 md:grid-cols-4">
                 {/* Dynamic Navigation Columns */}
                 {Object.entries(FOOTER_NAVIGATION).map(([category, links]) => (

@@ -18,8 +18,6 @@ export default function page() {
       </GradientWrapper>
       <KnowledgeBaseSection />
       <PromoBannerSection />
-      <FaqSection faqs={GENERAL_FAQS} />
-      <Footer />
     </>
   );
 }

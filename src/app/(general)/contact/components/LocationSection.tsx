@@ -7,7 +7,7 @@ export default function LocationSection() {
   const { location, contact, socials, map } = CONTACTS;
 
   return (
-    <Container as="section" className="relative z-99 w-full py-12">
+    <Container as="section" className="relative z-50 w-full py-12">
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
         {/* Left Column: Contact Details */}
         <div className="flex flex-col gap-10 md:gap-12 lg:pr-10">
@@ -72,7 +72,7 @@ export default function LocationSection() {
         </div>
 
         {/* Right Column: Interactive Map Mockup */}
-        <div className="relative w-full">
+        <div className="relative z-50 w-full">
           <Link
             href={map.href}
             target="_blank"
@@ -86,7 +86,7 @@ export default function LocationSection() {
               height="450"
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
-              className="h-full w-full"
+              className="relative z-50 h-full w-full"
             ></iframe>
           </Link>
         </div>
