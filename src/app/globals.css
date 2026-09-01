@@ -45,6 +45,9 @@
   --primary-nestsms: oklch(0.534 0.26 262.4);
   --primary-foreground-nestsms: oklch(0.985 0 0);
 
+  --secondary-nestsms: #1e1e1e;
+  --secondary-foreground-nestsms: oklch(0.985 0 0);
+
   /* SMS character analyser: one colour per GSM 03.38 character class. */
   --sms-character-standard: #bae6fd;
   --sms-character-extended: #93c5fd;
@@ -131,6 +134,11 @@
   --color-sms-character-standard: var(--sms-character-standard);
   --color-sms-character-extended: var(--sms-character-extended);
   --color-sms-character-non-gsm: var(--sms-character-non-gsm);
+
+  --color-primary-nestsms: var(--primary-nestsms);
+  --color-primary-foreground-nestsms: var(--primary-foreground-nestsms);
+  --color-secondary-nestsms: var(--secondary-nestsms);
+  --color-secondary-foreground-nestsms: var(--secondary-foreground-nestsms);
 }
 :root {
   --card: oklch(1 0 0);

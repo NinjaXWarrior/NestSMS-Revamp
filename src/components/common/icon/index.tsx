@@ -1,48 +1,47 @@
-import {
-  AlertTriangle,
-  ArrowRight,
-  ArrowRightLeft,
-  BarChart3,
-  BatteryMedium,
-  Check,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  ChevronUp,
-  CircleCheck,
-  CircleDollarSign,
-  Code,
-  Copy,
-  FileText,
-  HardDrive,
-  HelpCircle,
-  Info,
-  Landmark,
-  Library,
-  LoaderCircle,
-  Map,
-  Menu,
-  MessageSquare,
-  MessageSquareText,
-  Moon,
-  PaintRoller,
-  Phone,
-  Play,
-  Quote,
-  Redo,
-  Search,
-  Signal,
-  Sparkles,
-  Star,
-  Sun,
-  Undo,
-  Upload,
-  UserRound,
-  Video,
-  Wifi,
-  X,
-  Zap,
-} from "lucide-react";
+import alertTriangle from "@iconify-icons/lucide/alert-triangle";
+import arrowRight from "@iconify-icons/lucide/arrow-right";
+import arrowRightLeft from "@iconify-icons/lucide/arrow-right-left";
+import barChart3 from "@iconify-icons/lucide/bar-chart-3";
+import batteryMedium from "@iconify-icons/lucide/battery-medium";
+import check from "@iconify-icons/lucide/check";
+import chevronDown from "@iconify-icons/lucide/chevron-down";
+import chevronLeft from "@iconify-icons/lucide/chevron-left";
+import chevronRight from "@iconify-icons/lucide/chevron-right";
+import chevronUp from "@iconify-icons/lucide/chevron-up";
+import circleCheck from "@iconify-icons/lucide/circle-check";
+import circleDollarSign from "@iconify-icons/lucide/circle-dollar-sign";
+import code from "@iconify-icons/lucide/code";
+import copy from "@iconify-icons/lucide/copy";
+import fileText from "@iconify-icons/lucide/file-text";
+import hardDrive from "@iconify-icons/lucide/hard-drive";
+import helpCircle from "@iconify-icons/lucide/help-circle";
+import info from "@iconify-icons/lucide/info";
+import landmark from "@iconify-icons/lucide/landmark";
+import library from "@iconify-icons/lucide/library";
+import loaderCircle from "@iconify-icons/lucide/loader-circle";
+import map from "@iconify-icons/lucide/map";
+import menu from "@iconify-icons/lucide/menu";
+import messageSquare from "@iconify-icons/lucide/message-square";
+import messageSquareText from "@iconify-icons/lucide/message-square-text";
+import moon from "@iconify-icons/lucide/moon";
+import paintRoller from "@iconify-icons/lucide/paint-roller";
+import phone from "@iconify-icons/lucide/phone";
+import play from "@iconify-icons/lucide/play";
+import quote from "@iconify-icons/lucide/quote";
+import redo from "@iconify-icons/lucide/redo";
+import search from "@iconify-icons/lucide/search";
+import signal from "@iconify-icons/lucide/signal";
+import sparkles from "@iconify-icons/lucide/sparkles";
+import star from "@iconify-icons/lucide/star";
+import sun from "@iconify-icons/lucide/sun";
+import undo from "@iconify-icons/lucide/undo";
+import upload from "@iconify-icons/lucide/upload";
+import userRound from "@iconify-icons/lucide/user-round";
+import video from "@iconify-icons/lucide/video";
+import wifi from "@iconify-icons/lucide/wifi";
+import x from "@iconify-icons/lucide/x";
+import zap from "@iconify-icons/lucide/zap";
+import { Icon as IconifyIcon, type IconifyIcon as IconifyIconData } from "@iconify/react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -57,50 +56,50 @@ import { cn } from "@/lib/utils";
  * rendered with `next/image`.
  */
 const icons = {
-  "lucide:alert-triangle": AlertTriangle,
-  "lucide:arrow-right": ArrowRight,
-  "lucide:arrow-right-left": ArrowRightLeft,
-  "lucide:bar-chart-3": BarChart3,
-  "lucide:battery-medium": BatteryMedium,
-  "lucide:check": Check,
-  "lucide:chevron-down": ChevronDown,
-  "lucide:chevron-left": ChevronLeft,
-  "lucide:chevron-right": ChevronRight,
-  "lucide:chevron-up": ChevronUp,
-  "lucide:circle-check": CircleCheck,
-  "lucide:circle-dollar-sign": CircleDollarSign,
-  "lucide:copy": Copy,
-  "lucide:code": Code,
-  "lucide:file-text": FileText,
-  "lucide:hard-drive": HardDrive,
-  "lucide:help-circle": HelpCircle,
-  "lucide:info": Info,
-  "lucide:landmark": Landmark,
-  "lucide:library": Library,
-  "lucide:loader-circle": LoaderCircle,
-  "lucide:map": Map,
-  "lucide:menu": Menu,
-  "lucide:message-square": MessageSquare,
-  "lucide:message-square-text": MessageSquareText,
-  "lucide:moon": Moon,
-  "lucide:paint-roller": PaintRoller,
-  "lucide:phone": Phone,
-  "lucide:play": Play,
-  "lucide:quote": Quote,
-  "lucide:redo": Redo,
-  "lucide:search": Search,
-  "lucide:signal": Signal,
-  "lucide:sparkles": Sparkles,
-  "lucide:star": Star,
-  "lucide:sun": Sun,
-  "lucide:undo": Undo,
-  "lucide:upload": Upload,
-  "lucide:user-round": UserRound,
-  "lucide:video": Video,
-  "lucide:wifi": Wifi,
-  "lucide:x": X,
-  "lucide:zap": Zap,
-} as const;
+  "lucide:alert-triangle": alertTriangle,
+  "lucide:arrow-right": arrowRight,
+  "lucide:arrow-right-left": arrowRightLeft,
+  "lucide:bar-chart-3": barChart3,
+  "lucide:battery-medium": batteryMedium,
+  "lucide:check": check,
+  "lucide:chevron-down": chevronDown,
+  "lucide:chevron-left": chevronLeft,
+  "lucide:chevron-right": chevronRight,
+  "lucide:chevron-up": chevronUp,
+  "lucide:circle-check": circleCheck,
+  "lucide:circle-dollar-sign": circleDollarSign,
+  "lucide:copy": copy,
+  "lucide:code": code,
+  "lucide:file-text": fileText,
+  "lucide:hard-drive": hardDrive,
+  "lucide:help-circle": helpCircle,
+  "lucide:info": info,
+  "lucide:landmark": landmark,
+  "lucide:library": library,
+  "lucide:loader-circle": loaderCircle,
+  "lucide:map": map,
+  "lucide:menu": menu,
+  "lucide:message-square": messageSquare,
+  "lucide:message-square-text": messageSquareText,
+  "lucide:moon": moon,
+  "lucide:paint-roller": paintRoller,
+  "lucide:phone": phone,
+  "lucide:play": play,
+  "lucide:quote": quote,
+  "lucide:redo": redo,
+  "lucide:search": search,
+  "lucide:signal": signal,
+  "lucide:sparkles": sparkles,
+  "lucide:star": star,
+  "lucide:sun": sun,
+  "lucide:undo": undo,
+  "lucide:upload": upload,
+  "lucide:user-round": userRound,
+  "lucide:video": video,
+  "lucide:wifi": wifi,
+  "lucide:x": x,
+  "lucide:zap": zap,
+} as const satisfies Record<string, IconifyIconData>;
 
 export type IconName = keyof typeof icons;
 
@@ -128,9 +127,9 @@ export default function Icon({
   fill,
   ...rest
 }: IconProps) {
-  const LucideIcon = icons[name as IconName];
+  const iconData = icons[name as IconName];
 
-  if (!LucideIcon) {
+  if (!iconData) {
     // A typo'd or unmigrated name renders nothing, which is silent in
     // production. Say so in development instead of leaving a blank gap.
     if (process.env.NODE_ENV !== "production") {
@@ -143,11 +142,12 @@ export default function Icon({
 
   return (
     <span role="presentation" className="flex h-fit items-center" onClick={onClick} {...rest}>
-      <LucideIcon
-        strokeWidth={strokeWidth}
-        size={size}
+      <IconifyIcon
+        icon={iconData}
+        width={size}
+        height={size}
         className={cn("select-none", className)}
-        {...(fill ? { fill } : {})}
+        style={{ strokeWidth, ...(fill ? { color: fill } : {}) }}
       />
     </span>
   );

@@ -50,9 +50,7 @@ function FeatureCardContent({ data, index }: { data: CardData; index: number }) 
   return (
     <div
       className={`relative grid w-full grid-cols-1 items-center gap-8 rounded-[22px] md:grid-cols-[1.05fr_0.95fr] ${
-        alt
-          ? "bg-[linear-gradient(180deg,#AACEFF_-34.5%,#FFF8EB_99.95%)]"
-          : "bg-[#0842C5] text-white"
+        alt ? "bg-[linear-gradient(180deg,#AACEFF_-34.5%,#FFF8EB_99.95%)]" : "bg-primary text-white"
       } min-h-105 overflow-hidden p-4 text-left sm:p-6`}
     >
       {/* Left Content */}
@@ -91,7 +89,7 @@ function FeatureCardContent({ data, index }: { data: CardData; index: number }) 
           className={`inline-block w-full rounded-[10px] px-7 py-3 text-center text-sm font-semibold no-underline ${
             index % 2 === 0
               ? "bg-white text-[#0284C7] hover:bg-[#f0f0f0]"
-              : "bg-[#0284C7] text-white hover:bg-[#0269b3]"
+              : "bg-primary text-white hover:bg-[#0269b3]"
           }`}
         >
           {data.cta}
@@ -291,7 +289,7 @@ function MobileFeatureAccordion() {
 
         <a
           href="#"
-          className="mt-6 block w-full rounded-full bg-[#0284C7] px-7 py-3.5 text-center text-sm font-semibold text-white no-underline hover:bg-[#0269b3]"
+          className="bg-primary mt-6 block w-full rounded-full px-7 py-3.5 text-center text-sm font-semibold text-white no-underline hover:bg-[#0269b3]"
         >
           Get started
         </a>

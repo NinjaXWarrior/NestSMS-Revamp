@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
-import { Container, FlexColumn, Text } from "@/components/common/layout";
-import { getFaqsByCategory } from "@/lib/source";
-import FaqSearch, { FaqItem } from "./_components/FaqSearch";
+"use client";
 
-export const metadata: Metadata = {
-  title: "FAQ",
-  description: "Frequently Asked Questions",
-};
+import { useState } from "react";
+import { Container } from "@/components/common/layout";
+import GradientWrapper from "@/components/reusable/GradientWrapper";
+import { getFaqsByCategory } from "@/lib/source";
+import FaqCategorizedList, { FaqItem } from "./_components/FaqCategorizedList";
+import FaqHeader from "./_components/FaqHeader";
+import FaqSearch from "./_components/FaqSearch";
 
 export default function FaqPage() {
+  const [query, setQuery] = useState("");
   const grouped = getFaqsByCategory();
 
   // Only pass plain, serializable data across the server -> client boundary.
@@ -24,24 +25,12 @@ export default function FaqPage() {
   }
 
   return (
-    <main className="bg-slate-50/50 pb-24">
-      <Container className="max-w-7xl! pt-28">
-        <FlexColumn className="gap-1">
-          <Text variant="labelMedium" className="text-slate-500">
-            All Collections &nbsp;›&nbsp; FAQ
-          </Text>
-          <Text as="h1" variant="displaySmall" weight="semibold" className="mt-4 text-slate-900">
-            FAQ
-          </Text>
-          <Text variant="paragraphMedium" className="text-slate-500">
-            Frequently Asked Questions
-          </Text>
-        </FlexColumn>
-
-        <div className="mt-8">
-          <FaqSearch grouped={plainGrouped} />
-        </div>
+    <GradientWrapper rootClassName="" src="/temporary/contact-gradient.png">
+      <Container className="relative z-20 max-w-7xl! pt-28 pb-24">
+        <FaqSearch value={query} onQueryChange={setQuery} />
+        <FaqHeader />
+        <FaqCategorizedList grouped={plainGrouped} query={query} />
       </Container>
-    </main>
+    </GradientWrapper>
   );
 }

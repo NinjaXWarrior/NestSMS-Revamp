@@ -3,6 +3,7 @@ import Link from "next/link";
 import Icon from "@/components/common/icon";
 import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import {
+  AI_Model_ICONS,
   CONTACT_INFO,
   FOOTER_NAVIGATION,
   LEGAL_LINKS,
@@ -99,23 +100,16 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                   </Text>
 
                   <FlexRow className="mt-2 items-center gap-4">
-                    <Icon
-                      name="arcticons:openai-chatgpt"
-                      className="h-6 w-6 cursor-pointer object-contain"
-                    />
-                    <Icon
-                      name="logos:claude-icon"
-                      className="h-6 w-6 cursor-pointer object-contain"
-                    />
-                    <Icon
-                      name="ant-design:perplexity-filled"
-                      className="h-6 w-6 cursor-pointer object-contain"
-                    />
-                    <Icon
-                      name="vscode-icons:file-type-gemini"
-                      className="size-7 cursor-pointer object-contain"
-                    />
-                    <Icon name="bxl:grok" className="size-8 cursor-pointer object-contain" />
+                    {AI_Model_ICONS.map(({ name, src, size }) => (
+                      <Image
+                        key={name}
+                        src={src}
+                        alt={`${name} logo`}
+                        width={size}
+                        height={size}
+                        className="cursor-pointer object-contain"
+                      />
+                    ))}
                   </FlexRow>
                 </FlexColumn>
               </div>
@@ -184,24 +178,16 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                 </Text>
 
                 <div className="mt-1 flex items-center gap-4">
-                  <Icon
-                    name="arcticons:openai-chatgpt"
-                    className="h-6 w-6 cursor-pointer object-contain"
-                  />
-                  <Icon
-                    name="logos:claude-icon"
-                    className="h-6 w-6 cursor-pointer object-contain"
-                  />
-                  <Icon
-                    name="ant-design:perplexity-filled"
-                    className="h-6 w-6 cursor-pointer object-contain"
-                  />
-                  <Icon
-                    name="vscode-icons:file-type-gemini"
-                    className="h-6 w-6 cursor-pointer object-contain"
-                  />
-
-                  <Icon name="bxl:grok" className="h-6 w-6 cursor-pointer object-contain" />
+                  {AI_Model_ICONS.map(({ name, src, size }) => (
+                    <Image
+                      key={name}
+                      src={src}
+                      alt={`${name} logo`}
+                      width={size}
+                      height={size}
+                      className="cursor-pointer object-contain"
+                    />
+                  ))}
                 </div>
               </FlexColumn>
             </FlexColumn>
