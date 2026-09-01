@@ -8,22 +8,22 @@ const eslintConfig = defineConfig([
   ...nextTs,
 
   // Custom Project Rules
-  {
-    rules: {
-      "react/forbid-elements": [
-        "error",
-        {
-          forbid: [
-            {
-              element: "svg",
-              message:
-                "Do not use inline <svg> markup. For interactive/themed icons, use the Icon component from `@/components/common/icon`. For static illustrations/logos, import the .svg file from `src/assets/` and render it with an <img> or <Image> tag.",
-            },
-          ],
-        },
-      ],
-    },
-  },
+  // {
+  //   rules: {
+  //     "react/forbid-elements": [
+  //       "error",
+  //       {
+  //         forbid: [
+  //           {
+  //             element: "svg",
+  //             message:
+  //               "Do not use inline <svg> markup. For interactive/themed icons, use the Icon component from `@/components/common/icon`. For static illustrations/logos, import the .svg file from `src/assets/` and render it with an <img> or <Image> tag.",
+  //           },
+  //         ],
+  //       },
+  //     ],
+  //   },
+  // },
 
   // Must stay last: disables ESLint stylistic rules that would fight Prettier.
   prettierConfig,

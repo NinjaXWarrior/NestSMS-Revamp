@@ -57,7 +57,8 @@ export const ADVANCE_FEATURES = [
     theme: "blue",
     layout: "text-top",
     pills: ["Once Every Week", "Every Week", "Every Month"],
-    image: "/images/home/auto-remainder.avif",
+    image: "/images/home/remainder.avif",
+    bottomGradient:true
   },
   {
     id: "campaign-sms",
@@ -66,7 +67,7 @@ export const ADVANCE_FEATURES = [
       "Integrate our SMS API with your website or software to automate OTP verification, alerts, and customer communication.",
     theme: "light",
     layout: "image-top",
-    image: "/images/home/sms-campaign.avif",
+    image: "/images/home/campaigns.avif",
   },
   {
     id: "secure-api",

@@ -24,7 +24,7 @@ export default function FaqSection({
           {/* Note: Place your green static graphic in the assets folder per Rule 4 */}
           <div className="mb-6 flex h-12 w-12 items-center justify-center lg:size-[75px]">
             <Image
-              src="/images/shared/faq/review.svg"
+              src="/images/shared/faq/review-icon.svg"
               alt="FAQ Icon"
               width={70}
               height={70}

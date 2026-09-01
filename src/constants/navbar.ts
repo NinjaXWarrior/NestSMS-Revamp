@@ -69,7 +69,7 @@ export type SocialLink = {
 
 // ---------- Desktop nav ----------
 export const NAV_ITEMS: NavItem[] = [
-  { id: 1, label: "Features", link: "/features" },
+  { id: 1, label: "Features", link: "/features/bulk-sms" },
   {
     id: 2,
     label: "Tools",

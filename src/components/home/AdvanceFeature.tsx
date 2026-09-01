@@ -49,6 +49,9 @@ export default function AdvancedFeaturesSection() {
                   : "bg-linear-to-b from-blue-50 via-gray-50/50 to-orange-50/50 ring-1 ring-gray-100",
               )}
             >
+              {feature.bottomGradient && (
+                <div className="from-primary absolute top-[60%] right-0 bottom-0 left-0 z-20 bg-linear-to-t"></div>
+              )}
               {/* Layout: Text at the Top */}
               {feature.layout === "text-top" && (
                 <>

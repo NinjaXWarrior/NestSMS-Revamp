@@ -26,7 +26,7 @@ export function NavMenu({ onOpenChange }: NavMenuProps) {
                   {item.label}
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <FlexRow className="justify-center gap-8 p-3">
+                  <FlexRow className="justify-center gap-8 p-3 pt-0!">
                     {item.subMenus.map((group, index) => (
                       <FlexColumn key={index} className="gap-3">
                         <Text

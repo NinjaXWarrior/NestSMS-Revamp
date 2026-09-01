@@ -29,6 +29,7 @@ export default function TrustedTeamsSection() {
               Not Yours?
             </>
           }
+          containerClassName="lg:max-w-200 lg:gap-8 lg:justify-between"
         />
       </Container>
     </section>

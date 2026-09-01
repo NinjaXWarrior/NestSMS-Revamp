@@ -15,31 +15,65 @@ interface SmoothScrollProps {
   children: ReactNode;
 }
 
+const BREAKPOINT = "(min-width: 1024px)";
+
 export default function SmoothScroll({ children }: SmoothScrollProps) {
   const lenisRef = useRef<Lenis | null>(null);
+  const rafIdRef = useRef<number | null>(null);
   const [lenisInstance, setLenisInstance] = useState<Lenis | null>(null);
 
   useEffect(() => {
-    const lenis = new Lenis({
-      duration: 0.8,
-      easing: (t) => 1 - Math.pow(1 - t, 3),
-      smoothWheel: true,
-    });
+    const mql = window.matchMedia(BREAKPOINT);
 
-    lenisRef.current = lenis;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setLenisInstance(lenis);
+    function startLenis() {
+      // Guard against double-init
+      if (lenisRef.current) return;
 
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
+      const lenis = new Lenis({
+        duration: 0.8,
+        easing: (t: number) => 1 - Math.pow(1 - t, 3),
+        smoothWheel: true,
+      });
+
+      lenisRef.current = lenis;
+      setLenisInstance(lenis);
+
+      function raf(time: number) {
+        lenis.raf(time);
+        rafIdRef.current = requestAnimationFrame(raf);
+      }
+
+      rafIdRef.current = requestAnimationFrame(raf);
     }
 
-    requestAnimationFrame(raf);
+    function stopLenis() {
+      if (rafIdRef.current !== null) {
+        cancelAnimationFrame(rafIdRef.current);
+        rafIdRef.current = null;
+      }
+      if (lenisRef.current) {
+        lenisRef.current.destroy();
+        lenisRef.current = null;
+      }
+      setLenisInstance(null);
+    }
+
+    function handleChange(e: MediaQueryListEvent | MediaQueryList) {
+      if (e.matches) {
+        startLenis();
+      } else {
+        stopLenis();
+      }
+    }
+
+    // Initial check
+    handleChange(mql);
+
+    mql.addEventListener("change", handleChange);
 
     return () => {
-      lenis.destroy();
-      lenisRef.current = null;
+      mql.removeEventListener("change", handleChange);
+      stopLenis();
     };
   }, []);
 

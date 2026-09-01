@@ -4,9 +4,8 @@ import { FooterLink, FooterNavigationGroups } from "@/types/Footer";
 export const FOOTER_NAVIGATION: FooterNavigationGroups = {
   Product: [
     { label: "Home", href: "/" },
-    { label: "Features", href: "/features/" },
+    { label: "Features", href: "/features/bulk-sms/" },
     { label: "Blog", href: "/blog/" },
-    { label: "Services", href: "/services/" },
   ],
   Company: [
     { label: "About", href: "/about/" },

@@ -11,14 +11,14 @@ export default function WhyChooseUsSection() {
   const { title, description, features, cta } = WHY_CHOOSE_US_DATA;
 
   return (
-    <Container className="overflow-hidden py-12">
+    <Container className="overflow-hidden py-12 lg:mt-12">
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
         {/* Left Side: Image with Floating Notification */}
-        <div className="relative h-[110%] w-full overflow-hidden rounded-2xl">
+        <div className="relative h-[110%] min-h-80 w-full overflow-hidden rounded-2xl">
           {/* Main Background Image */}
           <div className="relative h-full w-full">
             <Image
-              src="/images/home/whychoose.avif"
+              src="/images/home/whychooseus.avif"
               alt="Person using Nest SMS on smartphone"
               fill
               className="object-cover object-center"

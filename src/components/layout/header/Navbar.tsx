@@ -43,18 +43,19 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
     >
       <FlexRow
         className={cn(
-          "w-full items-center justify-between px-2 py-3 md:m-2 md:rounded-lg lg:px-4",
+          "w-full items-center justify-between py-2 md:rounded-lg lg:mt-2 lg:py-0",
           "transform-gpu transition-[background-color,backdrop-filter,transform,width,margin] duration-500 ease-[cubic-bezier(0.165,0.84,0.44,1)]",
           "bg-transparent",
-          !isCollapsed && FROSTED_SURFACE,
-          isCollapsed && "lg:ml-auto lg:w-auto lg:justify-end lg:gap-4",
+          FROSTED_SURFACE,
+          isCollapsed && "overflow-hidden rounded-full! lg:ml-auto lg:w-auto lg:justify-end",
+          !isCollapsed && "lg:gap-4",
         )}
       >
         <FlexRow
           className={cn(
             "shrink-0 items-center overflow-hidden",
             "transition-[max-width,opacity,margin] duration-500 ease-[cubic-bezier(0.165,0.84,0.44,1)]",
-            isCollapsed ? "lg:-ml-4 lg:max-w-0 lg:opacity-0" : "lg:max-w-[220px] lg:opacity-100",
+            isCollapsed ? "lg:max-w-0 lg:opacity-0" : "lg:max-w-55 lg:pl-4 lg:opacity-100",
           )}
         >
           <Link href="/" className="shrink-0">
