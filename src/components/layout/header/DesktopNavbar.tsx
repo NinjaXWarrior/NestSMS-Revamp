@@ -22,7 +22,7 @@ export function DesktopNavbar({ onSubmenuOpenChange, isCollapsed, onExpand }: De
       <div
         className={cn(
           "hidden overflow-hidden md:block",
-          "transition-[max-width,opacity] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]",
+          "transition-[max-width,opacity] duration-500 ease-in-out",
           isCollapsed ? "max-w-0 opacity-0" : "max-w-150 opacity-100",
         )}
       >
@@ -65,7 +65,7 @@ export function DesktopNavbar({ onSubmenuOpenChange, isCollapsed, onExpand }: De
           onClick={onExpand}
           className={cn(
             "bg-muted text-foreground flex size-10 shrink-0 items-center justify-center rounded-full",
-            "transition-[max-width,opacity,transform] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]",
+            "transition-[max-width,opacity,transform] duration-500 ease-in-out",
             "overflow-hidden",
             isCollapsed
               ? "max-w-10 scale-100 opacity-100"

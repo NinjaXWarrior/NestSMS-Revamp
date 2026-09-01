@@ -46,7 +46,7 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
           "w-full items-center justify-between py-2 md:rounded-lg lg:mt-2 lg:py-0",
           "transform-gpu",
           // Smooth max-width transition – the only animatable property for width changes
-          "transition-[max-width,background-color,backdrop-filter,transform] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]",
+          "transition-[max-width,background-color,backdrop-filter,transform] duration-500 ease-in-out",
           "will-change-[max-width]",
           "bg-transparent",
           FROSTED_SURFACE,
@@ -58,7 +58,7 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
           "lg:max-w-full",
 
           // Collapsed state: capped width, rounded pill
-          isCollapsed && "overflow-hidden rounded-full! lg:max-w-[420px]",
+          isCollapsed && "overflow-hidden rounded-full! lg:max-w-105",
 
           // Add gap only when expanded (prevents extra spacing in collapsed pill)
           !isCollapsed && "lg:gap-4",
@@ -67,7 +67,7 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
         <FlexRow
           className={cn(
             "shrink-0 items-center overflow-hidden",
-            "transition-[max-width,opacity,margin] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]",
+            "transition-[max-width,opacity,margin] duration-500 ease-in-out",
             isCollapsed ? "lg:max-w-0 lg:opacity-0" : "lg:max-w-55 lg:pl-4 lg:opacity-100",
           )}
         >
