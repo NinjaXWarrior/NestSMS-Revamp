@@ -1,6 +1,7 @@
 import Image from "next/image";
-import { StarHalf } from "lucide-react";
-import Icon from "../common/icon";
+import star from "@iconify-icons/lucide/star";
+import starHalf from "@iconify-icons/lucide/star-half";
+import { Icon } from "@iconify/react";
 import { Flex, FlexColumn, Text } from "../common/layout";
 import { Button } from "../ui/button";
 import FloatingPathIcons from "./floating-path-icons";
@@ -40,11 +41,11 @@ export default function HeroSection() {
             {[...Array(4)].map((_, index) => (
               <Icon
                 key={index}
-                name="lucide:star"
-                className="fill-[#F8B805] stroke-0 outline-none!"
+                icon={star}
+                className="[&_path]:fill-[#F8B805] [&_path]:stroke-[#F8B805]"
               />
             ))}
-            <StarHalf className="fill-[#F8B805] stroke-0 outline-none!" />
+            <Icon icon={starHalf} className="[&_path]:fill-[#F8B805] [&_path]:stroke-[#F8B805]" />
           </div>
           <span className="font-semibold">300+</span>
           <span className="underline"> Reviews on</span>

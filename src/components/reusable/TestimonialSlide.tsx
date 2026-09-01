@@ -19,14 +19,25 @@ export function TestimonialSlide({ testimonial }: { testimonial: Testimonial }) 
           ) : null}
           {/* Play Button Overlay */}
           <div className="absolute z-10 flex h-16 w-16 items-center justify-center md:h-20 md:w-20">
-            <Icon name="mdi:play" className="h-16 w-16 text-gray-300 md:h-20 md:w-20" />
+            <Image
+              src="/images/shared/icons/mdi--play.svg"
+              alt="Play"
+              width={80}
+              height={80}
+              className="h-16 w-16 text-gray-300 md:h-20 md:w-20"
+            />{" "}
           </div>
         </div>
 
         {/* Right Side: Content */}
         <div className="flex flex-col justify-center py-4 pr-4 lg:py-8 xl:col-span-3">
-          <Icon name="fa6-solid:quote-left" className="text-primary mb-6 h-10 w-10" />
-
+          <Image
+            src="/images/shared/icons/fa6-solid--quote-left.svg"
+            alt="Quote"
+            width={40}
+            height={40}
+            className="mb-6 h-10 w-10"
+          />
           <Text
             variant="paragraphLarge"
             className="mb-8 leading-snug! text-gray-800 lg:mb-12 lg:text-2xl"

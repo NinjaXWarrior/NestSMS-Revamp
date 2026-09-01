@@ -217,10 +217,10 @@ function NavigationMenuLink({
   );
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    // Close the menu when clicked
     closeMenu();
-    // Call the original onClick if provided
-    onClick?.(e);
+    // Base UI's onClick expects preventBaseUIHandler(); we don't rely on
+    // Base UI's internal click handling here, so provide a no-op.
+    onClick?.(Object.assign(e, { preventBaseUIHandler: () => {} }));
   };
 
   // If href is provided, wrap in Next.js Link for client-side navigation
