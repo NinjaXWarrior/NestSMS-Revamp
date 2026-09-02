@@ -21,8 +21,8 @@ const ComposeMessageTab = ({
   return (
     <section className="animate-fadeIn mx-auto grid max-w-6xl grid-cols-1 items-start gap-12 lg:grid-cols-12">
       {/* Left Box: Form Control */}
-      <div className="rounded-xl bg-white p-6 ring-black/5 sm:p-8 lg:col-span-7">
-        <FlexRow className="mb-4 items-center justify-between">
+      <div className="rounded-xl bg-white p-6 ring-black/5 sm:p-6 lg:col-span-7">
+        <FlexRow className="mb-3 items-center justify-between">
           <Text as="h3" variant="heading4" weight="medium" className="text-slate-900">
             Message
           </Text>

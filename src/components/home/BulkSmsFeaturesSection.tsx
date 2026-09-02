@@ -39,7 +39,7 @@ export default function BulkSmsFeaturesSection() {
         trigger: section,
         pin: true,
         start: "top top",
-        end: "+=100%",
+        end: "+=500px",
         scrub: 1,
         anticipatePin: 1,
 
@@ -72,10 +72,6 @@ export default function BulkSmsFeaturesSection() {
             Powerful Bulk SMS Features
           </Text>
         </div>
-
-        {/* Cards Viewport & Track:
-            - below lg: static grid (1 col mobile, 2 col md)
-            - lg and up: horizontal flex track driven by GSAP/ScrollTrigger */}
         <div className="w-full overflow-visible">
           <FlexRow
             ref={trackRef}

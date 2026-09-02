@@ -16,7 +16,7 @@ const PhoneMockup = ({ message, variant = "ios", className }: PhoneMockupProps) 
   return (
     <div
       className={cn(
-        "relative flex aspect-9/17 h-[500px] w-60 flex-col overflow-hidden rounded-[44px] border-6 border-slate-900 bg-white p-3 shadow-2xl",
+        "relative flex aspect-9/17 h-[460px] w-60 flex-col overflow-hidden rounded-[44px] border-6 border-slate-900 bg-white p-3 shadow-2xl",
         isAndroid && "rounded-[26px] border-6 border-slate-800",
         className,
       )}
