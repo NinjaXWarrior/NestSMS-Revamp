@@ -1,0 +1,23 @@
+{
+  "header": {
+    "title": "Best Free URL Shortener: Track & Optimize Links",
+    "description": "Reach thousands of customers instantly with reliable bulk SMS solutions designed for businesses across Nepal."
+  },
+  "form": {
+    "mainPlaceholder": "Enter link here",
+    "buttonText": "Shorten for free",
+    "cardTitle": "Here are more things you can do in Nest SMS",
+    "destinationLabel": "Edit your destination URL",
+    "destinationPlaceholder": "free-url-shortener.nsms.co/",
+    "domainLabel": "Domain",
+    "domainOptions": ["nsms.co", "nest.li", "nestsms.com"],
+    "aliasLabel": "Alias (Optional)",
+    "aliasPlaceholder": "/Add alias here",
+    "termsText": "By clicking Shorten for free, you agree to Nest SMS's ",
+    "legalLinks": [
+      { "label": "Terms of Use", "href": "/terms" },
+      { "label": "Privacy Policy", "href": "/privacy-policy" },
+      { "label": "Cookie Policy", "href": "/cookie-policy" }
+    ]
+  }
+}

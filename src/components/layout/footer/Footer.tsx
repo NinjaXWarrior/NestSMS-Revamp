@@ -19,7 +19,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
     <footer aria-label="Site footer" className={cn("p-4 sm:p-8", invertColors ? "" : "bg-primary")}>
       <div
         className={cn(
-          "relative mx-auto overflow-hidden rounded-xl bg-white p-4 py-8 sm:p-8 md:rounded-[12px] 2xl:pt-14",
+          "relative mx-auto overflow-hidden rounded-xl bg-white py-8 sm:p-8 md:rounded-[12px] 2xl:pt-14",
           invertColors ? "bg-primary text-white" : "bg-white",
         )}
       >

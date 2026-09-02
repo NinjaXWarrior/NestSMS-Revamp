@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 export default function MissionVisionSection() {
   return (
-    <Container as="section" padding="default" className="py-12">
+    <Container as="section" padding="default" className="py-6 sm:py-12">
       <Grid cols={2} gap={6} className="max-md:grid-cols-1">
         {MISSION_VISION_CARDS.map((card, index) => (
           <FlexColumn

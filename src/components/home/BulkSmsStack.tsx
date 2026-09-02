@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronDown } from "lucide-react";
@@ -194,7 +195,7 @@ function DesktopCardStack() {
 
   return (
     <section className="max-h-[800vh] overflow-hidden">
-      <div ref={sectionRef} className="relative overflow-visible py-12">
+      <div ref={sectionRef} className="relative overflow-visible py-6 sm:py-12">
         <SectionHeading />
 
         <div className="relative mx-auto flex min-h-[66vh] w-full flex-col gap-8">
@@ -230,7 +231,7 @@ function MobileFeatureAccordion() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section className="overflow-hidden py-12">
+    <section className="overflow-hidden py-6 sm:py-12">
       <SectionHeading />
 
       <div className="mx-auto w-full max-w-2xl px-4 sm:px-6">
@@ -287,12 +288,12 @@ function MobileFeatureAccordion() {
           })}
         </div>
 
-        <a
+        <Link
           href="#"
           className="bg-primary mt-6 block w-full rounded-full px-7 py-3.5 text-center text-sm font-semibold text-white no-underline hover:bg-[#0269b3]"
         >
           Get started
-        </a>
+        </Link>
       </div>
     </section>
   );

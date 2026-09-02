@@ -16,7 +16,7 @@ import { Container } from "../common/layout";
  */
 export default function TrustedTeamsSection() {
   return (
-    <section className="bg-primary-nestsms relative overflow-hidden py-8 md:py-12">
+    <section className="bg-primary relative overflow-hidden py-8 sm:py-12 md:py-6">
       <div
         className="pointer-events-none absolute inset-0 bg-[url('/images/shared/patterns/envelopes.webp')] bg-size-[520px_auto] bg-repeat opacity-[0.07]"
         aria-hidden="true"

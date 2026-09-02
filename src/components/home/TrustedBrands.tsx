@@ -27,10 +27,10 @@ export default function TrustedBrandsSection({
   const brands = TRUSTED_BRANDS as TrustedBrand[];
 
   return (
-    <Container fluid={true} as="section" className="py-12 pt-20">
+    <Container fluid={true} as="section" className="ot-12 py-6 sm:py-12 sm:pt-20">
       {/* Heading */}
       <div className={cn("mb-6 flex justify-center 2xl:mb-10", headerContainerClassName)}>
-        <Text as="h2" variant="heading4" weight="semibold" className="text-center text-[#404C5D]">
+        <Text as="h2" variant="heading4" weight="medium" className="text-center text-[#404C5D]">
           {title}
         </Text>
       </div>
@@ -44,7 +44,7 @@ export default function TrustedBrandsSection({
         */}
         <div
           className={cn(
-            "mx-auto flex flex-wrap items-center gap-4 pb-2 lg:justify-center",
+            "mx-auto flex flex-wrap items-center justify-evenly gap-2 pb-2 sm:gap-4 lg:justify-center",
             containerClassName,
           )}
         >
@@ -56,7 +56,7 @@ export default function TrustedBrandsSection({
               {/* Brand Logo Pill */}
               <div
                 className={cn(
-                  "flex h-14 w-25 shrink-0 items-center justify-center rounded-[2rem] bg-white shadow-[0_4px_10px_0_#1018281a] transition-[transform,box-shadow] duration-300 ease-out sm:h-16 sm:w-40 lg:w-33 2xl:w-35",
+                  "flex h-13 w-23 shrink-0 items-center justify-center rounded-[2rem] bg-white shadow transition-[transform,box-shadow] duration-300 ease-out sm:h-16 sm:w-40 sm:shadow-[0_4px_10px_0_#1018281a] lg:w-33 2xl:w-35",
                   pillClassName,
                 )}
               >

@@ -38,7 +38,7 @@ export default function TranslatorPage() {
         </Container>
       </GradientWrapper>
 
-      <Container className="py-12">
+      <Container className="py-6 sm:py-12">
         <AIFeatureHighlight />
         <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-12 lg:grid-cols-12">
           <article className="lg:col-span-8">

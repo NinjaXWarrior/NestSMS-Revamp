@@ -90,7 +90,7 @@ export default function VcfToCsvClient() {
           void handleFiles(event.dataTransfer.files);
         }}
         className={cn(
-          "rounded-2xl border-2 border-dashed bg-white px-6 py-12 transition-colors",
+          "rounded-2xl border-2 border-dashed bg-white px-6 py-6 transition-colors sm:py-12",
           isDragging ? "border-blue-500 bg-blue-50/60" : "border-slate-300",
         )}
       >

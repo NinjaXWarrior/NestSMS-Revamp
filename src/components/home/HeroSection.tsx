@@ -1,6 +1,4 @@
 import Image from "next/image";
-import star from "@iconify-icons/lucide/star";
-import starHalf from "@iconify-icons/lucide/star-half";
 import { Icon } from "@iconify/react";
 import { Flex, FlexColumn, Text } from "../common/layout";
 import { Button } from "../ui/button";
@@ -13,7 +11,7 @@ export default function HeroSection() {
 
       <div className="absolute inset-0 bg-[#D4E7FE]" />
 
-      <FlexColumn className="relative z-20 items-center justify-center gap-4 px-4 pt-35">
+      <FlexColumn className="relative z-20 items-center justify-center gap-4 px-4 pt-24 sm:pt-35">
         <Text
           as="h1"
           variant="heading1"
@@ -35,17 +33,17 @@ export default function HeroSection() {
           </Button>
         </Flex>
 
-        <Flex md="1" className="items-center">
+        <Flex md="1" className="items-center text-sm sm:text-base">
           Excellent
           <div className="ml-1 flex items-center gap-0.5">
             {[...Array(4)].map((_, index) => (
               <Icon
                 key={index}
-                icon={star}
+                icon={"star"}
                 className="[&_path]:fill-[#F8B805] [&_path]:stroke-[#F8B805]"
               />
             ))}
-            <Icon icon={starHalf} className="[&_path]:fill-[#F8B805] [&_path]:stroke-[#F8B805]" />
+            <Icon icon={""} className="[&_path]:fill-[#F8B805] [&_path]:stroke-[#F8B805]" />
           </div>
           <span className="font-semibold">300+</span>
           <span className="underline"> Reviews on</span>

@@ -10,7 +10,7 @@ export default function AdvancedFeaturesSection() {
   const features = ADVANCE_FEATURES as AdvancedFeature[];
 
   return (
-    <Container className="py-12">
+    <Container className="py-6 sm:py-12">
       {/* Header Area */}
       <FlexColumn className="mb-10 items-start justify-between gap-4 md:flex-row md:items-end lg:mb-12">
         <Text as="h2" variant="heading2" weight="bold" className="text-slate-900">

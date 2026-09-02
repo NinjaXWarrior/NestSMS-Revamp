@@ -35,7 +35,7 @@ export default function KnowledgeBaseSection() {
   const cards = KNOWLEDGE_BASE as KnowledgeBaseItem[];
 
   return (
-    <div className="mx-auto max-w-7xl! bg-white px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-7xl! bg-white px-4 py-6 sm:px-6 sm:py-12">
       {/* Header & Search */}
       <div className="mx-auto mb-16 flex max-w-3xl flex-col items-center text-center">
         <Text as="h2" variant="displaySmall" weight="bold" className="mb-10 text-slate-900">

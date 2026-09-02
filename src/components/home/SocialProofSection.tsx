@@ -7,7 +7,7 @@ export default function SocialProofSection() {
   const { reliability, messages, brands } = SOCIAL_PROOF;
 
   return (
-    <Container className="py-12">
+    <Container className="py-6 sm:py-12">
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Card 1: Social Connections */}
         <StayConnected />

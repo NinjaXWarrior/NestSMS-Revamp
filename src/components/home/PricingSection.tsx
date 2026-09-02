@@ -8,7 +8,7 @@ export default function PricingSection() {
   const plans = PRICING_PLANS;
 
   return (
-    <Container className="mt-4 py-12">
+    <Container className="mt-4 py-6 sm:py-12">
       {/* Header */}
       <FlexColumn className="mb-12 items-center text-center">
         <Text as="h2" variant="heading2" weight="bold" className="mb-4 text-slate-900">

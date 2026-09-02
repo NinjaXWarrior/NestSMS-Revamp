@@ -1,6 +1,6 @@
 import AdvancedFeaturesSection from "@/components/home/AdvanceFeature";
+import BulkSmsStack from "@/components/home/bulk-sms/BulkSmsStack";
 import BulkSmsFeaturesSection from "@/components/home/BulkSmsFeaturesSection";
-import BulkSmsStack from "@/components/home/BulkSmsStack";
 import HeroSection from "@/components/home/HeroSection";
 import PricingSection from "@/components/home/PricingSection";
 import ResellerSection from "@/components/home/ResellerSection";

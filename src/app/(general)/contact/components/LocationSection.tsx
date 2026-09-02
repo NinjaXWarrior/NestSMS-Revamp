@@ -7,7 +7,7 @@ export default function LocationSection() {
   const { location, contact, socials, map } = CONTACTS;
 
   return (
-    <Container as="section" className="relative z-50 w-full py-12">
+    <Container as="section" className="relative z-50 w-full py-6 sm:py-12">
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
         {/* Left Column: Contact Details */}
         <div className="flex flex-col gap-10 md:gap-12 lg:pr-10">

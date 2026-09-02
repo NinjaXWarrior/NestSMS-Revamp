@@ -66,7 +66,7 @@ export default function BulkSmsFeaturesSection() {
 
   return (
     <div ref={sectionRef} className="relative">
-      <Container className="relative flex w-full flex-col justify-center bg-white py-12">
+      <Container className="relative flex w-full flex-col justify-center bg-white py-6 sm:py-12">
         <div className="mb-8 w-full shrink-0">
           <Text as="h2" variant="heading2" weight="bold" className="text-slate-900">
             Powerful Bulk SMS Features

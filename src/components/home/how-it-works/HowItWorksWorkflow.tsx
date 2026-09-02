@@ -68,7 +68,7 @@ export default function HowItWorksWorkflow() {
   };
 
   return (
-    <section className="relative mt-12 mb-6 overflow-hidden py-16">
+    <section className="relative overflow-hidden py-16 sm:mt-12 sm:mb-6">
       <div className="absolute top-0 right-0 left-0 z-20 h-20 bg-linear-to-b from-white" />
       <div className="absolute right-0 bottom-0 left-0 z-20 h-20 bg-linear-to-t from-white" />
 
@@ -87,7 +87,7 @@ export default function HowItWorksWorkflow() {
       <Container className="relative z-10">
         {/* Section Heading */}
         <div className="mb-10 text-center">
-          <Text as="h2" variant="displaySmall" weight="bold" className="text-slate-900">
+          <Text as="h2" variant="heading2" weight="semibold" className="text-slate-900">
             How to Send Bulk SMS in Nepal?
           </Text>
         </div>

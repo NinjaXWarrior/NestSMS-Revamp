@@ -41,7 +41,7 @@ const UploadContactsTab = ({ isUploading, onUpload }: UploadContactsTabProps) =>
       {/* Dotted Upload Drop Area */}
       <div
         className={cn(
-          "relative w-full rounded-md border-2 border-dashed bg-white p-10 text-center backdrop-blur-sm transition-colors md:p-14",
+          "relative w-full rounded-md border-2 border-dashed bg-white p-6 py-10 pb-16! text-center backdrop-blur-sm transition-colors sm:p-10 sm:pb-10! md:p-14",
           isDragOver ? "border-blue-500 bg-blue-50/50" : "border-slate-300",
         )}
         onDragOver={handleDragOver}
@@ -65,7 +65,7 @@ const UploadContactsTab = ({ isUploading, onUpload }: UploadContactsTabProps) =>
               type="button"
               onClick={onUpload}
               disabled={isUploading}
-              className="bg-primary hover:bg-primary/80 flex items-center gap-2 rounded-l-sm px-6 py-4 text-white transition-colors focus:outline-none"
+              className="bg-primary hover:bg-primary/80 flex items-center gap-2 rounded-l-sm px-3 py-4 text-white transition-colors focus:outline-none sm:px-6"
             >
               {isUploading ? (
                 <Loader2 className="animate-spin" />
@@ -79,7 +79,7 @@ const UploadContactsTab = ({ isUploading, onUpload }: UploadContactsTabProps) =>
             <button
               type="button"
               onClick={onUpload}
-              className="bg-primary hover:bg-primary/80 flex items-center justify-center rounded-r-sm border-l border-blue-500 px-3 text-white transition-colors"
+              className="bg-primary hover:bg-primary/80 flex items-center justify-center rounded-r-sm border-l border-white/20 px-3 text-white transition-colors"
               aria-label="More upload options"
             >
               <Icon name="lucide:chevron-down" className="h-4 w-4" />
@@ -87,13 +87,13 @@ const UploadContactsTab = ({ isUploading, onUpload }: UploadContactsTabProps) =>
           </div>
 
           {/* Badge Instruction */}
-          <div className="mt-6 inline-flex items-center gap-1 rounded-lg bg-[#F5F5F5] px-4 py-1.5">
+          <div className="mt-6 inline-flex items-center gap-1 rounded-sm bg-[#F5F5F5] px-4 py-1.5 sm:rounded-lg">
             <Text variant="labelSmall" className="text-[#6F6F6F]">
               Start by uploading the file ↑ or drop it here
             </Text>
           </div>
 
-          <div className="pointer-events-none absolute inset-0 flex items-end p-4 px-8">
+          <div className="pointer-events-none absolute inset-0 mt-6 flex items-end p-4 px-8">
             <Text variant="paragraphSmall" className="mt-4 text-[#9CA3AF]">
               {isDragOver ? "Drop to upload" : "or drop files here"}
             </Text>
