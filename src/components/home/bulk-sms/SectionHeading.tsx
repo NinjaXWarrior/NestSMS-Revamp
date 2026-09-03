@@ -6,7 +6,7 @@ export function SectionHeading() {
       <Text
         as="h2"
         variant="heading2"
-        className="mb-2 text-[clamp(30px,4.4vw,50px)] leading-tight font-bold tracking-tight text-[#1a2540]"
+        className="mb-2 leading-tight font-bold tracking-tight text-[#1a2540]"
       >
         Types of Bulk SMS You Can Send in Nepal
       </Text>
