@@ -29,8 +29,8 @@ export default async function DocsPage({ params }: PageProps) {
   const breadcrumbs = getBreadcrumbItems(page.url, docsSource.pageTree);
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-8 sm:py-12 md:px-8 lg:py-6">
-      <div className="grid gap-12 xl:grid-cols-[minmax(0,1fr)_250px]">
+    <div className="mx-auto max-w-6xl py-8 sm:px-6 sm:py-12 md:px-8 lg:py-6">
+      <div className="grid gap-6 lg:gap-12 xl:grid-cols-[minmax(0,1fr)_250px]">
         <article className="docs-content min-w-0">
           <DocsBreadcrumbs items={breadcrumbs} />
           <MdxContent components={docsMdxComponents} />
