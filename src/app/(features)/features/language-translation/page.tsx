@@ -5,7 +5,7 @@ export default function LanguageTranslationFeatures() {
   return (
     <>
       <BulkSmsSection data={featuresData.languageTranslationSection} />
-      <GettingStartedSection data={featuresData.gettingStartedSection} />
+      <GettingStartedSection data={featuresData.languageTranslationSection.gettingStartedSection} />
     </>
   );
 }

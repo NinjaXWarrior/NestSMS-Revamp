@@ -68,11 +68,11 @@ export default function HowItWorksWorkflow() {
   };
 
   return (
-    <section className="relative overflow-hidden py-16 sm:mt-12 sm:mb-6">
-      <div className="absolute top-0 right-0 left-0 z-20 h-20 bg-linear-to-b from-white" />
-      <div className="absolute right-0 bottom-0 left-0 z-20 h-20 bg-linear-to-t from-white" />
+    <section className="relative overflow-visible py-16 sm:mt-12 sm:mb-6">
+      <div className="absolute top-0 right-0 left-0 z-0 h-5 bg-linear-to-b from-white" />
+      <div className="pointer-events-none absolute right-0 bottom-0 left-0 z-0 h-10 bg-linear-to-t from-white" />
 
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 -z-10">
         <div className="relative h-full w-full">
           <Image
             src="/images/home/background.avif"
@@ -84,7 +84,7 @@ export default function HowItWorksWorkflow() {
         </div>
       </div>
 
-      <Container className="relative z-10">
+      <Container className="relative z-10 min-h-0">
         {/* Section Heading */}
         <div className="mb-10 text-center">
           <Text as="h2" variant="heading2" weight="semibold" className="text-slate-900">
@@ -103,24 +103,26 @@ export default function HowItWorksWorkflow() {
         </div>
 
         {/* Tab Content */}
-        {activeTab === "upload" && (
-          <UploadContactsTab isUploading={isUploading} onUpload={handleUploadInteraction} />
-        )}
+        <div className="min-h-0 pb-8">
+          {activeTab === "upload" && (
+            <UploadContactsTab isUploading={isUploading} onUpload={handleUploadInteraction} />
+          )}
 
-        {activeTab === "compose" && (
-          <ComposeMessageTab
-            message={message}
-            isNepali={isNepali}
-            selectedTemplate={selectedTemplate}
-            isSending={isSending}
-            onMessageChange={handleMessageChange}
-            onToggleNepali={handleToggleNepali}
-            onSelectTemplate={handleSelectTemplate}
-            onSend={handleSendMessage}
-          />
-        )}
+          {activeTab === "compose" && (
+            <ComposeMessageTab
+              message={message}
+              isNepali={isNepali}
+              selectedTemplate={selectedTemplate}
+              isSending={isSending}
+              onMessageChange={handleMessageChange}
+              onToggleNepali={handleToggleNepali}
+              onSelectTemplate={handleSelectTemplate}
+              onSend={handleSendMessage}
+            />
+          )}
 
-        {activeTab === "sent" && <SentTab message={message} />}
+          {activeTab === "sent" && <SentTab message={message} />}
+        </div>
       </Container>
     </section>
   );

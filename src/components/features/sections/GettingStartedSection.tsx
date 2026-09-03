@@ -53,8 +53,8 @@ export function GettingStartedSection({ data }: GettingStartedSectionProps) {
               />
               {/* Play button overlay (optional, can be just icon) */}
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="flex size-14 items-center justify-center rounded-full bg-white/80 shadow-lg backdrop-blur-sm transition-transform group-hover:scale-110">
-                  <Icon name="lucide:play" />
+                <div className="flex size-10 items-center justify-center rounded-full bg-white/80 shadow-lg backdrop-blur-sm transition-transform group-hover:scale-110 lg:size-14">
+                  <Icon name="lucide:play" className="text-gray-500" />
                 </div>
               </div>
             </div>

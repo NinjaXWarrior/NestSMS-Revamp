@@ -5,7 +5,7 @@ export default function LiveAnalyticsFeatures() {
   return (
     <>
       <BulkSmsSection data={featuresData.liveAnalyticsSection} />
-      <GettingStartedSection data={featuresData.gettingStartedSection} />
+      <GettingStartedSection data={featuresData.liveAnalyticsSection.gettingStartedSection} />
     </>
   );
 }

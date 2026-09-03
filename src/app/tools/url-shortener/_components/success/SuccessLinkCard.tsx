@@ -41,7 +41,7 @@ export default function SuccessLinkCard({ shortenedUrl }: SuccessLinkCardProps) 
       {/* Link Box */}
       <div className="flex flex-col overflow-hidden rounded-xl border border-slate-200 sm:flex-row">
         <div className="flex w-full shrink-0 items-center justify-center bg-[#84c5ff] py-6 sm:w-24 sm:py-0">
-          <Icon name="lucide:link" className="h-8 w-8 text-slate-900" strokeWidth="2.5" />
+          <Icon name="lucide:link" className="h-8 w-8 text-slate-900" />
         </div>
         <div className="flex flex-1 flex-col justify-center gap-3 p-5 sm:p-6">
           <Text variant="paragraphMedium" weight="semibold" className="text-slate-800">

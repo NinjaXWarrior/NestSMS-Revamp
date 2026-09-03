@@ -49,7 +49,7 @@ export default function FeatureSidebar() {
   }, [searchQuery, sidebarState]);
 
   return (
-    <aside className="sticky top-10 flex h-fit flex-col gap-6 lg:col-span-3">
+    <aside className="top-10 flex h-fit flex-col gap-6 lg:sticky lg:col-span-3">
       {/* Search Box */}
       <div className="flex flex-col gap-4">
         <Text variant="paragraphLarge" weight="bold" className="text-slate-900">

@@ -1,6 +1,6 @@
 "use client";
 
-import Icon from "@/components/common/icon";
+import { Icon } from "@iconify/react";
 import { Text } from "@/components/common/layout";
 
 interface UpsellCardProps {
@@ -18,7 +18,7 @@ export default function UpsellCard({ onCreateAnother }: UpsellCardProps) {
     <div className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-100 sm:flex-row">
       <div className="flex w-full shrink-0 items-center justify-center bg-[#84c5ff] py-6 sm:w-24 sm:py-0">
         <Icon
-          name="lucide:mouse-pointer-click"
+          icon="lucide:mouse-pointer-click"
           className="h-8 w-8 text-slate-900"
           strokeWidth="2.5"
         />

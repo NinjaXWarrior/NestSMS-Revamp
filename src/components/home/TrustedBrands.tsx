@@ -51,12 +51,12 @@ export default function TrustedBrandsSection({
           {brands.map((brand) => (
             <div
               key={brand.id}
-              className={cn("min-w-0 flex-[0_0_auto] shrink-0 pb-1", cardClassName)}
+              className={cn("min-w-0 flex-[0_0_auto] shrink-0 rounded-full", cardClassName)}
             >
               {/* Brand Logo Pill */}
               <div
                 className={cn(
-                  "flex h-13 w-23 shrink-0 items-center justify-center rounded-[2rem] bg-white shadow transition-[transform,box-shadow] duration-300 ease-out sm:h-16 sm:w-40 sm:shadow-[0_4px_10px_0_#1018281a] lg:w-33 2xl:w-35",
+                  "flex h-13 w-23 shrink-0 items-center justify-center rounded-[2rem] bg-white shadow transition-[transform,box-shadow] duration-300 ease-out sm:h-16 sm:w-40 sm:shadow-[-2px_2px_2px_#00000025] lg:w-33 2xl:w-35",
                   pillClassName,
                 )}
               >

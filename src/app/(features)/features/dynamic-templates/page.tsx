@@ -5,7 +5,7 @@ export default function DynamicTemplatesFeatures() {
   return (
     <>
       <BulkSmsSection data={featuresData.dynamicTemplatesSection} />
-      <GettingStartedSection data={featuresData.gettingStartedSection} />
+      <GettingStartedSection data={featuresData.dynamicTemplatesSection.gettingStartedSection} />
     </>
   );
 }

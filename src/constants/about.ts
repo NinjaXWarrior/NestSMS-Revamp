@@ -68,9 +68,9 @@ export const MISSION_VISION_CARDS: MissionVisionCard[] = [
     heading: "Connecting Every Business in Nepal Through Smarter Messaging",
     description:
       "Our mission is to make business communication fast, reliable, and effortless. We empower organizations of every size with proven bulk SMS tools that help them reach the customers who matter.",
-    image: "/images/home/sms-campaign.avif",
+    image: "/images/about/mission.avif",
     imageAlt: "A team planning an SMS campaign together",
-    surfaceClassName: "bg-[#f4f5f7]",
+    surfaceClassName: "bg-linear-to-b from-[#AACEFF] to-[#FFF8EB]",
     ctaLabel: "Learn more",
     ctaHref: "/contact",
   },
@@ -80,9 +80,9 @@ export const MISSION_VISION_CARDS: MissionVisionCard[] = [
     heading: "Every Message Delivered, Every Customer Reached",
     description:
       "We see a Nepal where every business, from the corner shop to the national brand, can talk to its customers instantly and affordably — no technical team required.",
-    image: "/images/home/all-over-nepal.avif",
+     image: "/images/about/vision.avif",
     imageAlt: "Messages reaching customers all over Nepal",
-    surfaceClassName: "bg-linear-to-br from-[#dce8fd] to-[#f2f6fb]",
+    surfaceClassName: "bg-linear-to-b to-[#AACEFF] from-[#FFF8EB]",
     ctaLabel: "Learn more",
     ctaHref: "/contact",
   },
@@ -105,5 +105,24 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
       "Nest SMS grew from a single delivery route into the platform hundreds of Nepali businesses send from every day — bulk campaigns, OTPs, and system alerts on one panel.",
     ctaLabel: "Learn more",
     ctaHref: "/contact",
+    img:"/images/about/mission.avif"
+  },
+  {
+    id: "2023",
+    period: "2023 - 2024",
+    description:
+      "We expanded our infrastructure to support high-volume messaging, partnering with both NTC and Ncell to ensure 99.9% delivery success across all 77 districts of Nepal.",
+    ctaLabel: "Explore features",
+    ctaHref: "/features",
+    img:"/images/about/mission.avif"
+  },
+  {
+    id: "2022",
+    period: "2022 - 2023",
+    description:
+      "Launched our developer-friendly API and comprehensive dashboard, making it easier than ever for businesses to integrate SMS into their workflows and track performance in real-time.",
+    ctaLabel: "View API docs",
+    ctaHref: "/docs",
+    img:"/images/about/mission.avif"
   },
 ];

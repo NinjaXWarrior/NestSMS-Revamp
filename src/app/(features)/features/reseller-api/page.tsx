@@ -5,7 +5,7 @@ export default function ResellerApiFeatures() {
   return (
     <>
       <BulkSmsSection data={featuresData.resellerApiSection} />
-      <GettingStartedSection data={featuresData.gettingStartedSection} />
+      <GettingStartedSection data={featuresData.resellerApiSection.gettingStartedSection} />
     </>
   );
 }

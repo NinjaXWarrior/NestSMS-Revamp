@@ -5,7 +5,7 @@ export default function BuiltInPaymentSystemFeatures() {
   return (
     <>
       <BulkSmsSection data={featuresData.buildinPaymentSystem} />
-      <GettingStartedSection data={featuresData.gettingStartedSection} />
+      <GettingStartedSection data={featuresData.buildinPaymentSystem.gettingStartedSection} />
     </>
   );
 }

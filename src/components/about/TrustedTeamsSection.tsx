@@ -21,7 +21,7 @@ export default function TrustedTeamsSection() {
         className="pointer-events-none absolute inset-0 bg-[url('/images/shared/patterns/envelopes.webp')] bg-size-[520px_auto] bg-repeat opacity-[0.07]"
         aria-hidden="true"
       />
-      <Container>
+      <Container className="py-12">
         <Container fluid={true} className="! rounded-xl bg-white">
           <TrustedBrandsSection
             title={
@@ -30,7 +30,7 @@ export default function TrustedTeamsSection() {
                 Yours?
               </span>
             }
-            containerClassName="lg:max-w-150 lg:grid! lg:grid-cols-3 lg:gap-8 items-center"
+            containerClassName="lg:max-w-4xl lg:gap-10"
             cardClassName="flex justify-center items-center"
             headerContainerClassName="lg:mb-10!"
           />

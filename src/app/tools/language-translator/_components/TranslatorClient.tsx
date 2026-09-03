@@ -25,19 +25,13 @@ export default function TranslatorClient() {
   const { translateText, isTranslating, error } = useTranslation();
   const { addToHistory, undo, redo, canUndo, canRedo, history, historyIndex } = useHistory();
 
-  // --------------------------------------------------
   // Translation effect - Call API after debounce
-  // --------------------------------------------------
   useEffect(() => {
-    // Clear any pending translation
     if (translationTimerRef.current) {
       clearTimeout(translationTimerRef.current);
     }
-
-    // Don't translate empty or whitespace-only text
     const trimmedText = text.trim();
     if (!trimmedText) {
-      // Schedule the state update asynchronously to avoid cascading renders
       translationTimerRef.current = setTimeout(() => {
         setTranslatedText("");
       }, 0);
@@ -52,7 +46,6 @@ export default function TranslatorClient() {
         correctionsOnly,
       });
       if (result) {
-        // Update translated text (not source text)
         setTranslatedText(result);
       }
     }, TRANSLATION_DEBOUNCE_MS);

@@ -7,14 +7,14 @@ import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
   // ... (keep the base styles the same)
-  "group/button focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 inline-flex shrink-0 items-center justify-center rounded-[7px] border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-all duration-300 ease-in-out outline-none select-none focus-visible:ring-2 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 inline-flex shrink-0 items-center justify-center rounded-[7px] border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-all duration-300 ease-in-out outline-none select-none active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default: "bg-primary hover:bg-primary/90 text-white",
         rounded: "bg-primary hover:bg-primary/90 text-white",
         outline:
-          "hover:bg-foreground/2 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:bg-foreground/30 ring",
+          "hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:bg-foreground/30 ring",
         secondary:
           "bg-secondary text-secondary-foreground aria-expanded:bg-secondary aria-expanded:text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]",
         ghost:

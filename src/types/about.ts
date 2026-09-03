@@ -31,4 +31,5 @@ export interface JourneyMilestone {
   description: string;
   ctaLabel: string;
   ctaHref: string;
+  img:string;
 }

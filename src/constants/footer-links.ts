@@ -51,9 +51,9 @@ export const LEGAL_LINKS = [
 ];
 
 export const AI_Model_ICONS = [
-  { name: "openai-chatgpt", src: "/images/shared/icons/arcticons--openai-chatgpt.svg", size: 24 },
-  { name: "gemini", src: "/images/shared/icons/vscode-icons--file-type-gemini.svg", size: 24 },
-  { name: "claude", src: "/images/shared/icons/logos--claude-icon.svg", size: 24 },
-  { name: "grok", src: "/images/shared/icons/bxl--grok.svg", size: 24 },
-  { name: "perplexity", src: "/images/shared/icons/ant-design--perplexity-filled.svg", size: 24 },
+  { name: "openai-chatgpt", src: "arcticons:openai-chatgpt", size: 34 , iconclassNzame:" stroke-2! "},
+  { name: "gemini", src: "vscode-icons:file-type-gemini", size: 34 },
+  { name: "claude", src: "logos:claude-icon", size: 30 },
+  { name: "grok", src: "thesvg:grok-xai", size: 34 },
+  { name: "perplexity", src: "ant-design:perplexity-filled", size: 30 },
 ]

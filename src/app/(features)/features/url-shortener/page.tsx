@@ -5,7 +5,7 @@ export default function UrlShortnerFeatures() {
   return (
     <>
       <BulkSmsSection data={featuresData.urlShortnerSection} />
-      <GettingStartedSection data={featuresData.gettingStartedSection} />
+      <GettingStartedSection data={featuresData.urlShortnerSection.gettingStartedSection} />
     </>
   );
 }

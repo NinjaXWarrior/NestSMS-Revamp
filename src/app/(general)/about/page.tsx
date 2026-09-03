@@ -1,9 +1,9 @@
 import HeroSection from "@/components/about/HeroSection";
-import JourneySection from "@/components/about/JourneySection";
+import JourneyStack from "@/components/about/JourneyStack";
 import MissionVisionSection from "@/components/about/MissionVisionSection";
 import TrustedTeamsSection from "@/components/about/TrustedTeamsSection";
 import { Container } from "@/components/common/layout";
-import SocialProofSection from "@/components/home/SocialProofSection";
+import SmoothScroll from "@/components/providers/smooth-scroll";
 import TestimonialCarousel from "@/components/reusable/Testimonials";
 
 export const metadata = {
@@ -15,14 +15,15 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <div className="max-w-screen overflow-hidden">
-      <HeroSection />
-      <SocialProofSection />
-      {/* <MissionVisionSection /> */}
-      <TrustedTeamsSection />
-      {/* <JourneySection /> */}
-      <Container className="overflow-hidden">
-        <TestimonialCarousel />
-      </Container>
+      <SmoothScroll>
+        <HeroSection />
+        <MissionVisionSection />
+        <TrustedTeamsSection />
+        <JourneyStack />
+        <Container className="overflow-hidden">
+          <TestimonialCarousel />
+        </Container>
+      </SmoothScroll>
     </div>
   );
 }

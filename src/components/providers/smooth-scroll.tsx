@@ -2,8 +2,14 @@
 "use client";
 
 import { createContext, ReactNode, useContext, useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 const LenisContext = createContext<Lenis | null>(null);
 
@@ -19,7 +25,6 @@ const BREAKPOINT = "(min-width: 1024px)";
 
 export default function SmoothScroll({ children }: SmoothScrollProps) {
   const lenisRef = useRef<Lenis | null>(null);
-  const rafIdRef = useRef<number | null>(null);
   const [lenisInstance, setLenisInstance] = useState<Lenis | null>(null);
 
   useEffect(() => {
@@ -30,28 +35,35 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
       if (lenisRef.current) return;
 
       const lenis = new Lenis({
-        duration: 0.8,
-        easing: (t: number) => 1 - Math.pow(1 - t, 3),
+        duration: 1.2,
+        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
+        syncTouch: false,
+        touchMultiplier: 2,
       });
 
       lenisRef.current = lenis;
       setLenisInstance(lenis);
 
-      function raf(time: number) {
-        lenis.raf(time);
-        rafIdRef.current = requestAnimationFrame(raf);
-      }
+      // Integrate with GSAP ScrollTrigger
+      lenis.on("scroll", ScrollTrigger.update);
 
-      rafIdRef.current = requestAnimationFrame(raf);
+      // Use GSAP ticker for smooth integration (preferred method)
+      gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+
+      gsap.ticker.lagSmoothing(0);
     }
 
     function stopLenis() {
-      if (rafIdRef.current !== null) {
-        cancelAnimationFrame(rafIdRef.current);
-        rafIdRef.current = null;
-      }
       if (lenisRef.current) {
+        // Remove GSAP ticker callback
+        gsap.ticker.remove((time) => {
+          lenisRef.current?.raf(time * 1000);
+        });
+        // Remove scroll listener
+        lenisRef.current.off("scroll", ScrollTrigger.update);
         lenisRef.current.destroy();
         lenisRef.current = null;
       }

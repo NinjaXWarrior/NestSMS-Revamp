@@ -50,9 +50,6 @@ export default function TranslatorPage() {
           </aside>
         </div>
       </Container>
-
-      <FaqSection faqs={GENERAL_FAQS} />
-      <Footer />
     </>
   );
 }

@@ -17,7 +17,7 @@ const FaqSearch = ({ value, onQueryChange }: FaqSearchProps) => {
           value={value}
           onChange={onQueryChange}
           placeholder="Search for articles..."
-          className="flex-1 self-end!"
+          className="flex-1 self-end! text-black!"
         />
         <ShareTo className="shrink-0" />
       </FlexRow>

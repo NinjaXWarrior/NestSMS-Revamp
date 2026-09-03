@@ -19,9 +19,9 @@ const ComposeMessageTab = ({
   onSend,
 }: ComposeMessageTabProps) => {
   return (
-    <section className="animate-fadeIn mx-auto grid max-w-6xl grid-cols-1 items-start gap-12 lg:grid-cols-12">
+    <section className="animate-fadeIn mx-auto grid min-h-0 max-w-6xl grid-cols-1 items-start gap-12 lg:grid-cols-12">
       {/* Left Box: Form Control */}
-      <div className="rounded-xl bg-white p-6 ring-black/5 sm:p-6 lg:col-span-7">
+      <div className="h-fit rounded-xl bg-white p-6 ring-black/5 sm:p-6 lg:col-span-7">
         <FlexRow className="mb-3 items-center justify-between">
           <Text as="h3" variant="heading4" weight="medium" className="text-slate-900">
             Message
@@ -104,7 +104,7 @@ const ComposeMessageTab = ({
       </div>
 
       {/* Right Box: Live Preview Mockup */}
-      <FlexColumn className="items-center lg:col-span-5">
+      <FlexColumn className="h-fit items-center lg:col-span-5">
         <Text variant="heading4" weight="bold" className="mb-4 text-slate-900">
           Preview
         </Text>

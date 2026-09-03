@@ -5,7 +5,7 @@ export default function CustomSenderIDFeatures() {
   return (
     <>
       <BulkSmsSection data={featuresData.customSenderSection} />
-      <GettingStartedSection data={featuresData.gettingStartedSection} />
+      <GettingStartedSection data={featuresData.customSenderSection.gettingStartedSection} />
     </>
   );
 }

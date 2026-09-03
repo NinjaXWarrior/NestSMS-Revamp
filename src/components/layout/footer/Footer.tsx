@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import Icon from "@/components/common/icon";
+import { Icon } from "@iconify/react";
 import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import {
   AI_Model_ICONS,
@@ -100,14 +100,15 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                   </Text>
 
                   <FlexRow className="mt-2 items-center gap-4">
-                    {AI_Model_ICONS.map(({ name, src, size }) => (
-                      <Image
+                    {AI_Model_ICONS.map(({ name, src, iconclassNzame }) => (
+                      <Icon
                         key={name}
-                        src={src}
-                        alt={`${name} logo`}
-                        width={size}
-                        height={size}
-                        className="cursor-pointer object-contain"
+                        icon={src}
+                        className={cn(
+                          "size-8 cursor-pointer object-contain",
+                          invertColors && "stroke-white!",
+                          iconclassNzame,
+                        )}
                       />
                     ))}
                   </FlexRow>
@@ -178,14 +179,14 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                 </Text>
 
                 <div className="mt-1 flex items-center gap-4">
-                  {AI_Model_ICONS.map(({ name, src, size }) => (
-                    <Image
+                  {AI_Model_ICONS.map(({ name }) => (
+                    <Icon
                       key={name}
-                      src={src}
-                      alt={`${name} logo`}
-                      width={size}
-                      height={size}
-                      className="cursor-pointer object-contain"
+                      icon={name}
+                      className={cn(
+                        "cursor-pointer object-contain",
+                        invertColors && "stroke-white!",
+                      )}
                     />
                   ))}
                 </div>

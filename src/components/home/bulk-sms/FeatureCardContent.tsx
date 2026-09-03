@@ -21,7 +21,7 @@ export function FeatureCardContent({ data, index }: FeatureCardContentProps) {
     >
       {/* Left Content */}
       <div className="p-4 md:p-6 lg:p-8 xl:p-12 2xl:p-16">
-        <div className="mb-5 flex gap-1.5">
+        <div className="mb-5 hidden gap-1.5 lg:flex">
           {[...Array(index + 1)].map((_, idx) => (
             <span
               key={idx}
@@ -52,7 +52,7 @@ export function FeatureCardContent({ data, index }: FeatureCardContentProps) {
 
         <a
           href="#"
-          className={`inline-block w-full rounded-[10px] px-7 py-3 text-center text-sm font-semibold no-underline ${
+          className={`hidden w-full rounded-[10px] px-7 py-3 text-center text-sm font-semibold no-underline lg:inline-block ${
             index % 2 === 0
               ? "bg-white text-[#0284C7] hover:bg-[#f0f0f0]"
               : "bg-[#0284C7] text-white hover:bg-[#0269b3]"

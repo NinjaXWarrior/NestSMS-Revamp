@@ -36,14 +36,14 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
         "fixed inset-x-0 top-0 z-99",
         "flex justify-center",
         "max-lg:bg-[#FFFFFFB3] max-lg:backdrop-blur-lg max-lg:backdrop-saturate-150",
-        "md:m-2 md:rounded-lg",
+        "md:m-2 md:rounded-lg lg:mt-4",
         className,
       )}
     >
       <FlexRow
         className={cn(
           // Base layout and styling
-          "w-full items-center justify-between py-2 md:rounded-lg lg:mt-2 lg:py-0",
+          "w-full items-center justify-between py-1 md:rounded-lg lg:mt-2 lg:py-0",
           "transform-gpu",
           // Smooth max-width transition – the only animatable property for width changes
           "transition-[max-width,background-color,backdrop-filter,transform] duration-500 ease-in-out",

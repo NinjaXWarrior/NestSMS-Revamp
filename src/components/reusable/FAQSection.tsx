@@ -17,7 +17,7 @@ export default function FaqSection({
   ...props
 }: FaqSectionProps) {
   return (
-    <section className={cn("bg-primary pt-16 pb-10 md:pt-24", className)} {...props}>
+    <section className={cn("bg-primary pt-16 md:pt-24 lg:pb-10", className)} {...props}>
       <Container className="max-w-250!">
         {/* Header */}
         <div className="mb-10 flex flex-col items-center text-center">
@@ -40,13 +40,13 @@ export default function FaqSection({
         {/* Accordion */}
         <Accordion className="w-full border-none">
           {faqs.map((faq) => (
-            <AccordionItem key={faq.id} value={faq.id} className="border-b border-blue-400/30">
+            <AccordionItem key={faq.id} value={faq.id} className="border-b border-white/50">
               {/*
                 Note: By default, shadcn's AccordionTrigger uses a ChevronDown icon.
                 If you strictly want the '+' and '-' from the design, update your
                 `src/components/ui/accordion.tsx` file directly (shadcn vendored code).
               */}
-              <AccordionTrigger className="py-6 text-left hover:no-underline">
+              <AccordionTrigger className="py-2.5 text-left hover:no-underline lg:py-5">
                 <Text
                   variant="paragraphLarge"
                   className="text-white transition-colors duration-200 hover:text-blue-100"

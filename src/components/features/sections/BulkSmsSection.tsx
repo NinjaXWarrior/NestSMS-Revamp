@@ -37,7 +37,7 @@ export function BulkSmsSection({ data }: BulkSmsSectionProps) {
       </div>
 
       {/* Sub-Features Grid */}
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         {data.subFeatures?.map((feature, idx) => (
           <FeatureCard key={idx} feature={feature} />
         ))}

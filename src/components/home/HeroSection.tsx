@@ -39,7 +39,7 @@ export default function HeroSection() {
             {[...Array(4)].map((_, index) => (
               <Icon
                 key={index}
-                icon={"star"}
+                icon={"ant-design:star-filled"}
                 className="[&_path]:fill-[#F8B805] [&_path]:stroke-[#F8B805]"
               />
             ))}
