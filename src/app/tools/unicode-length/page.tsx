@@ -24,22 +24,24 @@ export default function UnicodeLengthPage() {
 
   return (
     <main>
-      <section className="bg-linear-to-b from-blue-100 via-blue-50 to-white pt-32 pb-16">
-        <div className="flex flex-col items-center justify-center">
-          <FlexColumn className="items-center gap-4 text-center">
-            <Text as="h1" variant="displaySmall" weight="semibold" className="text-slate-900">
-              {doc.title}
-            </Text>
-            <Text variant="paragraphLarge" className="max-w-2xl text-slate-600">
-              {doc.description}
-            </Text>
-          </FlexColumn>
+      <section className="bg-linear-to-b from-blue-100 via-blue-50 to-white pt-24 sm:pt-32 md:pb-16">
+        <Container>
+          <div className="flex flex-col items-center justify-center">
+            <FlexColumn className="items-center gap-4 text-center">
+              <Text as="h1" variant="displaySmall" weight="semibold" className="text-slate-900">
+                {doc.title}
+              </Text>
+              <Text variant="paragraphLarge" className="max-w-2xl text-slate-600">
+                {doc.description}
+              </Text>
+            </FlexColumn>
 
-          {/* Combined client section containing both the tool and the grid */}
-          <div className="mt-10 w-full max-w-7xl">
-            <UnicodeToolClient />
+            {/* Combined client section containing both the tool and the grid */}
+            <div className="mt-4 w-full max-w-7xl">
+              <UnicodeToolClient />
+            </div>
           </div>
-        </div>
+        </Container>
       </section>
 
       <Container className="max-w-7xl! py-16">

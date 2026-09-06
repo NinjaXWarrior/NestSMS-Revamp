@@ -20,7 +20,7 @@ export default function PromoBannerSection() {
     <Container as="section" className="">
       <Container
         as="section"
-        className="my-12 bg-[linear-gradient(180deg,#AACEFF_-34.01%,#FFF8EB_150.15%)] py-18 sm:rounded-3xl"
+        className="my-6 mb-12 rounded-[16px] bg-[linear-gradient(180deg,#AACEFF_-34.01%,#FFF8EB_150.15%)] py-10 sm:rounded-3xl md:my-12 lg:py-18"
       >
         <div className="relative mx-auto grid max-w-4xl items-center gap-16 sm:gap-10 lg:grid-cols-2 lg:gap-8">
           {/* Floating Decorative Elements */}
@@ -76,21 +76,26 @@ export default function PromoBannerSection() {
                 as="h2"
                 variant="displaySmall"
                 weight="bold"
-                className="leading-[1.1] lg:text-[52px]!"
+                className="text-center leading-[1.1] lg:text-left lg:text-[52px]!"
               >
-                <span className="text-primary block">{PROMO_CONTENT.headlineBlue}</span>
-                <span className="whitespace-pre-line text-slate-900">
+                <span className="text-primary hidden lg:block">{PROMO_CONTENT.headlineBlue}</span>
+                <span className="hidden whitespace-pre-line text-slate-900 lg:block">
+                  {PROMO_CONTENT.headlineDark}
+                </span>
+
+                <span className="text-center! lg:hidden">
+                  <span className="text-primary">{PROMO_CONTENT.headlineBlue}</span>{" "}
                   {PROMO_CONTENT.headlineDark}
                 </span>
               </Text>
 
-              <Text variant="paragraphMedium" className="text-slate-700">
+              <Text variant="paragraphMedium" className="text-center text-[#1F2937] lg:text-left">
                 {PROMO_CONTENT.subheadline}
               </Text>
             </div>
 
             {/* QR Code Action Area */}
-            <div className="relative h-full w-full">
+            <div className="relative mt-6 h-full w-full">
               <Image
                 src={PROMO_CONTENT.images.qrCode}
                 alt="QR Code to start Nest SMS"

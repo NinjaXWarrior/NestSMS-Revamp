@@ -27,7 +27,7 @@ export const TranslatorTextArea = forwardRef<HTMLTextAreaElement, TranslatorText
     return (
       <div className="grid grid-cols-1 divide-y divide-slate-100 rounded-t-2xl bg-white sm:grid-cols-2 sm:divide-x sm:divide-y-0">
         {/* Source */}
-        <div className="relative flex min-h-62.5 flex-col p-6 lg:min-h-80">
+        <div className="relative flex min-h-45 flex-col p-6 sm:min-h-62.5 lg:min-h-80">
           <textarea
             ref={ref}
             value={value}
@@ -40,7 +40,7 @@ export const TranslatorTextArea = forwardRef<HTMLTextAreaElement, TranslatorText
         </div>
 
         {/* Translated output — read-only, never fed back into the source */}
-        <div className="relative flex min-h-62.5 flex-col p-6 lg:min-h-80">
+        <div className="relative flex min-h-45 flex-col p-6 sm:min-h-62.5 lg:min-h-80">
           <div className="w-full flex-1 text-lg whitespace-pre-wrap text-slate-800">
             {translatedText}
           </div>

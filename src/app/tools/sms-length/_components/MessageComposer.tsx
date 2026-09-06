@@ -12,7 +12,7 @@ import { cn, TEXTAREA_SCROLL_CLASSES } from "@/lib/utils";
 /** One "Label: value" pair in the strip under the message box. */
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <Text variant="labelMedium" className="text-slate-600">
+    <Text variant="paragraphXSmall" className="text-slate-600">
       {label}: <span className="font-semibold text-slate-900">{value}</span>
     </Text>
   );
@@ -81,7 +81,7 @@ export default function MessageComposer({
           value={message}
           onChange={(event) => onMessageChange(event.target.value)}
           placeholder={SMS_LENGTH_PLACEHOLDER}
-          className={`h-40 w-full touch-pan-y resize-y ${TEXTAREA_SCROLL_CLASSES} p-4 text-slate-800 placeholder:text-slate-400 focus:outline-none`}
+          className={`min-h-40 w-full touch-pan-y resize-y lg:h-60 ${TEXTAREA_SCROLL_CLASSES} p-4 text-slate-800 placeholder:text-slate-400 focus:outline-none`}
         />
 
         <FlexRow className="flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-slate-200 bg-white px-4 py-3">

@@ -26,7 +26,7 @@ export function LanguageSelector({
   onSwap,
 }: LanguageSelectorProps) {
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-1 sm:gap-2">
       {/* Source Language Dropdown */}
       <Select value={sourceLang} onValueChange={(value) => value && onSourceChange(value)}>
         <SelectTrigger className="h-9 w-fit border-none text-sm font-medium" size="sm">

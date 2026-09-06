@@ -5,6 +5,7 @@ import { ChevronLeft } from "lucide-react";
 import { Container, FlexColumn, Text } from "@/components/common/layout";
 import { mdxComponents } from "@/components/docs/MdxComponents";
 import { getAllFaqSlugs, getFaqDoc } from "@/lib/source";
+import FaqScrollSpySidebar from "../_components/FaqScrollSpySidebar";
 
 type PageProps = {
   params: Promise<{ slug: string[] }>;
@@ -29,7 +30,7 @@ export default async function FaqDetailPage({ params }: PageProps) {
   const MdxContent = doc.body;
 
   return (
-    <main className="bg-slate-50/50 pb-24">
+    <main className="pb-12">
       <Container className="max-w-7xl! pt-16">
         <Link
           href="/faq"
@@ -48,9 +49,19 @@ export default async function FaqDetailPage({ params }: PageProps) {
           </Text>
         </FlexColumn>
 
-        <article className="mt-8 rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
-          <MdxContent components={mdxComponents} />
-        </article>
+        {/* Two-column layout: article + right scroll-spy sidebar */}
+        <div className="mt-8 grid gap-8 xl:grid-cols-[minmax(0,1fr)_240px]">
+          <article className="faq-article">
+            <MdxContent components={mdxComponents} />
+          </article>
+
+          {/* Sticky right sidebar — visible only on xl+ screens */}
+          <aside className="hidden xl:block">
+            <div className="sticky top-24">
+              <FaqScrollSpySidebar />
+            </div>
+          </aside>
+        </div>
       </Container>
     </main>
   );

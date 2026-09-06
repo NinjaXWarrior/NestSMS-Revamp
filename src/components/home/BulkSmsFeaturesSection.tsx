@@ -38,7 +38,7 @@ export default function BulkSmsFeaturesSection() {
       const st = ScrollTrigger.create({
         trigger: section,
         pin: true,
-        start: "top -45%",
+        start: "top -60vh",
         end: "+=500px",
         scrub: 1,
         anticipatePin: 1,
@@ -107,7 +107,7 @@ export default function BulkSmsFeaturesSection() {
               className="grid grid-cols-1 gap-6 will-change-transform md:grid-cols-2 md:gap-8 lg:flex lg:w-max lg:grid-cols-none lg:gap-10"
             >
               {features.map((feature) => (
-                <FlexColumn key={feature.id} className="w-full shrink-0 gap-6 sm:w-105 lg:w-120">
+                <FlexColumn key={feature.id} className="w-full shrink-0 gap-6 sm:w-full lg:w-120">
                   {/* Card Preview Area */}
                   <div className="relative mt-auto h-full w-full">
                     <Image

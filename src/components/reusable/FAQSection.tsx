@@ -17,12 +17,12 @@ export default function FaqSection({
   ...props
 }: FaqSectionProps) {
   return (
-    <section className={cn("bg-primary pt-16 md:pt-24 lg:pb-10", className)} {...props}>
+    <section className={cn("bg-primary pt-16 pb-10 md:pt-24 lg:pb-10", className)} {...props}>
       <Container className="max-w-250!">
         {/* Header */}
         <div className="mb-10 flex flex-col items-center text-center">
           {/* Note: Place your green static graphic in the assets folder per Rule 4 */}
-          <div className="mb-6 flex h-12 w-12 items-center justify-center lg:size-[75px]">
+          <div className="mb-6 flex h-12 w-12 items-center justify-center lg:size-18.75">
             <Image
               src="/images/shared/faq/review-icon.svg"
               alt="FAQ Icon"
@@ -46,7 +46,7 @@ export default function FaqSection({
                 If you strictly want the '+' and '-' from the design, update your
                 `src/components/ui/accordion.tsx` file directly (shadcn vendored code).
               */}
-              <AccordionTrigger className="py-2.5 text-left hover:no-underline lg:py-5">
+              <AccordionTrigger className="py-3 text-left hover:no-underline lg:py-5">
                 <Text
                   variant="paragraphLarge"
                   className="text-white transition-colors duration-200 hover:text-blue-100"

@@ -111,10 +111,8 @@ export const mdxComponents: MDXComponents = {
       {children}
     </Link>
   ),
-  // Tables are the widest thing in the prose, so they scroll inside their own
-  // box rather than forcing the whole page sideways on a phone.
   table: ({ children, ...props }) => (
-    <div className="my-8 overflow-x-auto rounded-xl border border-slate-200">
+    <div className="my-8 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
       <table className="w-full border-collapse text-left" {...props}>
         {children}
       </table>
@@ -122,7 +120,7 @@ export const mdxComponents: MDXComponents = {
   ),
   th: ({ children, ...props }) => (
     <th
-      className="border-b border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-900"
+      className="border-b border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
       {...props}
     >
       {children}
@@ -130,7 +128,7 @@ export const mdxComponents: MDXComponents = {
   ),
   td: ({ children, ...props }) => (
     <td
-      className="border-b border-slate-100 px-4 py-3 align-top text-sm text-slate-600 first:font-medium first:text-slate-900"
+      className="border-b border-slate-100 px-4 py-3 align-top text-sm text-slate-600 first:font-medium first:text-slate-900 dark:border-slate-800 dark:text-slate-300 first:dark:text-slate-100"
       {...props}
     >
       {children}

@@ -299,6 +299,38 @@ button {
   @apply block font-mono text-sm leading-relaxed text-gray-900 dark:text-gray-100;
 }
 
+/* Shiki dual theme support - hide dark theme in light mode and vice versa */
+html:not(.dark) pre code [data-theme="dark"],
+html:not(.dark) pre code [data-theme="dark"] span {
+  display: none !important;
+}
+
+html.dark pre code [data-theme="light"],
+html.dark pre code [data-theme="light"] span {
+  display: none !important;
+}
+
+/* Remove Shiki's inline background styles on nested pre elements */
+.not-prose pre code > pre,
+.not-prose pre code > pre > code {
+  background: transparent !important;
+  background-color: transparent !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Ensure nested code elements from Shiki don't have backgrounds */
+.not-prose code pre {
+  background: transparent !important;
+}
+
+/* Removed hardcoded pre > code background styles because CodeBlock uses Tailwind classes */
+
+/* Override any inline background styles from Shiki on spans */
+.not-prose pre code span[style*="background"] {
+  background: transparent !important;
+}
+
 .docs-content blockquote {
   @apply mb-6 border-l-4 border-blue-500 bg-blue-50 py-2 pr-4 pl-4 text-gray-700 italic dark:border-blue-400 dark:bg-blue-950/30 dark:text-gray-300;
 }

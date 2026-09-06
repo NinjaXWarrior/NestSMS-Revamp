@@ -25,28 +25,30 @@ export default function UnicodeChecker({
 
   return (
     <div className="grid gap-8 backdrop-blur-sm lg:grid-cols-[1fr_auto] lg:gap-12 lg:p-8">
-      <FlexColumn className="gap-6 rounded-2xl border border-slate-200 bg-white/80 px-8 py-6">
+      <FlexColumn className="gap-6 rounded-xl border! border-slate-200 bg-white/80 px-4 py-6 sm:px-6 md:rounded-2xl md:px-8">
         <FlexColumn className="gap-2">
           <Text
             as="label"
             htmlFor="sms-message"
             variant="labelLarge"
             weight="semibold"
-            className="text-slate-900"
+            className="text-slate-900 uppercase"
           >
             Message
           </Text>
 
-          <textarea
-            id="sms-message"
-            value={message}
-            onChange={(event) => onMessageChange(event.target.value)}
-            placeholder={UNICODE_CHECKER_PLACEHOLDER}
-            className={`h-64 w-full touch-pan-y resize-y scrollbar-none ${TEXTAREA_SCROLL_CLASSES} rounded-xl border border-slate-200 bg-white p-4 text-slate-800 [-ms-overflow-style:none] placeholder:text-slate-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none [&::-webkit-scrollbar]:hidden`}
-          />
+          <div className="rounded-xl border border-slate-200 bg-white">
+            <textarea
+              id="sms-message"
+              value={message}
+              onChange={(event) => onMessageChange(event.target.value)}
+              placeholder={UNICODE_CHECKER_PLACEHOLDER}
+              className={`h-64 w-full touch-pan-y resize-y scrollbar-none p-4 ${TEXTAREA_SCROLL_CLASSES} text-slate-800 [-ms-overflow-style:none] placeholder:text-slate-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none [&::-webkit-scrollbar]:hidden`}
+            />
+            <EncodingStats analysis={analysis} />
+          </div>
         </FlexColumn>
 
-        <EncodingStats analysis={analysis} />
         <TemplatePicker activeTemplateId={activeTemplateId} onSelect={onTemplateSelect} />
       </FlexColumn>
 

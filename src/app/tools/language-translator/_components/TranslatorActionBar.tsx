@@ -20,7 +20,7 @@ export function TranslatorActionBar({
   canCopy,
 }: TranslatorActionBarProps) {
   return (
-    <div className="flex items-center justify-between rounded-b-2xl border-t border-slate-100 bg-white p-4 sm:px-6">
+    <div className="flex items-center justify-between rounded-b-2xl! border-t border-slate-100 bg-white p-4 sm:px-6">
       {/* Undo / Redo */}
       <div className="flex items-center gap-2">
         <button

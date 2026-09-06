@@ -1,16 +1,13 @@
 "use client";
 
 import Icon from "@/components/common/icon";
-import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
+import { FlexColumn, FlexRow } from "@/components/common/layout";
 import { cn } from "@/lib/utils";
 import { TierSelectorProps } from "@/types/home";
 
 export default function TierSelector({ tiers, selectedTier, onSelect }: TierSelectorProps) {
   return (
-    <FlexColumn className="gap-6">
-      <Text variant="heading4" weight="semibold" className="text-slate-900">
-        Select a Tier Plan<span className="ml-1 text-red-500">*</span>
-      </Text>
+    <FlexColumn className="">
       <FlexRow className="flex-wrap items-center gap-3">
         {tiers.map((tier) => {
           const isSelected = selectedTier === tier.id;

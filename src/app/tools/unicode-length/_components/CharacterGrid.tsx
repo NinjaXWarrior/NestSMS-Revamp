@@ -25,12 +25,17 @@ export default function CharacterGrid({ message }: { message: string }) {
   );
 
   return (
-    <FlexColumn className="gap-6">
-      <Text as="h2" variant="heading4" weight="semibold" className="px-8 text-slate-900">
+    <FlexColumn className="gap-4 lg:gap-6">
+      <Text
+        as="h2"
+        variant="heading4"
+        weight="semibold"
+        className="px-4 text-slate-900 sm:px-6 lg:px-8"
+      >
         Detailed view
       </Text>
 
-      <div className="mx-8 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-8">
+      <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:rounded-2xl sm:p-6 lg:mx-8 lg:p-8">
         {characters.length === 0 ? (
           <Text variant="paragraphSmall" className="text-slate-400">
             Your message breakdown will appear here as you type.

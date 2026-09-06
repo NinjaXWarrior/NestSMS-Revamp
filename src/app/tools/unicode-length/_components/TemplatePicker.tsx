@@ -21,8 +21,9 @@ export default function TemplatePicker({ activeTemplateId, onSelect }: TemplateP
             type="button"
             aria-pressed={activeTemplateId === template.id}
             onClick={() => onSelect(template.body, template.id)}
+
             className={cn(
-              "rounded-full border px-4 py-2 text-sm transition-colors",
+              "rounded-md border px-4 py-2 text-sm transition-colors",
               "focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none",
               activeTemplateId === template.id
                 ? "border-primary/80 bg-primary text-white"

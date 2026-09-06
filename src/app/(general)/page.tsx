@@ -5,7 +5,6 @@ import HeroSection from "@/components/home/HeroSection";
 import HowItWorksWorkflow from "@/components/home/how-it-works/HowItWorksWorkflow";
 import PricingSection from "@/components/home/PricingSection";
 import ResellerSection from "@/components/home/ResellerSection";
-import SocialProofSection from "@/components/home/SocialProofSection";
 import TrustedBrandsSection from "@/components/home/TrustedBrands";
 import WhyChooseUsSection from "@/components/home/WhyChooseUs";
 import SmoothScroll from "@/components/providers/smooth-scroll";
@@ -17,7 +16,6 @@ export default function Homepage() {
       <SmoothScroll>
         <HeroSection />
         <TrustedBrandsSection />
-
         <BulkSmsFeaturesSection />
         <HowItWorksWorkflow />
         <PricingSection />

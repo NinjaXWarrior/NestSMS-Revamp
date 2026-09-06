@@ -2,7 +2,7 @@ import { Text } from "@/components/common/layout";
 
 export default function TranslatorHeader() {
   return (
-    <div className="mx-auto mb-12 max-w-3xl text-center">
+    <div className="mx-auto mb-6 max-w-3xl text-center md:mb-12">
       <Text as="h1" variant="heading1" weight="bold" className="mb-4 text-slate-900">
         English to Nepali SMS Converter & Character Counter
       </Text>

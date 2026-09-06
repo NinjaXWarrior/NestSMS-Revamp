@@ -27,10 +27,10 @@ export function TranslatorControlBar({
   charCount,
 }: TranslatorControlBarProps) {
   return (
-    <div className="mb-2 flex flex-wrap items-center justify-between rounded-2xl border-b border-slate-100 bg-white p-4 sm:px-6">
+    <div className="mb-2 flex items-center justify-between rounded-2xl border-b border-slate-100 bg-white p-4 sm:px-6">
       <CorrectionsToggle correctionsOnly={correctionsOnly} onToggle={onToggleCorrections} />
 
-      <div className="mt-4 flex items-center gap-4 sm:mt-0">
+      <div className="flex w-full items-center justify-between gap-4 sm:w-auto">
         <Text variant="labelSmall" className="text-slate-400">
           {charCount}/{MAX_CHAR_LIMIT}
         </Text>

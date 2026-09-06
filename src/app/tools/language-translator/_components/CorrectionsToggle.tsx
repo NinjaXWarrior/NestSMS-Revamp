@@ -11,7 +11,7 @@ interface CorrectionsToggleProps {
 
 export function CorrectionsToggle({ correctionsOnly, onToggle }: CorrectionsToggleProps) {
   return (
-    <div className="flex items-center gap-3 rounded-sm border border-gray-200 p-1 px-2">
+    <div className="hidden items-center gap-3 rounded-sm border border-gray-200 p-1 px-2 sm:flex">
       <Image
         src="/images/shared/icons/correction.svg"
         height={12}
@@ -20,7 +20,7 @@ export function CorrectionsToggle({ correctionsOnly, onToggle }: CorrectionsTogg
         className="mt-1 size-5"
       />
 
-      <Text variant="labelMedium" className="text-slate-600">
+      <Text variant="labelMedium" className="hidden text-slate-600 sm:inline">
         Corrections only
       </Text>
 

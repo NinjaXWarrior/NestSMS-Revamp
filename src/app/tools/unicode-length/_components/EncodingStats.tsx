@@ -1,6 +1,5 @@
-import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
+import { Flex, FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import { SmsAnalysis } from "@/lib/sms/encoding";
-import { cn } from "@/lib/utils";
 
 /** How many offending characters to name before switching to a count. */
 const MAX_LISTED_NON_GSM_CHARACTERS = 8;
@@ -8,14 +7,15 @@ const MAX_LISTED_NON_GSM_CHARACTERS = 8;
 /** One labelled number in the stats row. */
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <FlexColumn className="gap-0.5">
-      <Text variant="labelXSmall" className="text-slate-500 uppercase">
+    <Flex gap={1} className="flex-row items-center gap-1 text-[#1E2423]">
+      <Text variant="labelMedium" className=" ">
         {label}
-      </Text>
-      <Text variant="labelLarge" weight="semibold" className="text-slate-900">
+      </Text>{" "}
+      :
+      <Text variant="labelMedium" className="">
         {value}
       </Text>
-    </FlexColumn>
+    </Flex>
   );
 }
 
@@ -26,7 +26,7 @@ function Stat({ label, value }: { label: string; value: string }) {
  * to UCS-2 and every segment now holds 67 characters instead of 153.
  */
 export default function EncodingStats({ analysis }: { analysis: SmsAnalysis }) {
-  const isUnicode = analysis.encoding === "UCS-2";
+  // const isUnicode = analysis.encoding === "UCS-2";
 
   // A Nepali message is non-GSM from end to end, so listing every offender
   // would print the whole alphabet. Naming a handful makes the point; the rest
@@ -35,26 +35,12 @@ export default function EncodingStats({ analysis }: { analysis: SmsAnalysis }) {
   const hiddenCharacterCount = analysis.nonGsmCharacters.length - shownCharacters.length;
 
   return (
-    <FlexColumn className="gap-4">
-      <FlexRow className="flex-wrap items-end justify-between gap-x-8 gap-y-4">
+    <FlexColumn className="gap-4 border-t p-4">
+      <FlexRow className="flex-wrap items-end justify-between gap-4 md:gap-x-8 md:gap-y-4">
         <Stat label="Characters" value={String(analysis.characterCount)} />
         <Stat label="Remaining" value={String(analysis.remainingUnits)} />
+        <Stat label="Encoding" value={String(analysis.encoding)} />
         <Stat label="Segments" value={String(analysis.segments)} />
-        <FlexColumn className="gap-0.5">
-          <Text variant="labelXSmall" className="text-slate-500 uppercase">
-            Encoding
-          </Text>
-          <Text
-            variant="labelMedium"
-            weight="semibold"
-            className={cn(
-              "rounded-full px-3 py-1",
-              isUnicode ? "bg-amber-100 text-amber-800" : "text-primary bg-blue-100",
-            )}
-          >
-            {analysis.encoding}
-          </Text>
-        </FlexColumn>
       </FlexRow>
 
       {analysis.nonGsmCharacters.length > 0 && (

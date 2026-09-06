@@ -4,14 +4,16 @@ import { Text } from "@/components/common/layout";
 
 export default function AIFeatureHighlight() {
   return (
-    <div className="mx-auto mb-20 flex max-w-5xl flex-col items-center gap-8 md:flex-row md:gap-12">
-      <div className="relative flex h-[180px] w-[300px] shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+    <div className="mx-auto mb-10 flex max-w-5xl flex-col items-center gap-8 md:mb-16 md:flex-row md:gap-12 lg:mb-20">
+      <div className="relative flex h-45 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 lg:w-75">
         {/* Note: Save the actual screenshot of the translation comparison to your public folder */}
         <Image
           src="/images/language-translator/ap-powered.avif"
           alt="AI Translation preview"
-          fill
-          className="object-cover opacity-80"
+          width={800}
+          height={600}
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className="h-full w-full object-cover opacity-100"
         />
       </div>
       <div className="flex flex-col gap-4">

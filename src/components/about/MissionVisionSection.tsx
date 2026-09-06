@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Container, Flex, FlexColumn, FlexRow, Grid, Text } from "@/components/common/layout";
+import { Flex, FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import { Button } from "@/components/ui/button";
 import { MISSION_VISION_CARDS } from "@/constants/about";
 import { cn } from "@/lib/utils";
@@ -91,14 +91,14 @@ export default function MissionVisionSection() {
         <Flex
           ref={trackRef}
           gap={8}
-          className="flex-row! flex-nowrap! will-change-transform lg:w-max"
+          className="will-change-transform lg:w-max lg:flex-row! lg:flex-nowrap!"
           style={{ scrollbarWidth: "none" }}
         >
           {MISSION_VISION_CARDS.map((card, index) => (
             <Flex
               key={card.id}
               className={cn(
-                "max-w-5xl min-w-[55%] flex-row flex-nowrap items-center justify-between rounded-[2rem] p-8 lg:w-[900px] 2xl:w-[60%]! 2xl:min-w-[50%]",
+                "max-w-5xl min-w-[55%] flex-col flex-nowrap items-center justify-between rounded-2xl p-8 md:rounded-[2rem] lg:w-225 lg:flex-row 2xl:w-[60%]! 2xl:min-w-[50%]",
                 card.surfaceClassName,
               )}
               gap={16}
@@ -137,7 +137,7 @@ export default function MissionVisionSection() {
               </FlexColumn>
 
               <div className="w-full">
-                <div className="flex justify-end pb-6">
+                <div className="flex pb-6 lg:justify-end">
                   <Text variant="paragraphXXLarge" weight="bold" className="" aria-hidden="true">
                     {`0${index + 1}`}
                   </Text>

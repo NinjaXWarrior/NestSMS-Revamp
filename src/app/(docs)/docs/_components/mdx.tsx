@@ -16,12 +16,12 @@ export const docsMdxComponents: MDXComponents = {
   ...mdxComponents,
 
   pre: ({ children, ...props }) => {
-    const codeElement = children as { props?: { className?: string } };
+    const codeElement = children as { props?: { className?: string; children?: React.ReactNode } };
     const language = codeElement?.props?.className?.replace("language-", "");
 
     return (
       <CodeBlock language={language} {...props}>
-        {children}
+        {codeElement?.props?.children || children}
       </CodeBlock>
     );
   },

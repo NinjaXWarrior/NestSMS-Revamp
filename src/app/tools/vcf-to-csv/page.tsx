@@ -24,28 +24,30 @@ export default function VcfToCsvPage() {
 
   return (
     <main>
-      <section className="bg-linear-to-b from-blue-100 via-blue-50 to-white pt-32 pb-16">
-        <div className="flex flex-col items-center justify-center">
-          <FlexColumn className="items-center gap-4 text-center">
-            <Text
-              as="h1"
-              variant="displaySmall"
-              weight="semibold"
-              className="max-w-3xl text-slate-900"
-            >
-              {doc.title}
-            </Text>
-            <Text variant="paragraphLarge" className="max-w-2xl text-slate-600">
-              {doc.description}
-            </Text>
-          </FlexColumn>
+      <div className="bg-linear-to-b from-blue-100 via-blue-50 to-white pt-24 sm:pt-32 md:pb-16">
+        <Container>
+          <div className="flex flex-col items-center justify-center">
+            <FlexColumn className="items-center gap-4 text-center">
+              <Text
+                as="h1"
+                variant="heading1"
+                weight="semibold"
+                className="max-w-3xl text-slate-900"
+              >
+                {doc.title}
+              </Text>
+              <Text variant="paragraphLarge" className="max-w-2xl text-slate-600">
+                {doc.description}
+              </Text>
+            </FlexColumn>
 
-          {/* Parsing runs in the browser — no upload, so no server component here. */}
-          <div className="mt-10 w-full max-w-4xl px-4 sm:px-6 lg:px-8">
-            <VcfToCsvClient />
+            {/* Parsing runs in the browser — no upload, so no server component here. */}
+            <div className="mt-6 w-full max-w-4xl px-4 sm:px-6 md:mt-10 lg:px-8">
+              <VcfToCsvClient />
+            </div>
           </div>
-        </div>
-      </section>
+        </Container>
+      </div>
 
       <Container className="max-w-7xl! py-16">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_240px]">
