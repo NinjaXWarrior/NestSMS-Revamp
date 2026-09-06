@@ -26,7 +26,7 @@ export default function HeroSection() {
           using Nepal’s leading bulk SMS marketing platform.
         </Text>
 
-        <Flex className="flex-row!" gap={4} md={"true"}>
+        <Flex className="flex-row! gap-4" md={"true"}>
           <Button size={"lg"}>Get Started</Button>
           <Button variant="outline" size={"lg"} className="border-black!">
             Learn More

@@ -55,7 +55,7 @@ export default function AdvancedFeaturesSection() {
               {/* Layout: Text at the Top */}
               {feature.layout === "text-top" && (
                 <>
-                  <FlexColumn className="gap-3 p-8 pb-0 lg:p-10 lg:pb-0">
+                  <FlexColumn className="gap-3 p-6 pb-0 md:p-8 lg:p-10 lg:pb-0">
                     <Text as="h3" variant="heading3" weight="bold" className="text-white">
                       {feature.title}
                     </Text>
@@ -67,7 +67,10 @@ export default function AdvancedFeaturesSection() {
                     {feature.pills && (
                       <div className="mt-2 flex flex-wrap gap-2">
                         {feature.pills.map((pill) => (
-                          <div key={pill} className="rounded-full bg-white px-3.5 py-1.5 shadow-sm">
+                          <div
+                            key={pill}
+                            className="rounded-full bg-white px-3 py-1.5 shadow-sm sm:px-3.5"
+                          >
                             <Text variant="labelXSmall" weight="semibold" className="text-gray-900">
                               {pill}
                             </Text>
@@ -96,7 +99,7 @@ export default function AdvancedFeaturesSection() {
               {feature.layout === "image-top" && (
                 <>
                   {/* Top Image Wrapper */}
-                  <div className="relative flex w-full flex-1 items-start justify-center px-6 pt-8 lg:px-8">
+                  <div className="relative flex w-full flex-1 items-start justify-center px-6 pt-8 md:px-8 lg:px-8">
                     <div className="relative h-[250px] w-full sm:h-75">
                       <Image
                         src={feature.image}

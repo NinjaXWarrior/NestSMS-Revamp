@@ -18,7 +18,7 @@ export default function Error({
   }, [error]);
 
   return (
-    <FlexColumn gap={1} className="flex-1 items-center justify-center px-6 py-6 text-center">
+    <FlexColumn className="flex-1 items-center justify-center gap-2 px-6 py-6 text-center">
       <Icon
         name="lucide:alert-triangle"
         className="text-destructive mb-6 size-20 cursor-default stroke-1"

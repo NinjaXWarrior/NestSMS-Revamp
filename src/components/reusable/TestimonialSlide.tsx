@@ -1,9 +1,15 @@
 import Image from "next/image";
+import { Icon } from "@iconify/react";
 import { Testimonial } from "@/types/Carousel";
-import Icon from "../common/icon";
 import { Text } from "../common/layout";
 
-export function TestimonialSlide({ testimonial }: { testimonial: Testimonial }) {
+export function TestimonialSlide({
+  testimonial,
+  elements,
+}: {
+  testimonial: Testimonial;
+  elements?: React.ReactNode;
+}) {
   return (
     <div className="min-w-0 flex-[0_0_100%]">
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16 xl:grid-cols-5">
@@ -31,35 +37,28 @@ export function TestimonialSlide({ testimonial }: { testimonial: Testimonial }) 
 
         {/* Right Side: Content */}
         <div className="flex flex-col justify-center py-4 pr-4 lg:py-8 xl:col-span-3">
-          <Image
-            src="/images/shared/icons/fa6-solid--quote-left.svg"
-            alt="Quote"
-            width={40}
-            height={40}
-            className="mb-6 h-10 w-10"
-          />
+          <div className="mb-8 flex items-center justify-between lg:mb-6">
+            <Icon icon={"boxicons:quote-right-filled"} className="text-primary size-10" />
+
+            {elements}
+          </div>
           <Text
             variant="paragraphLarge"
-            className="mb-8 leading-snug! text-gray-800 lg:mb-12 lg:text-2xl"
+            className="mb-8 leading-relaxed! text-gray-800 lg:mb-12 lg:text-2xl"
           >
-            {testimonial.quote}
+            <div dangerouslySetInnerHTML={{ __html: testimonial.quote }} />
           </Text>
 
           {/* Rating */}
           <div
-            className="mb-2 flex items-center gap-1"
+            className="mb-2 flex items-center gap-0.5"
             aria-label={`Rated ${testimonial.rating} out of 5 stars`}
           >
             {Array.from({ length: 5 }).map((_, i) => (
               <Icon
                 key={i}
-                name="lucide:star"
-                fill="currentColor"
-                className={
-                  i < testimonial.rating
-                    ? "size-4.5 text-[#FEB100] 2xl:size-5"
-                    : "size-4.5 text-gray-200 2xl:size-5"
-                }
+                icon="ant-design:star-filled"
+                className="size-5 stroke-2 text-[#FEB100]!"
               />
             ))}
           </div>
@@ -81,7 +80,7 @@ export function TestimonialSlide({ testimonial }: { testimonial: Testimonial }) 
                   src={testimonial.companyLogo}
                   alt="Company Logo"
                   fill
-                  className="object-contain object-right-bottom"
+                  className="object-contain object-bottom"
                 />
               </div>
             )}

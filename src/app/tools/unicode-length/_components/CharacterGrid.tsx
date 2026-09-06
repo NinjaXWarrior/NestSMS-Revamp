@@ -67,7 +67,7 @@ export default function CharacterGrid({ message }: { message: string }) {
                   <div
                     key={index}
                     className={cn(
-                      "flex h-9 w-8 items-center justify-center rounded font-mono text-xs text-slate-800",
+                      "flex size-8 items-center justify-center rounded font-mono text-sm text-slate-800 md:size-10",
                       CELL_CLASS_BY_KIND[item.kind],
                     )}
                   >

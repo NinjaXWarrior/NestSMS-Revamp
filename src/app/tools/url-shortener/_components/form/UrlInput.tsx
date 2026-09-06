@@ -12,7 +12,7 @@ interface UrlInputProps {
 
 export default function UrlInput({ value, onChange, onSubmit }: UrlInputProps) {
   return (
-    <div className="flex w-full flex-col items-center gap-3 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-black/5 sm:flex-row">
+    <div className="flex w-full flex-row items-center gap-3 rounded-lg bg-white p-1.5 ring-1 ring-black/5 lg:p-3">
       <input
         type="url"
         value={value}
@@ -23,7 +23,7 @@ export default function UrlInput({ value, onChange, onSubmit }: UrlInputProps) {
       />
       <button
         type="submit"
-        className="group flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#1ba1f5] px-8 py-4 transition-all hover:bg-[#1588d4] focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none sm:w-auto"
+        className="group flex w-fit shrink-0 items-center justify-center gap-2 rounded-md bg-[#1ba1f5] px-4 py-3.5 transition-all hover:bg-[#1588d4] focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none sm:w-auto sm:px-6 md:px-8 md:py-4"
       >
         <Text variant="labelMedium" weight="semibold" className="text-white">
           {shortenerData.form.buttonText}

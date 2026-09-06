@@ -4,9 +4,8 @@ import { useCallback } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { REVIEWS } from "@/constants/reviews";
 import { Testimonial } from "@/types/Carousel";
-import Icon from "../common/icon";
 import { Container, Text } from "../common/layout";
-import { Button } from "../ui/button";
+import { CarouselNavButtons } from "./CarouselNavButtons";
 import { TestimonialSlide } from "./TestimonialSlide";
 
 export default function TestimonialCarousel() {
@@ -36,32 +35,31 @@ export default function TestimonialCarousel() {
           </Text>
         </div>
 
-        {/* Navigation Buttons */}
-        <div className="flex gap-4">
-          <Button
-            onClick={scrollPrev}
-            aria-label="Previous testimonial"
-            className="size-12 rounded-full"
-            variant={"outline"}
-          >
-            <Icon name="lucide:chevron-left" className="size-6 text-gray-600" />
-          </Button>
-          <Button
-            onClick={scrollNext}
-            aria-label="Next testimonial"
-            className="size-12 rounded-full"
-            variant={"outline"}
-          >
-            <Icon name="lucide:chevron-right" className="size-6 text-gray-600" />
-          </Button>
-        </div>
+        {/* Desktop Navigation Buttons */}
+        <CarouselNavButtons
+          onPrev={scrollPrev}
+          onNext={scrollNext}
+          buttonSize="size-12"
+          className="hidden lg:flex"
+        />
       </div>
 
       {/* Carousel Viewport */}
       <div className="overflow-hidden" ref={emblaRef}>
         <div className="flex touch-pan-y">
           {testimonials.map((testimonial) => (
-            <TestimonialSlide key={testimonial.id} testimonial={testimonial} />
+            <TestimonialSlide
+              key={testimonial.id}
+              testimonial={testimonial}
+              elements={
+                <CarouselNavButtons
+                  className="lg:hidden"
+                  onPrev={scrollPrev}
+                  onNext={scrollNext}
+                  buttonSize="size-10"
+                />
+              }
+            />
           ))}
         </div>
       </div>

@@ -237,8 +237,8 @@ export default function KnowledgeBaseSection() {
                       </li>
                     ))}
                   </ul>
-                  <div className="flex items-center justify-between border-t border-slate-200 px-4 py-3">
-                    <span className="text-sm text-slate-400">
+                  <div className="flex items-center justify-end border-t border-slate-200 px-4 py-3 lg:justify-between">
+                    <span className="hidden text-sm text-slate-400 lg:block">
                       Press{" "}
                       <kbd className="rounded border border-slate-200 bg-slate-50 px-1 py-0.5 font-mono text-[10px]">
                         Esc

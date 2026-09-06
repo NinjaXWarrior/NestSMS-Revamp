@@ -7,7 +7,7 @@ const MAX_LISTED_NON_GSM_CHARACTERS = 8;
 /** One labelled number in the stats row. */
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <Flex gap={1} className="flex-row items-center gap-1 text-[#1E2423]">
+    <Flex className="flex-row items-center gap-1 gap-2 text-[#1E2423]">
       <Text variant="labelMedium" className=" ">
         {label}
       </Text>{" "}

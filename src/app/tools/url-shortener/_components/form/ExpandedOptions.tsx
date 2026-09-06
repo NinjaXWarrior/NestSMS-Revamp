@@ -24,7 +24,7 @@ export default function ExpandedOptions({
   onShuffleAlias,
 }: ExpandedOptionsProps) {
   return (
-    <div className="mt-2 flex w-full flex-col gap-8 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-100 sm:p-10">
+    <div className="mt-2 flex w-full flex-col gap-8 rounded-lg bg-white p-6 ring-1 ring-slate-100 sm:p-10">
       <Text as="h3" variant="heading4" weight="semibold" className="text-slate-900">
         {shortenerData.form.cardTitle}
       </Text>
@@ -34,7 +34,7 @@ export default function ExpandedOptions({
         <Text variant="labelMedium" className="text-slate-500">
           {shortenerData.form.destinationLabel}
         </Text>
-        <div className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-white focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500">
+        <div className="flex w-full items-center justify-between rounded-md border border-slate-200 bg-white focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500">
           <input
             type="text"
             value={destinationUrl}
@@ -63,7 +63,7 @@ export default function ExpandedOptions({
             <select
               value={domain}
               onChange={(e) => onDomainChange(e.target.value)}
-              className="w-full appearance-none rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+              className="w-full appearance-none rounded-md border border-slate-200 bg-white px-4 py-3.5 text-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
             >
               {shortenerData.form.domainOptions.map((opt) => (
                 <option key={opt} value={opt}>
@@ -87,7 +87,7 @@ export default function ExpandedOptions({
             value={alias}
             onChange={(e) => onAliasChange(e.target.value)}
             placeholder={shortenerData.form.aliasPlaceholder}
-            className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+            className="w-full rounded-md border border-slate-200 bg-white px-4 py-3.5 text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
           />
         </div>
       </div>

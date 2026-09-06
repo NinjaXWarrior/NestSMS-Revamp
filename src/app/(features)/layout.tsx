@@ -15,7 +15,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <Navbar />
       <Container className="relative z-30 pt-20 pb-12 md:pt-30">
         {/* Page Header */}
-        <div className="mb-12">
+        <div className="mb-6 sm:mb-8 lg:mb-12">
           <Text as="h1" variant="heading1" weight="bold" className="mb-1 text-slate-900">
             Nest SMS Features
           </Text>

@@ -9,9 +9,9 @@ interface BulkSmsSectionProps {
 
 export function BulkSmsSection({ data }: BulkSmsSectionProps) {
   return (
-    <section className="flex flex-col gap-8 border-b border-[#E5E7EB] pb-8">
+    <section className="flex flex-col gap-8 border-b border-[#E5E7EB] pb-4 md:pb-8">
       {/* Header */}
-      <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+      <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between lg:gap-6">
         <Text
           as="h3"
           variant="heading3"

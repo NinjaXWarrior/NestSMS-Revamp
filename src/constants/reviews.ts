@@ -2,7 +2,7 @@ export const REVIEWS = [
   {
     id: "1",
     quote:
-      "Nest SMS team has been instrumental in Phil's growth so far. Their talent pool has been exceptional and a lot of credit goes to Nest SMS high quality focus on training and onboarding. We never had to worry about a new engineer joining the team and becoming productive within a few weeks if not days.",
+      "<b style=\"color: var(--primary)\">Nest SMS</b> team has been instrumental in Phil's growth so far. Their talent pool has been exceptional and a lot of <b>credit goes to Nest SMS</b> high quality focus on training and onboarding. We never had to worry about a new engineer joining the team and <b>becoming productive</b> within a few weeks if not days.",
     authorName: "Puran Singh",
     authorRole: "Co-Founder/VP, Engineering",
     rating: 5,
@@ -12,7 +12,7 @@ export const REVIEWS = [
   {
     id: "2",
     quote:
-      "The reliability of their SMS gateway is unmatched. We've scaled our marketing campaigns seamlessly without any delivery delays. Their API documentation was incredibly straightforward to implement.",
+      "The reliability of their <b>SMS gateway</b> is unmatched. We've scaled our marketing campaigns seamlessly without any delivery delays. Their <b style=\"color: var(--primary)\">API documentation</b> was incredibly straightforward to implement.",
     authorName: "Sarah Jenkins",
     authorRole: "Director of Marketing",
     rating: 5,

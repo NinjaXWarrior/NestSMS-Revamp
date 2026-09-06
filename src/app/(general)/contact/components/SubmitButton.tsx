@@ -12,23 +12,23 @@ export default function SubmitButton({ isLoading = false }: SubmitButtonProps) {
       <Button
         type="submit"
         disabled={isLoading}
-        className="group bg-primary hover:bg-primary flex h-12 items-center gap-2 rounded-full px-8 transition-colors disabled:cursor-not-allowed disabled:opacity-70"
+        className="group bg-primary hover:bg-primary flex h-12 w-full items-center gap-2 rounded-full px-8 transition-colors disabled:cursor-not-allowed disabled:opacity-70 sm:w-fit"
       >
         {isLoading ? (
           <>
             <Icon name="lucide:loader-circle" className="h-4 w-4 animate-spin text-white" />
-            <Text variant="labelMedium" weight="semibold" className="text-white">
+            <Text variant="labelMedium" weight="semibold" className="text-base text-white">
               Sending…
             </Text>
           </>
         ) : (
           <>
-            <Text variant="labelMedium" weight="semibold" className="text-white">
+            <Text variant="labelMedium" weight="semibold" className="text-base text-white">
               Get a Quote
             </Text>
             <Icon
               name="lucide:arrow-right"
-              className="h-4 w-4 text-white transition-transform duration-200 group-hover:translate-x-1"
+              className="size-5 text-white transition-transform duration-200 group-hover:translate-x-1"
             />
           </>
         )}

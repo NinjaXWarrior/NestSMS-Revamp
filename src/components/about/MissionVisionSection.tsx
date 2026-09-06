@@ -90,8 +90,7 @@ export default function MissionVisionSection() {
       <div className="w-full overflow-visible px-[6%]">
         <Flex
           ref={trackRef}
-          gap={8}
-          className="will-change-transform lg:w-max lg:flex-row! lg:flex-nowrap!"
+          className="gap-6 will-change-transform lg:w-max lg:flex-row! lg:flex-nowrap!"
           style={{ scrollbarWidth: "none" }}
         >
           {MISSION_VISION_CARDS.map((card, index) => (
@@ -101,10 +100,9 @@ export default function MissionVisionSection() {
                 "max-w-5xl min-w-[55%] flex-col flex-nowrap items-center justify-between rounded-2xl p-8 md:rounded-[2rem] lg:w-225 lg:flex-row 2xl:w-[60%]! 2xl:min-w-[50%]",
                 card.surfaceClassName,
               )}
-              gap={16}
             >
-              <FlexColumn gap={4}>
-                <FlexRow className="items-start justify-between" gap={4}>
+              <FlexColumn className="gap-4">
+                <FlexRow className="items-start justify-between gap-4">
                   <Text as="h2" variant="heading3" weight="bold" className="text-slate-900">
                     {card.eyebrow}
                   </Text>

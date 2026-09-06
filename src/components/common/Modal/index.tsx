@@ -73,7 +73,7 @@ export default function Modal({
                 >
                   {headerContent || (
                     <div className="space-y-1">
-                      <FlexRow gap={2} className="items-center">
+                      <FlexRow className="items-center gap-2">
                         {Icon && <IconGlyph name={Icon} className="text-destructive" />}
                         <h5 className="font-bold">{title}</h5>
                       </FlexRow>

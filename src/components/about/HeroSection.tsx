@@ -15,7 +15,7 @@ export default function HeroSection() {
         </div>
       </div>
       <Container padding="default" className="relative z-20">
-        <FlexColumn className="items-center text-center" gap={5}>
+        <FlexColumn className="items-center text-center">
           <Text
             as="h1"
             variant="displaySmall"
@@ -27,7 +27,7 @@ export default function HeroSection() {
           <Text variant="paragraphLarge" weight="semibold" className="max-w-2xl text-balance">
             {description}
           </Text>
-          <FlexRow className="flex-wrap justify-center" gap={3}>
+          <FlexRow className="flex-wrap justify-center gap-3">
             <Button size="lg" href={primaryCta.href}>
               {primaryCta.label}
             </Button>

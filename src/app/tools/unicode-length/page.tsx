@@ -31,7 +31,10 @@ export default function UnicodeLengthPage() {
               <Text as="h1" variant="displaySmall" weight="semibold" className="text-slate-900">
                 {doc.title}
               </Text>
-              <Text variant="paragraphLarge" className="max-w-2xl text-slate-600">
+              <Text
+                variant="paragraphLarge"
+                className="max-w-2xl text-lg text-[#666666] md:text-xl"
+              >
                 {doc.description}
               </Text>
             </FlexColumn>
@@ -45,7 +48,7 @@ export default function UnicodeLengthPage() {
       </section>
 
       <Container className="max-w-7xl! py-16">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_240px]">
+        <div className="grid gap-6 md:gap-8 lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-12">
           <article>
             <MdxContent components={mdxComponents} />
             <FeedbackWidget docSlug={SLUG} docTitle={doc.title} />

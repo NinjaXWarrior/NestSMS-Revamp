@@ -15,9 +15,9 @@ export default function Flex({
     <div
       className={cn("flex flex-wrap", newClassNames, className)}
       {...rest}
-      style={{
-        gap: gapToRem(gap),
-      }}
+      // style={{
+      //   gap: gapToRem(gap),
+      // }}
     >
       {children}
     </div>

@@ -40,8 +40,8 @@ export default function JourneySection() {
               className="bg-primary absolute -top-1.5 left-0 size-3 rounded-full"
               aria-hidden="true"
             />
-            <Grid cols={2} gap={6} className="max-md:grid-cols-1">
-              <FlexColumn className="items-start" gap={4}>
+            <Grid cols={2} className="gap-6 max-md:grid-cols-1">
+              <FlexColumn className="items-start gap-4">
                 <Text
                   as="h3"
                   variant="paragraphXLarge"
