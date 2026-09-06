@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { MISSION_VISION_CARDS } from "@/constants/about";
 import { cn } from "@/lib/utils";
 import SocialProofSection from "../home/SocialProofSection";
+import TrustedTeamsSection from "./TrustedTeamsSection";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -86,7 +87,6 @@ export default function MissionVisionSection() {
 
   return (
     <div ref={sectionRef} className="relative py-6 sm:py-12">
-      <SocialProofSection />
       <div className="w-full overflow-visible px-[6%]">
         <Flex
           ref={trackRef}
@@ -156,6 +156,8 @@ export default function MissionVisionSection() {
           ))}
         </Flex>
       </div>
+
+      <TrustedTeamsSection />
     </div>
   );
 }

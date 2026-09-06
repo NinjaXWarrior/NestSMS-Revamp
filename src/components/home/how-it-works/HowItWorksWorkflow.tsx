@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Container, Text } from "@/components/common/layout";
 import { MESSAGE_TEMPLATES } from "@/constants/home";
 import { WorkflowTab } from "@/types/home";
@@ -56,6 +57,18 @@ export default function HowItWorksWorkflow() {
   const handleToggleNepali = useCallback((checked: boolean) => {
     setIsNepali(checked);
   }, []);
+
+  // Refresh ScrollTrigger when tab content changes height
+  useEffect(() => {
+    // Debounce + rAF to let the new tab content render and settle before
+    // recalculating all ScrollTrigger positions (including pinned sections).
+    const timer = setTimeout(() => {
+      requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [activeTab]);
 
   const getSubtitle = () => {
     switch (activeTab) {

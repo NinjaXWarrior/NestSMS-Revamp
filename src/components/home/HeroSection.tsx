@@ -57,7 +57,7 @@ export default function HeroSection() {
         </Flex>
       </FlexColumn>
 
-      <div className="min-h-[50vh] w-full 2xl:min-h-[60vh]">
+      <div className="min-h-[50vh] w-full min-[1900px]:min-h-[60vh]">
         <video
           src="/video/vdo.mp4"
           autoPlay
@@ -67,7 +67,7 @@ export default function HeroSection() {
           className="absolute inset-0 top-[15%]! h-full w-full rounded-lg object-cover object-top"
         />
 
-        <div className="relative flex items-end justify-center pt-10 2xl:pt-20">
+        <div className="relative flex items-end justify-center pt-6 min-[1900px]:pt-20">
           <div className="absolute top-0 right-0 bottom-0 left-0">
             <svg
               width="2000"
@@ -118,7 +118,7 @@ export default function HeroSection() {
             alt="Hero Image"
             width={800}
             height={800}
-            className="relative z-20 h-auto w-full max-w-120 2xl:max-w-150"
+            className="min-w-[1900px]:max-w-150 relative z-20 h-auto w-full max-w-120 lg:w-100"
           />
         </div>
       </div>

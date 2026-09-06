@@ -16,11 +16,14 @@ export function DesktopCardStack() {
   useEffect(() => {
     const cards = cardsRef.current;
     const total = cards.length;
-    if (!total) return;
+    if (!total || !bulkSmmSectionRef.current) return;
+
+    // Store cleanup so we can call it on unmount
+    let ctx: gsap.Context | null = null;
 
     // Small delay to ensure Lenis is fully initialized
     const timer = setTimeout(() => {
-      const ctx = gsap.context(() => {
+      ctx = gsap.context(() => {
         // Initial stacking positions
         cards.forEach((card, i) => {
           gsap.set(card, {
@@ -34,67 +37,85 @@ export function DesktopCardStack() {
           });
         });
 
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: bulkSmmSectionRef.current,
-            start: "top top",
-            end: () => `+=${(total - 1) * window.innerHeight * 0.9}`,
-            scrub: true, // Use true instead of 1 for immediate sync
-            pin: true,
-            anticipatePin: 0, // Reduce to 0 for better Lenis compatibility
-          },
-        });
+        // Responsive start position: large screens get offset, smaller ones pin at top
+        const mm = gsap.matchMedia();
 
-        const frontSlotTop = (total - 1) * 1.5;
-        const frontSlotScale = 1 + (total - 1) * 0.05;
-
-        for (let step = 0; step < total - 1; step++) {
-          const frontIndex = total - 1 - step;
-          const label = step;
-
-          tl.to(
-            cards[frontIndex],
-            {
-              top: `${frontSlotTop}rem`,
-              y: "+=200%",
-              rotate: frontIndex % 2 === 0 ? -8 : 8,
-              scale: frontSlotScale * 0.9,
-              duration: 1,
-              ease: "power2.inOut",
+        const createTimeline = (startPosition: string) => {
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: bulkSmmSectionRef.current,
+              start: startPosition,
+              end: () => `+=${(total - 1) * window.innerHeight * 0.9}`,
+              scrub: true,
+              pin: true,
+              pinSpacing: true,
+              anticipatePin: 0,
+              invalidateOnRefresh: true,
             },
-            label,
-          );
+          });
 
-          // Scale all cards behind the front one to their new positions
-          for (let j = 0; j < frontIndex; j++) {
-            const targetSlot = j + step + 1;
+          const frontSlotTop = (total - 1) * 1.5;
+          const frontSlotScale = 1 + (total - 1) * 0.05;
+
+          for (let step = 0; step < total - 1; step++) {
+            const frontIndex = total - 1 - step;
+            const label = step;
+
             tl.to(
-              cards[j],
+              cards[frontIndex],
               {
-                scale: 1 + targetSlot * 0.05,
+                top: `${frontSlotTop}rem`,
+                y: "+=200%",
+                rotate: frontIndex % 2 === 0 ? -8 : 8,
+                scale: frontSlotScale * 0.9,
                 duration: 1,
                 ease: "power2.inOut",
               },
               label,
             );
-          }
-        }
-      }, bulkSmmSectionRef);
 
-      return () => ctx.revert();
+            // Scale all cards behind the front one to their new positions
+            for (let j = 0; j < frontIndex; j++) {
+              const targetSlot = j + step + 1;
+              tl.to(
+                cards[j],
+                {
+                  scale: 1 + targetSlot * 0.05,
+                  duration: 1,
+                  ease: "power2.inOut",
+                },
+                label,
+              );
+            }
+          }
+        };
+
+        mm.add("(min-width: 1900px)", () => {
+          createTimeline("top 20%");
+          return () => {}; // Cleanup for this breakpoint
+        });
+
+        mm.add("(max-width: 1899px)", () => {
+          createTimeline("top top");
+          return () => {}; // Cleanup for this breakpoint
+        });
+      }, bulkSmmSectionRef);
     }, 100);
 
     return () => {
       clearTimeout(timer);
+      // Properly revert the GSAP context to kill all ScrollTriggers & tweens
+      if (ctx) {
+        ctx.revert();
+      }
     };
   }, []);
 
   return (
-    <section className="max-h-[800vh] overflow-hidden">
+    <section className="overflow-hidden">
       <div ref={bulkSmmSectionRef} className="relative overflow-visible py-6 sm:py-12">
         <SectionHeading />
-
-        <div className="relative mx-auto flex min-h-[66vh] w-full flex-col gap-8">
+        <div className="relative mx-auto flex min-h-[55vh] w-full flex-col gap-8 max-[1899px]:min-h-[66vh] min-[1900px]:min-h-[55vh]">
           {CARDS.map((data, i) => (
             <div
               key={data.tag}

@@ -12,12 +12,7 @@ function CostRow({ label, value }: { label: string; value: string }) {
       <Text variant="paragraphXSmall" className="text-slate-600">
         {label}
       </Text>
-      <Text
-        variant="paragraphSmall
-      "
-        weight="semibold"
-        className="text-slate-900"
-      >
+      <Text variant="paragraphSmall" weight="semibold" className="text-slate-900">
         {value}
       </Text>
     </FlexRow>

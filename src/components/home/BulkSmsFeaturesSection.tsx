@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Icon from "@/components/common/icon";
 import { BULK_SMS_FEATURES } from "@/constants/home";
 import { Container, FlexColumn, FlexRow, Text } from "../common/layout";
-import SocialProofSection from "./SocialProofSection";
+import HowItWorksWorkflow from "./how-it-works/HowItWorksWorkflow";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -28,37 +28,8 @@ export default function BulkSmsFeaturesSection() {
 
     const mm = gsap.matchMedia();
 
-    // For screens from lg (1024px) to 2xl (1536px)
-    mm.add("(min-width: 1024px) and (max-width: 1535px)", () => {
-      const getScrollAmount = () => track.scrollWidth - viewport.clientWidth;
-
-      const holdDistance = 100;
-      gsap.set(track, { x: 0 });
-
-      const st = ScrollTrigger.create({
-        trigger: section,
-        pin: true,
-        start: "top -60vh",
-        end: "+=500px",
-        scrub: 1,
-        anticipatePin: 1,
-
-        onUpdate: (self) => {
-          const scrollAmount = getScrollAmount();
-          const total = scrollAmount + holdDistance;
-          const moveProgress = Math.min((self.progress * total) / scrollAmount, 1);
-          gsap.set(track, { x: -scrollAmount * moveProgress });
-        },
-      });
-
-      return () => {
-        st.kill();
-        gsap.set(track, { x: 0, clearProps: "transform" });
-      };
-    });
-
     // For screens 2xl and above (1536px+)
-    mm.add("(min-width: 1536px)", () => {
+    mm.add("(min-width: 1024px)", () => {
       const getScrollAmount = () => track.scrollWidth - viewport.clientWidth;
 
       const holdDistance = 100;
@@ -67,8 +38,8 @@ export default function BulkSmsFeaturesSection() {
       const st = ScrollTrigger.create({
         trigger: section,
         pin: true,
-        start: "top -20%",
-        end: "+=500px",
+        start: "top 1%",
+        end: "+=900px",
         scrub: 1,
         anticipatePin: 1,
 
@@ -94,7 +65,6 @@ export default function BulkSmsFeaturesSection() {
   return (
     <>
       <div ref={sectionRef} className="relative">
-        <SocialProofSection />
         <Container className="relative flex w-full flex-col justify-center bg-white py-6 sm:py-12">
           <div className="mb-8 w-full shrink-0">
             <Text as="h2" variant="heading2" weight="bold" className="text-slate-900">
@@ -146,6 +116,8 @@ export default function BulkSmsFeaturesSection() {
             </FlexRow>
           </div>
         </Container>
+
+        <HowItWorksWorkflow />
       </div>
     </>
   );
