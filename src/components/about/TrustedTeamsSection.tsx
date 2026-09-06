@@ -14,6 +14,7 @@ import { Container } from "../common/layout";
  * channel and would turn this into a solid block. Same treatment the contact
  * hero gives its cloud pattern.
  */
+
 export default function TrustedTeamsSection() {
   return (
     <section className="bg-primary relative mt-16 overflow-hidden py-8 sm:py-12 md:py-6">

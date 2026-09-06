@@ -16,11 +16,14 @@ export function DesktopJourneyStack() {
   useEffect(() => {
     const cards = journerCardRef.current;
     const total = cards.length;
-    if (!total) return;
+    if (!total || !journeySectionRef.current) return;
+
+    // Store cleanup so we can call it on unmount
+    let ctx: gsap.Context | null = null;
 
     // Small delay to ensure Lenis is fully initialized
     const timer = setTimeout(() => {
-      const ctx = gsap.context(() => {
+      ctx = gsap.context(() => {
         // Initial stacking positions
         cards.forEach((card, i) => {
           gsap.set(card, {
@@ -39,9 +42,11 @@ export function DesktopJourneyStack() {
             trigger: journeySectionRef.current,
             start: "top top",
             end: () => `+=${(total - 1) * window.innerHeight * 0.9}`,
-            scrub: true, // Use true instead of 1 for immediate sync
+            scrub: true,
             pin: true,
-            anticipatePin: 0, // Reduce to 0 for better Lenis compatibility
+            pinSpacing: true,
+            anticipatePin: 0,
+            invalidateOnRefresh: true,
           },
         });
 
@@ -80,17 +85,19 @@ export function DesktopJourneyStack() {
           }
         }
       }, journeySectionRef);
-
-      return () => ctx.revert();
     }, 100);
 
     return () => {
       clearTimeout(timer);
+      // Properly revert the GSAP context to kill all ScrollTriggers & tweens
+      if (ctx) {
+        ctx.revert();
+      }
     };
   }, []);
 
   return (
-    <section className="max-h-[800vh] overflow-hidden">
+    <section className="overflow-hidden">
       <div ref={journeySectionRef} className="relative overflow-visible py-6 sm:py-12">
         <JourneySectionHeading />
 

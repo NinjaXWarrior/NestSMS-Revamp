@@ -60,7 +60,7 @@ export default function BulkSmsFeaturesSection() {
     return () => {
       mm.revert();
     };
-  });
+  }, []);
 
   return (
     <>

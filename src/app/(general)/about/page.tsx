@@ -1,7 +1,6 @@
 import HeroSection from "@/components/about/HeroSection";
 import JourneyStack from "@/components/about/JourneyStack";
 import MissionVisionSection from "@/components/about/MissionVisionSection";
-import TrustedTeamsSection from "@/components/about/TrustedTeamsSection";
 import { Container } from "@/components/common/layout";
 import SocialProofSection from "@/components/home/SocialProofSection";
 import SmoothScroll from "@/components/providers/smooth-scroll";
@@ -20,7 +19,6 @@ export default function AboutPage() {
         <HeroSection />
         <SocialProofSection />
         <MissionVisionSection />
-
         <JourneyStack />
         <Container className="overflow-hidden">
           <TestimonialCarousel />

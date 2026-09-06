@@ -83,7 +83,7 @@ export default function MissionVisionSection() {
     return () => {
       mm.revert();
     };
-  });
+  }, []);
 
   return (
     <div ref={sectionRef} className="relative py-6 sm:py-12">
