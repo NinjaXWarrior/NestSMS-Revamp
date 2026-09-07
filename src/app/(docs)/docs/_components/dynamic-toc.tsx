@@ -164,7 +164,7 @@ export function DynamicToc() {
 
   return (
     <nav className="relative pb-8 pl-5">
-      <h4 className="mb-4 text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400">
+      <h4 className="mb-4 text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-100!">
         On this page
       </h4>
 

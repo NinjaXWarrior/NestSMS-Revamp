@@ -32,9 +32,9 @@ export function LanguageSelector({
         <SelectTrigger className="h-9 w-fit border-none text-sm font-medium" size="sm">
           <SelectValue placeholder="Select language" />
         </SelectTrigger>
-        <SelectContent>
+        <SelectContent className={"capitalize!"}>
           {LANGUAGES.map((lang) => (
-            <SelectItem key={lang.code} value={lang.code}>
+            <SelectItem key={lang.code} value={lang.code} className={"capitalize!"}>
               {lang.name}
             </SelectItem>
           ))}

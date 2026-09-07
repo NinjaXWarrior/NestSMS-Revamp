@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CARDS } from "@/constants/home";
+import WhyChooseUsSection from "../WhyChooseUs";
 import { FeatureCardContent } from "./FeatureCardContent";
 import { SectionHeading } from "./SectionHeading";
 
@@ -65,7 +66,7 @@ export function DesktopCardStack() {
               cards[frontIndex],
               {
                 top: `${frontSlotTop}rem`,
-                y: "+=200%",
+                y: "+=500%",
                 rotate: frontIndex % 2 === 0 ? -8 : 8,
                 scale: frontSlotScale * 0.9,
                 duration: 1,
@@ -90,12 +91,7 @@ export function DesktopCardStack() {
           }
         };
 
-        mm.add("(min-width: 1900px)", () => {
-          createTimeline("top 20%");
-          return () => {}; // Cleanup for this breakpoint
-        });
-
-        mm.add("(max-width: 1899px)", () => {
+        mm.add("(min-width: 1024px)", () => {
           createTimeline("top top");
           return () => {}; // Cleanup for this breakpoint
         });
@@ -130,6 +126,8 @@ export function DesktopCardStack() {
             </div>
           ))}
         </div>
+
+        <WhyChooseUsSection />
       </div>
     </section>
   );

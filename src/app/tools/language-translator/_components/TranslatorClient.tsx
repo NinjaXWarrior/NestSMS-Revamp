@@ -150,7 +150,7 @@ export default function TranslatorClient() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-5xl overflow-hidden rounded-b-2xl border md:border-none lg:mb-16">
+    <div className="lg: mx-auto max-w-5xl overflow-hidden rounded-b-2xl md:border-none! lg:mb-16">
       <TranslatorControlBar
         correctionsOnly={correctionsOnly}
         onToggleCorrections={toggleCorrections}
@@ -162,23 +162,25 @@ export default function TranslatorClient() {
         charCount={text.length}
       />
 
-      <TranslatorTextArea
-        ref={textareaRef}
-        value={text}
-        onChange={handleChange}
-        translatedText={translatedText}
-        isTranslating={isTranslating}
-        error={error}
-      />
+      <div className="overflow-hidden! rounded-2xl border">
+        <TranslatorTextArea
+          ref={textareaRef}
+          value={text}
+          onChange={handleChange}
+          translatedText={translatedText}
+          isTranslating={isTranslating}
+          error={error}
+        />
 
-      <TranslatorActionBar
-        onUndo={handleUndo}
-        onRedo={handleRedo}
-        onCopy={handleCopy}
-        canUndo={canUndo}
-        canRedo={canRedo}
-        canCopy={!!translatedText}
-      />
+        <TranslatorActionBar
+          onUndo={handleUndo}
+          onRedo={handleRedo}
+          onCopy={handleCopy}
+          canUndo={canUndo}
+          canRedo={canRedo}
+          canCopy={!!translatedText}
+        />
+      </div>
     </div>
   );
 }

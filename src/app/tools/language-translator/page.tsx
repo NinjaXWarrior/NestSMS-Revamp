@@ -32,7 +32,7 @@ export default function TranslatorPage() {
     <>
       <GradientWrapper rootClassName="py-5" src="/temporary/contact-gradient.png">
         <Navbar />
-        <Container className="relative z-10 pt-16 md:pt-24">
+        <Container className="relative z-10 pt-20 sm:pt-24 lg:pt-32">
           <TranslatorHeader />
           <TranslatorInterface />
         </Container>

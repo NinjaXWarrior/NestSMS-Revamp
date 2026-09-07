@@ -133,7 +133,7 @@ export function ActiveToc() {
 
   return (
     <nav className="relative px-5 pb-8">
-      <h4 className="mb-4 text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400">
+      <h4 className="mb-4 text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-100!">
         On this page
       </h4>
 

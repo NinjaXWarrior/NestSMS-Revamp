@@ -11,7 +11,7 @@ export default function WhyChooseUsSection() {
   const { title, description, features, cta } = WHY_CHOOSE_US_DATA;
 
   return (
-    <Container className="overflow-hidden py-6 min-[1800px]:mt-0 sm:py-12 lg:mt-16">
+    <Container className="relative z-50 overflow-hidden bg-white py-6 min-[1800px]:mt-0 sm:py-12 lg:mt-16">
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
         {/* Left Side: Image with Floating Notification */}
         <div className="relative h-[110%] min-h-80 w-full overflow-hidden rounded-2xl">

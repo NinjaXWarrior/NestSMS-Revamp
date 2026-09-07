@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { fontGeist } from "@/lib/fonts";
 import { LocaleProvider } from "@/lib/i18n/LocaleProvider";
 import { cn } from "@/lib/utils";
+import { ThemeProvider } from "@/providers/ThemeProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,10 +17,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={cn("h-full", "antialiased", fontGeist.variable)}>
+    <html
+      lang="en"
+      className={cn("h-full", "antialiased", fontGeist.variable)}
+      suppressHydrationWarning
+    >
       <body className="flex min-h-full flex-col">
         {/* <SmoothScroll> */}
-        <LocaleProvider>{children}</LocaleProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <LocaleProvider>{children}</LocaleProvider>
+        </ThemeProvider>
         {/* </SmoothScroll> */}
       </body>
     </html>

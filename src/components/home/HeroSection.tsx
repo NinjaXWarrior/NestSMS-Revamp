@@ -118,7 +118,7 @@ export default function HeroSection() {
             alt="Hero Image"
             width={800}
             height={800}
-            className="min-w-[1900px]:max-w-150 relative z-20 h-auto w-full max-w-120 lg:w-100"
+            className="min-w-[1900px]:max-w-200 relative z-20 h-auto w-full max-w-120 lg:min-w-100"
           />
         </div>
       </div>

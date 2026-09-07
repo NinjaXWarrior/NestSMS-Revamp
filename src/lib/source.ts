@@ -1,5 +1,5 @@
 import { loader } from "fumadocs-core/source";
-import { docs, faq, toolDocs } from "../../.source/server";
+import { docs, faq, legal, toolDocs } from "../../.source/server";
 
 /**
  * Looks up a tool page's compiled MDX by its route segment.
@@ -69,3 +69,38 @@ export const docsSource = loader({
   baseUrl: "/docs",
   source: docs.toFumadocsSource(),
 });
+
+/* ─────────────────────────── Legal ─────────────────────────── */
+
+/**
+ * Legal documents under `/legal`.
+ *
+ * Same pattern as FAQ — flat collection, grouped by the `category` frontmatter
+ * field. Route segments are simple file names (e.g. `terms-of-service.mdx` →
+ * `/legal/terms-of-service`).
+ */
+export type LegalDoc = (typeof legal)[number];
+
+export function getAllLegalDocs(): LegalDoc[] {
+  return [...legal].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+}
+
+export function getLegalsByCategory(): Record<string, LegalDoc[]> {
+  const grouped: Record<string, LegalDoc[]> = {};
+  for (const doc of getAllLegalDocs()) {
+    const category = doc.category;
+    grouped[category] ??= [];
+    grouped[category].push(doc);
+  }
+  return grouped;
+}
+
+export function getLegalDoc(slug: string) {
+  return legal.find((doc) => doc.info.path === `${slug}.mdx`);
+}
+
+export function getAllLegalSlugs(): { slug: string }[] {
+  return legal.map((doc) => ({
+    slug: doc.info.path.replace(/\.mdx$/, ""),
+  }));
+}

@@ -57,6 +57,26 @@ export const docs = defineDocs({
   },
 });
 
+/**
+ * Legal pages shown at `/legal` and `/legal/<slug>`.
+ *
+ * Each document lives in `content/legal/<slug>.mdx`. The sidebar on the legal
+ * landing page links to every page; the `category` field groups them visually
+ * and `order` controls sort position within each category.
+ */
+export const legal = defineCollections({
+  type: "doc",
+  dir: "content/legal",
+  schema: z.object({
+    /** Document title — shown in the sidebar and as the <h1>. */
+    title: z.string(),
+    /** Grouping category for the legal landing page sidebar. */
+    category: z.string(),
+    /** Sort position within its category. Lower first. */
+    order: z.number().default(0),
+  }),
+});
+
 export default defineConfig({
   mdxOptions: {
     rehypeCodeOptions: {

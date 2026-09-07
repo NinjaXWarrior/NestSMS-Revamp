@@ -51,7 +51,7 @@ export default function TrustedBrandsSection({
               {/* Brand Logo Pill */}
               <div
                 className={cn(
-                  "flex h-13 w-23 shrink-0 items-center justify-center rounded-[2rem] bg-white shadow transition-[transform,box-shadow] duration-300 ease-out min-[1900px]:w-35 sm:h-16 sm:w-40 sm:shadow-[-2px_2px_2px_#00000025] lg:w-32",
+                  "flex h-13 w-23 shrink-0 items-center justify-center rounded-[2rem] bg-white shadow transition-[transform,box-shadow] duration-300 ease-out min-[1900px]:w-35 sm:h-16 sm:w-40 sm:shadow-[-1px_2px_2px_#00000025] lg:w-32",
                   pillClassName,
                 )}
               >
