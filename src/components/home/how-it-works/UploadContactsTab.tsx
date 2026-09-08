@@ -118,7 +118,7 @@ const UploadContactsTab = ({ isUploading, onUpload }: UploadContactsTabProps) =>
               alt="CSV Icon"
               width={24}
               height={24}
-              className="h-auto w-auto"
+              className="pointer-events-none h-auto w-auto"
             />
             <Text
               variant="paragraphMedium"
