@@ -1,1 +1,2 @@
 lint-staged
+tsc --noEmit -p tsconfig.check.json
