@@ -7,10 +7,12 @@ export default function GradientWrapper({
   children,
   src,
   rootClassName,
+  imageClassName,
 }: {
   children: React.ReactNode;
   src: string;
   rootClassName?: ClassNameValue;
+  imageClassName?: ClassNameValue;
 }) {
   return (
     <div className={cn("relative", rootClassName)}>
@@ -19,11 +21,11 @@ export default function GradientWrapper({
           src={src}
           alt="Gradient Background"
           fill
-          className="object-cover object-center"
+          className={cn("rounded-t-xl object-cover object-center", imageClassName)}
           aria-hidden="true"
         />
       </div>
-      <div className="relative">{children}</div>
+      <div className="relative z-20">{children}</div>
     </div>
   );
 }

@@ -17,4 +17,6 @@ export interface ContactFormValues {
   message: string;
   /** Id of the selected pricing plan, or "custom". */
   tier: string;
+  /** Google reCAPTCHA v2 token — set when the user checks the CAPTCHA box. */
+  captchaToken: string;
 }

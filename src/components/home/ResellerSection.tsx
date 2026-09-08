@@ -1,14 +1,14 @@
 import Image from "next/image";
 import Icon from "@/components/common/icon";
 import { RESELLER_FEATURES } from "@/constants/home";
-import { FlexColumn, Text } from "../common/layout";
+import { Container, FlexColumn, Text } from "../common/layout";
 
 // --- Main Component ---
 export default function ResellerSection() {
   const features = RESELLER_FEATURES;
 
   return (
-    <div className="py-12">
+    <Container className="py-6 sm:py-12">
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-24">
         {/* Left Side: Text and Features List */}
         <FlexColumn>
@@ -48,9 +48,9 @@ export default function ResellerSection() {
           </FlexColumn>
         </FlexColumn>
 
-        <div className="relative flex w-full items-center justify-center overflow-hidden rounded-[2rem]">
+        <div className="relative flex w-full items-center justify-center overflow-hidden rounded-sm lg:rounded-[2rem]">
           <Image
-            src="/images/home/dashboard.avif" // Update to your actual image path
+            src="/images/home/reseller-dashboard.avif" // Update to your actual image path
             alt="Reseller Dashboard Interface Mockup"
             width={900}
             height={700}
@@ -60,6 +60,6 @@ export default function ResellerSection() {
           />
         </div>
       </div>
-    </div>
+    </Container>
   );
 }

@@ -1,9 +1,127 @@
-import React from "react";
+import Image from "next/image";
+import { Icon } from "@iconify/react";
+import { Flex, FlexColumn, Text } from "../common/layout";
+import { Button } from "../ui/button";
+import FloatingPathIcons from "./floating-path-icons";
 
 export default function HeroSection() {
   return (
-    <div className="flex min-h-[90vh] items-center justify-center">
-      <h2 className="text-7xl">Hero Section</h2>
-    </div>
+    <FlexColumn className="relative items-center justify-center overflow-hidden sm:min-h-[95vh] lg:max-h-screen">
+      <div className="absolute right-0 bottom-0 left-0 z-50 h-70 bg-linear-to-t from-white md:h-[15%]" />
+
+      <div className="absolute inset-0 bg-[#D4E7FE]" />
+
+      <FlexColumn className="relative z-20 items-center justify-center gap-4 px-4 pt-24 sm:pt-35">
+        <Text
+          as="h1"
+          variant="heading1"
+          weight={"semibold"}
+          className="max-w-2xl text-center xl:text-[52px]!"
+        >
+          Best Bulk SMS Service Provider in Nepal
+        </Text>
+
+        <Text variant="paragraphLarge" className="max-w-2xl text-center font-medium">
+          Reach thousands of customers instantly across all local networks with bulk SMS in Nepal
+          using Nepal’s leading bulk SMS marketing platform.
+        </Text>
+
+        <Flex className="flex-row! gap-4" md={"true"}>
+          <Button size={"lg"}>Get Started</Button>
+          <Button variant="outline" size={"lg"} className="border-black!">
+            Learn More
+          </Button>
+        </Flex>
+
+        <Flex md="1" className="items-center text-sm sm:text-base">
+          Excellent
+          <div className="ml-1 flex items-center gap-0.5">
+            {[...Array(4)].map((_, index) => (
+              <Icon
+                key={index}
+                icon={"ant-design:star-filled"}
+                className="[&_path]:fill-[#F8B805] [&_path]:stroke-[#F8B805]"
+              />
+            ))}
+            <Icon icon={""} className="[&_path]:fill-[#F8B805] [&_path]:stroke-[#F8B805]" />
+          </div>
+          <span className="font-semibold">300+</span>
+          <span className="underline"> Reviews on</span>
+          <Image
+            src="/images/icons/google.svg"
+            alt="Logo"
+            width={100}
+            height={100}
+            className="size-4.5"
+          />
+        </Flex>
+      </FlexColumn>
+
+      <div className="min-h-[50vh] w-full border min-[1900px]:min-h-[40vh]">
+        <video
+          src="/video/vdo.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 top-[15%]! h-full w-full rounded-lg object-cover object-top"
+        />
+
+        <div className="relative flex items-end justify-center pt-6 min-[1900px]:pt-20">
+          <div className="absolute top-0 right-0 bottom-0 left-0">
+            <svg
+              width="2000"
+              height="300"
+              viewBox="0 0 8101 946"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                id="hero-path-1"
+                d="M0.261719 0.425781C1116.43 692.926 4299.06 1680.53 8100.26 90.9258"
+                stroke="transparent"
+              />
+            </svg>
+          </div>
+          <div className="absolute top-1/2 right-0 left-0">
+            <svg
+              width="8101"
+              height="102"
+              viewBox="0 0 8101 102"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path id="hero-path-2" d="M0.0078125 0.5L8100.01 101.5" stroke="transparent" />
+            </svg>
+          </div>
+
+          <div className="absolute right-0 -bottom-10 left-0">
+            <svg
+              width="2000"
+              height="300"
+              viewBox="0 0 8111 1041"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                id="hero-path-3"
+                d="M0.296875 1040.27C985.63 307.433 3987.2 -762.833 8110.8 818.767"
+                stroke="transparent"
+              />
+            </svg>
+          </div>
+
+          <FloatingPathIcons />
+
+          <Image
+            src="/images/home/nestsms.avif"
+            alt="Hero Image"
+            width={800}
+            height={800}
+            className="min-w-[1900px]:max-w-200 relative z-20 mt-auto h-auto w-full max-w-120 lg:min-w-100"
+          />
+        </div>
+      </div>
+    </FlexColumn>
   );
 }

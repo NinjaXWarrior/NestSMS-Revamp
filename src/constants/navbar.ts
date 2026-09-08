@@ -69,7 +69,7 @@ export type SocialLink = {
 
 // ---------- Desktop nav ----------
 export const NAV_ITEMS: NavItem[] = [
-  { id: 1, label: "Features", link: "/features" },
+  { id: 1, label: "Features", link: "/features/bulk-sms" },
   {
     id: 2,
     label: "Tools",
@@ -79,25 +79,25 @@ export const NAV_ITEMS: NavItem[] = [
           {
             label: "SMS Length & Pricing Calculator",
             description: "Character count, encoding & segment usage",
-            href: "/sms-length/",
+            href: "/tools/sms-length/",
             iconSrc: "/images/shared/navbar/cash_icon.svg",
           },
           {
             label: "Unicode Character Calculator",
             description: "Character count, encoding & segment usage",
-            href: "/unicode-length/",
+            href: "/tools/unicode-length/",
             iconSrc: "/images/shared/navbar/calculation_icon.svg",
           },
           {
             label: "VCF to CSV",
             description: "Character count, encoding & segment usage",
-            href: "/vcf-to-csv/",
+            href: "/tools/vcf-to-csv/",
             iconSrc: "/images/shared/navbar/document_icon.svg",
           },
           {
             label: "Language Translator",
             description: "Character count, encoding & segment usage",
-            href: "/language-translator/",
+            href: "/tools/language-translator/",
             iconSrc: "/images/shared/navbar/translate_icon.svg",
           },
         ],
@@ -119,7 +119,7 @@ export const MOBILE_NAV_ITEMS: MobileNavItem[] = [
     subItems: [
       {
         label: "SMS Length & Pricing Calculator",
-        href: "/tools/sms-length/",
+        href: "/tools/tools/sms-length/",
         iconSrc: "/images/shared/navbar/cash_icon.svg",
       },
       {

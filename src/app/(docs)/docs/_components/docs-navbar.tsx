@@ -1,21 +1,15 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTheme } from "next-themes";
 import Icon from "@/components/common/icon";
 import { DocsSearch } from "./docs-search";
 
 export function DocsNavbar() {
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const { resolvedTheme, setTheme } = useTheme();
   const pathname = usePathname();
-
-  const toggleTheme = () => {
-    const newTheme = theme === "light" ? "dark" : "light";
-    setTheme(newTheme);
-    document.documentElement.classList.toggle("dark");
-  };
 
   // Check if current path is API reference
   const isApiReference = pathname?.startsWith("/docs/api-reference");
@@ -93,14 +87,14 @@ export function DocsNavbar() {
 
           {/* Theme Toggle */}
           <button
-            onClick={toggleTheme}
+            onClick={() => setTheme(resolvedTheme !== "light" ? "light" : "dark")}
             className="rounded-md p-2 text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100"
             aria-label="Toggle theme"
           >
-            {theme === "light" ? (
-              <Icon name="lucide:sun" className="h-5 w-5" />
-            ) : (
+            {resolvedTheme === "dark" ? (
               <Icon name="lucide:moon" className="h-5 w-5" />
+            ) : (
+              <Icon name="lucide:sun" className="h-5 w-5" />
             )}
           </button>
 

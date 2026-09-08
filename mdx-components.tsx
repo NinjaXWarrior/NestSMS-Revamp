@@ -4,6 +4,15 @@ import { CodeBlock } from "./src/app/(docs)/docs/_components/code-block";
 import { CodeTabs } from "./src/app/(docs)/docs/_components/code-tabs";
 import { CopyButton } from "./src/app/(docs)/docs/_components/copy-button";
 
+/** Safely derive a slug id from MDX heading/paragraph children.
+ *  Only produces an id when children is a plain string — React elements
+ *  (arrays, objects) cannot be meaningfully slugified and would throw
+ *  String(reactElement) → "[object Object]" during SSR. */
+function toId(children: React.ReactNode): string | undefined {
+  if (typeof children !== "string") return undefined;
+  return children.toLowerCase().replace(/\s+/g, "-");
+}
+
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
     // Custom components
@@ -27,31 +36,31 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
 
     // Style other elements
     h1: ({ children, ...props }) => (
-      <h1 id={String(children).toLowerCase().replace(/\s+/g, "-")} {...props} className="text-2xl!">
+      <h1 id={toId(children)} {...props} className="text-2xl!">
         {children}
       </h1>
     ),
 
     h2: ({ children, ...props }) => (
-      <h2 id={String(children).toLowerCase().replace(/\s+/g, "-")} {...props} className="text-xl!">
+      <h2 id={toId(children)} {...props} className="text-xl!">
         {children}
       </h2>
     ),
 
     h3: ({ children, ...props }) => (
-      <h3 id={String(children).toLowerCase().replace(/\s+/g, "-")} {...props} className="text-lg!">
+      <h3 id={toId(children)} {...props} className="text-lg!">
         {children}
       </h3>
     ),
 
     p: ({ children, ...props }) => (
-      <p id={String(children).toLowerCase().replace(/\s+/g, "-")} {...props} className="text-base!">
+      <p {...props} className="text-base!">
         {children}
       </p>
     ),
 
     h4: ({ children, ...props }) => (
-      <h4 id={String(children).toLowerCase().replace(/\s+/g, "-")} {...props}>
+      <h4 id={toId(children)} {...props}>
         {children}
       </h4>
     ),
@@ -70,6 +79,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
             borderCollapse: "collapse",
             fontSize: "14px",
           }}
+
           {...props}
         >
           {children}

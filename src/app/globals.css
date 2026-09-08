@@ -12,14 +12,14 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
+  --primary: #0ea5e9;
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
+  --secondary-foreground: #0ea5e9;
   --muted: oklch(96.346% 0.00319 15.323);
   --muted-foreground: oklch(0.556 0 0);
   --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --accent-foreground: #0ea5e9;
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
@@ -32,18 +32,21 @@
   --radius: 0.625rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary: #0ea5e9;
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-accent-foreground: #0ea5e9;
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
 
   /* primary colors palette */
-  --primary-nestsms: oklch(0.534 0.26 262.4);
+  --primary-nestsms: #0ea5e9;
   --primary-foreground-nestsms: oklch(0.985 0 0);
+
+  --secondary-nestsms: #1e1e1e;
+  --secondary-foreground-nestsms: oklch(0.985 0 0);
 
   /* SMS character analyser: one colour per GSM 03.38 character class. */
   --sms-character-standard: #bae6fd;
@@ -54,12 +57,12 @@
 .dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
+  --card: #0ea5e9;
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
+  --popover: #0ea5e9;
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
+  --primary-foreground: #0ea5e9;
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
@@ -75,7 +78,7 @@
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
+  --sidebar: #0ea5e9;
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.488 0.243 264.376);
   --sidebar-primary-foreground: oklch(0.985 0 0);
@@ -128,13 +131,14 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  /* Add your custom nestsms colors here */
-  --color-primary-nestsms: var(--primary-nestsms);
-  --color-primary-foreground-nestsms: var(--primary-foreground-nestsms);
-
   --color-sms-character-standard: var(--sms-character-standard);
   --color-sms-character-extended: var(--sms-character-extended);
   --color-sms-character-non-gsm: var(--sms-character-non-gsm);
+
+  --color-primary-nestsms: var(--primary-nestsms);
+  --color-primary-foreground-nestsms: var(--primary-foreground-nestsms);
+  --color-secondary-nestsms: var(--secondary-nestsms);
+  --color-secondary-foreground-nestsms: var(--secondary-foreground-nestsms);
 }
 
 @layer base {
@@ -170,7 +174,7 @@
     max-width: 96rem;
   }
   @media (width >= 120rem) {
-    max-width: 110rem;
+    max-width: 100rem;
   }
 }
 
@@ -254,7 +258,7 @@ button {
 }
 
 .docs-content a {
-  @apply font-medium text-blue-600 underline decoration-blue-600/30 underline-offset-2 transition-colors hover:text-blue-700 hover:decoration-blue-700/50 dark:text-blue-400 dark:decoration-blue-400/30 dark:hover:text-blue-300 dark:hover:decoration-blue-300/50;
+  @apply text-primary decoration-primary/30 font-medium underline underline-offset-2 transition-colors hover:text-blue-700 hover:decoration-blue-700/50 dark:text-blue-400 dark:decoration-blue-400/30 dark:hover:text-blue-300 dark:hover:decoration-blue-300/50;
 }
 
 .docs-content ul,
@@ -293,6 +297,38 @@ button {
 
 .docs-content pre code {
   @apply block font-mono text-sm leading-relaxed text-gray-900 dark:text-gray-100;
+}
+
+/* Shiki dual theme support - hide dark theme in light mode and vice versa */
+html:not(.dark) pre code [data-theme="dark"],
+html:not(.dark) pre code [data-theme="dark"] span {
+  display: none !important;
+}
+
+html.dark pre code [data-theme="light"],
+html.dark pre code [data-theme="light"] span {
+  display: none !important;
+}
+
+/* Remove Shiki's inline background styles on nested pre elements */
+.not-prose pre code > pre,
+.not-prose pre code > pre > code {
+  background: transparent !important;
+  background-color: transparent !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Ensure nested code elements from Shiki don't have backgrounds */
+.not-prose code pre {
+  background: transparent !important;
+}
+
+/* Removed hardcoded pre > code background styles because CodeBlock uses Tailwind classes */
+
+/* Override any inline background styles from Shiki on spans */
+.not-prose pre code span[style*="background"] {
+  background: transparent !important;
 }
 
 .docs-content blockquote {

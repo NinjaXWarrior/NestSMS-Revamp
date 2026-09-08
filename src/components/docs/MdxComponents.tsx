@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
  */
 export function Steps({ children }: { children?: React.ReactNode }) {
   return (
-    <div className="my-8 rounded-xl bg-blue-50/70 p-6 text-slate-700 [&_li]:pl-1 [&_li::marker]:font-semibold [&_li::marker]:text-blue-600 [&_ol]:list-decimal [&_ol]:space-y-3 [&_ol]:pl-5">
+    <div className="[&_li::marker]:text-primary my-4 rounded-xl bg-blue-50/70 p-4 text-slate-700 md:p-6 lg:my-8 [&_li]:pl-1 [&_li::marker]:font-semibold [&_ol]:list-decimal [&_ol]:space-y-3 [&_ol]:pl-5">
       {children}
     </div>
   );
@@ -37,8 +37,8 @@ export function Callout({
   return (
     <aside
       className={cn(
-        "my-8 rounded-xl border-l-4 px-5 py-4 text-slate-700",
-        type === "warn" ? "border-amber-400 bg-amber-50" : "border-blue-500 bg-blue-50",
+        "my-4 rounded-xl border-l-4 px-4 py-4 text-slate-700 md:my-6 lg:my-6 lg:px-5",
+        type === "warn" ? "border-amber-400 bg-amber-50" : "border-primary bg-primary",
       )}
     >
       {children}
@@ -52,7 +52,7 @@ export const mdxComponents: MDXComponents = {
       as="h2"
       variant="heading3"
       weight="semibold"
-      className="mt-14 mb-4 scroll-mt-28 text-slate-900 first:mt-0"
+      className="mt-6 scroll-mt-28 border-none! pb-0! leading-snug! text-slate-900 first:mt-0 sm:mb-1! md:mt-8 lg:mt-8!"
       {...props}
     >
       {children}
@@ -63,24 +63,24 @@ export const mdxComponents: MDXComponents = {
       as="h3"
       variant="heading4"
       weight="semibold"
-      className="mt-10 mb-3 scroll-mt-28 text-slate-900"
+      className="mt-6 scroll-mt-28 text-slate-900 sm:mb-3 md:mt-8"
       {...props}
     >
       {children}
     </Text>
   ),
   p: ({ children, ...props }) => (
-    <Text variant="paragraphMedium" className="my-4 text-slate-600" {...props}>
+    <Text variant="paragraphMedium" className="my-2 text-slate-600" {...props}>
       {children}
     </Text>
   ),
   ul: ({ children, ...props }) => (
-    <ul className="my-4 list-disc space-y-2 pl-5 text-slate-600" {...props}>
+    <ul className="my-4 list-disc space-y-2 pl-2 text-slate-600 md:pl-3 lg:pl-5" {...props}>
       {children}
     </ul>
   ),
   ol: ({ children, ...props }) => (
-    <ol className="my-4 list-decimal space-y-2 pl-5 text-slate-600" {...props}>
+    <ol className="my-4 list-decimal space-y-2 pl-2 text-slate-600 md:pl-3 lg:pl-5" {...props}>
       {children}
     </ol>
   ),
@@ -111,10 +111,8 @@ export const mdxComponents: MDXComponents = {
       {children}
     </Link>
   ),
-  // Tables are the widest thing in the prose, so they scroll inside their own
-  // box rather than forcing the whole page sideways on a phone.
   table: ({ children, ...props }) => (
-    <div className="my-8 overflow-x-auto rounded-xl border border-slate-200">
+    <div className="my-8 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
       <table className="w-full border-collapse text-left" {...props}>
         {children}
       </table>
@@ -122,7 +120,7 @@ export const mdxComponents: MDXComponents = {
   ),
   th: ({ children, ...props }) => (
     <th
-      className="border-b border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-900"
+      className="border-b border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
       {...props}
     >
       {children}
@@ -130,7 +128,7 @@ export const mdxComponents: MDXComponents = {
   ),
   td: ({ children, ...props }) => (
     <td
-      className="border-b border-slate-100 px-4 py-3 align-top text-sm text-slate-600 first:font-medium first:text-slate-900"
+      className="border-b border-slate-100 px-4 py-3 align-top text-sm text-slate-600 first:font-medium first:text-slate-900 dark:border-slate-800 dark:text-slate-300 first:dark:text-slate-100"
       {...props}
     >
       {children}

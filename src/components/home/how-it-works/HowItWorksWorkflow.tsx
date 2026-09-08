@@ -1,6 +1,8 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Container, Text } from "@/components/common/layout";
 import { MESSAGE_TEMPLATES } from "@/constants/home";
 import { WorkflowTab } from "@/types/home";
@@ -56,6 +58,18 @@ export default function HowItWorksWorkflow() {
     setIsNepali(checked);
   }, []);
 
+  // Refresh ScrollTrigger when tab content changes height
+  useEffect(() => {
+    // Debounce + rAF to let the new tab content render and settle before
+    // recalculating all ScrollTrigger positions (including pinned sections).
+    const timer = setTimeout(() => {
+      requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [activeTab]);
+
   const getSubtitle = () => {
     switch (activeTab) {
       case "upload":
@@ -67,15 +81,26 @@ export default function HowItWorksWorkflow() {
   };
 
   return (
-    <section className="relative my-12 overflow-hidden bg-gradient-to-b from-[#e3eeff] via-[#edf4ff] to-[#f7faff] py-16">
-      {/* Background Soft Glows */}
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-lg bg-blue-200/40 blur-3xl" />
-      <div className="pointer-events-none absolute top-1/2 left-0 h-[300px] w-full bg-gradient-to-r from-teal-200/20 via-pink-200/20 to-indigo-200/20 blur-2xl" />
+    <section className="relative overflow-visible py-16 sm:mt-12 sm:mb-6">
+      <div className="absolute top-0 right-0 left-0 z-0 h-5 bg-linear-to-b from-white" />
+      <div className="pointer-events-none absolute right-0 bottom-0 left-0 z-0 h-10 bg-linear-to-t from-white" />
 
-      <Container className="relative z-10">
+      <div className="absolute inset-0 -z-10">
+        <div className="relative h-full w-full">
+          <Image
+            src="/images/home/background.avif"
+            alt="How it works background"
+            fill
+            className="object-cover object-center"
+            priority
+          />
+        </div>
+      </div>
+
+      <Container className="relative z-10 min-h-0">
         {/* Section Heading */}
         <div className="mb-10 text-center">
-          <Text as="h2" variant="displaySmall" weight="bold" className="text-slate-900">
+          <Text as="h2" variant="heading2" weight="semibold" className="text-slate-900">
             How to Send Bulk SMS in Nepal?
           </Text>
         </div>
@@ -91,24 +116,26 @@ export default function HowItWorksWorkflow() {
         </div>
 
         {/* Tab Content */}
-        {activeTab === "upload" && (
-          <UploadContactsTab isUploading={isUploading} onUpload={handleUploadInteraction} />
-        )}
+        <div className="min-h-0 pb-8">
+          {activeTab === "upload" && (
+            <UploadContactsTab isUploading={isUploading} onUpload={handleUploadInteraction} />
+          )}
 
-        {activeTab === "compose" && (
-          <ComposeMessageTab
-            message={message}
-            isNepali={isNepali}
-            selectedTemplate={selectedTemplate}
-            isSending={isSending}
-            onMessageChange={handleMessageChange}
-            onToggleNepali={handleToggleNepali}
-            onSelectTemplate={handleSelectTemplate}
-            onSend={handleSendMessage}
-          />
-        )}
+          {activeTab === "compose" && (
+            <ComposeMessageTab
+              message={message}
+              isNepali={isNepali}
+              selectedTemplate={selectedTemplate}
+              isSending={isSending}
+              onMessageChange={handleMessageChange}
+              onToggleNepali={handleToggleNepali}
+              onSelectTemplate={handleSelectTemplate}
+              onSend={handleSendMessage}
+            />
+          )}
 
-        {activeTab === "sent" && <SentTab message={message} />}
+          {activeTab === "sent" && <SentTab message={message} />}
+        </div>
       </Container>
     </section>
   );

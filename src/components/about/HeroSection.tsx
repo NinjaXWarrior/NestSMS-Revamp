@@ -1,20 +1,21 @@
+import Image from "next/image";
 import { Container, FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import { Button } from "@/components/ui/button";
 import { ABOUT_HERO } from "@/constants/about";
+import { CLOUD_BG_URL } from "@/constants/global";
 import PhotoStack from "./PhotoStack";
 
 export default function HeroSection() {
   const { title, description, primaryCta, secondaryCta } = ABOUT_HERO;
-
   return (
-    // The sky runs full-bleed behind the fixed navbar and fades into the page
-    // background, so the hero and the section under it share one seam.
-    // ponytail: a CSS gradient, not an image — the cloud plate the contact
-    // hero reaches for (`/images/shared/clouds-bg.png`) isn't in `public/`.
-    // Drop that file in and swap this gradient for a background-image layer.
-    <section className="overflow-hidden bg-linear-to-b from-[#c6dbf5] via-[#dfeafb] to-white pt-28 pb-14 md:pt-36">
-      <Container padding="default">
-        <FlexColumn className="items-center text-center" gap={5}>
+    <section className="relative overflow-hidden pt-28 pb-14 md:pt-36">
+      <div className="absolute inset-0">
+        <div className="relative h-full w-full">
+          <Image src={CLOUD_BG_URL} alt="" fill />
+        </div>
+      </div>
+      <Container padding="default" className="relative z-20">
+        <FlexColumn className="items-center text-center">
           <Text
             as="h1"
             variant="displaySmall"
@@ -26,11 +27,11 @@ export default function HeroSection() {
           <Text variant="paragraphLarge" weight="semibold" className="max-w-2xl text-balance">
             {description}
           </Text>
-          <FlexRow className="flex-wrap justify-center" gap={3}>
-            <Button size="md" href={primaryCta.href}>
+          <FlexRow className="flex-wrap justify-center gap-3">
+            <Button size="lg" href={primaryCta.href}>
               {primaryCta.label}
             </Button>
-            <Button variant="outline" size="md" href={secondaryCta.href} className="">
+            <Button variant="outline" size="lg" href={secondaryCta.href} className="">
               {secondaryCta.label}
             </Button>
           </FlexRow>

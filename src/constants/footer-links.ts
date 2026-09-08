@@ -4,18 +4,20 @@ import { FooterLink, FooterNavigationGroups } from "@/types/Footer";
 export const FOOTER_NAVIGATION: FooterNavigationGroups = {
   Product: [
     { label: "Home", href: "/" },
-    { label: "Features", href: "/features/" },
+    { label: "Features", href: "/features/bulk-sms/" },
     { label: "Blog", href: "/blog/" },
-    { label: "Services", href: "/services/" },
   ],
   Company: [
     { label: "About", href: "/about/" },
     { label: "Contact us", href: "/contact/" },
+    { label: "FAQ", href: "/faq/" },
   ],
   Tools: [
-    { label: "SMS length calculator", href: "/tools/sms-length/" },
-    { label: "Uni-Code SMS length calculator", href: "/tools/unicode-length/" },
-    { label: "Pricing calculator", href: "/tools/pricing/" },
+    { label: "VCF to CSV", href: "/tools/vcf-to-csv/" },
+    { label: "URL Shortener", href: "/tools/url-shortener/" },
+    { label: "Language translator", href: "/tools/language-translator/" },
+    { label: "SMS length calculator", href: "/tools/tools/sms-length/" },
+    { label: "UniCode length calculator", href: "/tools/unicode-length/" },
   ],
 };
 
@@ -43,7 +45,15 @@ export const AI_ICONS = [
 ];
 
 export const LEGAL_LINKS = [
-  { label: "Terms of Service", href: "/terms-of-service/" },
+  { label: "Terms of Service", href: "/legal/terms-of-service/" },
   { label: "Legal", href: "/legal/" },
-  { label: "Privacy Policy", href: "/privacy-policy/" },
+  { label: "Privacy Policy", href: "/legal/privacy-policy/" },
 ];
+
+export const AI_Model_ICONS = [
+  { name: "openai-chatgpt", src: "arcticons:openai-chatgpt", size: 34 , iconclassNzame:" stroke-2! "},
+  { name: "gemini", src: "vscode-icons:file-type-gemini", size: 34 },
+  { name: "claude", src: "logos:claude-icon", size: 30 },
+  { name: "grok", src: "thesvg:grok-xai", size: 34 },
+  { name: "perplexity", src: "ant-design:perplexity-filled", size: 30 },
+]

@@ -14,3 +14,5 @@ export const INPUT_DEFAULT_PLACEHOLDER = "Search";
 // Single source of truth for the frosted-glass surface
 export const FROSTED_SURFACE =
   "lg:backdrop-blur-lg lgbackdrop-saturate-150 lg:bg-[#FFFFFF80]";
+
+export const GET_STARTED_URL = "https://myaccount.nestsms.com/"

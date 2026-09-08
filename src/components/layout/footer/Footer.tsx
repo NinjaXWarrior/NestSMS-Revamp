@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Icon } from "@iconify/react";
 import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import {
-  AI_ICONS,
+  AI_Model_ICONS,
   CONTACT_INFO,
   FOOTER_NAVIGATION,
   LEGAL_LINKS,
@@ -15,14 +16,11 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer
-      aria-label="Site footer"
-      className={cn("p-4 sm:p-8", invertColors ? "" : "bg-[#1a4bce]")}
-    >
+    <footer aria-label="Site footer" className={cn("p-4 sm:p-8", invertColors ? "" : "bg-primary")}>
       <div
         className={cn(
-          "relative mx-auto overflow-hidden rounded-xl bg-white p-4 py-8 sm:p-8 md:rounded-3xl 2xl:pt-14",
-          invertColors ? "bg-[#1a4bce] text-white" : "bg-white",
+          "relative mx-auto overflow-hidden rounded-xl bg-white py-8 sm:p-8 md:rounded-[12px] 2xl:pt-14",
+          invertColors ? "bg-primary text-white" : "bg-white",
         )}
       >
         <div className="container">
@@ -46,7 +44,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                   alt="Nest SMS Logo"
                   width={160}
                   height={40}
-                  className="h-8 w-auto object-contain lg:h-12"
+                  className="relative z-20 h-8 w-auto cursor-pointer object-contain lg:h-10"
                   priority
                 />
               </Link>
@@ -92,7 +90,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                 </FlexColumn>
 
                 {/* Ask AI */}
-                <FlexColumn className="mt-5 gap-3">
+                <FlexColumn className="mt-6 gap-3 lg:mt-8">
                   <Text
                     variant="labelLarge"
                     weight="bold"
@@ -101,15 +99,16 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                     Ask AI about NestSMS
                   </Text>
 
-                  <FlexRow className="mt-3 items-center gap-4">
-                    {AI_ICONS.map((icon) => (
-                      <Image
-                        key={icon.alt}
-                        src={icon.src}
-                        alt={icon.alt}
-                        width={24}
-                        height={24}
-                        className="h-6 w-6 cursor-pointer object-contain transition-all"
+                  <FlexRow className="mt-2 items-center gap-4">
+                    {AI_Model_ICONS.map(({ name, src, iconclassNzame }) => (
+                      <Icon
+                        key={name}
+                        icon={src}
+                        className={cn(
+                          "size-8 cursor-pointer object-contain",
+                          invertColors && "stroke-white!",
+                          iconclassNzame,
+                        )}
                       />
                     ))}
                   </FlexRow>
@@ -118,7 +117,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
             </FlexColumn>
 
             {/* Right Columns: Navigation Links */}
-            <div className="col-span-1 lg:col-span-8 lg:pl-12">
+            <div className="col-span-1 lg:col-span-8 lg:pl-4">
               <div className="grid gap-8 sm:grid-cols-2 sm:gap-2 md:grid-cols-4">
                 {/* Dynamic Navigation Columns */}
                 {Object.entries(FOOTER_NAVIGATION).map(([category, links]) => (
@@ -180,14 +179,14 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                 </Text>
 
                 <div className="mt-1 flex items-center gap-4">
-                  {AI_ICONS.map((icon) => (
-                    <Image
-                      key={icon.alt}
-                      src={icon.src}
-                      alt={icon.alt}
-                      width={24}
-                      height={24}
-                      className="h-6 w-6 cursor-pointer object-contain"
+                  {AI_Model_ICONS.map(({ name }) => (
+                    <Icon
+                      key={name}
+                      icon={name}
+                      className={cn(
+                        "cursor-pointer object-contain",
+                        invertColors && "stroke-white!",
+                      )}
                     />
                   ))}
                 </div>
@@ -196,7 +195,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
           </div>
 
           {/* Decorative Background Graphic - Desktop */}
-          <div className="pointer-events-none relative hidden h-32 w-full items-end justify-center opacity-40 select-none sm:flex md:mt-12 md:h-64">
+          <div className="pointer-events-none relative hidden h-32 w-full items-end justify-center opacity-40 select-none sm:flex md:mt-6! md:h-64">
             <Image
               src="/images/shared/footer/nestsms.svg"
               alt="Nest SMS Background"
@@ -232,7 +231,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                   key={link.label}
                   href={link.href}
                   className={cn(
-                    "rounded transition-colors focus:ring-2 focus:ring-blue-500 focus:outline-none",
+                    "rounded transition-colors",
                     invertColors ? "hover:text-white" : "hover:text-gray-900",
                   )}
                 >

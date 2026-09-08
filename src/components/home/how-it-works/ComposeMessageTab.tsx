@@ -19,10 +19,10 @@ const ComposeMessageTab = ({
   onSend,
 }: ComposeMessageTabProps) => {
   return (
-    <section className="animate-fadeIn mx-auto grid max-w-6xl grid-cols-1 items-start gap-12 lg:grid-cols-12">
+    <section className="animate-fadeIn mx-auto grid min-h-0 max-w-6xl grid-cols-1 items-start gap-12 lg:grid-cols-12">
       {/* Left Box: Form Control */}
-      <div className="rounded-xl bg-white p-6 ring-black/5 sm:p-8 lg:col-span-7">
-        <FlexRow className="mb-4 items-center justify-between">
+      <div className="h-fit rounded-xl bg-white p-6 ring-black/5 sm:p-6 lg:col-span-7">
+        <FlexRow className="mb-3 items-center justify-between">
           <Text as="h3" variant="heading4" weight="medium" className="text-slate-900">
             Message
           </Text>
@@ -31,7 +31,7 @@ const ComposeMessageTab = ({
               type="checkbox"
               checked={isNepali}
               onChange={(e) => onToggleNepali(e.target.checked)}
-              className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+              className="text-primary h-4 w-4 rounded border-gray-300 focus:ring-blue-500"
             />
             <Text variant="paragraphSmall" className="text-slate-700 select-none">
               Type in Nepali
@@ -93,7 +93,7 @@ const ComposeMessageTab = ({
             type="button"
             onClick={onSend}
             disabled={isSending}
-            className="bg-primary-nestsms flex items-center gap-2 rounded-lg px-6 py-4 text-white transition-colors hover:bg-blue-600 focus:outline-none"
+            className="bg-primary hover:bg-primary flex items-center gap-2 rounded-lg px-6 py-4 text-white transition-colors focus:outline-none"
           >
             <Text variant="labelMedium" weight="semibold" className="text-white">
               {isSending ? "Sending..." : "Send SMS"}
@@ -104,7 +104,7 @@ const ComposeMessageTab = ({
       </div>
 
       {/* Right Box: Live Preview Mockup */}
-      <FlexColumn className="items-center lg:col-span-5">
+      <FlexColumn className="h-fit items-center lg:col-span-5">
         <Text variant="heading4" weight="bold" className="mb-4 text-slate-900">
           Preview
         </Text>

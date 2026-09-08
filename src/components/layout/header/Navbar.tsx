@@ -16,7 +16,6 @@ import { MobileNavbar } from "./MobileNavbar";
 
 export default function Navbar({ className }: NavbarProps): React.JSX.Element {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isSubmenuOpen, setIsSubmenuOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
 
   useEffect(() => {
@@ -34,27 +33,42 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
   return (
     <Container
       className={cn(
-        "fixed inset-x-0 top-0 z-50",
+        "fixed inset-x-0 top-0 z-99",
         "flex justify-center",
         "max-lg:bg-[#FFFFFFB3] max-lg:backdrop-blur-lg max-lg:backdrop-saturate-150",
-        "md:m-2 md:rounded-lg",
+        "md:m-2 md:rounded-lg lg:mt-4",
         className,
       )}
     >
       <FlexRow
         className={cn(
-          "w-full items-center justify-between px-2 py-3 md:m-2 md:rounded-lg lg:px-4",
-          "transform-gpu transition-[background-color,backdrop-filter,transform,width,margin] duration-500 ease-[cubic-bezier(0.165,0.84,0.44,1)]",
+          // Base layout and styling
+          "w-full items-center justify-between py-2 md:rounded-lg lg:mt-2 lg:py-0",
+          "transform-gpu",
+          // Smooth max-width transition – the only animatable property for width changes
+          "transition-[max-width,background-color,backdrop-filter,transform] duration-500 ease-in-out",
+          "will-change-[max-width]",
           "bg-transparent",
-          !isCollapsed && FROSTED_SURFACE,
-          isCollapsed && "lg:ml-auto lg:w-auto lg:justify-end lg:gap-4",
+          FROSTED_SURFACE,
+
+          // Always right‑aligned when narrower than the container
+          "lg:ml-auto",
+
+          // Expanded state: full width (no max‑width cap)
+          "lg:max-w-full",
+
+          // Collapsed state: capped width, rounded pill
+          isCollapsed && "overflow-hidden rounded-full! lg:max-w-105",
+
+          // Add gap only when expanded (prevents extra spacing in collapsed pill)
+          !isCollapsed && "lg:gap-4",
         )}
       >
         <FlexRow
           className={cn(
             "shrink-0 items-center overflow-hidden",
-            "transition-[max-width,opacity,margin] duration-500 ease-[cubic-bezier(0.165,0.84,0.44,1)]",
-            isCollapsed ? "lg:-ml-4 lg:max-w-0 lg:opacity-0" : "lg:max-w-[220px] lg:opacity-100",
+            "transition-[max-width,opacity,margin] duration-500 ease-in-out",
+            isCollapsed ? "lg:max-w-0 lg:opacity-0" : "lg:max-w-55 lg:pl-4 lg:opacity-100",
           )}
         >
           <Link href="/" className="shrink-0">
@@ -77,11 +91,7 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
           </Link>
         </FlexRow>
 
-        <DesktopNavbar
-          onSubmenuOpenChange={setIsSubmenuOpen}
-          isCollapsed={isCollapsed}
-          onExpand={() => setIsExpanded(true)}
-        />
+        <DesktopNavbar isCollapsed={isCollapsed} onExpand={() => setIsExpanded(true)} />
         <MobileNavbar />
       </FlexRow>
     </Container>

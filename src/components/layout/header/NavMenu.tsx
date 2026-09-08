@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import {
@@ -18,15 +16,15 @@ export function NavMenu({ onOpenChange }: NavMenuProps) {
   return (
     <NavigationMenu onOpenChange={onOpenChange}>
       <NavigationMenuList>
-        {NAV_ITEMS.map((item) => (
-          <NavigationMenuItem key={item.id}>
+        {NAV_ITEMS.map((item, idx) => (
+          <NavigationMenuItem key={idx}>
             {item.subMenus ? (
               <>
                 <NavigationMenuTrigger className="cursor-pointer">
                   {item.label}
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <FlexRow className="justify-center gap-8 p-3">
+                  <FlexRow className="justify-center gap-8 p-3 pt-0!">
                     {item.subMenus.map((group, index) => (
                       <FlexColumn key={index} className="gap-3">
                         <Text

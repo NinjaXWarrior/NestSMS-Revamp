@@ -57,7 +57,8 @@ export const ADVANCE_FEATURES = [
     theme: "blue",
     layout: "text-top",
     pills: ["Once Every Week", "Every Week", "Every Month"],
-    image: "/images/home/auto-remainder.avif",
+    image: "/images/home/remainder.avif",
+    bottomGradient:true
   },
   {
     id: "campaign-sms",
@@ -66,7 +67,7 @@ export const ADVANCE_FEATURES = [
       "Integrate our SMS API with your website or software to automate OTP verification, alerts, and customer communication.",
     theme: "light",
     layout: "image-top",
-    image: "/images/home/sms-campaign.avif",
+    image: "/images/home/campaigns.avif",
   },
   {
     id: "secure-api",
@@ -121,16 +122,7 @@ export const CARDS: SmsCard[] = [
     sender: "CITY_ALERT",
     time: "Today at 7:30 AM",
     msg: "⚠️ Water supply maintenance in Baneshwor, 10 AM–2 PM.",
-  },
-  {
-    tag: "Survey & Feedback",
-    title: "Hear from customers right after they buy",
-    desc: "Trigger short feedback and rating requests after every purchase or visit, and turn replies straight into a live satisfaction score.",
-    cta: "Launch a survey",
-    sender: "FEEDBACK",
-    time: "Today at 4:16 PM",
-    msg: "How was your visit today? Reply 1–5 to rate us.",
-  },
+  }
 ];
 
 

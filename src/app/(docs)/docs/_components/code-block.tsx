@@ -1,10 +1,10 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 import { useState } from "react";
 import Icon from "@/components/common/icon";
 
-interface CodeBlockProps {
+interface CodeBlockProps extends HTMLAttributes<HTMLPreElement> {
   children: ReactNode;
   language?: string;
   filename?: string;
@@ -16,6 +16,8 @@ export function CodeBlock({
   language,
   filename,
   showLineNumbers = false,
+  className,
+  ...props
 }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
 
@@ -28,7 +30,7 @@ export function CodeBlock({
   }
 
   return (
-    <div className="not-prose overflow-hidden rounded-lg border-gray-200 dark:border-gray-800">
+    <div className="not-prose relative overflow-hidden rounded-lg border border-gray-200 bg-gray-50 pb-0 dark:border-gray-800 dark:bg-gray-800">
       {(filename || language) && (
         <div className="flex items-center justify-between border-b border-gray-200 bg-gray-50 px-4 py-3 dark:border-gray-800 dark:bg-gray-900">
           {filename && (
@@ -47,12 +49,13 @@ export function CodeBlock({
         </div>
       )}
       <pre
-        className={`overflow-x-auto bg-gray-50 p-4 text-sm dark:bg-gray-900 ${
+        {...props}
+        className={`!m-0 overflow-x-auto border-0 bg-transparent text-sm ${
           showLineNumbers ? "line-numbers" : ""
-        }`}
+        } ${className || ""}`}
       >
         <code
-          className={`font-mono text-gray-900 dark:text-gray-100 ${
+          className={`block h-full rounded bg-transparent font-mono text-gray-900 dark:text-gray-100 ${
             language ? `language-${language}` : ""
           }`}
         >
@@ -61,7 +64,7 @@ export function CodeBlock({
       </pre>
       {!filename && !language && (
         <button
-          className="absolute top-3 right-3 rounded-md bg-white p-2 text-gray-600 shadow-sm transition-colors hover:bg-gray-100 hover:text-gray-900 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-100"
+          className="absolute top-3 right-3 z-10 rounded-md border border-gray-200 bg-white p-2 text-gray-600 shadow-sm transition-colors hover:bg-gray-100 hover:text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-100"
           onClick={copyCode}
           aria-label="Copy code"
         >

@@ -1,10 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
+import Link from "next/link";
 import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/navigation-menu";
 import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import Icon from "../common/icon";
+
+// Context to allow closing the menu from anywhere
+const NavigationMenuContext = createContext<{
+  closeMenu: () => void;
+} | null>(null);
+
+const useNavigationMenuContext = () => {
+  const context = useContext(NavigationMenuContext);
+  if (!context) {
+    throw new Error("useNavigationMenuContext must be used within NavigationMenu");
+  }
+  return context;
+};
 
 function NavigationMenu({
   align = "start",
@@ -18,11 +32,15 @@ function NavigationMenu({
   }) {
   const [value, setValue] = useState<string | null>(null);
 
+  const closeMenu = () => {
+    setValue(null);
+    onOpenChange?.(false);
+  };
+
   useEffect(() => {
     const handleScroll = () => {
       if (value !== null) {
-        setValue(null);
-        onOpenChange?.(false);
+        closeMenu();
       }
     };
 
@@ -36,22 +54,24 @@ function NavigationMenu({
   }, [value, onOpenChange]);
 
   return (
-    <NavigationMenuPrimitive.Root
-      value={value}
-      onValueChange={(nextValue) => {
-        setValue(nextValue);
-        onOpenChange?.(nextValue !== null);
-      }}
-      data-slot="navigation-menu"
-      className={cn(
-        "group/navigation-menu relative flex max-w-max flex-1 items-center justify-center",
-        className,
-      )}
-      {...props}
-    >
-      {children}
-      <NavigationMenuPositioner align={align} />
-    </NavigationMenuPrimitive.Root>
+    <NavigationMenuContext.Provider value={{ closeMenu }}>
+      <NavigationMenuPrimitive.Root
+        value={value}
+        onValueChange={(nextValue) => {
+          setValue(nextValue);
+          onOpenChange?.(nextValue !== null);
+        }}
+        data-slot="navigation-menu"
+        className={cn(
+          "group/navigation-menu relative flex max-w-max flex-1 items-center justify-center",
+          className,
+        )}
+        {...props}
+      >
+        {children}
+        <NavigationMenuPositioner align={align} />
+      </NavigationMenuPrimitive.Root>
+    </NavigationMenuContext.Provider>
   );
 }
 
@@ -82,7 +102,7 @@ function NavigationMenuItem({
 }
 
 const navigationMenuTriggerStyle = cva(
-  "group/navigation-menu-trigger hover:bg-muted focus:bg-muted focus-visible:ring-ring/30 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted data-open:bg-muted/50 data-open:hover:bg-muted data-open:focus:bg-muted inline-flex h-9 w-max items-center justify-center gap-1 rounded-sm px-2.5 py-1.5 text-base font-normal transition-all outline-none focus-visible:ring-2 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 xl:px-5",
+  "group/navigation-menu-trigger focus-visible:ring-ring/30 data-popup-open:hover:bg-muted data-open:bg-muted/50 data-open:hover:bg-muted data-open:focus:bg-muted inline-flex h-9 w-max items-center justify-center gap-1 rounded-sm px-2.5 py-1.5 text-base font-normal transition-all outline-none hover:bg-white focus-visible:ring-2 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-white xl:px-5",
 );
 
 function NavigationMenuTrigger({
@@ -182,16 +202,53 @@ function NavigationMenuPositioner({
   );
 }
 
-function NavigationMenuLink({ className, ...props }: NavigationMenuPrimitive.Link.Props) {
+function NavigationMenuLink({
+  className,
+  href,
+  children,
+  onClick,
+  ...props
+}: NavigationMenuPrimitive.Link.Props) {
+  const { closeMenu } = useNavigationMenuContext();
+
+  const linkClasses = cn(
+    "hover:bg-muted focus:bg-muted focus-visible:ring-ring/30 data-[active=true]:bg-muted/50 data-[active=true]:hover:bg-muted data-[active=true]:focus:bg-muted flex items-center gap-1.5 rounded-sm p-2 text-xs/relaxed transition-all outline-none focus-visible:ring-2 focus-visible:outline-1 in-data-[slot=navigation-menu-content]:rounded-sm [&_svg:not([class*='size-'])]:size-4",
+    className,
+  );
+
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    closeMenu();
+    // Base UI's onClick expects preventBaseUIHandler(); we don't rely on
+    // Base UI's internal click handling here, so provide a no-op.
+    onClick?.(Object.assign(e, { preventBaseUIHandler: () => {} }));
+  };
+
+  // If href is provided, wrap in Next.js Link for client-side navigation
+  if (href) {
+    return (
+      <NavigationMenuPrimitive.Link
+        data-slot="navigation-menu-link"
+        className={linkClasses}
+        {...props}
+        render={(linkProps) => (
+          <Link href={href} {...linkProps} onClick={handleClick}>
+            {children}
+          </Link>
+        )}
+      />
+    );
+  }
+
+  // Fallback to regular NavigationMenuLink without href
   return (
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
-      className={cn(
-        "hover:bg-muted focus:bg-muted focus-visible:ring-ring/30 data-[active=true]:bg-muted/50 data-[active=true]:hover:bg-muted data-[active=true]:focus:bg-muted flex items-center gap-1.5 rounded-sm p-2 text-xs/relaxed transition-all outline-none focus-visible:ring-2 focus-visible:outline-1 in-data-[slot=navigation-menu-content]:rounded-sm [&_svg:not([class*='size-'])]:size-4",
-        className,
-      )}
+      className={linkClasses}
+      onClick={handleClick}
       {...props}
-    />
+    >
+      {children}
+    </NavigationMenuPrimitive.Link>
   );
 }
 
@@ -223,4 +280,5 @@ export {
   NavigationMenuPositioner,
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
+  useNavigationMenuContext,
 };

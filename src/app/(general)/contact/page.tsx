@@ -1,6 +1,4 @@
-import Footer from "@/components/layout/footer/Footer";
 import Navbar from "@/components/layout/header/Navbar";
-import GradientWrapper from "@/components/reusable/GradientWrapper";
 import HeroSection from "./components/HeroSection";
 import KnowledgeBaseSection from "./components/KnowledgeBaseSection";
 import LocationSection from "./components/LocationSection";
@@ -8,15 +6,14 @@ import PromoBannerSection from "./components/PromoBannerSection";
 
 export default function page() {
   return (
-    <>
-      <GradientWrapper rootClassName="py-5" src="/temporary/contact-gradient.png">
-        <Navbar />
+    <main className="rounded-2xl lg:p-2">
+      <Navbar />
+      <div className="rounded-t-xl bg-linear-to-b from-[#AACEFF] via-[#AACEFF]/20">
         <HeroSection />
         <LocationSection />
-      </GradientWrapper>
+      </div>
       <KnowledgeBaseSection />
       <PromoBannerSection />
-      <Footer invertColors={true} />
-    </>
+    </main>
   );
 }

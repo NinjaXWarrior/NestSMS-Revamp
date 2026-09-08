@@ -5,7 +5,7 @@ import { JOURNEY_IMAGE, JOURNEY_MILESTONES } from "@/constants/about";
 
 export default function JourneySection() {
   return (
-    <Container as="section" padding="default" className="py-12">
+    <Container as="section" padding="default" className="py-6 sm:py-12">
       <Text as="h2" variant="heading2" weight="bold" className="mb-10 text-center text-slate-900">
         Our Journey
       </Text>
@@ -37,11 +37,11 @@ export default function JourneySection() {
         {JOURNEY_MILESTONES.map((milestone) => (
           <li key={milestone.id} className="relative pt-8">
             <span
-              className="bg-primary-nestsms absolute -top-1.5 left-0 size-3 rounded-full"
+              className="bg-primary absolute -top-1.5 left-0 size-3 rounded-full"
               aria-hidden="true"
             />
-            <Grid cols={2} gap={6} className="max-md:grid-cols-1">
-              <FlexColumn className="items-start" gap={4}>
+            <Grid cols={2} className="gap-6 max-md:grid-cols-1">
+              <FlexColumn className="items-start gap-4">
                 <Text
                   as="h3"
                   variant="paragraphXLarge"

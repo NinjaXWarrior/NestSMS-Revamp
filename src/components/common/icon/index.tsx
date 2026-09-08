@@ -1,48 +1,4 @@
-import {
-  AlertTriangle,
-  ArrowRight,
-  ArrowRightLeft,
-  BarChart3,
-  BatteryMedium,
-  Check,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  ChevronUp,
-  CircleCheck,
-  CircleDollarSign,
-  Code,
-  Copy,
-  FileText,
-  HardDrive,
-  HelpCircle,
-  Info,
-  Landmark,
-  Library,
-  LoaderCircle,
-  Map,
-  Menu,
-  MessageSquare,
-  MessageSquareText,
-  Moon,
-  PaintRoller,
-  Phone,
-  Play,
-  Quote,
-  Redo,
-  Search,
-  Signal,
-  Sparkles,
-  Star,
-  Sun,
-  Undo,
-  Upload,
-  UserRound,
-  Video,
-  Wifi,
-  X,
-  Zap,
-} from "lucide-react";
+import { Icon as IconifyIcon, type IconifyIcon as IconifyIconData } from "@iconify/react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -56,53 +12,53 @@ import { cn } from "@/lib/utils";
  * here: they are static SVG files under `public/images/shared/social/`,
  * rendered with `next/image`.
  */
-const icons = {
-  "lucide:alert-triangle": AlertTriangle,
-  "lucide:arrow-right": ArrowRight,
-  "lucide:arrow-right-left": ArrowRightLeft,
-  "lucide:bar-chart-3": BarChart3,
-  "lucide:battery-medium": BatteryMedium,
-  "lucide:check": Check,
-  "lucide:chevron-down": ChevronDown,
-  "lucide:chevron-left": ChevronLeft,
-  "lucide:chevron-right": ChevronRight,
-  "lucide:chevron-up": ChevronUp,
-  "lucide:circle-check": CircleCheck,
-  "lucide:circle-dollar-sign": CircleDollarSign,
-  "lucide:copy": Copy,
-  "lucide:code": Code,
-  "lucide:file-text": FileText,
-  "lucide:hard-drive": HardDrive,
-  "lucide:help-circle": HelpCircle,
-  "lucide:info": Info,
-  "lucide:landmark": Landmark,
-  "lucide:library": Library,
-  "lucide:loader-circle": LoaderCircle,
-  "lucide:map": Map,
-  "lucide:menu": Menu,
-  "lucide:message-square": MessageSquare,
-  "lucide:message-square-text": MessageSquareText,
-  "lucide:moon": Moon,
-  "lucide:paint-roller": PaintRoller,
-  "lucide:phone": Phone,
-  "lucide:play": Play,
-  "lucide:quote": Quote,
-  "lucide:redo": Redo,
-  "lucide:search": Search,
-  "lucide:signal": Signal,
-  "lucide:sparkles": Sparkles,
-  "lucide:star": Star,
-  "lucide:sun": Sun,
-  "lucide:undo": Undo,
-  "lucide:upload": Upload,
-  "lucide:user-round": UserRound,
-  "lucide:video": Video,
-  "lucide:wifi": Wifi,
-  "lucide:x": X,
-  "lucide:zap": Zap,
-} as const;
+// const icons = {
+//   "lucide:alert-triangle": alertTriangle,
+//   "lucide:arrow-right": arrowRight,
+//   "lucide:arrow-right-left": arrowRightLeft,
+//   "lucide:bar-chart-3": barChart3,
+//   "lucide:battery-medium": batteryMedium,
+//   "lucide:check": check,
+//   "lucide:chevron-down": chevronDown,
+//   "lucide:chevron-left": chevronLeft,
+//   "lucide:chevron-right": chevronRight,
+//   "lucide:chevron-up": chevronUp,
+//   "lucide:circle-check": circleCheck,
+//   "lucide:circle-dollar-sign": circleDollarSign,
+//   "lucide:copy": copy,
+//   "lucide:code": code,
+//   "lucide:file-text": fileText,
+//   "lucide:hard-drive": hardDrive,
+//   "lucide:help-circle": helpCircle,
+//   "lucide:info": info,
+//   "lucide:landmark": landmark,
+//   "lucide:library": library,
+//   "lucide:loader-circle": loaderCircle,
+//   "lucide:map": map,
+//   "lucide:menu": menu,
+//   "lucide:message-square": messageSquare,
+//   "lucide:message-square-text": messageSquareText,
+//   "lucide:moon": moon,
+//   "lucide:paint-roller": paintRoller,
+//   "lucide:phone": phone,
+//   "lucide:play": play,
+//   "lucide:quote": quote,
+//   "lucide:redo": redo,
+//   "lucide:search": search,
+//   "lucide:signal": signal,
+//   "lucide:sparkles": sparkles,
+//   "lucide:star": star,
+//   "lucide:sun": sun,
+//   "lucide:undo": undo,
+//   "lucide:upload": upload,
+//   "lucide:user-round": userRound,
+//   "lucide:video": video,
+//   "lucide:wifi": wifi,
+//   "lucide:x": x,
+//   "lucide:zap": zap,
+// } as const satisfies Record<string, IconifyIconData>;
 
-export type IconName = keyof typeof icons;
+// export type IconName = keyof typeof icons;
 
 interface IconProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, "onClick"> {
   name: string;
@@ -128,26 +84,29 @@ export default function Icon({
   fill,
   ...rest
 }: IconProps) {
-  const LucideIcon = icons[name as IconName];
+  // const iconData = icons[name as IconName];
 
-  if (!LucideIcon) {
-    // A typo'd or unmigrated name renders nothing, which is silent in
-    // production. Say so in development instead of leaving a blank gap.
-    if (process.env.NODE_ENV !== "production") {
-      console.warn(
-        `Icon: unknown name "${name}". Add it to the icons map in src/components/common/icon/index.tsx.`,
-      );
-    }
-    return null;
-  }
+  // if (!iconData && process.env.NODE_ENV !== "production") {
+  //   console.warn(
+  //     `Icon: "${name}" not in the pre-bundled icons map — falling back to Iconify's runtime API. ` +
+  //       `Add it to src/components/common/icon/index.tsx to bundle it and avoid the network fetch.`,
+  //   );
+  // }
 
   return (
-    <span role="presentation" className="flex h-fit items-center" onClick={onClick} {...rest}>
-      <LucideIcon
-        strokeWidth={strokeWidth}
-        size={size}
+    <span
+      role="presentation"
+      className="icon-root flex h-fit items-center"
+      onClick={onClick}
+      style={{ "--icon-stroke-width": strokeWidth } as React.CSSProperties}
+      {...rest}
+    >
+      <IconifyIcon
+        icon={name}
+        width={size}
+        height={size}
         className={cn("select-none", className)}
-        {...(fill ? { fill } : {})}
+        style={fill ? { color: fill } : undefined}
       />
     </span>
   );

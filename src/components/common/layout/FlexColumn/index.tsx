@@ -11,10 +11,10 @@ export default function FlexColumn({
   return (
     <div
       className={cn("flex flex-col", className)}
-      style={{
-        gap: gapToRem(gap),
-        ...style,
-      }}
+      // style={{
+      //   gap: gapToRem(gap),
+      //   ...style,
+      // }}
       {...rest}
     >
       {children}

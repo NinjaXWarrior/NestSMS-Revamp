@@ -25,18 +25,22 @@ export default function TableOfContents({ toc, title }: TableOfContentsProps) {
   return (
     <AnchorProvider toc={toc} single>
       <nav aria-label={title} className="sticky top-28">
-        <Text variant="labelMedium" weight="semibold" className="mb-4 text-slate-900">
+        <Text
+          variant="labelMedium"
+          weight="semibold"
+          className="mb-4 text-slate-900 dark:text-white"
+        >
           {title}
         </Text>
-        <FlexColumn className="gap-1 border-l border-slate-200">
+        <FlexColumn className="gap-1 border-l-2 border-slate-200 dark:border-slate-800">
           {toc.map((item) => (
             <TOCItem
               key={item.url}
               href={item.url}
               className={cn(
-                "-ml-px border-l-2 border-transparent py-1.5 text-sm text-slate-500 transition-colors",
-                "hover:text-slate-900",
-                "data-[active=true]:border-blue-600 data-[active=true]:font-medium data-[active=true]:text-blue-600",
+                "rouf -ml-0.5 border-l-2 border-transparent py-1 text-sm text-slate-500 transition-colors dark:text-slate-400",
+                "hover:text-slate-900 dark:hover:text-white",
+                "data-[active=true]:border-primary data-[active=true]:text-primary data-[active=true]:font-medium",
                 // Nested headings indent; the depth the MDX reports is 2 for h2.
                 item.depth > 2 ? "pl-7" : "pl-4",
               )}

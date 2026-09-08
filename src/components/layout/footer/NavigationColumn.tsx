@@ -27,8 +27,8 @@ export default function NavigationColumn({
               href={link.href}
               className={
                 invertColors
-                  ? "group inline-block rounded transition-colors duration-200 hover:text-white focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none"
-                  : "group inline-block rounded transition-colors duration-200 hover:text-blue-600 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none"
+                  ? "group inline-block rounded transition-colors duration-200 hover:text-white"
+                  : "group hover:text-primary inline-block rounded transition-colors duration-200"
               }
             >
               <Text
@@ -36,7 +36,7 @@ export default function NavigationColumn({
                 className={
                   invertColors
                     ? "text-white/80 group-hover:text-white"
-                    : "text-gray-600 group-hover:text-blue-600"
+                    : "group-hover:text-primary text-gray-600"
                 }
               >
                 {link.label}

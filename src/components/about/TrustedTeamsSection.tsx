@@ -14,22 +14,28 @@ import { Container } from "../common/layout";
  * channel and would turn this into a solid block. Same treatment the contact
  * hero gives its cloud pattern.
  */
+
 export default function TrustedTeamsSection() {
   return (
-    <section className="relative overflow-hidden bg-[#1a4bce] px-4 py-8 md:px-8 md:py-12">
+    <section className="bg-primary relative mt-16 overflow-hidden py-8 sm:py-12 md:py-6">
       <div
         className="pointer-events-none absolute inset-0 bg-[url('/images/shared/patterns/envelopes.webp')] bg-size-[520px_auto] bg-repeat opacity-[0.07]"
         aria-hidden="true"
       />
-      <Container fluid={true} className="relative">
-        <TrustedBrandsSection
-          title={
-            <>
-              Already Helping <span className="text-primary-nestsms">Hundreds</span> of Teams. Why
-              Not Yours?
-            </>
-          }
-        />
+      <Container className="py-12">
+        <Container fluid={true} className="! rounded-xl bg-white">
+          <TrustedBrandsSection
+            title={
+              <span className="font-medium">
+                Already Helping <span className="text-primary">Hundreds</span> of Teams. Why Not
+                Yours?
+              </span>
+            }
+            containerClassName="lg:max-w-4xl lg:gap-10"
+            cardClassName="flex justify-center items-center"
+            headerContainerClassName="lg:mb-10!"
+          />
+        </Container>
       </Container>
     </section>
   );

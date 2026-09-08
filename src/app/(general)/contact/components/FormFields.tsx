@@ -1,11 +1,11 @@
 import type { FieldErrors, UseFormRegister } from "react-hook-form";
 import { Text } from "@/components/common/layout";
-import { ContactFormValues } from "@/types/Contact";
+import type { ContactFormSchema } from "@/lib/validations/contact";
 import UnderlineInput from "./UnderlineInput";
 
 interface FormFieldsProps {
-  register: UseFormRegister<ContactFormValues>;
-  errors: FieldErrors<ContactFormValues>;
+  register: UseFormRegister<ContactFormSchema>;
+  errors: FieldErrors<ContactFormSchema>;
 }
 
 export default function FormFields({ register, errors }: FormFieldsProps) {
@@ -18,41 +18,30 @@ export default function FormFields({ register, errors }: FormFieldsProps) {
         <UnderlineInput
           type="text"
           placeholder="Full Name*"
+          autoComplete="name"
           error={errors.fullName?.message}
-          {...register("fullName", { required: "Full name is required" })}
+          {...register("fullName")}
         />
         <UnderlineInput
           type="text"
           placeholder="Organisation*"
+          autoComplete="organization"
           error={errors.organisation?.message}
-          {...register("organisation", {
-            required: "Organisation is required",
-          })}
+          {...register("organisation")}
         />
         <UnderlineInput
           type="email"
           placeholder="Email*"
+          autoComplete="email"
           error={errors.email?.message}
-          {...register("email", {
-            required: "Email is required",
-            pattern: {
-              value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-              message: "Enter a valid email address",
-            },
-          })}
+          {...register("email")}
         />
         <UnderlineInput
           type="tel"
           placeholder="Phone Number*"
-          rightIcon="lucide:chevron-down"
+          autoComplete="tel"
           error={errors.phone?.message}
-          {...register("phone", {
-            required: "Phone number is required",
-            pattern: {
-              value: /^[\d+\-\s()]{7,}$/,
-              message: "Enter a valid phone number",
-            },
-          })}
+          {...register("phone")}
         />
         <div className="sm:col-span-2">
           <UnderlineInput
@@ -60,7 +49,7 @@ export default function FormFields({ register, errors }: FormFieldsProps) {
             placeholder="Message*"
             className="min-h-60"
             error={errors.message?.message}
-            {...register("message", { required: "Message is required" })}
+            {...register("message")}
           />
         </div>
       </div>

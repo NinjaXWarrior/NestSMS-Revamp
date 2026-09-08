@@ -2,13 +2,13 @@ import Link from "next/link";
 import Icon from "@/components/common/icon";
 import { PRICING_PLANS } from "@/constants/home";
 import { cn } from "@/lib/utils";
-import { FlexColumn, Text } from "../common/layout";
+import { Container, FlexColumn, Text } from "../common/layout";
 
 export default function PricingSection() {
   const plans = PRICING_PLANS;
 
   return (
-    <div className="py-12">
+    <Container className="mt-4 py-6 sm:py-12">
       {/* Header */}
       <FlexColumn className="mb-12 items-center text-center">
         <Text as="h2" variant="heading2" weight="bold" className="mb-4 text-slate-900">
@@ -30,7 +30,7 @@ export default function PricingSection() {
               className={cn(
                 "justify-between rounded-[2rem] p-8 lg:p-10",
                 isHighlighted
-                  ? "bg-blue-600 text-white"
+                  ? "bg-primary text-white"
                   : "bg-gradient-to-b from-[#d5e3fc] to-[#fcf6e8] text-slate-900", // Approximates the light blue to warm cream gradient
               )}
             >
@@ -65,7 +65,7 @@ export default function PricingSection() {
                         "flex items-center justify-between py-2.5",
                         index !== plan.features.length - 1 &&
                           (isHighlighted
-                            ? "border-b border-blue-500"
+                            ? "border-b border-blue-100/30"
                             : "border-b border-gray-200/60"),
                       )}
                     >
@@ -86,7 +86,7 @@ export default function PricingSection() {
                       >
                         <Icon
                           name="lucide:check"
-                          className={cn("h-3 w-3", isHighlighted ? "text-blue-600" : "text-white")}
+                          className={cn("h-3 w-3", isHighlighted ? "text-primary" : "text-white")}
                         />
                       </div>
                     </li>
@@ -116,6 +116,6 @@ export default function PricingSection() {
           );
         })}
       </div>
-    </div>
+    </Container>
   );
 }

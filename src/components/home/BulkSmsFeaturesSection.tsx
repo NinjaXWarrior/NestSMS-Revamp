@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Icon from "@/components/common/icon";
 import { BULK_SMS_FEATURES } from "@/constants/home";
 import { Container, FlexColumn, FlexRow, Text } from "../common/layout";
+import HowItWorksWorkflow from "./how-it-works/HowItWorksWorkflow";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -25,84 +26,99 @@ export default function BulkSmsFeaturesSection() {
     const viewport = track.parentElement;
     if (!viewport) return;
 
-    // How much horizontal movement is needed
-    const getScrollAmount = () => track.scrollWidth - viewport.clientWidth;
+    const mm = gsap.matchMedia();
 
-    const holdDistance = 100;
-    gsap.set(track, { x: 0 });
+    // For screens 2xl and above (1536px+)
+    mm.add("(min-width: 1024px)", () => {
+      const getScrollAmount = () => track.scrollWidth - viewport.clientWidth;
 
-    const st = ScrollTrigger.create({
-      trigger: section,
-      pin: true,
-      start: "top top",
-      end: "+=100%",
-      scrub: 2,
-      invalidateOnRefresh: true,
-      anticipatePin: 1,
+      const holdDistance = 100;
+      gsap.set(track, { x: 0 });
 
-      onUpdate: (self) => {
-        const scrollAmount = getScrollAmount();
-        const total = scrollAmount + holdDistance;
-        const moveProgress = Math.min((self.progress * total) / scrollAmount, 1);
-        gsap.set(track, { x: -scrollAmount * moveProgress });
-      },
+      const st = ScrollTrigger.create({
+        trigger: section,
+        pin: true,
+        start: "top 1%",
+        end: "+=900px",
+        scrub: 1,
+        anticipatePin: 1,
+
+        onUpdate: (self) => {
+          const scrollAmount = getScrollAmount();
+          const total = scrollAmount + holdDistance;
+          const moveProgress = Math.min((self.progress * total) / scrollAmount, 1);
+          gsap.set(track, { x: -scrollAmount * moveProgress });
+        },
+      });
+
+      return () => {
+        st.kill();
+        gsap.set(track, { x: 0, clearProps: "transform" });
+      };
     });
 
     return () => {
-      st.kill();
+      mm.revert();
     };
   }, []);
 
   return (
-    <Container
-      ref={sectionRef}
-      className="relative flex w-full flex-col justify-center bg-white py-12"
-    >
-      <div className="mb-8 w-full shrink-0">
-        <Text as="h2" variant="heading2" weight="bold" className="text-slate-900">
-          Powerful Bulk SMS Features
-        </Text>
+    <>
+      <div ref={sectionRef} className="relative">
+        <Container className="relative flex w-full flex-col justify-center bg-white py-6 sm:py-12">
+          <div className="mb-8 w-full shrink-0">
+            <Text as="h2" variant="heading2" weight="bold" className="text-slate-900">
+              Powerful Bulk SMS Features
+            </Text>
+          </div>
+          <div className="w-full overflow-visible">
+            <FlexRow
+              ref={trackRef}
+              className="grid grid-cols-1 gap-6 will-change-transform md:grid-cols-2 md:gap-8 lg:flex lg:w-max lg:grid-cols-none lg:gap-10"
+            >
+              {features.map((feature) => (
+                <FlexColumn key={feature.id} className="w-full shrink-0 gap-6 sm:w-full lg:w-120">
+                  {/* Card Preview Area */}
+                  <div className="relative mt-auto h-full w-full">
+                    <Image
+                      src={feature.previewImage}
+                      alt={feature.title}
+                      height={400}
+                      width={600}
+                      className="object-contain object-bottom"
+                      sizes="(max-width: 768px) 320px, 500px"
+                    />
+                  </div>
+
+                  {/* Bottom Card Meta Details */}
+                  <FlexColumn className="gap-2.5 pr-2">
+                    <div className="flex items-center gap-2.5">
+                      <Icon name={feature.icon} className="h-5 w-5 shrink-0 text-slate-800" />
+                      <Text
+                        as="h4"
+                        variant="paragraphLarge"
+                        weight="bold"
+                        className="text-xl font-bold text-slate-900"
+                      >
+                        {feature.title}
+                      </Text>
+                    </div>
+
+                    <Text
+                      variant="paragraphMedium"
+                      className="text-lg leading-relaxed text-gray-600"
+                    >
+                      {feature.description}
+                    </Text>
+                  </FlexColumn>
+                </FlexColumn>
+              ))}
+            </FlexRow>
+          </div>
+        </Container>
+
+        <HowItWorksWorkflow />
       </div>
-
-      {/* Horizontal Cards Viewport & Track */}
-      <div className="w-full overflow-visible">
-        <FlexRow ref={trackRef} className="gap-6 will-change-transform md:gap-8 lg:gap-10">
-          {features.map((feature) => (
-            <FlexColumn key={feature.id} className="w-[320px] shrink-0 gap-6 sm:w-105 lg:w-120">
-              {/* Card Preview Area */}
-              <div className="relative mt-auto h-full w-full">
-                <Image
-                  src={feature.previewImage}
-                  alt={feature.title}
-                  height={400}
-                  width={600}
-                  className="object-contain object-bottom"
-                  sizes="(max-width: 768px) 320px, 500px"
-                />
-              </div>
-
-              {/* Bottom Card Meta Details */}
-              <FlexColumn className="gap-2.5 pr-2">
-                <div className="flex items-center gap-2.5">
-                  <Icon name={feature.icon} className="h-5 w-5 shrink-0 text-slate-800" />
-                  <Text
-                    as="h4"
-                    variant="paragraphLarge"
-                    weight="bold"
-                    className="text-xl font-bold text-slate-900"
-                  >
-                    {feature.title}
-                  </Text>
-                </div>
-
-                <Text variant="paragraphMedium" className="text-lg leading-relaxed text-gray-600">
-                  {feature.description}
-                </Text>
-              </FlexColumn>
-            </FlexColumn>
-          ))}
-        </FlexRow>
-      </div>
-    </Container>
+    </>
   );
 }

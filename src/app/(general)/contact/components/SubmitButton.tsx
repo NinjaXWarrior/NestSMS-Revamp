@@ -2,20 +2,36 @@ import Icon from "@/components/common/icon";
 import { Text } from "@/components/common/layout";
 import { Button } from "@/components/ui/button";
 
-export default function SubmitButton() {
+interface SubmitButtonProps {
+  isLoading?: boolean;
+}
+
+export default function SubmitButton({ isLoading = false }: SubmitButtonProps) {
   return (
     <div>
       <Button
         type="submit"
-        className="group flex h-12 items-center gap-2 rounded-full bg-blue-600 px-8 transition-colors hover:bg-blue-700"
+        disabled={isLoading}
+        className="group bg-primary hover:bg-primary flex h-12 w-full items-center gap-2 rounded-full px-8 transition-colors disabled:cursor-not-allowed disabled:opacity-70 sm:w-fit"
       >
-        <Text variant="labelMedium" weight="semibold" className="text-white">
-          Get a Quote
-        </Text>
-        <Icon
-          name="lucide:arrow-right"
-          className="h-4 w-4 text-white transition-transform duration-200 group-hover:translate-x-1"
-        />
+        {isLoading ? (
+          <>
+            <Icon name="lucide:loader-circle" className="h-4 w-4 animate-spin text-white" />
+            <Text variant="labelMedium" weight="semibold" className="text-base text-white">
+              Sending…
+            </Text>
+          </>
+        ) : (
+          <>
+            <Text variant="labelMedium" weight="semibold" className="text-base text-white">
+              Get a Quote
+            </Text>
+            <Icon
+              name="lucide:arrow-right"
+              className="size-5 text-white transition-transform duration-200 group-hover:translate-x-1"
+            />
+          </>
+        )}
       </Button>
     </div>
   );
