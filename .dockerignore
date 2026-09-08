@@ -1,0 +1,15 @@
+node_modules
+.next
+.source
+.git
+.github
+.husky
+.vscode
+.claude
+.env*
+coverage
+out
+build
+Dockerfile
+.dockerignore
+*.md
