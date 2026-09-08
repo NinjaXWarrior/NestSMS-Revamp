@@ -15,14 +15,6 @@ export function MobileFeatureAccordion() {
 
   const handleCardOpen = (index: number) => {
     setOpenIndex(index);
-
-    // Scroll to the card after a short delay to allow state update
-    setTimeout(() => {
-      cardRefs.current[index]?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }, 100);
   };
 
   return (

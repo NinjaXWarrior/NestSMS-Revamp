@@ -265,10 +265,10 @@ export const SOCIAL_PROOF: SocialProofData = {
     title: "Commitment to Reliable Delivery",
     stat: "99.9%",
     avatars: [
-      "/images/avatars/user-1.svg",
-      "/images/avatars/user-2.svg",
-      "/images/avatars/user-3.svg",
-      "/images/avatars/user-4.svg"
+      "/images/home/aditya.png",
+       "/images/home/somita.png",
+       "/images/home/sneha.png",
+       "/images/home/utasav.png",
     ],
     extraCount: "+6",
     description: "Average success rate across mobile networks for all promotional broadcasts, OTPs, and system alerts."
