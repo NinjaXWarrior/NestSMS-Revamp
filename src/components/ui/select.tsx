@@ -57,10 +57,10 @@ function SelectContent({
   className,
   children,
   side = "bottom",
-  sideOffset = 4,
-  align = "end",
-  alignOffset = 0,
-  alignItemWithTrigger = false,
+  sideOffset = 0,
+  align = "center",
+  alignOffset = 1,
+  alignItemWithTrigger = true,
   ...props
 }: SelectPrimitive.Popup.Props &
   Pick<

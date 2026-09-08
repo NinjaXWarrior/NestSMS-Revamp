@@ -174,7 +174,7 @@
     max-width: 96rem;
   }
   @media (width >= 120rem) {
-    max-width: 110rem;
+    max-width: 100rem;
   }
 }
 

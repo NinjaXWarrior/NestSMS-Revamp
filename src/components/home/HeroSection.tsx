@@ -57,7 +57,7 @@ export default function HeroSection() {
         </Flex>
       </FlexColumn>
 
-      <div className="min-h-[50vh] w-full min-[1900px]:min-h-[60vh]">
+      <div className="min-h-[50vh] w-full border min-[1900px]:min-h-[40vh]">
         <video
           src="/video/vdo.mp4"
           autoPlay
@@ -118,7 +118,7 @@ export default function HeroSection() {
             alt="Hero Image"
             width={800}
             height={800}
-            className="min-w-[1900px]:max-w-200 relative z-20 h-auto w-full max-w-120 lg:min-w-100"
+            className="min-w-[1900px]:max-w-200 relative z-20 mt-auto h-auto w-full max-w-120 lg:min-w-100"
           />
         </div>
       </div>
