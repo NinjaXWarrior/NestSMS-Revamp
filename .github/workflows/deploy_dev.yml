@@ -19,7 +19,10 @@ jobs:
             set -e
 
             cd /home/adminuser/nestsms/Nest_SMS_Landing_Area_V2
-            git fetch origin
+            # --prune: deletes stale remote-tracking refs before fetching new
+            # ones. Without it a deleted branch like `development/foo` blocks
+            # `origin/development` from ever being created (git D/F conflict).
+            git fetch --prune origin
             git checkout development
             git reset --hard origin/development
             git clean -fd
