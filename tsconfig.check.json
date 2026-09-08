@@ -1,0 +1,14 @@
+{
+  // Type-check config for the pre-commit hook (see .husky/pre-commit) and CI.
+  // Same as tsconfig.json, with two directories dropped from the initial file set:
+  //
+  //   .next       Next.js' generated route validators. They go stale on every
+  //               branch switch, which fails the hook on code that is fine.
+  //   components  Dead nextra-era components, kept on disk but imported by
+  //               nothing. Excluding only skips them as *entry points* — the
+  //               moment any file imports one, tsc follows the import and
+  //               type-checks it again. Delete this entry once they are ported.
+  "extends": "./tsconfig.json",
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", "**/*.mts", "content/**/*.mdx"],
+  "exclude": ["node_modules", ".next", "components"]
+}

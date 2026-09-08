@@ -1,0 +1,34 @@
+name: Deploy client area to Dev Server
+
+on:
+  push:
+    branches:
+      - development
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy client area over SSH
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.NESTSMS_HOST }}
+          username: ${{ secrets.NESTSMS_USER }}
+          key: ${{ secrets.NESTSMS_SSH_KEY }}
+          port: 2222
+          script: |
+            set -e
+
+            cd /home/adminuser/nestsms/Nest_SMS_Landing_Area_V2
+            # --prune: deletes stale remote-tracking refs before fetching new
+            # ones. Without it a deleted branch like `development/foo` blocks
+            # `origin/development` from ever being created (git D/F conflict).
+            git fetch --prune origin
+            git checkout development
+            git reset --hard origin/development
+            git clean -fd
+
+            # Service name must match docker-compose.yml on the VPS, where
+            # the landing page is `landing` (container landing).
+            cd /home/adminuser/nestsms
+            docker compose build landing
+            docker compose up -d landing

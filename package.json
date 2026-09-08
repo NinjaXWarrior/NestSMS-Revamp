@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
+    "typecheck": "tsc --noEmit -p tsconfig.check.json",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky",
