@@ -34,12 +34,12 @@ export default function SocialProofSection() {
               {reliability.avatars.map((avatar, i) => (
                 <div
                   key={i}
-                  className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-white bg-gray-200"
+                  className="relative size-12 overflow-hidden rounded-full border-2 border-white bg-gray-200"
                 >
                   <Image src={avatar} alt={`User ${i + 1}`} fill className="object-cover" />
                 </div>
               ))}
-              <div className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-blue-100">
+              <div className="relative z-10 flex size-12 items-center justify-center rounded-full border-2 border-white bg-blue-100">
                 <Text variant="labelSmall" weight="bold" className="text-primary">
                   {reliability.extraCount}
                 </Text>

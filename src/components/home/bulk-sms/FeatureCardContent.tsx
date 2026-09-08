@@ -16,7 +16,7 @@ export function FeatureCardContent({ data, index }: FeatureCardContentProps) {
       className={`relative grid w-full grid-cols-1 items-center gap-8 rounded-[22px] md:grid-cols-[1.05fr_0.95fr] ${
         alt
           ? "bg-[linear-gradient(180deg,#AACEFF_-34.5%,#FFF8EB_99.95%)]"
-          : "bg-[#0842C5] text-white"
+          : "bg-[#0284C7] text-white"
       } min-h-105 overflow-hidden p-4 text-left sm:p-6`}
     >
       {/* Left Content */}

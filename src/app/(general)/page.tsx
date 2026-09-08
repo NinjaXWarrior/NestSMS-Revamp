@@ -21,7 +21,6 @@ export default function Homepage() {
         <ResellerSection />
         <AdvancedFeaturesSection />
         <BulkSmsStack />
-
         <TestimonialCarousel />
       </SmoothScroll>
     </div>

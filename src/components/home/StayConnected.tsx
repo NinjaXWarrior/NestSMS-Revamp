@@ -21,12 +21,13 @@ export default function StayConnected() {
         as="h3"
         variant="heading4"
         weight="bold"
-        className="z-10 px-8 pt-8 whitespace-pre-line text-slate-900"
+        className="z-10 px-8 pt-8 text-[24px]! whitespace-pre-line text-slate-900"
       >
         {social.title}
       </Text>
 
-      <div className="relative h-full w-full">
+      {/* Desktop View: Draggable/Falling Animation */}
+      <div className="relative hidden h-full w-full lg:block">
         <FallingText
           trigger="scroll"
           gravity={0.8}
@@ -43,6 +44,18 @@ export default function StayConnected() {
             </div>
           ))}
         </FallingText>
+      </div>
+
+      {/* Mobile/Tablet View: Static Images */}
+      <div className="relative h-full w-full flex-1 overflow-hidden lg:hidden">
+        {social.icons.map((icon, index) => (
+          <div
+            key={`static-${icon.name}`}
+            className={`absolute drop-shadow-lg ${ICON_STYLES[index] || ""}`}
+          >
+            <Image src={icon.src} alt={icon.name} fill className="object-contain" />
+          </div>
+        ))}
       </div>
     </div>
   );
