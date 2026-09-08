@@ -10,8 +10,6 @@
     "^[./]",
     "^.+\\.css$"
   ],
-  "importOrderSeparation": false,
-  "importOrderSortSpecifiers": true,
   "plugins": ["@ianvs/prettier-plugin-sort-imports", "prettier-plugin-tailwindcss"],
   "tailwindFunctions": ["cva", "cn"],
   "trailingComma": "all",
