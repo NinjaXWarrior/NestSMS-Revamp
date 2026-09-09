@@ -3,6 +3,10 @@
 @import "shadcn/tailwind.css";
 @import "./themes.css";
 
+html {
+  @apply scroll-smooth;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 /* @custom-variant dark (&:is(.dark *)); */

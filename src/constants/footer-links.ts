@@ -16,7 +16,7 @@ export const FOOTER_NAVIGATION: FooterNavigationGroups = {
     { label: "VCF to CSV", href: "/tools/vcf-to-csv/" },
     { label: "URL Shortener", href: "/tools/url-shortener/" },
     { label: "Language translator", href: "/tools/language-translator/" },
-    { label: "SMS length calculator", href: "/tools/tools/sms-length/" },
+    { label: "SMS length calculator", href: "/tools/sms-length/" },
     { label: "UniCode length calculator", href: "/tools/unicode-length/" },
   ],
 };

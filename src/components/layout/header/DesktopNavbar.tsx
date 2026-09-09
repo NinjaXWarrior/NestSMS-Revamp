@@ -54,9 +54,15 @@ export function DesktopNavbar({ onSubmenuOpenChange, isCollapsed, onExpand }: De
             {PHONE_DISPLAY}
           </Text>
         </Link>
-        <Button variant={isCollapsed ? "rounded" : "default"} size="lg" className="lg:shadow-none!">
-          Get Started
-        </Button>
+        <Link href={"https://myaccount.nestsms.com/login"}>
+          <Button
+            variant={isCollapsed ? "rounded" : "default"}
+            size="lg"
+            className="lg:shadow-none!"
+          >
+            Get Started
+          </Button>
+        </Link>
 
         {/* Hamburger — only shown while collapsed, brings the full navbar back */}
         <button
