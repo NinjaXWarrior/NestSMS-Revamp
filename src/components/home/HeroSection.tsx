@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Icon } from "@iconify/react";
 import { Flex, FlexColumn, Text } from "../common/layout";
 import { Button } from "../ui/button";
@@ -27,13 +28,21 @@ export default function HeroSection() {
         </Text>
 
         <Flex className="flex-row! gap-4" md={"true"}>
-          <Button size={"lg"}>Get Started</Button>
-          <Button variant="outline" size={"lg"} className="border-black!">
-            Learn More
-          </Button>
+          <Link
+            referrerPolicy="no-referrer"
+            rel="noopener noreferrer"
+            href="https://myaccount.nestsms.com/login/"
+          >
+            <Button size={"lg"}>Get Started</Button>
+          </Link>
+          <a href="#features">
+            <Button variant="outline" size={"lg"} className="border-black!">
+              Learn More
+            </Button>
+          </a>
         </Flex>
 
-        <Flex md="1" className="items-center text-sm sm:text-base">
+        <Flex md="1" className="items-center gap-1 text-sm sm:text-base md:gap-2">
           Excellent
           <div className="ml-1 flex items-center gap-0.5">
             {[...Array(4)].map((_, index) => (
@@ -46,7 +55,13 @@ export default function HeroSection() {
             <Icon icon={""} className="[&_path]:fill-[#F8B805] [&_path]:stroke-[#F8B805]" />
           </div>
           <span className="font-semibold">300+</span>
-          <span className="underline"> Reviews on</span>
+          <Link
+            href={"https://share.google/US5tJJKR1yitb6DF8"}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span className="underline"> Reviews on</span>
+          </Link>
           <Image
             src="/images/icons/google.svg"
             alt="Logo"

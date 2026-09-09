@@ -10,26 +10,22 @@ export default function AdvancedFeaturesSection() {
   const features = ADVANCE_FEATURES as AdvancedFeature[];
 
   return (
-    <Container className="py-6 sm:py-12">
+    <Container className="py-6 sm:py-12" id="features">
       {/* Header Area */}
       <FlexColumn className="mb-10 items-start justify-between gap-4 md:flex-row md:items-end lg:mb-12">
         <Text as="h2" variant="heading2" weight="bold" className="text-slate-900">
           Advanced Features of Nest SMS
         </Text>
         <Link
-          href="/features"
-          className="group flex items-center gap-2 rounded transition-colors focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none"
+          href="/features/bulk-sms"
+          className="group text-primary flex items-center gap-2 rounded transition-colors hover:underline"
         >
-          <Text
-            variant="paragraphMedium"
-            weight="semibold"
-            className="text-primary group-hover:text-blue-700"
-          >
+          <Text variant="paragraphMedium" weight="semibold" className="text-primary">
             View all features
           </Text>
           <Icon
             name="lucide:arrow-right"
-            className="text-primary h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-blue-700"
+            className="text-primary h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
           />
         </Link>
       </FlexColumn>

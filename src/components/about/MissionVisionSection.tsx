@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import { Icon } from "@iconify/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Flex, FlexColumn, FlexRow, Text } from "@/components/common/layout";
@@ -29,7 +30,7 @@ export default function MissionVisionSection() {
     const mm = gsap.matchMedia();
 
     // For screens from lg (1024px) to 2xl (1536px)
-    mm.add("(min-width: 1024px) and (max-width: 1535px)", () => {
+    mm.add("(min-width: 1024px)", () => {
       const getScrollAmount = () => track.scrollWidth - viewport.clientWidth + 200;
 
       gsap.set(track, { x: 0 });
@@ -37,34 +38,8 @@ export default function MissionVisionSection() {
       const st = ScrollTrigger.create({
         trigger: section,
         pin: true,
-        start: "top -38%",
+        start: "top 5%",
         end: "+=1000px",
-        scrub: 1,
-        anticipatePin: 1,
-
-        onUpdate: (self) => {
-          const scrollAmount = getScrollAmount();
-          gsap.set(track, { x: -scrollAmount * self.progress });
-        },
-      });
-
-      return () => {
-        st.kill();
-        gsap.set(track, { x: 0, clearProps: "transform" });
-      };
-    });
-
-    // For screens 2xl and above (1536px+)
-    mm.add("(min-width: 1536px)", () => {
-      const getScrollAmount = () => track.scrollWidth * 1.1 - viewport.clientWidth;
-
-      gsap.set(track, { x: 0 });
-
-      const st = ScrollTrigger.create({
-        trigger: section,
-        pin: true,
-        start: "top -5%",
-        end: "+=800px",
         scrub: 1,
         anticipatePin: 1,
 
@@ -97,11 +72,11 @@ export default function MissionVisionSection() {
             <Flex
               key={card.id}
               className={cn(
-                "max-w-5xl min-w-[55%] flex-col flex-nowrap items-center justify-between rounded-2xl p-8 md:rounded-[2rem] lg:w-225 lg:flex-row 2xl:w-[60%]! 2xl:min-w-[50%]",
+                "max-w-5xl min-w-[55%] flex-col flex-nowrap items-center justify-between rounded-[11px] p-8 lg:w-225 lg:flex-row lg:gap-10 2xl:w-[60%]! 2xl:min-w-[50%]",
                 card.surfaceClassName,
               )}
             >
-              <FlexColumn className="gap-4">
+              <FlexColumn className="gap-4 lg:gap-6">
                 <FlexRow className="items-start justify-between gap-4">
                   <Text as="h2" variant="heading3" weight="bold" className="text-slate-900">
                     {card.eyebrow}
@@ -111,32 +86,40 @@ export default function MissionVisionSection() {
                   as="h3"
                   variant="paragraphXLarge"
                   weight="semibold"
-                  className="max-w-sm text-slate-900"
+                  className="max-w-md text-slate-900 lg:text-2xl!"
                 >
                   {card.heading}
                 </Text>
                 <Text
                   variant="paragraphMedium"
                   weight={"medium"}
-                  className="leading-relaxed text-slate-600"
+                  className="leading-relaxed text-[#374151] lg:text-xl!"
                 >
                   {card.description}
                 </Text>
-                <Button
-                  variant="rounded"
-                  size="md"
-                  href={card.ctaHref}
-                  icon="lucide:arrow-right"
-                  iconPosition="end"
-                  className="self-start"
-                >
-                  {card.ctaLabel}
-                </Button>
+                <Flex className="cursor-pointer">
+                  <Button
+                    variant="rounded"
+                    href={card.ctaHref}
+                    iconPosition="end"
+                    className="self-start"
+                  >
+                    {card.ctaLabel}
+                  </Button>
+                  <div className="bg-primary flex size-10 items-center justify-center rounded-full text-white">
+                    <Icon icon={"ci:arrow-up-right-lg"} className="size-5" />
+                  </div>
+                </Flex>
               </FlexColumn>
 
               <div className="w-full">
                 <div className="flex pb-6 lg:justify-end">
-                  <Text variant="paragraphXXLarge" weight="bold" className="" aria-hidden="true">
+                  <Text
+                    variant="paragraphXXLarge"
+                    weight="bold"
+                    className="lg:text-[40px]!"
+                    aria-hidden="true"
+                  >
                     {`0${index + 1}`}
                   </Text>
                 </div>

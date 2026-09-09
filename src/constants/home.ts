@@ -304,7 +304,7 @@ export const WHY_CHOOSE_US_DATA: WhyChooseUsData = {
   ],
   cta: {
     label: "Get started",
-    href: "/get-started",
+    href: "/contact",
   },
 };
 

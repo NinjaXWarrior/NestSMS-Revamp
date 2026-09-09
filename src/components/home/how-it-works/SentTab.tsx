@@ -2,7 +2,10 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { Icon } from "@iconify/react";
 import { FlexColumn, FlexRow } from "@/components/common/layout";
+import { Button } from "@/components/ui/button";
 import { SentTabProps } from "@/types/home";
 import PhoneMockup from "./PhoneMockup";
 
@@ -42,6 +45,12 @@ const SentTab = ({ message }: SentTabProps) => {
           <div className="mt-4 h-3 w-44 rounded-lg bg-slate-900/10 blur-sm" />
         </FlexColumn>
       </div>
+
+      <Link href="https://myaccount.nestsms.com/login" className="mt-8">
+        <Button>
+          Send SMS Now <Icon icon="heroicons:arrow-right" className="size-4" />
+        </Button>
+      </Link>
     </FlexColumn>
   );
 };

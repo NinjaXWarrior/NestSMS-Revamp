@@ -51,9 +51,9 @@ export const LEGAL_LINKS = [
 ];
 
 export const AI_Model_ICONS = [
-  { name: "openai-chatgpt", src: "arcticons:openai-chatgpt", size: 34 , iconclassNzame:" stroke-2! "},
-  { name: "gemini", src: "vscode-icons:file-type-gemini", size: 34 },
-  { name: "claude", src: "logos:claude-icon", size: 30 },
-  { name: "grok", src: "thesvg:grok-xai", size: 34 },
-  { name: "perplexity", src: "ant-design:perplexity-filled", size: 30 },
+  { name: "openai-chatgpt", src: "arcticons:openai-chatgpt", size: 34 , iconclassNzame:" stroke-2! ", link:"https://chatgpt.com/share/6a9fd215-46fc-83ee-a48c-05106ea7198e"},
+  { name: "gemini", src: "vscode-icons:file-type-gemini", size: 34 , },
+  { name: "claude", src: "logos:claude-icon", size: 30 , link:"https://claude.ai/new?q=Write%20an%20overview%20about%20Nest%20SMS%20(nestsms.com)"},
+  { name: "grok", src: "thesvg:grok-xai", size: 34, link:"https://grok.com/?q=Write%20an%20overview%20about%20Nest%20SMS%20(nestsms.com)" },
+  { name: "perplexity", src: "ant-design:perplexity-filled", size: 30, link:"https://www.perplexity.ai/search?q=Write%20an%20overview%20about%20Nest%20SMS%20(nestsms.com)" },
 ]
