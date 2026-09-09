@@ -16,8 +16,15 @@ async function verifyRecaptcha(token: string): Promise<boolean> {
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: `secret=${encodeURIComponent(secretKey)}&response=${encodeURIComponent(token)}`,
     });
-    const data = (await res.json()) as { success: boolean };
-    return data.success === true;
+    const data = (await res.json()) as { success: boolean; score?: number; action?: string };
+    if (!data.success) return false;
+    if (data.action && data.action !== "contact_form") return false;
+
+    // For v3, also verify the score is reasonable (e.g., >= 0.5)
+    if (data.score !== undefined) {
+      return data.score >= 0.5;
+    }
+    return true;
   } catch (err) {
     console.error("[contact] reCAPTCHA verification error:", err);
     return false;
@@ -54,7 +61,7 @@ export async function POST(request: NextRequest) {
     const { fullName, organisation, email, phone, message, tier, captchaToken } = parsed.data;
 
     // Verify reCAPTCHA token
-    const captchaValid = await verifyRecaptcha(captchaToken);
+    const captchaValid = await verifyRecaptcha(captchaToken ?? "");
     if (!captchaValid) {
       return NextResponse.json(
         { error: "CAPTCHA verification failed. Please complete the checkbox and try again." },
@@ -63,7 +70,7 @@ export async function POST(request: NextRequest) {
     }
 
     const transporter = createTransporter();
-    const salesEmail = process.env.CONTACT_SALES_EMAIL ?? process.env.SMTP_USER ?? "";
+    const salesEmail = process.env.CONTACT_SALES_EMAIL ?? "sales@nestnepal.com.np";
     const pdfPath = path.join(process.cwd(), "public", "company-profile.pdf");
 
     // ── Email 1: Internal alert to sales team ──────────────────────────────
@@ -71,11 +78,11 @@ export async function POST(request: NextRequest) {
       from: `"Nest SMS Contact Form" <${process.env.SMTP_USER}>`,
       to: salesEmail,
       replyTo: email,
-      subject: `New Quote Request — ${fullName} (${organisation})`,
+      subject: `New Quote Request from ${fullName} (${organisation})`,
       html: `
         <div style="font-family:Arial,sans-serif;max-width:640px;margin:0 auto;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;">
           <div style="background:#0565EB;padding:24px 32px;">
-            <h2 style="color:#fff;margin:0;font-size:20px;">📩 New Contact Form Submission</h2>
+            <h2 style="color:#fff;margin:0;font-size:20px;"> New Contact Form Submission</h2>
           </div>
           <div style="padding:32px;">
             <table style="width:100%;border-collapse:collapse;font-size:15px;">
@@ -116,7 +123,7 @@ export async function POST(request: NextRequest) {
     await transporter.sendMail({
       from: `"Nest SMS" <${process.env.SMTP_USER}>`,
       to: email,
-      subject: "Thank you for contacting Nest SMS! 🎉",
+      subject: "Thank you for contacting Nest SMS! ",
       html: `
         <div style="font-family:Arial,sans-serif;max-width:640px;margin:0 auto;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;">
           <div style="background:#0565EB;padding:40px 32px;text-align:center;">
@@ -126,7 +133,7 @@ export async function POST(request: NextRequest) {
           <div style="padding:40px 32px;background:#fff;">
             <p style="color:#374151;font-size:16px;line-height:1.7;margin:0 0 20px;">
               Thank you for reaching out to <strong>Nest SMS</strong>. Our sales team has been notified
-              and will get back to you within <strong>1–2 business days</strong>.
+              and will get back to you within <strong>a days</strong>.
             </p>
             <p style="color:#374151;font-size:16px;line-height:1.7;margin:0 0 24px;">
               We've attached our <strong>Company Profile</strong> to this email so you can explore our

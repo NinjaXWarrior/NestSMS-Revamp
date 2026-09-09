@@ -17,7 +17,7 @@ export const contactFormSchema = z.object({
     .min(10, "Message must be at least 10 characters")
     .max(2000, "Message is too long (max 2000 characters)"),
   tier: z.string().min(1, "Please select a tier"),
-  captchaToken: z.string().min(1, "Please complete the CAPTCHA verification"),
+  captchaToken: z.string().optional(),
 });
 
 export type ContactFormSchema = z.infer<typeof contactFormSchema>;

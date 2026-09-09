@@ -71,7 +71,7 @@ export default function CharacterGrid({ message }: { message: string }) {
                       CELL_CLASS_BY_KIND[item.kind],
                     )}
                   >
-                    {isSpace ? <span className="text-slate-400"> </span> : item.character}
+                    {isSpace ? <span className="text-slate-400">␣</span> : item.character}
                   </div>
                 );
               })}

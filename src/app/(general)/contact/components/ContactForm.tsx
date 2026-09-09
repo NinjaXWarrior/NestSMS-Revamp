@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import ReCAPTCHA from "react-google-recaptcha";
+import { GoogleReCaptchaProvider, useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { useForm, useWatch } from "react-hook-form";
 import Icon from "@/components/common/icon";
 import { PRICING_PLANS } from "@/constants/home";
@@ -12,11 +12,11 @@ import FormFields from "./FormFields";
 import SubmitButton from "./SubmitButton";
 import TierSelector from "./TierSelector";
 
-export default function ContactForm() {
+function ContactFormInner() {
   const tiers: Pick<PricingPlan, "id" | "name">[] = PRICING_PLANS;
-  const recaptchaRef = useRef<ReCAPTCHA>(null);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
   const [serverError, setServerError] = useState("");
+  const { executeRecaptcha } = useGoogleReCaptcha();
 
   const {
     register,
@@ -33,15 +33,22 @@ export default function ContactForm() {
     },
   });
 
-  // useWatch, not watch(): the React Compiler is enabled and cannot safely
-  // memoize watch()'s return value.
   const selectedTier = useWatch({ control, name: "tier" });
 
   const handleFormSubmit = async (data: ContactFormSchema) => {
     setSubmitStatus("idle");
     setServerError("");
 
+    if (!executeRecaptcha) {
+      setServerError("reCAPTCHA has not loaded yet. Please try again.");
+      setSubmitStatus("error");
+      return;
+    }
+
     try {
+      const token = await executeRecaptcha("contact_form");
+      data.captchaToken = token;
+
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -58,7 +65,6 @@ export default function ContactForm() {
 
       setSubmitStatus("success");
       reset({ tier: "custom", captchaToken: "" });
-      recaptchaRef.current?.reset();
     } catch {
       setServerError("Network error. Please check your connection and try again.");
       setSubmitStatus("error");
@@ -70,14 +76,6 @@ export default function ContactForm() {
     void handleSubmit(handleFormSubmit)(e);
   };
 
-  // const handleCaptchaChange = (token: string | null) => {
-  //   setValue("captchaToken", token ?? "", { shouldValidate: true });
-  // };
-
-  // const handleCaptchaExpired = () => {
-  //   setValue("captchaToken", "", { shouldValidate: true });
-  // };
-
   return (
     <form onSubmit={onFormSubmit} className="flex flex-col gap-10" noValidate>
       <FormFields register={register} errors={errors} />
@@ -88,18 +86,15 @@ export default function ContactForm() {
         onSelect={(tier) => setValue("tier", tier, { shouldValidate: true })}
       />
 
-      {/* Google reCAPTCHA v2 Checkbox */}
-
       {/* Success banner */}
       {submitStatus === "success" && (
         <div
           role="status"
           className="flex items-start gap-3 rounded-lg border border-green-200 bg-green-50 px-5 py-4"
         >
-          <Icon name="lucide:circle-check" className="mt-0.5 h-5 w-5 shrink-0 text-green-600" />
-          <p className="text-sm leading-relaxed text-green-700">
-            <strong>Message sent!</strong> We&apos;ve sent our company profile to your inbox. Our
-            team will be in touch within 1–2 business days.
+          <p className="leading-relaxed text-green-700">
+            <strong>Message sent!</strong> We&apos;ve sent our company profile to your inbox. Our team will
+            be in touch within 1–2 business days.
           </p>
         </div>
       )}
@@ -117,5 +112,13 @@ export default function ContactForm() {
 
       <SubmitButton isLoading={isSubmitting} />
     </form>
+  );
+}
+
+export default function ContactForm() {
+  return (
+    <GoogleReCaptchaProvider reCaptchaKey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? ""}>
+      <ContactFormInner />
+    </GoogleReCaptchaProvider>
   );
 }

@@ -378,3 +378,5 @@ html.dark pre code [data-theme="light"] span {
 th {
   @apply dark:bg-zinc-900!;
 }
+
+/* reCAPTCHA styling intentionally left to Google's default to satisfy attribution requirements. */
