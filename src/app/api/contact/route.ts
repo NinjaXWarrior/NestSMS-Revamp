@@ -16,12 +16,15 @@ async function verifyRecaptcha(token: string): Promise<boolean> {
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: `secret=${encodeURIComponent(secretKey)}&response=${encodeURIComponent(token)}`,
     });
-    const data = (await res.json()) as { success: boolean; score?: number };
+    const data = (await res.json()) as { success: boolean; score?: number; action?: string };
+    if (!data.success) return false;
+    if (data.action && data.action !== "contact_form") return false;
+
     // For v3, also verify the score is reasonable (e.g., >= 0.5)
-    if (data.success && data.score !== undefined) {
+    if (data.score !== undefined) {
       return data.score >= 0.5;
     }
-    return data.success === true;
+    return true;
   } catch (err) {
     console.error("[contact] reCAPTCHA verification error:", err);
     return false;
