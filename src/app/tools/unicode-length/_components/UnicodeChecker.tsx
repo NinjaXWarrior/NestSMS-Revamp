@@ -60,7 +60,7 @@ export default function UnicodeChecker({
               value={message}
               onChange={(event) => onMessageChange(event.target.value, event)}
               placeholder={UNICODE_CHECKER_PLACEHOLDER}
-              className={`h-64 w-full touch-pan-y resize-y scrollbar-none rounded-t-2xl p-4 ${TEXTAREA_SCROLL_CLASSES} f text-slate-800 ring-0! outline-0! [-ms-overflow-style:none] placeholder:text-slate-400 [&::-webkit-scrollbar]:hidden`}
+              className={`h-64 w-full touch-pan-y resize-y scrollbar-none rounded-t-2xl p-4 ${TEXTAREA_SCROLL_CLASSES} text-slate-800 ring-0! outline-0! [-ms-overflow-style:none] placeholder:text-slate-400 [&::-webkit-scrollbar]:hidden`}
             />
             <EncodingStats analysis={analysis} />
           </div>
