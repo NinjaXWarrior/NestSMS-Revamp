@@ -27,7 +27,7 @@ export default function VcfToCsvPage() {
       <div className="bg-linear-to-b from-blue-100 via-blue-50 to-white pt-24 sm:pt-32 md:pb-16">
         <Container>
           <div className="flex flex-col items-center justify-center">
-            <FlexColumn className="items-center gap-4 text-center">
+            <FlexColumn className="items-center gap-2 text-center">
               <Text
                 as="h1"
                 variant="heading1"
@@ -49,7 +49,7 @@ export default function VcfToCsvPage() {
         </Container>
       </div>
 
-      <Container className="max-w-7xl! py-16">
+      <Container className="max-w-7xl! py-12">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_240px]">
           <article>
             <MdxContent components={mdxComponents} />

@@ -22,6 +22,8 @@ const textVariants = cva("text-foreground font-sans", {
       heading4:
         "text-[20px] leading-7 tracking-[-0.02em] md:text-[22px] md:leading-8 lg:text-[24px] lg:leading-9 2xl:text-[28px] 2xl:leading-9",
 
+      subHeading: "text-[18px] leading-7 md:text-[20px]",
+
       // Paragraphs: subtle step-down on mobile, sheet values from md up
       paragraphXXLarge:
         "text-[20px] leading-7 md:text-[22px] md:leading-7 lg:text-[22px] lg:leading-8 2xl:text-[24px] 2xl:leading-7",

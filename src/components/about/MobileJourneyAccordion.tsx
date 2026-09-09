@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { Text } from "@/components/common/layout";
+import { Container, Text } from "@/components/common/layout";
 import { JOURNEY_MILESTONES } from "@/constants/about";
+import TestimonialCarousel from "../reusable/Testimonials";
 import { JourneyCardContent } from "./JourneyCardContent";
 import { JourneySectionHeading } from "./JourneySectionHeading";
 
@@ -64,6 +65,10 @@ export function MobileJourneyAccordion() {
           })}
         </div>
       </div>
+
+      <Container className="overflow-hidden">
+        <TestimonialCarousel />
+      </Container>
     </section>
   );
 }

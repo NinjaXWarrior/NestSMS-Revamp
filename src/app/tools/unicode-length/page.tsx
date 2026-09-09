@@ -24,30 +24,30 @@ export default function UnicodeLengthPage() {
 
   return (
     <main>
-      <section className="bg-linear-to-b from-blue-100 via-blue-50 to-white pt-24 sm:pt-32 md:pb-16">
+      <section className="rounded-t-xl bg-linear-to-b from-[#AACEFF] via-[#AACEFF]/20 pt-24 sm:pt-32 md:pb-12 lg:m-2">
         <Container>
           <div className="flex flex-col items-center justify-center">
-            <FlexColumn className="items-center gap-4 text-center">
-              <Text as="h1" variant="displaySmall" weight="semibold" className="text-slate-900">
+            <FlexColumn className="items-center gap-3 text-center">
+              <Text as="h1" variant="heading1" weight="semibold" className="text-slate-900">
                 {doc.title}
               </Text>
               <Text
-                variant="paragraphLarge"
-                className="max-w-2xl text-lg text-[#666666] md:text-xl"
+                variant="subHeading"
+                className="max-w-2xl text-lg font-medium text-[#666666] sm:text-black! md:text-xl"
               >
                 {doc.description}
               </Text>
             </FlexColumn>
 
             {/* Combined client section containing both the tool and the grid */}
-            <div className="mt-4 w-full max-w-7xl">
+            <div className="mt-1 w-full max-w-7xl">
               <UnicodeToolClient />
             </div>
           </div>
         </Container>
       </section>
 
-      <Container className="max-w-7xl! py-16">
+      <Container className="max-w-7xl! py-12">
         <div className="grid gap-6 md:gap-8 lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-12">
           <article>
             <MdxContent components={mdxComponents} />

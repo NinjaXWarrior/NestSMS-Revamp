@@ -7,8 +7,8 @@ import FloatingPathIcons from "./floating-path-icons";
 
 export default function HeroSection() {
   return (
-    <FlexColumn className="relative items-center justify-center overflow-hidden sm:min-h-[95vh] lg:max-h-screen">
-      <div className="absolute right-0 bottom-0 left-0 z-50 h-70 bg-linear-to-t from-white md:h-[15%]" />
+    <FlexColumn className="relative items-center justify-center overflow-hidden sm:min-h-[95vh] lg:m-2 lg:max-h-screen">
+      <div className="absolute right-0 bottom-0 left-0 z-50 h-70 bg-linear-to-t from-white md:h-[15%] lg:p-2" />
 
       <div className="absolute inset-0 bg-[#D4E7FE] lg:rounded-t-lg" />
 
@@ -17,7 +17,7 @@ export default function HeroSection() {
           as="h1"
           variant="heading1"
           weight={"semibold"}
-          className="max-w-2xl text-center xl:text-[52px]!"
+          className="max-w-2xl text-center min-[1550px]:text-[52px]!"
         >
           Best Bulk SMS Service Provider in Nepal
         </Text>

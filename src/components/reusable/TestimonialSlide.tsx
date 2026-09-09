@@ -42,12 +42,9 @@ export function TestimonialSlide({
 
             {elements}
           </div>
-          <Text
-            variant="paragraphLarge"
-            className="mb-8 leading-relaxed! text-gray-800 lg:mb-12 lg:text-2xl"
-          >
+          <div className="mb-8 text-lg leading-relaxed! text-gray-800 lg:mb-12 lg:text-2xl">
             <div dangerouslySetInnerHTML={{ __html: testimonial.quote }} />
-          </Text>
+          </div>
 
           {/* Rating */}
           <div
