@@ -97,7 +97,7 @@ export function DesktopJourneyStack() {
   }, []);
 
   return (
-    <section className="overflow-hidden">
+    <section className="overflow-hidden" id="our-story">
       <div ref={journeySectionRef} className="relative overflow-visible py-6 sm:py-12">
         <JourneySectionHeading />
 

@@ -54,6 +54,7 @@ export const KNOWLEDGE_BASE = [
     authorCount: 4,
     itemsCount: 67,
     itemsLabel: "articles",
+    link: "/docs",
   },
   {
     id: "policies",
@@ -66,6 +67,7 @@ export const KNOWLEDGE_BASE = [
     authorCount: 3,
     itemsCount: 4,
     itemsLabel: "articles",
+    link: "/legal/privacy-policy",
   },
   {
     id: "faq",
@@ -78,6 +80,7 @@ export const KNOWLEDGE_BASE = [
     authorCount: 5,
     itemsCount: 114,
     itemsLabel: "FAQs",
+    link: "/faq",
   },
   {
     id: "pricing",
@@ -90,6 +93,7 @@ export const KNOWLEDGE_BASE = [
     authorCount: 1,
     itemsCount: 6,
     itemsLabel: "articles",
+    link: "/#pricing",
   },
   {
     id: "chat",
@@ -108,5 +112,6 @@ export const KNOWLEDGE_BASE = [
     type: "action",
     buttonText: "Call Us",
     href: "tel:+9779815111199",
+    link: "tel:+9779815111199",
   },
 ];
