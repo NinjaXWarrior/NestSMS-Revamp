@@ -8,7 +8,7 @@ export const ABOUT_HERO = {
   title: "Connecting Brands and Customers Across Nepal",
   description:
     "We bridge the gap between businesses and customers with instant OTPs, high-volume messaging, and reliable SMS across Nepal.",
-  primaryCta: { label: "Explore Our Story", href: "/" },
+  primaryCta: { label: "Explore Our Story", href: "#our-story" },
   secondaryCta: { label: "Get in Touch", href: "/contact" },
 };
 

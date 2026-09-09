@@ -4,6 +4,7 @@ import { LocaleProvider } from "@/lib/i18n/LocaleProvider";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import "./globals.css";
+import Chatwoot from "@/components/reusable/Chatwoot";
 
 export const metadata: Metadata = {
   title: "Nest SMS | Bulk SMS Service in Nepal | SMS Marketing Platform",
@@ -30,6 +31,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <Chatwoot />
           <LocaleProvider>{children}</LocaleProvider>
         </ThemeProvider>
         {/* </SmoothScroll> */}
