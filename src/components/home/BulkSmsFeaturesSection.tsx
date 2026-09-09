@@ -95,7 +95,7 @@ export default function BulkSmsFeaturesSection() {
                     <div className="flex items-center gap-2.5">
                       <Icon name={feature.icon} className="h-5 w-5 shrink-0 text-slate-800" />
                       <Text
-                        as="h4"
+                        as="h3"
                         variant="paragraphLarge"
                         weight="bold"
                         className="text-xl font-bold text-slate-900"
