@@ -12,9 +12,11 @@ import TemplatePicker from "./TemplatePicker";
 
 interface UnicodeCheckerProps {
   message: string;
-  onMessageChange: (newMessage: string) => void;
+  onMessageChange: (newMessage: string, event?: React.ChangeEvent<HTMLTextAreaElement>) => void;
   activeTemplateId: string | null;
   onTemplateSelect: (body: string, templateId: string) => void;
+  typeInNepali: boolean;
+  onTypeInNepaliChange: (checked: boolean) => void;
 }
 
 export default function UnicodeChecker({
@@ -22,6 +24,8 @@ export default function UnicodeChecker({
   onMessageChange,
   activeTemplateId,
   onTemplateSelect,
+  typeInNepali,
+  onTypeInNepaliChange,
 }: UnicodeCheckerProps) {
   const analysis = analyzeMessage(message);
 
@@ -40,7 +44,13 @@ export default function UnicodeChecker({
               Message
             </Text>
             <Flex className="cursor-pointer items-center gap-2 lg:gap-4">
-              <Checkbox id="type-in-nepali" name="" className={"size-5"} />
+              <Checkbox
+                id="type-in-nepali"
+                name=""
+                className={"size-5"}
+                checked={typeInNepali}
+                onCheckedChange={(checked) => onTypeInNepaliChange(!!checked)}
+              />
               <Label htmlFor={"type-in-nepali"}>Type in Nepali</Label>
             </Flex>
           </Flex>
@@ -48,9 +58,9 @@ export default function UnicodeChecker({
             <textarea
               id="sms-message"
               value={message}
-              onChange={(event) => onMessageChange(event.target.value)}
+              onChange={(event) => onMessageChange(event.target.value, event)}
               placeholder={UNICODE_CHECKER_PLACEHOLDER}
-              className={`h-64 w-full touch-pan-y resize-y scrollbar-none p-4 ${TEXTAREA_SCROLL_CLASSES} text-slate-800 [-ms-overflow-style:none] placeholder:text-slate-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none [&::-webkit-scrollbar]:hidden`}
+              className={`h-64 w-full touch-pan-y resize-y scrollbar-none rounded-t-2xl p-4 ${TEXTAREA_SCROLL_CLASSES} f text-slate-800 ring-0! outline-0! [-ms-overflow-style:none] placeholder:text-slate-400 [&::-webkit-scrollbar]:hidden`}
             />
             <EncodingStats analysis={analysis} />
           </div>
