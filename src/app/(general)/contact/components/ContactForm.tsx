@@ -93,8 +93,8 @@ function ContactFormInner() {
           className="flex items-start gap-3 rounded-lg border border-green-200 bg-green-50 px-5 py-4"
         >
           <p className="leading-relaxed text-green-700">
-            <strong>Message sent! </strong> We&apos;ve sent our company profile to your inbox. Our
-            team will be in touch within a business days.
+            <strong>Message sent!</strong> We&apos;ve sent our company profile to your inbox. Our team will
+            be in touch within 1–2 business days.
           </p>
         </div>
       )}
