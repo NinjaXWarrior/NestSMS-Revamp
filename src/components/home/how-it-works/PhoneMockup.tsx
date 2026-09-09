@@ -6,7 +6,7 @@ import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import { cn } from "@/lib/utils";
 import { PhoneMockupProps } from "@/types/home";
 
-const PhoneMockup = ({ message, variant = "ios", className }: PhoneMockupProps) => {
+const PhoneMockup = ({ message, variant = "ios", className, shadow, size }: PhoneMockupProps) => {
   const isAndroid = variant === "android";
 
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
@@ -16,7 +16,7 @@ const PhoneMockup = ({ message, variant = "ios", className }: PhoneMockupProps) 
   return (
     <div
       className={cn(
-        "relative flex aspect-9/17 h-[460px] w-60 flex-col overflow-hidden rounded-[44px] border-6 border-slate-900 bg-white p-3 shadow-2xl",
+        "relative flex aspect-9/17 h-[460px] w-60 flex-col rounded-[44px] border-6 border-slate-900 bg-white p-3 shadow-2xl",
         isAndroid && "rounded-[26px] border-6 border-slate-800",
         className,
       )}
@@ -66,6 +66,10 @@ const PhoneMockup = ({ message, variant = "ios", className }: PhoneMockupProps) 
           {message}
         </div>
       </div>
+
+      {shadow && (
+        <div className="absolute right-0 -bottom-20 left-0 z-60 h-10 rotate-x-60 rounded-full bg-black/35 blur-[13px]" />
+      )}
     </div>
   );
 };

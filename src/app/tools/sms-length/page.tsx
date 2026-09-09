@@ -24,18 +24,13 @@ export default function SmsLengthPage() {
 
   return (
     <main>
-      <section className="bg-linear-to-b from-blue-100 via-blue-50 to-white pt-32 pb-16">
+      <section className="rounded-t-xl bg-linear-to-b from-[#AACEFF] via-[#AACEFF]/20 pt-32 pb-6 lg:m-2">
         <div className="flex flex-col items-center justify-center">
           <FlexColumn className="items-center gap-4 text-center">
-            <Text
-              as="h1"
-              variant="displaySmall"
-              weight="semibold"
-              className="max-w-3xl text-slate-900"
-            >
+            <Text as="h1" variant="heading1" weight="semibold" className="max-w-xl text-slate-900">
               {doc.title}
             </Text>
-            <Text variant="paragraphLarge" className="max-w-2xl text-slate-600">
+            <Text variant="subHeading" className="max-w-2xl text-slate-600">
               {doc.description}
             </Text>
           </FlexColumn>

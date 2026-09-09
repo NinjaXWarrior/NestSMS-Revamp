@@ -150,7 +150,7 @@ export default function TranslatorClient() {
   }, []);
 
   return (
-    <div className="lg: mx-auto max-w-5xl overflow-hidden rounded-b-2xl md:border-none! lg:mb-16">
+    <div className="lg: mx-auto max-w-5xl overflow-hidden rounded-b-2xl md:border-none! lg:mb-12">
       <TranslatorControlBar
         correctionsOnly={correctionsOnly}
         onToggleCorrections={toggleCorrections}

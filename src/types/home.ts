@@ -51,6 +51,8 @@ export interface PhoneMockupProps {
   message: string;
   variant?: "ios" | "android";
   className?: string;
+  shadow?: boolean;
+  size?: "small" | "medium" | "large";
 }
 
 
