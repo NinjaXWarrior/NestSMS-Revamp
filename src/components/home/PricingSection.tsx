@@ -97,9 +97,13 @@ export default function PricingSection() {
               {/* Action Button */}
               <div className="mt-10 pt-2">
                 <Link
-                  href={`/get-started?plan=${plan.id}`}
+                  href={`https://web.whatsapp.com/send?phone=9779715111199&text=Hello%2C%20I%20am%20interested%20in%20the%20${encodeURIComponent(
+                    plan.name,
+                  )}%20plan%20for%20bulk%20SMS.%20Please%20provide%20more%20details.`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={cn(
-                    "flex w-full items-center justify-center rounded-full py-3.5 capitalize transition-transform hover:scale-[1.02] focus:ring-2 focus:ring-offset-2 focus:outline-none",
+                    "flex w-full items-center justify-center rounded-full py-3.5 capitalize transition-transform hover:scale-[1.02]",
                     isHighlighted ? "bg-white focus:ring-white" : "bg-black focus:ring-black",
                   )}
                 >
@@ -108,7 +112,7 @@ export default function PricingSection() {
                     weight="medium"
                     className={isHighlighted ? "text-slate-900" : "text-white"}
                   >
-                    get started
+                    Talk to Sales
                   </Text>
                 </Link>
               </div>
