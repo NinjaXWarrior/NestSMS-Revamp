@@ -100,16 +100,17 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                   </Text>
 
                   <FlexRow className="mt-2 items-center gap-4">
-                    {AI_Model_ICONS.map(({ name, src, iconclassNzame }) => (
-                      <Icon
-                        key={name}
-                        icon={src}
-                        className={cn(
-                          "size-8 cursor-pointer object-contain",
-                          invertColors && "stroke-white!",
-                          iconclassNzame,
-                        )}
-                      />
+                    {AI_Model_ICONS.map(({ name, src, iconclassNzame, link }) => (
+                      <Link href={link || "#"} key={name} target="_blank" rel="noopener noreferrer">
+                        <Icon
+                          icon={src}
+                          className={cn(
+                            "size-8 cursor-pointer object-contain",
+                            invertColors && "stroke-white!",
+                            iconclassNzame,
+                          )}
+                        />
+                      </Link>
                     ))}
                   </FlexRow>
                 </FlexColumn>
@@ -179,15 +180,17 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                 </Text>
 
                 <div className="mt-1 flex items-center gap-4">
-                  {AI_Model_ICONS.map(({ name }) => (
-                    <Icon
-                      key={name}
-                      icon={name}
-                      className={cn(
-                        "cursor-pointer object-contain",
-                        invertColors && "stroke-white!",
-                      )}
-                    />
+                  {AI_Model_ICONS.map(({ name, link, src, iconclassNzame }) => (
+                    <Link href={link || "#"} key={name} target="_blank" rel="noopener noreferrer">
+                      <Icon
+                        icon={src}
+                        className={cn(
+                          "size-8 cursor-pointer object-contain",
+                          invertColors && "stroke-white!",
+                          iconclassNzame,
+                        )}
+                      />
+                    </Link>
                   ))}
                 </div>
               </FlexColumn>

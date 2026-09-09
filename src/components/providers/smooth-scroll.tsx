@@ -1,4 +1,3 @@
-// components/providers/smooth-scroll.tsx
 "use client";
 
 import { createContext, ReactNode, useContext, useEffect, useRef, useState } from "react";
@@ -25,18 +24,18 @@ const BREAKPOINT = "(min-width: 1024px)";
 
 export default function SmoothScroll({ children }: SmoothScrollProps) {
   const lenisRef = useRef<Lenis | null>(null);
+  const rafRef = useRef<((time: number) => void) | null>(null);
   const [lenisInstance, setLenisInstance] = useState<Lenis | null>(null);
 
   useEffect(() => {
     const mql = window.matchMedia(BREAKPOINT);
 
     function startLenis() {
-      // Guard against double-init
       if (lenisRef.current) return;
 
       const lenis = new Lenis({
         duration: 1.2,
-        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
         syncTouch: false,
         touchMultiplier: 2,
@@ -45,28 +44,32 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
       lenisRef.current = lenis;
       setLenisInstance(lenis);
 
-      // Integrate with GSAP ScrollTrigger
       lenis.on("scroll", ScrollTrigger.update);
 
-      // Use GSAP ticker for smooth integration (preferred method)
-      gsap.ticker.add((time) => {
+      const raf = (time: number) => {
         lenis.raf(time * 1000);
-      });
+      };
+
+      rafRef.current = raf;
+      gsap.ticker.add(raf);
 
       gsap.ticker.lagSmoothing(0);
     }
 
     function stopLenis() {
-      if (lenisRef.current) {
-        // Remove GSAP ticker callback
-        gsap.ticker.remove((time) => {
-          lenisRef.current?.raf(time * 1000);
-        });
-        // Remove scroll listener
-        lenisRef.current.off("scroll", ScrollTrigger.update);
-        lenisRef.current.destroy();
-        lenisRef.current = null;
+      const lenis = lenisRef.current;
+
+      if (!lenis) return;
+
+      if (rafRef.current) {
+        gsap.ticker.remove(rafRef.current);
+        rafRef.current = null;
       }
+
+      lenis.off("scroll", ScrollTrigger.update);
+      lenis.destroy();
+
+      lenisRef.current = null;
       setLenisInstance(null);
     }
 
@@ -78,7 +81,6 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
       }
     }
 
-    // Initial check
     handleChange(mql);
 
     mql.addEventListener("change", handleChange);
