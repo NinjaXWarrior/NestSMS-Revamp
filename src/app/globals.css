@@ -379,15 +379,4 @@ th {
   @apply dark:bg-zinc-900!;
 }
 
-.rc-anchor-logo-portrait {
-  display: none !important;
-  height: 0 !important;
-  width: 0 !important;
-}
-
-#rc-anchor-container {
-  margin: 0 auto !important;
-  padding: 0 !important;
-  height: 100% !important;
-  background-color: transparent !important;
-}
+/* reCAPTCHA styling intentionally left to Google's default to satisfy attribution requirements. */
