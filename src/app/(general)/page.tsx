@@ -20,7 +20,7 @@ const TestimonialCarousel = dynamic(() => import("@/components/reusable/Testimon
 
 export default function Homepage() {
   return (
-    <div className="max-w-screen overflow-hidden lg:p-2">
+    <div className="max-w-screen overflow-hidden">
       <SmoothScroll>
         <HeroSection />
         <TrustedBrandsSection />

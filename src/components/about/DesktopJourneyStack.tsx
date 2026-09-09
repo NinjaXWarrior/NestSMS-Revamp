@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { JOURNEY_MILESTONES } from "@/constants/about";
+import { Container } from "../common/layout";
+import TestimonialCarousel from "../reusable/Testimonials";
 import { JourneyCardContent } from "./JourneyCardContent";
 import { JourneySectionHeading } from "./JourneySectionHeading";
 
@@ -61,7 +63,7 @@ export function DesktopJourneyStack() {
             cards[frontIndex],
             {
               top: `${frontSlotTop}rem`,
-              y: "+=200%",
+              y: "+=400%",
               rotate: frontIndex % 2 === 0 ? -8 : 8,
               scale: frontSlotScale * 0.9,
               duration: 1,
@@ -101,7 +103,7 @@ export function DesktopJourneyStack() {
       <div ref={journeySectionRef} className="relative overflow-visible py-6 sm:py-12">
         <JourneySectionHeading />
 
-        <div className="relative mx-auto flex min-h-[66vh] w-full flex-col gap-8">
+        <div className="relative mx-auto flex w-full flex-col gap-8 min-[1900px]:min-h-[58vh]! lg:min-h-[75vh]">
           {JOURNEY_MILESTONES.map((data, i) => (
             <div
               key={data.id}
@@ -116,6 +118,10 @@ export function DesktopJourneyStack() {
             </div>
           ))}
         </div>
+
+        <Container className="overflow-hidden">
+          <TestimonialCarousel />
+        </Container>
       </div>
     </section>
   );

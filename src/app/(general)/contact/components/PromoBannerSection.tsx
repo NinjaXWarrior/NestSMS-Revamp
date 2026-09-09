@@ -9,7 +9,7 @@ const PROMO_CONTENT = {
   subheadline: "The best way to chat in real-time with friends.",
   qrLabel: "SCAN TO GET\nSTARTED WITH\nNEST SMS",
   images: {
-    qrCode: "/temporary/scan-qr.png",
+    qrCode: "/images/contact/QR.avif",
     arrow: "/images/shared/drawn-arrow.svg",
     mockup: "/images/contact/mockup.avif",
   },
