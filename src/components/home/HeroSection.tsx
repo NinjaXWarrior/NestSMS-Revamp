@@ -10,7 +10,7 @@ export default function HeroSection() {
     <FlexColumn className="relative items-center justify-center overflow-hidden sm:min-h-[95vh] lg:max-h-screen">
       <div className="absolute right-0 bottom-0 left-0 z-50 h-70 bg-linear-to-t from-white md:h-[15%]" />
 
-      <div className="absolute inset-0 bg-[#D4E7FE]" />
+      <div className="absolute inset-0 bg-[#D4E7FE] lg:rounded-t-lg" />
 
       <FlexColumn className="relative z-20 items-center justify-center gap-4 px-4 pt-24 sm:pt-35">
         <Text
@@ -79,6 +79,8 @@ export default function HeroSection() {
           loop
           muted
           playsInline
+          preload="none"
+          poster="/images/home/video_placeholder.avif"
           className="absolute inset-0 top-[15%]! h-full w-full rounded-lg object-cover object-top"
         />
 
