@@ -5,6 +5,19 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
 
   pageExtensions: ["js", "jsx", "ts", "tsx", "md", "mdx"],
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow",
+          },
+        ],
+      },
+    ];
+  },
 };
 
 const withMDX = createMDX();
