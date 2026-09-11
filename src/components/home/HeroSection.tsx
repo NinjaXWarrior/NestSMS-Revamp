@@ -133,6 +133,8 @@ export default function HeroSection() {
           <Image
             src="/images/home/nestsms.avif"
             alt="Hero Image"
+            loading="eager"
+            fetchPriority="high"
             width={800}
             height={800}
             className="min-w-[1900px]:max-w-200 relative z-20 mt-auto h-auto w-full max-w-120 lg:min-w-100"
