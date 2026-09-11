@@ -49,6 +49,7 @@ export function TestimonialSlide({
           {/* Rating */}
           <div
             className="mb-2 flex items-center gap-0.5"
+            role="img"
             aria-label={`Rated ${testimonial.rating} out of 5 stars`}
           >
             {Array.from({ length: 5 }).map((_, i) => (

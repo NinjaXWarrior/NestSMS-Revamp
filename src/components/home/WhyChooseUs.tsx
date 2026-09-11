@@ -39,7 +39,7 @@ export default function WhyChooseUsSection() {
           </FlexColumn>
 
           {/* Features List */}
-          <FlexColumn className="gap-3">
+          <ul className="flex flex-col gap-3">
             {features.map((feature, index) => (
               <li key={index} className="flex items-start gap-3">
                 <div className="mt-0.5 flex-shrink-0">
@@ -50,7 +50,7 @@ export default function WhyChooseUsSection() {
                 </Text>
               </li>
             ))}
-          </FlexColumn>
+          </ul>
 
           {/* CTA Button */}
           <div className="pt-3">
