@@ -112,7 +112,7 @@ export function DesktopJourneyStack() {
               }}
               className="absolute z-10 w-full will-change-transform"
             >
-              <div className="relative mx-auto w-full max-w-5xl px-6">
+              <div className="relative mx-auto w-full lg:max-w-5xl lg:px-6">
                 <JourneyCardContent data={data} index={i} />
               </div>
             </div>

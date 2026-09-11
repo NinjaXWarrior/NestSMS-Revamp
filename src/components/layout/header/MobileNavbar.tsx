@@ -41,7 +41,7 @@ export function MobileNavbar() {
 
   return (
     <>
-      <FlexRow className="items-center gap-2 md:hidden">
+      <FlexRow className="items-center gap-2 lg:hidden">
         <Link href={GET_STARTED_URL} passHref>
           <Button variant="default" size="md" className="w-auto">
             Get Started

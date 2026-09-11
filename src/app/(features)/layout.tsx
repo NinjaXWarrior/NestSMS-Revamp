@@ -19,7 +19,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <Text as="h1" variant="heading1" weight="bold" className="mb-1 text-slate-900">
             Nest SMS Features
           </Text>
-          <Text variant="paragraphLarge" className="text-[#666666]">
+          <Text variant="subHeading" className="">
             Everything you need to create, automate, and scale high-impact SMS campaigns
             effortlessly.
           </Text>

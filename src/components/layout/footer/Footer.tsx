@@ -60,7 +60,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
               </Text>
 
               {/* Desktop Payment + AI */}
-              <div className="hidden sm:block">
+              <div className="hidden flex-wrap justify-between gap-4 sm:flex lg:flex-col">
                 {/* Payment Gateways */}
                 <FlexColumn className="mt-4 gap-3">
                   <Text
@@ -128,7 +128,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
 
             {/* Right Columns: Navigation Links */}
             <div className="col-span-1 lg:col-span-8 lg:pl-4">
-              <div className="grid gap-8 sm:grid-cols-2 sm:gap-2 md:grid-cols-4">
+              <div className="grid gap-4 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4 lg:gap-2">
                 {/* Dynamic Navigation Columns */}
                 {Object.entries(FOOTER_NAVIGATION).map(([category, links]) => (
                   <NavigationColumn
@@ -216,7 +216,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
           </div>
 
           {/* Decorative Background Graphic - Desktop */}
-          <div className="pointer-events-none relative hidden h-32 w-full items-end justify-center opacity-40 select-none sm:flex md:mt-6! md:h-64">
+          <div className="pointer-events-none relative hidden h-25 w-full items-end justify-center opacity-40 select-none sm:flex md:mt-6! md:h-32 lg:h-64">
             <Image
               src="/images/shared/footer/nestsms.svg"
               alt="Nest SMS Background"
@@ -229,14 +229,14 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
           {/* Mobile Decorative NEST SMS */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden sm:hidden">
             <div className="absolute top-[25%] right-0 -translate-y-full min-[500px]:top-[25%] min-[600px]:top-[22%]">
-              <p className="mr-6 origin-right -rotate-90 bg-linear-to-b from-[#0842C5]/30 via-[#E9EEF9]/20 to-white bg-clip-text text-[45vw] leading-none font-semibold tracking-tighter whitespace-nowrap text-transparent min-[400px]:text-[30vw]">
+              <p className="mr-6 origin-right -rotate-90 bg-linear-to-b from-[#0EA5E9]/30 via-[#0EA5E9]/5 to-white bg-clip-text text-[42vw] leading-none font-semibold tracking-tighter whitespace-nowrap text-transparent min-[400px]:text-[28vw]">
                 NEST SMS
               </p>
             </div>
           </div>
 
           {/* Bottom Legal / Copyright Bar */}
-          <div className="relative z-10 mt-8 flex flex-col-reverse gap-2 sm:items-center sm:justify-between sm:gap-4 md:flex-row">
+          <div className="relative z-10 mt-8 flex flex-col-reverse gap-2 sm:items-center sm:justify-between sm:gap-4 lg:flex-row">
             {/* Copyright */}
             <Text
               variant="paragraphSmall"

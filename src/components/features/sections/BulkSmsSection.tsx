@@ -11,16 +11,16 @@ export function BulkSmsSection({ data }: BulkSmsSectionProps) {
   return (
     <section className="flex flex-col gap-8 border-b border-[#E5E7EB] pb-4 md:pb-8">
       {/* Header */}
-      <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between lg:gap-6">
+      <div className="flex flex-col gap-3 md:items-start md:justify-between lg:flex-row lg:gap-6">
         <Text
           as="h3"
           variant="heading3"
           weight="semibold"
-          className="max-w-xs whitespace-pre-line text-slate-900 md:w-1/2"
+          className="whitespace-pre-line text-slate-900 md:w-1/2 lg:max-w-xs"
         >
           {data.title}
         </Text>
-        <Text variant="paragraphLarge" className="font-medium text-[#1F2937] md:w-1/2">
+        <Text variant="paragraphLarge" className="font-medium text-[#1F2937] lg:w-1/2">
           {data.description}
         </Text>
       </div>

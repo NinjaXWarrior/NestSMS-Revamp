@@ -12,7 +12,7 @@ export default function NavigationColumn({
   invertColors?: boolean;
 }) {
   return (
-    <div className="flex flex-col gap-3 sm:gap-6">
+    <div className="flex flex-col gap-3 lg:gap-6">
       <Text
         variant="labelLarge"
         weight="bold"
@@ -20,7 +20,7 @@ export default function NavigationColumn({
       >
         {title}
       </Text>
-      <ul className="flex flex-col gap-2 sm:gap-3">
+      <ul className="flex flex-col gap-1 sm:gap-3">
         {links.map((link) => (
           <li key={link.label}>
             <Link

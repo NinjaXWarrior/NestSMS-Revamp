@@ -11,7 +11,7 @@ const PROMO_CONTENT = {
   images: {
     qrCode: "/images/contact/QR.avif",
     arrow: "/images/shared/drawn-arrow.svg",
-    mockup: "/images/contact/mockup.avif",
+    mockup: "/images/contact/promotion_phone.avif",
   },
 };
 
@@ -20,13 +20,13 @@ export default function PromoBannerSection() {
     <Container as="section" className="">
       <Container
         as="section"
-        className="my-6 mb-12 rounded-[16px] bg-[linear-gradient(180deg,#AACEFF_-34.01%,#FFF8EB_150.15%)] py-10 sm:rounded-3xl md:my-12 lg:py-18"
+        className="my-6 mb-12 rounded-[16px] bg-[linear-gradient(180deg,#ADE2FA_-34.01%,#F0F9FF_150.15%)] py-10 sm:rounded-3xl md:my-12 lg:py-18"
       >
-        <div className="relative mx-auto grid max-w-4xl items-center gap-16 sm:gap-10 lg:grid-cols-2 lg:gap-8">
+        <div className="relative mx-auto grid items-center gap-16 sm:gap-10 lg:max-w-4xl lg:grid-cols-2 lg:gap-8">
           {/* Floating Decorative Elements */}
           <div className="pointer-events-none absolute inset-0 hidden sm:block">
             {/* Yellow bubble */}
-            <div className="animate-float absolute top-[-5%] left-[-7%] flex">
+            <div className="animate-float absolute flex lg:top-[-5%] lg:left-[-7%]">
               <Image
                 src="/images/contact/hello.svg"
                 alt="Decorative Yellow Bubble"
@@ -38,7 +38,7 @@ export default function PromoBannerSection() {
 
             {/* Arrow */}
             <div
-              className="animate-float-soft absolute top-[10%] left-[-10%] flex"
+              className="animate-float-soft absolute top-[10%] flex lg:left-[-10%]"
               style={{ animationDelay: "1s" }}
             >
               <Image
@@ -52,11 +52,11 @@ export default function PromoBannerSection() {
 
             {/* Small blue dots */}
             <div
-              className="animate-float-dot bg-primary absolute top-[37%] left-[-8%] size-4 rounded-full"
+              className="animate-float-dot bg-primary absolute top-[37%] size-4 rounded-full lg:left-[-8%]"
               style={{ animationDelay: "0.5s" }}
             />
             <div
-              className="animate-float-dot bg-primary absolute top-[75%] left-[50%] size-4 rounded-full"
+              className="animate-float-dot bg-primary absolute top-[75%] size-4 rounded-full lg:left-[50%]"
               style={{ animationDelay: "1.3s" }}
             />
             <div

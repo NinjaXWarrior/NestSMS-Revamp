@@ -24,7 +24,7 @@ export default function VcfToCsvPage() {
 
   return (
     <main>
-      <div className="bg-linear-to-b from-blue-100 via-blue-50 to-white pt-24 sm:pt-32 md:pb-16">
+      <div className="rounded-t-xl bg-linear-to-b from-[#AACEFF] via-[#AACEFF]/20 pt-32 pb-6 md:pb-16 lg:m-2 lg:pt-32">
         <Container>
           <div className="flex flex-col items-center justify-center">
             <FlexColumn className="items-center gap-2 text-center">

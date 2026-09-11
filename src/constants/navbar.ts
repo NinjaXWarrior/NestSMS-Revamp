@@ -8,7 +8,7 @@ export const NEST_SMS_MOBILE_LOGO_SRC =
 export const WHATSAPP_LOGO_SRC = "/images/shared/navbar/whatsapp.png";
 
 // Unified to a single source of truth here — update if one was a typo.
-export const PHONE_HREF = "tel:+977-9715111199";
+export const PHONE_HREF = "https://wa.link/9i7c8w";
 export const PHONE_DISPLAY = "+977-9715111199";
 export const EMAIL_HREF = "mailto:info@nestsms.com";
 export const EMAIL_DISPLAY = "info@nestsms.com";

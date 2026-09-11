@@ -17,7 +17,7 @@ import { Container } from "../common/layout";
 
 export default function TrustedTeamsSection() {
   return (
-    <section className="bg-primary relative mt-16 overflow-hidden py-8 sm:py-12 md:py-6">
+    <section className="bg-primary relative mt-10 overflow-hidden sm:mt-16 sm:py-1! lg:py-6">
       <div
         className="pointer-events-none absolute inset-0 bg-[url('/images/shared/patterns/envelopes.webp')] bg-size-[520px_auto] bg-repeat opacity-[0.07]"
         aria-hidden="true"
@@ -33,7 +33,7 @@ export default function TrustedTeamsSection() {
             }
             containerClassName="lg:max-w-4xl lg:gap-10"
             cardClassName="flex justify-center items-center"
-            headerContainerClassName="lg:mb-10!"
+            headerContainerClassName=" mb-10! lg:mb-10!"
           />
         </Container>
       </Container>

@@ -21,7 +21,7 @@ export function DesktopNavbar({ onSubmenuOpenChange, isCollapsed, onExpand }: De
       {/* Nav links — hidden below lg:, collapses on scroll */}
       <div
         className={cn(
-          "hidden overflow-hidden md:block",
+          "hidden overflow-hidden lg:block",
           "transition-[max-width,opacity] duration-500 ease-in-out",
           isCollapsed ? "max-w-0 opacity-0" : "max-w-150 opacity-100",
         )}
@@ -32,7 +32,7 @@ export function DesktopNavbar({ onSubmenuOpenChange, isCollapsed, onExpand }: De
       {/* Right-side actions — hidden below lg: */}
       <FlexRow
         className={cn(
-          "hidden items-center gap-4 py-3 md:flex",
+          "hidden items-center gap-4 py-3 lg:flex",
           isCollapsed && "rounded-full px-4 lg:pl-6",
         )}
       >

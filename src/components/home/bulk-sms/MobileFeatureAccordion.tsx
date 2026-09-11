@@ -21,7 +21,7 @@ export function MobileFeatureAccordion() {
     <section className="container overflow-hidden py-6 sm:py-12">
       <SectionHeading />
 
-      <div className="mx-auto w-full max-w-2xl sm:px-6">
+      <div className="mx-auto w-full">
         <div className="space-y-6 overflow-hidden rounded-lg">
           {rest.map((data, i) => {
             const isOpen = openIndex === i;

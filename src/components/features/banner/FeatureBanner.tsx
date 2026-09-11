@@ -8,15 +8,15 @@ interface FeatureBannerProps {
 
 export function FeatureBanner({ data }: FeatureBannerProps) {
   return (
-    <div className="border-border relative flex flex-col justify-between overflow-hidden rounded-[12px] border bg-[#1199ee] pt-8 sm:flex-row sm:items-center lg:pt-12">
+    <div className="border-border relative flex flex-col-reverse justify-between overflow-hidden rounded-[12px] border bg-[#1199ee] pt-6 sm:items-center sm:pt-8 lg:flex-row lg:pt-12">
       {/* Text Content */}
-      <div className="relative z-10 flex max-w-lg flex-col gap-4 p-4 pt-0! text-white sm:p-10 sm:pr-8 lg:p-12">
-        <FlexColumn className="gap-3">
+      <div className="relative z-10 flex flex-col gap-2 p-4 pt-0! text-white sm:p-10 sm:pr-8 lg:max-w-lg lg:gap-4 lg:p-12">
+        <FlexColumn className="gap-2 lg:gap-3">
           <Text variant="labelSmall" className="font-semibold text-white">
             {data.version}
           </Text>
-          <span className="w-fit rounded-full bg-white/20 px-3 py-1 backdrop-blur-md">
-            <Text variant="labelSmall" weight="medium" className="text-white">
+          <span className="w-fit rounded-full bg-white px-3 py-1 backdrop-blur-md">
+            <Text variant="labelSmall" weight="medium" className="">
               {data.tag}
             </Text>
           </span>
@@ -25,7 +25,7 @@ export function FeatureBanner({ data }: FeatureBannerProps) {
           as="h4"
           variant="heading4"
           weight="bold"
-          className="leading-tight font-semibold text-white"
+          className="mt-2 text-[28px]! leading-tight font-medium text-white sm:font-semibold"
         >
           {data.title}
         </Text>
@@ -35,12 +35,19 @@ export function FeatureBanner({ data }: FeatureBannerProps) {
       </div>
 
       {/* Dashboard Mockup Image */}
-      <div className="relative h-48 w-full sm:mt-0 sm:h-64 sm:w-1/2 lg:h-80">
+      <div className="relative mb-6 w-full sm:min-h-48 lg:mb-0 lg:h-80 lg:w-1/2">
         <Image
           src={data.image}
           alt="Dashboard Preview"
           fill
-          className="object-contain object-right"
+          className="hidden object-contain object-right lg:block"
+        />
+        <Image
+          src={data.sm_image}
+          alt="Dashboard Preview"
+          width={900}
+          height={500}
+          className="mx-auto h-auto w-[90%]! object-center lg:hidden"
         />
       </div>
     </div>

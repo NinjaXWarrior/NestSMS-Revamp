@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import { Icon } from "@iconify/react";
 import { Text } from "@/components/common/layout";
@@ -6,16 +9,21 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import featuresData from "@/data/features-page.json";
 
 export function AllFeatureDropdown() {
+  const [open, setOpen] = useState(false);
+
   return (
-    <Popover>
+    <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         render={
           <Button
             variant="outline"
-            className="flex w-full items-center justify-between bg-transparent!"
+            className="group flex w-full items-center justify-between bg-transparent!"
           >
             All Features
-            <Icon icon={"akar-icons:chevron-down"} />
+            <Icon
+              icon={"akar-icons:chevron-down"}
+              className="transition-transform duration-300 group-data-popup-open:rotate-180"
+            />
           </Button>
         }
       />
@@ -30,7 +38,11 @@ export function AllFeatureDropdown() {
                 <ul>
                   {group.items.map((item) => (
                     <li key={item.id} className="mb-1">
-                      <Link href={item.href} className="font-medium text-gray-800 hover:underline">
+                      <Link
+                        href={item.href}
+                        className="font-medium text-gray-800 hover:underline"
+                        onClick={() => setOpen(false)}
+                      >
                         {item.label}
                       </Link>
                     </li>
