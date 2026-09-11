@@ -8,10 +8,15 @@ const FaqHeader = () => {
         <Text variant="labelMedium" className="mt-3 text-slate-500">
           All Collections &nbsp;›&nbsp; FAQ
         </Text>
-        <div className="mt-4 flex size-[56px] items-center justify-center rounded-md bg-blue-50">
+        <div className="mt-4 hidden size-[56px] items-center justify-center rounded-md bg-blue-50 lg:flex">
           <Icon name="lucide:help-circle" className="text-primary size-8" />
         </div>
-        <Text as="h1" variant="displaySmall" weight="semibold" className="mt-2 text-slate-900">
+        <Text
+          as="h1"
+          variant="displaySmall"
+          weight="semibold"
+          className="mt-4 text-slate-900 lg:mt-2"
+        >
           FAQ
         </Text>
         <Text variant="paragraphMedium" className="text-slate-500">

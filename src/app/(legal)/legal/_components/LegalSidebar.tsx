@@ -18,7 +18,7 @@ export default function LegalSidebar({ items }: LegalSidebarProps) {
 
   return (
     <nav aria-label="Legal documents" className="space-y-1">
-      <p className="mb-3 text-xs font-semibold tracking-wider text-slate-400 uppercase">
+      <p className="mb-3 text-xs font-semibold tracking-wider text-slate-700 uppercase">
         Legal Documents
       </p>
       {items.map((item) => {
@@ -30,7 +30,7 @@ export default function LegalSidebar({ items }: LegalSidebarProps) {
             className={cn(
               "block rounded-md px-3 py-2 text-sm transition-colors",
               isActive
-                ? "bg-blue-50 font-medium text-blue-700"
+                ? "text-primary font-medium"
                 : "text-slate-600 hover:bg-slate-50 hover:text-slate-900",
             )}
           >

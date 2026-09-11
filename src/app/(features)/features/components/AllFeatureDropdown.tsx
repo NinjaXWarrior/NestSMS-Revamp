@@ -22,7 +22,7 @@ export function AllFeatureDropdown() {
             All Features
             <Icon
               icon={"akar-icons:chevron-down"}
-              className="transition-transform duration-300 group-data-popup-open:rotate-180"
+              className="transition-transform duration-300 group-aria-expanded:rotate-180 group-data-[popup-open]:rotate-180"
             />
           </Button>
         }

@@ -30,16 +30,9 @@ export default async function FaqDetailPage({ params }: PageProps) {
   const MdxContent = doc.body;
 
   return (
-    <main className="pb-12">
-      <Container className="max-w-7xl! pt-16">
-        <Link
-          href="/faq"
-          className="mb-8 inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-slate-700"
-        >
-          <ChevronLeft className="h-4 w-4" />
-          Back to FAQ
-        </Link>
-
+    <main className="relative pb-12">
+      <div className="absolute top-0 right-0 left-0 z-10 h-[60vh] bg-linear-to-b from-[#AACEFF] via-[#AACEFF]/20 lg:m-2 lg:rounded-t-2xl" />
+      <Container className="relative z-20 max-w-7xl! pt-24 lg:pt-32">
         <FlexColumn className="gap-1">
           <Text variant="labelMedium" className="text-primary">
             {doc.category}
