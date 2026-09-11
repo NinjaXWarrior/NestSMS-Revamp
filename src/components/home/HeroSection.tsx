@@ -72,7 +72,7 @@ export default function HeroSection() {
         </Flex>
       </FlexColumn>
 
-      <div className="min-h-[50vh] w-full border min-[1900px]:min-h-[40vh]">
+      <div className="min-h-[55vh] w-full border min-[1900px]:min-h-[40vh] lg:min-h-[50vh]">
         <video
           src="/video/vdo.mp4"
           autoPlay
@@ -81,10 +81,10 @@ export default function HeroSection() {
           playsInline
           preload="none"
           poster="/images/home/video_placeholder.avif"
-          className="absolute inset-0 top-[15%]! h-full w-full rounded-lg object-cover object-top"
+          className="absolute inset-0 top-[20%] h-full w-full rounded-lg object-cover object-top lg:top-[15%]!"
         />
 
-        <div className="relative flex items-end justify-center pt-6 min-[1900px]:pt-20">
+        <div className="relative mt-auto flex items-end justify-center pt-6 min-[1900px]:pt-20 md:min-h-[55vh]">
           <div className="absolute top-0 right-0 bottom-0 left-0">
             <svg
               width="2000"

@@ -72,7 +72,7 @@ export default function MissionVisionSection() {
             <Flex
               key={card.id}
               className={cn(
-                "max-w-5xl min-w-[55%] flex-col flex-nowrap items-center justify-between rounded-[11px] p-8 lg:w-225 lg:flex-row lg:gap-10 2xl:w-[60%]! 2xl:min-w-[50%]",
+                "max-w-5xl min-w-[55%] flex-col flex-nowrap items-center justify-between rounded-[11px] p-4 sm:p-8 lg:w-225 lg:flex-row lg:gap-10 2xl:w-[60%]! 2xl:min-w-[50%]",
                 card.surfaceClassName,
               )}
             >
@@ -81,19 +81,28 @@ export default function MissionVisionSection() {
                   <Text as="h2" variant="heading3" weight="bold" className="text-slate-900">
                     {card.eyebrow}
                   </Text>
+
+                  <Text
+                    variant="paragraphXXLarge"
+                    weight="bold"
+                    className="lg:hidden lg:text-[40px]!"
+                    aria-hidden="true"
+                  >
+                    {`0${index + 1}`}
+                  </Text>
                 </FlexRow>
                 <Text
                   as="h3"
                   variant="paragraphXLarge"
                   weight="semibold"
-                  className="max-w-md text-slate-900 lg:text-2xl!"
+                  className="text-base font-medium text-slate-900 sm:text-2xl! sm:font-semibold lg:max-w-md"
                 >
                   {card.heading}
                 </Text>
                 <Text
                   variant="paragraphMedium"
                   weight={"medium"}
-                  className="leading-relaxed text-[#374151] lg:text-xl!"
+                  className="text-base leading-relaxed! text-[#374151] sm:text-lg! lg:text-xl!"
                 >
                   {card.description}
                 </Text>
@@ -112,8 +121,8 @@ export default function MissionVisionSection() {
                 </Flex>
               </FlexColumn>
 
-              <div className="w-full">
-                <div className="flex pb-6 lg:justify-end">
+              <div className="mt-8 w-full lg:mt-0">
+                <div className="hidden pb-6 lg:flex lg:justify-end">
                   <Text
                     variant="paragraphXXLarge"
                     weight="bold"
@@ -123,7 +132,7 @@ export default function MissionVisionSection() {
                     {`0${index + 1}`}
                   </Text>
                 </div>
-                <div className="relative aspect-square w-full max-w-sm overflow-hidden rounded-2xl">
+                <div className="relative aspect-square w-full overflow-hidden rounded-2xl lg:max-w-sm">
                   <Image
                     src={card.image}
                     alt={card.imageAlt}

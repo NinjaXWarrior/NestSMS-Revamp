@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import JSZip from "jszip";
 import Icon from "@/components/common/icon";
 import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import { cn } from "@/lib/utils";
@@ -48,12 +49,7 @@ function downloadCsv({ csv, csvName }: ConversionResult) {
   URL.revokeObjectURL(url);
 }
 
-/**
- * The whole converter: pick or drop `.vcf` files, get `.csv` back.
- *
- * Parsing happens here in the tab — the contact file is never uploaded, which
- * is the reason this tool can be used with a real address book at all.
- */
+// ... inside VcfToCsvClient ...
 export default function VcfToCsvClient() {
   const [results, setResults] = useState<ConversionResult[]>([]);
   const [isDragging, setIsDragging] = useState(false);
@@ -74,6 +70,24 @@ export default function VcfToCsvClient() {
     setResults([]);
     // Without this the same file picked twice fires no change event.
     if (inputRef.current) inputRef.current.value = "";
+  };
+
+  const downloadAllAsZip = async () => {
+    const downloadable = results.filter((result) => !result.error);
+    if (downloadable.length === 0) return;
+
+    const zip = new JSZip();
+    downloadable.forEach((result) => {
+      zip.file(result.csvName, result.csv);
+    });
+
+    const content = await zip.generateAsync({ type: "blob" });
+    const url = URL.createObjectURL(content);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "converted_contacts.zip";
+    anchor.click();
+    URL.revokeObjectURL(url);
   };
 
   return (
@@ -98,7 +112,7 @@ export default function VcfToCsvClient() {
           <ConversionResults
             results={results}
             onDownload={downloadCsv}
-            onDownloadAll={() => results.filter((result) => !result.error).forEach(downloadCsv)}
+            onDownloadAll={downloadAllAsZip}
             onReset={reset}
           />
         ) : (

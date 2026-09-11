@@ -28,6 +28,7 @@ export interface BannerData {
   title: string;
   description: string;
   image: string;
+  sm_image: string;
 }
 
 export interface BulkSmsSectionData {

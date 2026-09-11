@@ -223,7 +223,8 @@
     "tag": "What's new?",
     "title": "The Ultimate Coda Handbook for Product Teams",
     "description": "Templates, customer stories, and advice on how to run key product rituals.",
-    "image": "/images/features/dashboard.avif"
+    "image": "/images/features/db_lg.avif",
+    "sm_image": "/images/features/db.avif"
   },
   "bulkSmsSection": {
     "title": "Bulk SMS Service in Nepal",

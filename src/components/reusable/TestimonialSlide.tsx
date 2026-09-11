@@ -14,7 +14,7 @@ export function TestimonialSlide({
     <div className="min-w-0 flex-[0_0_100%]">
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16 xl:grid-cols-5">
         {/* Left Side: Video/Image Placeholder */}
-        <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl bg-gray-50 xl:col-span-2">
+        <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-xl bg-gray-50 lg:aspect-square xl:col-span-2">
           {testimonial.videoThumbnail ? (
             <Image
               src={testimonial.videoThumbnail}

@@ -8,7 +8,7 @@ export default function page() {
   return (
     <main className="rounded-2xl lg:p-2">
       <Navbar />
-      <div className="rounded-t-xl bg-linear-to-b from-[#AACEFF] via-[#AACEFF]/20">
+      <div className="bg-linear-to-b from-[#AACEFF] via-[#AACEFF]/20 lg:rounded-t-xl">
         <HeroSection />
         <LocationSection />
       </div>
