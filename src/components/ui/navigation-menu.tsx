@@ -120,7 +120,7 @@ function NavigationMenuTrigger({
       <Icon
         name="lucide:chevron-down"
         strokeWidth={3}
-        className="relative size-4 transition-transform duration-300 ease-in-out group-data-open/navigation-menu-trigger:rotate-180 group-data-popup-open/navigation-menu-trigger:rotate-180"
+        className="relative size-4 transition-transform duration-300 ease-in-out group-aria-expanded/navigation-menu-trigger:rotate-180 group-data-open/navigation-menu-trigger:rotate-180 group-data-popup-open/navigation-menu-trigger:rotate-180 group-data-[popup-open]/navigation-menu-trigger:rotate-180 group-data-[state=open]/navigation-menu-trigger:rotate-180"
         aria-hidden="true"
       />
     </NavigationMenuPrimitive.Trigger>

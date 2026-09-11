@@ -35,7 +35,7 @@ export default function FaqResultsList({
 
   return (
     <div className="mt-8">
-      <div className="space-y-8">
+      <div className="space-y-4 sm:space-y-6 lg:space-y-8">
         {categories.length === 0 && (
           <Text variant="paragraphMedium" className="text-slate-500">
             No articles match &ldquo;{query}&rdquo;.
@@ -44,7 +44,7 @@ export default function FaqResultsList({
 
         {categories.map(([category, items]) => (
           <div key={category} className="rounded-sm bg-white p-2 ring-[0.8px] ring-[#E6E6E6]">
-            <div className="px-5 py-4">
+            <div className="px-4 py-4 sm:px-5">
               <Text variant="paragraphLarge" weight="semibold" className="text-slate-900">
                 {category}
               </Text>
@@ -54,7 +54,7 @@ export default function FaqResultsList({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="group flex items-center justify-between rounded-sm px-5 py-3.5 transition-colors hover:bg-blue-50/50"
+                  className="group flex items-center justify-between rounded-sm px-4 py-3.5 transition-colors hover:bg-blue-50/50 sm:px-5"
                 >
                   <Text
                     variant="paragraphMedium"

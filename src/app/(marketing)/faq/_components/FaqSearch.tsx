@@ -11,13 +11,13 @@ interface FaqSearchProps {
 
 const FaqSearch = ({ value, onQueryChange }: FaqSearchProps) => {
   return (
-    <section className="py-8">
-      <FlexRow className="items-center gap-8">
+    <section className="pb-4 sm:pb-8">
+      <FlexRow className="flex-col gap-4 sm:gap-8 md:flex-row lg:items-center">
         <SearchBar
           value={value}
           onChange={onQueryChange}
           placeholder="Search for articles..."
-          className="flex-1 self-end! text-black!"
+          className="w-full flex-1 self-end! text-black!"
         />
         <ShareTo className="shrink-0" />
       </FlexRow>

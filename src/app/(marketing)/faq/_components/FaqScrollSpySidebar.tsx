@@ -149,7 +149,7 @@ export default function FaqScrollSpySidebar() {
 
       {/* Animated indicator */}
       <div
-        className={`absolute w-px rounded-full bg-blue-500 ${
+        className={`bg-primary absolute w-px rounded-full ${
           isInitialized ? "transition-all duration-300 ease-out" : ""
         }`}
         style={{
@@ -177,7 +177,7 @@ export default function FaqScrollSpySidebar() {
                 href={`#${item.id}`}
                 onClick={(e) => handleClick(e, item.id)}
                 className={`block truncate transition-all duration-200 ${indent} ${
-                  isActive ? "font-medium text-blue-600" : "text-slate-500 hover:text-slate-900"
+                  isActive ? "text-primary font-medium" : "text-slate-500 hover:text-slate-900"
                 }`}
               >
                 {item.title}

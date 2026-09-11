@@ -6,7 +6,6 @@ import { getFaqsByCategory } from "@/lib/source";
 import FaqCategorizedList, { FaqItem } from "./_components/FaqCategorizedList";
 import FaqHeader from "./_components/FaqHeader";
 import FaqSearch from "./_components/FaqSearch";
-import TopGradient from "./_components/TopGradient";
 
 export default function FaqPage() {
   const [query, setQuery] = useState("");
@@ -26,8 +25,8 @@ export default function FaqPage() {
 
   return (
     <>
-      <Container className="z-20 max-w-5xl! pt-28 pb-12">
-        <TopGradient />
+      <div className="absolute top-0 right-0 left-0 h-[80vh] bg-linear-to-b from-[#AACEFF] via-[#AACEFF]/20 lg:m-2 lg:rounded-t-2xl" />
+      <Container className="z-20 max-w-5xl! pt-24 pb-12 lg:pt-32">
         <div className="relative z-20">
           <FaqSearch value={query} onQueryChange={setQuery} />
           <FaqHeader />
