@@ -66,7 +66,12 @@ export function MobileNavbar() {
       */}
       {mounted &&
         createPortal(
-          <MenuPanel isMenuOpen={isMenuOpen} openItemId={openItemId} toggleItem={toggleItem} />,
+          <MenuPanel
+            isMenuOpen={isMenuOpen}
+            openItemId={openItemId}
+            toggleItem={toggleItem}
+            onClose={() => setIsMenuOpen(false)}
+          />,
           document.body,
         )}
     </>

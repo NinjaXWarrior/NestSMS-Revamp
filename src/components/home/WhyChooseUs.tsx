@@ -1,7 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
 import Icon from "@/components/common/icon"; // Assuming standard Iconify wrapper
-import { Button } from "@/components/ui/button"; // Standard shadcn button
 
 import { WHY_CHOOSE_US_DATA } from "@/constants/home";
 import { Container, FlexColumn, Text } from "../common/layout";
@@ -11,7 +9,7 @@ export default function WhyChooseUsSection() {
   const { title, description, features, cta } = WHY_CHOOSE_US_DATA;
 
   return (
-    <Container className="relative z-50 max-w-7xl! overflow-hidden bg-white py-6 min-[1800px]:mt-0 sm:py-12 lg:mt-16">
+    <Container className="relative z-50 overflow-hidden bg-white py-6 min-[1800px]:mt-0 sm:py-12 lg:mt-10">
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 2xl:gap-16">
         {/* Left Side: Image with Floating Notification */}
         <div className="relative h-[110%] min-h-80 w-full overflow-hidden rounded-2xl">
@@ -33,7 +31,10 @@ export default function WhyChooseUsSection() {
             <Text as="h2" variant="heading2" weight="bold" className="pr-4 text-slate-900 lg:pr-12">
               {title}
             </Text>
-            <Text variant="paragraphMedium" className="leading-relaxed text-gray-600">
+            <Text
+              variant="paragraphMedium"
+              className="text-xl! font-medium text-gray-600 lg:leading-relaxed!"
+            >
               {description}
             </Text>
           </FlexColumn>
@@ -53,13 +54,13 @@ export default function WhyChooseUsSection() {
           </ul>
 
           {/* CTA Button */}
-          <div className="pt-3">
+          {/* <div className="pt-3">
             <Link href={cta.href}>
               <Button className="bg-primary hover:bg-primary/80 h-11 rounded-md px-6 font-medium text-white transition-colors">
                 {cta.label}
               </Button>
             </Link>
-          </div>
+          </div> */}
         </FlexColumn>
       </div>
     </Container>

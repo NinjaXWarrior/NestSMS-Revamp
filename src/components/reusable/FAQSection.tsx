@@ -38,13 +38,9 @@ export default function FaqSection({
         </div>
 
         {/* Accordion */}
-        <Accordion className="w-full border-none">
+        <Accordion className="w-full divide-y divide-white/25 border-none sm:divide-white/50">
           {faqs.map((faq) => (
-            <AccordionItem
-              key={faq.id}
-              value={faq.id}
-              className="border-b border-white/25 sm:border-white/50"
-            >
+            <AccordionItem key={faq.id} value={faq.id} className="">
               {/*
                 Note: By default, shadcn's AccordionTrigger uses a ChevronDown icon.
                 If you strictly want the '+' and '-' from the design, update your
@@ -59,7 +55,7 @@ export default function FaqSection({
                 </Text>
               </AccordionTrigger>
               <AccordionContent className="pr-12 pb-6">
-                <Text variant="paragraphMedium" className="text-white/90">
+                <Text variant="paragraphMedium" className="whitespace-pre-wrap text-white/90">
                   {faq.answer}
                 </Text>
               </AccordionContent>

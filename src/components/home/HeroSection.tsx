@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Icon } from "@iconify/react";
 import { Flex, FlexColumn, Text } from "../common/layout";
 import { Button } from "../ui/button";
 import FloatingPathIcons from "./floating-path-icons";
@@ -22,7 +21,7 @@ export default function HeroSection() {
           Best Bulk SMS Service Provider in Nepal
         </Text>
 
-        <Text variant="paragraphLarge" className="max-w-2xl text-center font-medium">
+        <Text variant="subHeading" className="max-w-2xl text-center font-medium">
           Reach thousands of customers instantly across all local networks with bulk SMS in Nepal
           using Nepal’s leading bulk SMS marketing platform.
         </Text>
@@ -45,14 +44,7 @@ export default function HeroSection() {
         <Flex md="1" className="items-center gap-1 text-sm sm:text-base md:gap-2">
           Excellent
           <div className="ml-1 flex items-center gap-0.5">
-            {[...Array(4)].map((_, index) => (
-              <Icon
-                key={index}
-                icon={"ant-design:star-filled"}
-                className="[&_path]:fill-[#F8B805] [&_path]:stroke-[#F8B805]"
-              />
-            ))}
-            <Icon icon={""} className="[&_path]:fill-[#F8B805] [&_path]:stroke-[#F8B805]" />
+            <Image src={"/images/shared/icons/ratings.png"} alt="ratings" width={112} height={20} />
           </div>
           <span className="font-semibold">300+</span>
           <Link
@@ -131,13 +123,13 @@ export default function HeroSection() {
           <FloatingPathIcons />
 
           <Image
-            src="/images/home/nestsms.avif"
+            src="/images/home/nn_alert.avif"
             alt="Hero Image"
             loading="eager"
             fetchPriority="high"
             width={800}
             height={800}
-            className="min-w-[1900px]:max-w-200 relative z-20 mt-auto h-auto w-full max-w-120 lg:min-w-100"
+            className="min-w-[1900px]:max-w-600! min-w-[1900px]:min-w-290! relative z-20 mt-auto h-auto w-full max-w-120 lg:min-w-150"
           />
         </div>
       </div>

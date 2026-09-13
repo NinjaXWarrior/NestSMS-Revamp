@@ -4,6 +4,17 @@ import { createMDX } from "fumadocs-mdx/next";
 const nextConfig: NextConfig = {
   output: "standalone",
 
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "flagcdn.com",
+        port: "",
+        pathname: "/w20/**",
+      },
+    ],
+  },
+
   reactCompiler: true,
 
   pageExtensions: ["js", "jsx", "ts", "tsx", "md", "mdx"],

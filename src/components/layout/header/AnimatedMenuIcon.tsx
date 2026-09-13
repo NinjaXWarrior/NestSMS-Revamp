@@ -1,4 +1,3 @@
-/* eslint-disable react/forbid-elements */
 interface AnimatedMenuIconProps {
   isOpen: boolean;
   className?: string;

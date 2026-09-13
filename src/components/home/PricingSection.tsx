@@ -4,121 +4,235 @@ import { PRICING_PLANS } from "@/constants/home";
 import { cn } from "@/lib/utils";
 import { Container, FlexColumn, Text } from "../common/layout";
 
-export default function PricingSection() {
-  const plans = PRICING_PLANS;
+const WHATSAPP_NUMBER = "9779715111199";
+
+function getWhatsAppUrl(planName: string) {
+  const message = `Hello, I am interested in the ${planName} plan for bulk SMS. Please provide more details.`;
+
+  return `https://web.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(
+    message,
+  )}`;
+}
+
+function PricingDetail({
+  label,
+  value,
+  highlighted,
+}: {
+  label: string;
+  value: string;
+  highlighted: boolean;
+}) {
+  return (
+    <div className="flex items-center justify-between gap-4">
+      <Text
+        className={cn("text-base! font-medium", highlighted ? "text-white/80" : "text-[#1B1B1B]")}
+      >
+        {label}
+      </Text>
+
+      <Text
+        weight="medium"
+        className={cn("text-right text-base!", highlighted ? "text-white" : "text-[#1B1B1B]")}
+      >
+        {value}
+      </Text>
+    </div>
+  );
+}
+
+function FeatureList({
+  features,
+  highlighted,
+}: {
+  features: { name: string; included: boolean }[];
+  highlighted: boolean;
+}) {
+  return (
+    <ul className="flex flex-col">
+      {features.map((feature) => (
+        <li key={feature.name} className="flex items-center gap-3 py-1.5">
+          <span
+            className={cn(
+              "flex size-5 shrink-0 items-center justify-center rounded-sm",
+              feature.included
+                ? highlighted
+                  ? "bg-white"
+                  : "bg-black"
+                : highlighted
+                  ? "bg-white/10"
+                  : "bg-black/10",
+            )}
+          >
+            <Icon
+              name={feature.included ? "lucide:check" : "lucide:x"}
+              className={cn(
+                "size-3",
+                feature.included
+                  ? highlighted
+                    ? "text-primary"
+                    : "text-white"
+                  : highlighted
+                    ? "text-white/50"
+                    : "text-slate-400",
+              )}
+            />
+          </span>
+
+          <Text
+            className={cn(
+              "text-sm",
+              feature.included
+                ? highlighted
+                  ? "text-white"
+                  : "text-slate-800"
+                : highlighted
+                  ? "text-white/50"
+                  : "text-slate-400",
+            )}
+          >
+            {feature.name}
+          </Text>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function PricingCard({ plan }: { plan: (typeof PRICING_PLANS)[number] }) {
+  const highlighted = plan.isHighlighted;
 
   return (
+    <FlexColumn
+      className={cn(
+        "relative justify-between rounded-[2rem] p-6 lg:p-8",
+        highlighted
+          ? "bg-primary text-white"
+          : "bg-linear-to-b from-[#AACEFF] to-[#FFF8EB] text-slate-900",
+      )}
+    >
+      <div>
+        {/* Plan Header */}
+        <div className="mb-6 text-center">
+          <Text
+            as="h3"
+            variant="heading3"
+            weight="bold"
+            className={cn("mb-3", highlighted ? "text-white" : "text-slate-900")}
+          >
+            {plan.name}
+          </Text>
+
+          <Text
+            className={cn(
+              "leading-relaxed lg:text-base!",
+              highlighted ? "text-white/80" : "text-[#1F2937]",
+            )}
+          >
+            {plan.description}
+          </Text>
+        </div>
+
+        {/* CTA */}
+        <div className="mb-6">
+          <Link
+            href={getWhatsAppUrl(plan.name)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(
+              "flex w-full items-center justify-center rounded-lg py-3 transition-transform hover:scale-[1.02]",
+              highlighted ? "bg-white" : "bg-black",
+            )}
+          >
+            <Text
+              variant="paragraphSmall"
+              weight="medium"
+              className={highlighted ? "text-slate-900" : "text-white"}
+            >
+              Talk to Sales
+            </Text>
+          </Link>
+        </div>
+
+        {/* Volume & Rate */}
+        <div
+          className={cn("mb-3 border-b pb-3", highlighted ? "border-white/20" : "border-black/10")}
+        >
+          <Text
+            weight="semibold"
+            className={cn("mb-2 text-base!", highlighted ? "text-white" : "text-slate-900")}
+          >
+            VOLUME & RATE
+          </Text>
+
+          <div className="space-y-2">
+            <PricingDetail
+              label="Messages"
+              value={plan.volume.messages}
+              highlighted={highlighted}
+            />
+          </div>
+        </div>
+
+        {/* Admin Limits */}
+        <div
+          className={cn("mb-3 border-b pb-3", highlighted ? "border-white/20" : "border-black/10")}
+        >
+          <Text
+            weight="semibold"
+            className={cn("mb-2 text-base!", highlighted ? "text-white" : "text-slate-900")}
+          >
+            ADMIN LIMITS
+          </Text>
+
+          <div className="space-y-2">
+            <PricingDetail
+              label="Daily SMS limit"
+              value={plan.adminLimits.dailySmsLimit}
+              highlighted={highlighted}
+            />
+
+            <PricingDetail
+              label="Monthly SMS limit"
+              value={plan.adminLimits.monthlySmsLimit}
+              highlighted={highlighted}
+            />
+          </div>
+        </div>
+
+        {/* Services */}
+        <Text
+          weight="semibold"
+          className={cn("mb-3 text-base!", highlighted ? "text-white" : "text-slate-900")}
+        >
+          SERVICES
+        </Text>
+
+        <FeatureList features={plan.features} highlighted={highlighted} />
+      </div>
+    </FlexColumn>
+  );
+}
+
+export default function PricingSection() {
+  return (
     <Container className="mt-4 py-6 sm:py-12">
-      {/* Header */}
+      {/* Section Header */}
       <FlexColumn className="mb-12 items-center text-center">
         <Text as="h2" variant="heading2" weight="bold" className="mb-4 text-slate-900">
           Flexible Bulk SMS Pricing in Nepal
         </Text>
-        <Text variant="paragraphMedium" className="text-gray-600">
+
+        <Text variant="paragraphMedium" className="text-[16px]! font-medium text-[#374151]">
           Choose customized pricing tiers with affordable SMS plans for every business.
         </Text>
       </FlexColumn>
 
-      {/* Pricing Grid */}
+      {/* Pricing Cards */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3 xl:gap-8">
-        {plans.map((plan) => {
-          const isHighlighted = plan.isHighlighted;
-
-          return (
-            <FlexColumn
-              key={plan.id}
-              className={cn(
-                "justify-between rounded-[2rem] p-8 lg:p-10",
-                isHighlighted
-                  ? "bg-primary text-white"
-                  : "bg-gradient-to-b from-[#d5e3fc] to-[#fcf6e8] text-slate-900", // Approximates the light blue to warm cream gradient
-              )}
-            >
-              <div>
-                {/* Plan Header */}
-                <div className="mb-8 text-center">
-                  <Text
-                    as="h3"
-                    variant="heading3"
-                    weight="bold"
-                    className={cn("mb-3", isHighlighted ? "text-white" : "text-slate-900")}
-                  >
-                    {plan.name}
-                  </Text>
-                  <Text
-                    variant="paragraphMedium"
-                    className={cn(
-                      "leading-relaxed",
-                      isHighlighted ? "text-blue-100" : "text-gray-600",
-                    )}
-                  >
-                    {plan.description}
-                  </Text>
-                </div>
-
-                {/* Features List */}
-                <ul className="flex flex-col">
-                  {plan.features.map((feature, index) => (
-                    <li
-                      key={index}
-                      className={cn(
-                        "flex items-center justify-between py-2.5",
-                        index !== plan.features.length - 1 &&
-                          (isHighlighted
-                            ? "border-b border-blue-100/30"
-                            : "border-b border-gray-200/60"),
-                      )}
-                    >
-                      <Text
-                        variant="paragraphLarge"
-                        weight="medium"
-                        className={isHighlighted ? "text-white" : "text-slate-800"}
-                      >
-                        {feature}
-                      </Text>
-
-                      {/* Custom Checkbox Icon to match design */}
-                      <div
-                        className={cn(
-                          "flex size-6 items-center justify-center rounded-[4px]",
-                          isHighlighted ? "bg-white" : "bg-black",
-                        )}
-                      >
-                        <Icon
-                          name="lucide:check"
-                          className={cn("h-3 w-3", isHighlighted ? "text-primary" : "text-white")}
-                        />
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Action Button */}
-              <div className="mt-10 pt-2">
-                <Link
-                  href={`https://web.whatsapp.com/send?phone=9779715111199&text=Hello%2C%20I%20am%20interested%20in%20the%20${encodeURIComponent(
-                    plan.name,
-                  )}%20plan%20for%20bulk%20SMS.%20Please%20provide%20more%20details.`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(
-                    "flex w-full items-center justify-center rounded-full py-3.5 capitalize transition-transform hover:scale-[1.02]",
-                    isHighlighted ? "bg-white focus:ring-white" : "bg-black focus:ring-black",
-                  )}
-                >
-                  <Text
-                    variant="paragraphSmall"
-                    weight="medium"
-                    className={isHighlighted ? "text-slate-900" : "text-white"}
-                  >
-                    Talk to Sales
-                  </Text>
-                </Link>
-              </div>
-            </FlexColumn>
-          );
-        })}
+        {PRICING_PLANS.map((plan) => (
+          <PricingCard key={plan.id} plan={plan} />
+        ))}
       </div>
     </Container>
   );

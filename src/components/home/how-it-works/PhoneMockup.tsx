@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Icon from "@/components/common/icon";
 import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import { cn } from "@/lib/utils";
@@ -42,28 +43,36 @@ const PhoneMockup = ({ message, variant = "ios", className, shadow, size }: Phon
       {/* Contact Header */}
       <FlexColumn className="mb-4 shrink-0 items-center">
         <div className="flex size-12 items-center justify-center rounded-full bg-[#949ba5]">
-          <Icon name="lucide:user-round" className="size-9 text-white" />
+          <Image
+            src="/images/shared/icons/user.svg"
+            alt="NN_ALERT"
+            width={90}
+            height={90}
+            className="size-12"
+          />
         </div>
         <Text
           variant="labelSmall"
           weight="medium"
-          className="-mt-1 mb-2 rounded-full bg-[#2B2B2B]/10 px-2 py-1 text-slate-600"
+          className="-mt-1 mb-2 rounded-full bg-[#2B2B2B]/5 px-4 py-1 text-xs! text-[#2B2B2B]"
         >
-          THE_ALERT
-        </Text>
-        <Text variant="labelXSmall" className="text-slate-400">
-          Today at 11:24 PM
+          NN_ALERT
         </Text>
       </FlexColumn>
 
-      {/* Message Container Area */}
-      <div className="flex min-h-0 w-full flex-1 flex-col items-start overflow-hidden">
-        {/* Message Bubble */}
-        <div
-          onWheel={handleWheel}
-          className="max-h-full w-full touch-pan-y [scrollbar-width:none] overflow-y-auto overscroll-contain rounded-2xl rounded-tl-sm bg-blue-50 p-3.5 text-xs leading-relaxed break-all whitespace-pre-line text-slate-800 [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {message}
+      <div className="mt-auto mb-2">
+        <Text variant="labelXSmall" className="pb-4 text-center text-[#909093]">
+          <span className="font-medium">Today</span> at 11:24 PM
+        </Text>
+        {/* Message Container Area */}
+        <div className="flex min-h-0 w-full flex-1 flex-col items-start overflow-hidden">
+          {/* Message Bubble */}
+          <div
+            onWheel={handleWheel}
+            className="max-h-full w-full touch-pan-y [scrollbar-width:none] overflow-y-auto overscroll-contain rounded-2xl rounded-tl-sm bg-[#E8F4FF] p-3.5 text-xs leading-relaxed font-medium break-all whitespace-pre-line [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {message}
+          </div>
         </div>
       </div>
 

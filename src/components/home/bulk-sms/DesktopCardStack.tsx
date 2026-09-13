@@ -111,7 +111,7 @@ export function DesktopCardStack() {
     <section className="overflow-hidden">
       <div ref={bulkSmmSectionRef} className="relative overflow-visible py-6 sm:py-12">
         <SectionHeading />
-        <div className="relative mx-auto flex min-h-[55vh] w-full max-w-[1100px] flex-col gap-8 max-[1899px]:min-h-[66vh] min-[1900px]:min-h-[55vh] min-[2500px]:min-h-[40vh] min-[3000px]:min-h-[30vh]">
+        <div className="relative mx-auto flex min-h-[55vh] w-full max-w-[1100px] flex-col gap-8 max-[1899px]:min-h-[65vh] min-[1900px]:min-h-[55vh] min-[2500px]:min-h-[40vh] min-[3000px]:min-h-[30vh]">
           {CARDS.map((data, i) => (
             <div
               key={data.tag}

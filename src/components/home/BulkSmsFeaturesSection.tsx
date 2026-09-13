@@ -65,7 +65,7 @@ export default function BulkSmsFeaturesSection() {
   return (
     <>
       <div ref={sectionRef} className="relative">
-        <Container className="relative flex w-full flex-col justify-center bg-white py-6 sm:py-12">
+        <Container className="relative z-50 flex w-full flex-col justify-center bg-white py-6 sm:py-12">
           <div className="mb-8 w-full shrink-0">
             <Text as="h2" variant="heading2" weight="bold" className="text-slate-900">
               Powerful Bulk SMS Features
@@ -106,7 +106,7 @@ export default function BulkSmsFeaturesSection() {
 
                     <Text
                       variant="paragraphMedium"
-                      className="text-lg leading-relaxed text-gray-600"
+                      className="text-lg leading-relaxed text-[#140906]"
                     >
                       {feature.description}
                     </Text>

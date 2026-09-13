@@ -58,6 +58,7 @@ export type MenuPanelProps = {
   isMenuOpen: boolean;
   openItemId: number | null;
   toggleItem: (id: number) => void;
+  onClose: () => void;
 };
 
 export type SocialLink = {
@@ -111,15 +112,14 @@ export const NAV_ITEMS: NavItem[] = [
 
 // ---------- Mobile nav ----------
 export const MOBILE_NAV_ITEMS: MobileNavItem[] = [
-  { id: 1, label: "Home", link: "/" },
-  { id: 2, label: "Features", link: "/features" },
+  { id: 1, label: "Features", link: "/features/bulk-sms" },
   {
-    id: 3,
+    id: 2,
     label: "Tools",
     subItems: [
       {
         label: "SMS Length & Pricing Calculator",
-        href: "/tools/tools/sms-length/",
+        href: "/tools/sms-length/",
         iconSrc: "/images/shared/navbar/cash_icon.svg",
       },
       {
@@ -139,8 +139,9 @@ export const MOBILE_NAV_ITEMS: MobileNavItem[] = [
       },
     ],
   },
-  { id: 4, label: "Contacts", link: "/contact" },
-  { id: 5, label: "Blogs", link: "/blogs" },
+  { id: 3, label: "Blogs", link: "/blogs" },
+  { id: 4, label: "Contact Us", link: "/contact" },
+  { id: 5, label: "About Us", link: "/about" },
 ];
 
 // ---------- Social links ----------
