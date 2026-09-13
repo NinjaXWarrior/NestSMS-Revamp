@@ -1,107 +1,85 @@
-import { MouseEventHandler, ReactNode, useRef } from "react";
-import { CSSTransition } from "react-transition-group";
-import IconGlyph from "@/components/common/icon";
-import { FlexRow } from "@/components/common/layout";
-import { MODAL_CLOSE_BUTTON_LABEL } from "@/constants/common-content";
-import { cn } from "@/lib/utils";
+"use client";
 
-interface ModalProps {
-  title: string;
-  Icon?: string; // iconify id, e.g. "lucide:alert-triangle"
-  subtitle?: string;
-  show: boolean;
-  onClose: MouseEventHandler;
-  children: ReactNode;
-  className?: string;
-  headerContent?: string;
-  zIndex?: number;
-  hideCloseButton?: boolean;
-}
+import { useEffect } from "react";
+import { createPortal } from "react-dom";
+import ModalInfoPane from "./ModalInfoPane";
+import QuoteForm from "./QuoteForm";
+import StatusModal from "./StatusModal";
+import { useQuoteForm } from "./useQuoteForm";
 
 export default function Modal({
-  title,
-  Icon,
-  subtitle,
-  show,
+  isOpen,
   onClose,
-  children,
-  className,
-  headerContent,
-  zIndex = 1111,
-  hideCloseButton,
-}: ModalProps) {
-  const nodeRef = useRef(null);
+  onMigrateClick,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+  onMigrateClick?: () => void;
+}) {
+  const form = useQuoteForm({ onClose });
 
-  return (
-    <CSSTransition
-      nodeRef={nodeRef}
-      in={show}
-      timeout={150}
-      unmountOnExit
-      classNames={{
-        enter: "opacity-0 scale-95",
-        enterActive: "opacity-100 scale-100 transition-all ease-in duration-150",
-        enterDone: "opacity-100 scale-100",
-        exit: "opacity-50 scale-75 transition-all ease-out duration-150",
-        exitActive: "opacity-0 scale-50",
-      }}
-    >
-      <div
-        tabIndex={-1}
-        className={cn(
-          "h-modal fixed inset-0 flex h-screen w-screen justify-center overflow-x-hidden overflow-y-auto bg-black/80 p-4 md:inset-0 md:h-full",
-          show && "",
-          `z-[${zIndex}]`,
-        )}
-        style={{ zIndex }}
-      >
-        <div ref={nodeRef} className="fixed inset-0 overflow-y-auto">
-          <div className="flex min-h-full items-center justify-center p-4">
-            <div className="relative flex h-full w-full max-w-2xl flex-col items-center justify-center md:h-auto">
-              <div
-                className={cn(
-                  "bg-popover text-popover-foreground relative max-h-[calc(100vh-4rem)] w-[32rem] overflow-hidden rounded-lg shadow",
-                  className,
-                )}
-              >
-                <div
-                  className={cn(
-                    "flex items-start justify-between rounded-t-[20px] px-6",
-                    !subtitle && title && "pt-5",
-                    subtitle && "py-5",
-                  )}
-                >
-                  {headerContent || (
-                    <div className="space-y-1">
-                      <FlexRow className="items-center gap-2">
-                        {Icon && <IconGlyph name={Icon} className="text-destructive" />}
-                        <h5 className="font-bold">{title}</h5>
-                      </FlexRow>
-                      {subtitle && <p className="text-sm">{subtitle}</p>}
-                    </div>
-                  )}
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    // restart
+    const applyChatwootVisibility = () => {
+      const chatwoot = window.$chatwoot;
+      if (chatwoot?.setSettings) {
+        chatwoot.setSettings({ hideMessageBubble: isOpen });
+      } else {
+        window.chatwootSettings = Object.assign({}, window.chatwootSettings, {
+          hideMessageBubble: isOpen,
+        });
+      }
+      if (chatwoot?.toggleBubbleVisibility)
+        chatwoot.toggleBubbleVisibility(isOpen ? "hide" : "show");
+      if (isOpen) chatwoot?.toggle?.();
+    };
 
-                  {!hideCloseButton && (
-                    <button
-                      type="button"
-                      className="text-foreground hover:bg-muted hover:text-foreground ml-auto inline-flex items-center rounded-lg bg-transparent py-1 text-sm"
-                      onClick={onClose}
-                    >
-                      <IconGlyph name="lucide:x" className="text-muted-foreground" />
-                      <span className="sr-only">{MODAL_CLOSE_BUTTON_LABEL}</span>
-                    </button>
-                  )}
-                </div>
-                <div className="flex">
-                  <div className="scrollbar max-h-[calc(100vh-10rem)] grow overflow-y-auto px-6 pb-5">
-                    {children}
-                  </div>
-                </div>
+    window.addEventListener("chatwoot:ready", applyChatwootVisibility);
+    applyChatwootVisibility();
+    document.body.classList.toggle("chatwoot-hidden", isOpen);
+
+    return () => {
+      window.removeEventListener("chatwoot:ready", applyChatwootVisibility);
+      document.body.classList.remove("chatwoot-hidden");
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isOpen]);
+
+  if (!isOpen && !form.statusModal.open) return null;
+
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
+    <>
+      {isOpen && (
+        <div className="fixed inset-0 z-999 flex items-center justify-center bg-black/60 p-3 backdrop-blur-sm sm:p-6 md:p-10">
+          <div className="w-full max-w-5xl overflow-hidden rounded-sm md:rounded-2xl">
+            <div className="relative max-h-[90dvh] w-full max-w-6xl overflow-y-auto overscroll-contain rounded-sm shadow-2xl md:rounded-2xl xl:scrollbar-none xl:[&::-webkit-scrollbar]:hidden">
+              <div className="flex w-full items-stretch gap-8 overflow-hidden rounded-xl xl:grid xl:grid-cols-2">
+                <QuoteForm onClose={onClose} {...form} />
+                <ModalInfoPane onMigrateClick={onMigrateClick} />
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </CSSTransition>
+      )}
+
+      <StatusModal
+        open={form.statusModal.open}
+        type={form.statusModal.type}
+        message={form.statusModal.message}
+        onClose={form.closeStatusModal}
+      />
+    </>,
+    document.body,
   );
 }

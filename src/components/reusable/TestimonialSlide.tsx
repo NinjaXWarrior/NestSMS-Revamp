@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Icon } from "@iconify/react";
+import { cn } from "@/lib/utils";
 import { Testimonial } from "@/types/Carousel";
 import { Text } from "../common/layout";
 
@@ -12,19 +13,19 @@ export function TestimonialSlide({
 }) {
   return (
     <div className="min-w-0 flex-[0_0_100%]">
-      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16 xl:grid-cols-5">
+      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-10 xl:grid-cols-5">
         {/* Left Side: Video/Image Placeholder */}
-        <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-xl bg-gray-50 lg:aspect-square xl:col-span-2">
+        <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-gray-50 lg:aspect-square xl:col-span-2">
           {testimonial.videoThumbnail ? (
             <Image
               src={testimonial.videoThumbnail}
               alt="Testimonial video thumbnail"
               fill
-              className="object-cover"
+              className={cn("object-cover")}
             />
           ) : null}
           {/* Play Button Overlay */}
-          <div className="absolute z-10 flex h-16 w-16 items-center justify-center md:h-20 md:w-20">
+          {/* <div className="absolute z-10 flex h-16 w-16 items-center justify-center md:h-20 md:w-20">
             <Image
               src="/images/shared/icons/mdi--play.svg"
               alt="Play"
@@ -32,7 +33,7 @@ export function TestimonialSlide({
               height={80}
               className="h-16 w-16 text-gray-300 md:h-20 md:w-20"
             />{" "}
-          </div>
+          </div> */}
         </div>
 
         {/* Right Side: Content */}
@@ -73,12 +74,12 @@ export function TestimonialSlide({
             </div>
 
             {testimonial.companyLogo && (
-              <div className="relative h-8 w-24">
+              <div className={cn("relative h-8 w-24", testimonial.imageClassName)}>
                 <Image
                   src={testimonial.companyLogo}
                   alt="Company Logo"
                   fill
-                  className="object-contain object-bottom"
+                  className={cn("object-contain object-bottom")}
                 />
               </div>
             )}

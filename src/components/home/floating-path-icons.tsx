@@ -36,7 +36,7 @@ function FloatingIcon({
   toSrc,
   delay = 0,
   duration = 12,
-  size = 150,
+  size = 200,
 }: FloatingIconProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const imgARef = useRef<HTMLImageElement>(null);

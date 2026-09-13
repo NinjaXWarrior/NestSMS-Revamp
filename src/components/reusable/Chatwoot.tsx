@@ -14,6 +14,8 @@ declare global {
       run: (config: { websiteToken: string; baseUrl: string }) => void;
     };
     $chatwoot: {
+      toggleBubbleVisibility: (visibility: string) => void;
+      setSettings: (settings: unknown) => void;
       hasLoaded: boolean;
       toggle: () => void;
     };

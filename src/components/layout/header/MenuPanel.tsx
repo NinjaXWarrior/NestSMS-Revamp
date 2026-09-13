@@ -14,7 +14,7 @@ import {
 } from "@/constants/navbar";
 import { cn } from "@/lib/utils";
 
-export default function MenuPanel({ isMenuOpen, openItemId, toggleItem }: MenuPanelProps) {
+export default function MenuPanel({ isMenuOpen, openItemId, toggleItem, onClose }: MenuPanelProps) {
   return (
     <div
       className={cn(
@@ -65,6 +65,7 @@ export default function MenuPanel({ isMenuOpen, openItemId, toggleItem }: MenuPa
                       <Link
                         key={sub.label}
                         href={sub.href ?? "#"}
+                        onClick={onClose}
                         className="hover:bg-muted flex items-center gap-3 rounded-sm px-3 py-3"
                       >
                         <FlexRow className="bg-primary/10 size-8 shrink-0 items-center justify-center rounded-md">
@@ -91,6 +92,7 @@ export default function MenuPanel({ isMenuOpen, openItemId, toggleItem }: MenuPa
             <Link
               key={item.id}
               href={item.link ?? "#"}
+              onClick={onClose}
               className="block rounded-sm bg-white px-4 py-5 shadow-xs"
             >
               <Text variant="labelLarge" weight="medium" className="uppercase">
@@ -105,7 +107,7 @@ export default function MenuPanel({ isMenuOpen, openItemId, toggleItem }: MenuPa
           <Text variant="paragraphLarge" weight="semibold">
             Get in touch
           </Text>
-          <Link href={PHONE_HREF} className="flex items-center gap-2">
+          <Link href={PHONE_HREF} onClick={onClose} className="flex items-center gap-2">
             <Image
               src={WHATSAPP_LOGO_SRC}
               alt="whatsapp Logo"
@@ -117,7 +119,7 @@ export default function MenuPanel({ isMenuOpen, openItemId, toggleItem }: MenuPa
               {PHONE_DISPLAY}
             </Text>
           </Link>
-          <Link href={EMAIL_HREF} className="flex items-center gap-2">
+          <Link href={EMAIL_HREF} onClick={onClose} className="flex items-center gap-2">
             <Text variant="paragraphLarge" className="text-muted-foreground">
               {EMAIL_DISPLAY}
             </Text>

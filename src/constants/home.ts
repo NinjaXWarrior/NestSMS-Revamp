@@ -135,89 +135,225 @@ export const PRICING_PLANS: PricingPlan[] = [
   {
     id: "bronze",
     name: "Bronze",
-    description: "Best for small businesses and setups for low-volume SMS messaging",
+    description:
+      "Best for small businesses and setups for low-volume SMS messaging",
+
+    volume: {
+      messages: "2,000 minimum",
+      rate: "Rs 1.0/sms",
+    },
+
+    adminLimits: {
+      fairSendScore: "10/20",
+      dailySmsLimit: "500/day",
+      monthlySmsLimit: "10,000/mo",
+      contacts: "1,000",
+      groups: "5",
+      users: "2",
+      templates: "10",
+    },
+
     features: [
-      "SMS Credits",
-      "NTC & Ncell",
-      "Web Portal",
-      "Custom ID",
-      "Custom ID",
-      "Custom ID"
+      { name: "NTC & Ncell", included: true },
+      { name: "Web Portal", included: true },
+      { name: "1 shared sender ID", included: true },
+      { name: "Dashboard (account manager)", included: true },
+      { name: "SLA support", included: true },
+      // { name: "API access", included: false },
+      // { name: "URL shortener", included: false },
+      // { name: "Raw content API", included: false },
+      // { name: "Dashboard payments", included: false },
+      // { name: "Custom sender ID", included: false },
     ],
-    isHighlighted: false
+
+    isHighlighted: false,
   },
+
   {
     id: "silver",
     name: "Silver",
-    description: "Ideal for small businesses needing API integration and contact management.",
+    description:
+      "Ideal for small businesses needing API integration and contact management.",
+
+    volume: {
+      messages: "2,001–10,000",
+      rate: "Rs 0.9/sms",
+    },
+
+    adminLimits: {
+      fairSendScore: "15/20",
+      dailySmsLimit: "2,000/day",
+      monthlySmsLimit: "30,000/mo",
+      contacts: "5,000",
+      groups: "20",
+      users: "5",
+      templates: "25",
+    },
+
     features: [
-      "SMS Credits",
-      "NTC & Ncell",
-      "Web Portal",
-      "Custom ID",
-      "Custom ID",
-      "Custom ID"
+      { name: "NTC & Ncell", included: true },
+      { name: "Web Portal", included: true },
+      { name: "1 shared sender ID", included: true },
+      { name: "Dashboard (account manager)", included: true },
+      { name: "SLA support", included: true },
+      // { name: "API access", included: true },
+      // { name: "URL shortener", included: true },
+      // { name: "Raw content API", included: false },
+      // { name: "Dashboard payments", included: false },
+      // { name: "Custom sender ID", included: false },
     ],
-    isHighlighted: false
+
+    isHighlighted: false,
   },
+
   {
     id: "gold",
     name: "Gold",
-    description: "Great for growing teams needing multiple user seats and higher limits.",
+    description:
+      "Great for growing teams needing multiple user seats and higher limits.",
+
+    volume: {
+      messages: "10,001–50,000",
+      rate: "Rs 0.8/sms",
+    },
+
+    adminLimits: {
+      fairSendScore: "18/20",
+      dailySmsLimit: "5,000/day",
+      monthlySmsLimit: "70,000/mo",
+      contacts: "20,000",
+      groups: "50",
+      users: "10",
+      templates: "50",
+    },
+
     features: [
-      "SMS Credits",
-      "NTC & Ncell",
-      "Web Portal",
-      "Custom ID",
-      "Custom ID",
-      "Custom ID"
+      { name: "NTC & Ncell", included: true },
+      { name: "Web Portal", included: true },
+      { name: "1 shared sender ID", included: true },
+      { name: "Dashboard (account manager)", included: true },
+      { name: "SLA support", included: true },
+      // { name: "API access", included: true },
+      // { name: "URL shortener", included: true },
+      // { name: "Raw content API", included: true },
+      // { name: "Dashboard payments", included: true },
+      // { name: "Custom sender ID", included: false },
     ],
-    isHighlighted: false
+
+    isHighlighted: false,
   },
+
   {
     id: "platinum",
     name: "Platinum",
-    description: "Built for large teams with high daily limits and dashboard payments.",
+    description:
+      "Built for large teams with high daily limits and dashboard payments.",
+
+    volume: {
+      messages: "50,001–100,000",
+      rate: "Rs 0.7/sms",
+    },
+
+    adminLimits: {
+      fairSendScore: "20/20",
+      dailySmsLimit: "15,000/day",
+      monthlySmsLimit: "200,000/mo",
+      contacts: "50,000",
+      groups: "Unlimited",
+      users: "15",
+      templates: "100",
+    },
+
     features: [
-      "SMS Credits",
-      "NTC & Ncell",
-      "Web Portal",
-      "Custom ID",
-      "Custom ID",
-      "Custom ID"
+      { name: "NTC & Ncell", included: true },
+      { name: "Web Portal", included: true },
+      { name: "2 shared sender IDs", included: true },
+      { name: "Dashboard (account manager)", included: true },
+      { name: "SLA support", included: true },
+      // { name: "API access", included: true },
+      // { name: "URL shortener", included: true },
+      // { name: "Raw content API", included: true },
+      // { name: "Dashboard payments", included: true },
+      // { name: "Custom sender ID", included: false },
     ],
-    isHighlighted: false
+
+    isHighlighted: false,
   },
+
   {
     id: "diamond",
     name: "Diamond",
-    description: "Perfect for high-volume businesses that require massive SMS messaging.",
+    description:
+      "Perfect for high-volume businesses that require massive SMS messaging.",
+
+    volume: {
+      messages: "100,000+",
+      rate: "Rs 0.6/sms",
+    },
+
+    adminLimits: {
+      fairSendScore: "20/20",
+      dailySmsLimit: "50,000/day",
+      monthlySmsLimit: "500,000/mo",
+      contacts: "Unlimited",
+      groups: "Unlimited",
+      users: "20",
+      templates: "Unlimited",
+    },
+
     features: [
-      "SMS Credits",
-      "NTC & Ncell",
-      "Web Portal",
-      "Custom ID",
-      "Custom ID",
-      "Custom ID"
+      { name: "NTC & Ncell", included: true },
+      { name: "Web Portal", included: true },
+      { name: "3 shared sender IDs", included: true },
+      { name: "Dashboard (account manager)", included: true },
+      { name: "SLA support", included: true },
+      // { name: "API access", included: true },
+      // { name: "URL shortener", included: true },
+      // { name: "Raw content API", included: true },
+      // { name: "Dashboard payments", included: true },
+      // { name: "Custom sender ID", included: false },
     ],
-    isHighlighted: false
+
+    isHighlighted: false,
   },
+
   {
     id: "custom",
     name: "Custom",
-    description: "Designed for businesses needing custom SMS volume, limits, and pricing.",
-    features: [
-      "SMS Credits",
-      "NTC & Ncell",
-      "Web Portal",
-      "Custom ID",
-      "Custom ID",
-      "Custom ID"
-    ],
-    isHighlighted: true
-  }
-];
+    description:
+      "Designed for businesses needing custom SMS volume, limits, and pricing.",
 
+    volume: {
+      messages: "Negotiated",
+      rate: "Negotiated",
+    },
+
+    adminLimits: {
+      fairSendScore: "Up to 20",
+      dailySmsLimit: "Negotiated",
+      monthlySmsLimit: "Negotiated",
+      contacts: "Unlimited",
+      groups: "Unlimited",
+      users: "Unlimited",
+      templates: "Unlimited",
+    },
+
+    features: [
+      { name: "NTC & Ncell", included: true },
+      { name: "Web Portal", included: true },
+      { name: "Custom sender ID", included: true },
+      { name: "Dashboard (account manager)", included: true },
+      { name: "SLA support", included: true },
+      // { name: "API access", included: true },
+      // { name: "URL shortener", included: true },
+      // { name: "Raw content API", included: true },
+      // { name: "Dashboard payments", included: true },
+      // { name: "Volume negotiation", included: true },
+    ],
+
+    isHighlighted: true,
+  },
+];
 
 
 // =================================================================
@@ -318,7 +454,7 @@ export const BULK_SMS_FEATURES: BulkSmsFeature[] = [
   {
     id: "nepal-coverage",
     cardTitle: "All Over Nepal",
-    previewImage: "/images/home/all-over-nepal.avif",
+    previewImage: "/images/home/availability.avif",
     previewBackground: "bg-gradient-to-b from-[#eaf2ff] to-[#f4f7fb]",
     icon: "lucide:map",
     title: "All Over Nepal Coverage",
@@ -327,7 +463,7 @@ export const BULK_SMS_FEATURES: BulkSmsFeature[] = [
   {
     id: "security-2fa",
     cardTitle: "Advance 2FA Security",
-    previewImage: "/images/home/advance-2fa.avif",
+    previewImage: "/images/home/security.avif",
     previewBackground: "bg-gradient-to-b from-[#eef4ff] to-[#f6f9fc]",
     icon: "lucide:zap",
     title: "Advanced Security",
@@ -336,7 +472,7 @@ export const BULK_SMS_FEATURES: BulkSmsFeature[] = [
   {
     id: "ai-assistant",
     cardTitle: "",
-    previewImage: "/images/home/approve-sms.avif",
+    previewImage: "/images/home/ai-powered.avif",
     previewBackground: "bg-gradient-to-b from-[#e8e7fa] via-[#f7ebf2] to-[#faeee7]",
     icon: "lucide:sparkles",
     title: "Built-in AI Smart Assistant",
@@ -345,10 +481,19 @@ export const BULK_SMS_FEATURES: BulkSmsFeature[] = [
   {
     id: "real-time-analytics",
     cardTitle: "Live Analytics",
-    previewImage: "/images/home/advance-reporting.avif",
+    previewImage: "/images/home/analytics.avif",
     previewBackground: "bg-gradient-to-b from-[#eaf8ff] to-[#f2f7fc]",
     icon: "lucide:bar-chart-3",
     title: "Real-Time Carrier Analytics",
     description: "Track delivery receipts, open rates, and network performance in real-time across both NTC and Ncell telecom routes."
+  },
+    {
+    id: "local-payments",
+    cardTitle: "Local Payment Gateways",
+    previewImage: "/images/home/payments.avif",
+    previewBackground: "bg-gradient-to-b from-[#eaf8ff] to-[#f2f7fc]",
+    icon: "fluent:wallet-credit-card-16-regular",
+    title: "Real-Time Carrier Analytics",
+    description: "Top up your SMS credit balance instantly using eSewa, Khalti, Fonepay, or direct local bank transfers without traditional complexities."
   }
 ];

@@ -6,4 +6,5 @@ export interface Testimonial {
   rating: number;
   companyLogo: string;
   videoThumbnail?: string;
+  imageClassName?: string;
 }

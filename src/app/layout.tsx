@@ -37,7 +37,6 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col">
-        {/* <SmoothScroll> */}
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -47,7 +46,6 @@ export default function RootLayout({
           <Chatwoot />
           <LocaleProvider>{children}</LocaleProvider>
         </ThemeProvider>
-        {/* </SmoothScroll> */}
       </body>
     </html>
   );

@@ -42,20 +42,23 @@ export default function AdvancedFeaturesSection() {
                 "relative min-h-115 w-full overflow-hidden rounded-[2rem]",
                 isBlue
                   ? "bg-primary"
-                  : "bg-linear-to-b from-blue-50 via-gray-50/50 to-orange-50/50 ring-1 ring-gray-100",
+                  : "bg-linear-to-b from-[#ADE2FA] to-[#F0F9FF] ring-1 ring-gray-100",
               )}
             >
               {feature.bottomGradient && (
-                <div className="from-primary absolute top-[60%] right-0 bottom-0 left-0 z-20 bg-linear-to-t"></div>
+                <div className="from-primary absolute top-[80%] right-0 bottom-0 left-0 z-20 bg-linear-to-t"></div>
               )}
               {/* Layout: Text at the Top */}
               {feature.layout === "text-top" && (
                 <>
                   <FlexColumn className="gap-3 p-6 pb-0 md:p-8 lg:p-10 lg:pb-0">
-                    <Text as="h3" variant="heading3" weight="bold" className="text-white">
+                    <Text as="h3" variant="heading4" weight="bold" className="text-white">
                       {feature.title}
                     </Text>
-                    <Text variant="paragraphMedium" className="leading-relaxed text-blue-50">
+                    <Text
+                      variant="paragraphMedium"
+                      className="leading-relaxed font-medium text-blue-50"
+                    >
                       {feature.description}
                     </Text>
 
@@ -108,10 +111,13 @@ export default function AdvancedFeaturesSection() {
                   </div>
 
                   <FlexColumn className="mt-auto gap-3 p-8 pt-0 lg:p-10 lg:pt-0">
-                    <Text as="h3" variant="heading3" weight="bold" className="text-slate-900">
+                    <Text as="h3" variant="heading4" weight="bold" className="text-slate-900">
                       {feature.title}
                     </Text>
-                    <Text variant="paragraphMedium" className="leading-relaxed text-gray-600">
+                    <Text
+                      variant="paragraphMedium"
+                      className="leading-relaxed font-medium text-[#1F2937]"
+                    >
                       {feature.description}
                     </Text>
                   </FlexColumn>

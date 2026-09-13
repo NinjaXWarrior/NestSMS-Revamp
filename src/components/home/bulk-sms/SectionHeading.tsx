@@ -11,7 +11,7 @@ export function SectionHeading() {
         Types of Bulk SMS You Can Send in Nepal
       </Text>
 
-      <p className="m-0 text-[18px] text-[#5b6478]">
+      <p className="m-0 text-[18px] font-medium text-[#374151]">
         Send every type of message your business needs across all of Nepal.
       </p>
     </div>

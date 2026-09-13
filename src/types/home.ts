@@ -120,13 +120,30 @@ export interface SmsCard {
 // PricingSection
 // =================================================================
 
-export interface PricingPlan {
+export type PricingPlan = {
   id: string;
   name: string;
   description: string;
-  features: string[];
+
+  volume: {
+    messages: string;
+    rate: string;
+  };
+
+  adminLimits: {
+    fairSendScore: string;
+    dailySmsLimit: string;
+    monthlySmsLimit: string;
+    contacts: string;
+    groups: string;
+    users: string;
+    templates: string;
+  };
+
+  features: { name: string, included: boolean }[];
+
   isHighlighted: boolean;
-}
+};
 
 
 

@@ -1,141 +1,102 @@
-"use client";
-
-import { useCallback, useEffect, useState } from "react";
-import Image from "next/image";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Container, Text } from "@/components/common/layout";
-import { MESSAGE_TEMPLATES } from "@/constants/home";
-import { WorkflowTab } from "@/types/home";
-import ComposeMessageTab from "./ComposeMessageTab";
-import SentTab from "./SentTab";
-import TabNavigation from "./TabNavigation";
-import UploadContactsTab from "./UploadContactsTab";
+import WorkflowInteractive from "./WorkflowInteractive";
 
+// --- Local Data ---
+type TabId = "upload" | "compose" | "sent";
+
+const WORKFLOW_DATA = [
+  {
+    id: "upload" as TabId,
+    tabLabel: "Upload Contacts",
+    tabIcon: "lucide:search",
+    title: "Import Your Audience Easily",
+    description:
+      "Upload your contact lists in seconds using CSV or Excel formats, and automatically map fields for personalized campaigns.",
+    subFeatures: [
+      {
+        title: "Fast CSV Uploads",
+        description:
+          "Quickly import thousands of contacts without formatting errors or manual entry delays.",
+      },
+      {
+        title: "Automatic Field Mapping",
+        description:
+          "System automatically detects names, numbers, and custom variables for dynamic messaging.",
+      },
+      {
+        title: "Duplicate Removal",
+        description:
+          "Save credits with built-in data cleaning that automatically removes duplicate numbers.",
+      },
+    ],
+  },
+  {
+    id: "compose" as TabId,
+    tabLabel: "Compose Message",
+    tabIcon: "lucide:file-text",
+    title: "Draft Personalized SMS Campaigns",
+    description:
+      "Write compelling messages, use dynamic tags for personalization, and ensure perfect delivery with our built-in character analyzer.",
+    subFeatures: [
+      {
+        title: "Dynamic Placeholders",
+        description:
+          "Insert customer names, order IDs, or dates to make every message feel personal.",
+      },
+      {
+        title: "Multi-language Unicode",
+        description:
+          "Type in English or Nepali with full Devanagari support and real-time character counting.",
+      },
+      {
+        title: "Template Library",
+        description:
+          "Save time by choosing from pre-approved templates for OTPs, alerts, and marketing.",
+      },
+    ],
+  },
+  {
+    id: "sent" as TabId,
+    tabLabel: "Send Bulk SMS",
+    tabIcon: "lucide:message-square",
+    title: "Launch & Track Instantly",
+    description:
+      "Send your campaign immediately or schedule it for the perfect time. Monitor delivery rates and click-throughs in real time.",
+    subFeatures: [
+      {
+        title: "Smart Scheduling",
+        description:
+          "Plan your campaigns ahead of time to hit customer inboxes during peak engagement hours.",
+      },
+      {
+        title: "High Delivery Rate",
+        description:
+          "Direct carrier connections with NTC and Ncell ensure 99.9% priority delivery.",
+      },
+      {
+        title: "Real-time Analytics",
+        description:
+          "Track delivered, pending, and failed messages live directly from your dashboard.",
+      },
+    ],
+  },
+];
+
+// --- Main Component ---
 export default function HowItWorksWorkflow() {
-  const [activeTab, setActiveTab] = useState<WorkflowTab>("upload");
-  const [selectedTemplate, setSelectedTemplate] = useState<string>("order-confirmation");
-  const [message, setMessage] = useState<string>(MESSAGE_TEMPLATES[0].content);
-  const [isNepali, setIsNepali] = useState<boolean>(false);
-  const [isUploading, setIsUploading] = useState<boolean>(false);
-  const [isSending, setIsSending] = useState<boolean>(false);
-
-  // Step 1: Upload simulation
-  const handleUploadInteraction = useCallback(() => {
-    setIsUploading(true);
-    setTimeout(() => {
-      setIsUploading(false);
-      setActiveTab("compose");
-    }, 2000);
-  }, []);
-
-  // Step 2: Select template
-  const handleSelectTemplate = useCallback((templateId: string) => {
-    setSelectedTemplate(templateId);
-    const found = MESSAGE_TEMPLATES.find((t) => t.id === templateId);
-    if (found) {
-      setMessage(found.content);
-    }
-  }, []);
-
-  // Step 2: Send SMS
-  const handleSendMessage = useCallback(() => {
-    setIsSending(true);
-    setTimeout(() => {
-      setIsSending(false);
-      setActiveTab("sent");
-    }, 700);
-  }, []);
-
-  const handleTabChange = useCallback((tab: WorkflowTab) => {
-    setActiveTab(tab);
-  }, []);
-
-  const handleMessageChange = useCallback((value: string) => {
-    setMessage(value);
-  }, []);
-
-  const handleToggleNepali = useCallback((checked: boolean) => {
-    setIsNepali(checked);
-  }, []);
-
-  // Refresh ScrollTrigger when tab content changes height
-  useEffect(() => {
-    // Debounce + rAF to let the new tab content render and settle before
-    // recalculating all ScrollTrigger positions (including pinned sections).
-    const timer = setTimeout(() => {
-      requestAnimationFrame(() => {
-        ScrollTrigger.refresh();
-      });
-    }, 300);
-    return () => clearTimeout(timer);
-  }, [activeTab]);
-
-  const getSubtitle = () => {
-    switch (activeTab) {
-      case "upload":
-      case "sent":
-        return "Use natural language to edit, resize, or adapt assets in bulk, with your brand kit and creative library already built in.";
-      case "compose":
-        return "Create personalized promotional or OTP copy manually, or use our customizable template tools to generate custom drafts";
-    }
-  };
-
   return (
-    <section className="relative overflow-visible py-16 sm:mt-12 sm:mb-6">
-      <div className="absolute top-0 right-0 left-0 z-0 h-5 bg-linear-to-b from-white" />
-      <div className="pointer-events-none absolute right-0 bottom-0 left-0 z-0 h-10 bg-linear-to-t from-white" />
-
-      <div className="absolute inset-0 -z-10">
-        <div className="relative h-full w-full">
-          <Image
-            src="/images/home/background.avif"
-            alt="How it works background"
-            fill
-            className="object-cover object-center"
-            priority
-          />
-        </div>
-      </div>
-
-      <Container className="relative z-10 min-h-0">
+    <section className="relative mb-12! overflow-hidden bg-linear-to-b from-[#AACEFF] to-[#FFF8EB]/20 pt-10 sm:pt-20">
+      <div className="absolute top-0 right-0 left-0 h-10 bg-linear-to-b from-white"></div>
+      <Container className="relative z-10">
         {/* Section Heading */}
         <div className="mb-10 text-center">
-          <Text as="h2" variant="heading2" weight="semibold" className="text-slate-900">
+          <Text as="h2" variant="heading2" weight="bold" className="text-slate-900">
             How to Send Bulk SMS in Nepal?
           </Text>
         </div>
 
-        {/* Tab Navigation Pill */}
-        <TabNavigation activeTab={activeTab} onTabChange={handleTabChange} />
-
-        {/* Dynamic Subtitle */}
-        <div className="mx-auto mb-12 max-w-2xl text-center">
-          <Text variant="paragraphMedium" className="leading-relaxed text-[#111827]">
-            {getSubtitle()}
-          </Text>
-        </div>
-
-        {/* Tab Content */}
-        <div className="min-h-0 pb-8">
-          {activeTab === "upload" && (
-            <UploadContactsTab isUploading={isUploading} onUpload={handleUploadInteraction} />
-          )}
-
-          {activeTab === "compose" && (
-            <ComposeMessageTab
-              message={message}
-              isNepali={isNepali}
-              selectedTemplate={selectedTemplate}
-              isSending={isSending}
-              onMessageChange={handleMessageChange}
-              onToggleNepali={handleToggleNepali}
-              onSelectTemplate={handleSelectTemplate}
-              onSend={handleSendMessage}
-            />
-          )}
-
-          {activeTab === "sent" && <SentTab message={message} />}
-        </div>
+        {/* Interactive Tabs and Content */}
+        <WorkflowInteractive data={WORKFLOW_DATA} />
       </Container>
     </section>
   );

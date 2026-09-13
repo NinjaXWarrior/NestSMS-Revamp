@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import Link from "next/link";
 import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/navigation-menu";
 import { cva } from "class-variance-authority";
@@ -32,10 +32,10 @@ function NavigationMenu({
   }) {
   const [value, setValue] = useState<string | null>(null);
 
-  const closeMenu = () => {
+  const closeMenu = useCallback(() => {
     setValue(null);
     onOpenChange?.(false);
-  };
+  }, [onOpenChange]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -51,7 +51,7 @@ function NavigationMenu({
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
-  }, [value, onOpenChange]);
+  }, [value, closeMenu]);
 
   return (
     <NavigationMenuContext.Provider value={{ closeMenu }}>
@@ -230,8 +230,16 @@ function NavigationMenuLink({
         data-slot="navigation-menu-link"
         className={linkClasses}
         {...props}
-        render={(linkProps) => (
-          <Link href={href} {...linkProps} onClick={handleClick}>
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        render={(linkProps: any) => (
+          <Link
+            {...linkProps}
+            href={href}
+            onClick={(e) => {
+              handleClick(e);
+              linkProps.onClick?.(e);
+            }}
+          >
             {children}
           </Link>
         )}
@@ -244,8 +252,8 @@ function NavigationMenuLink({
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
       className={linkClasses}
-      onClick={handleClick}
       {...props}
+      onClick={handleClick}
     >
       {children}
     </NavigationMenuPrimitive.Link>

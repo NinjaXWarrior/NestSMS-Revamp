@@ -108,7 +108,7 @@ const ComposeMessageTab = ({
         <Text variant="heading4" weight="bold" className="mb-4 text-slate-900">
           Preview
         </Text>
-        <PhoneMockup message={message} />
+        <PhoneMockup shadow message={message} />
       </FlexColumn>
     </section>
   );

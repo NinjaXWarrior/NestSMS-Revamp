@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Text } from "@/components/common/layout";
 import type { CARDS } from "@/constants/home";
 
@@ -21,17 +22,17 @@ export function FeatureCardContent({ data, index }: FeatureCardContentProps) {
     >
       {/* Left Content */}
       <div className="p-4 md:p-6 2xl:p-8">
-        <div className="mb-4 hidden gap-1.5 lg:flex">
+        {/* <div className="mb-4 hidden gap-1.5 lg:flex">
           {[...Array(index + 1)].map((_, idx) => (
             <span
               key={idx}
               className={`h-1.5 w-4 rounded-sm ${index % 2 === 0 ? "bg-white" : "bg-[#1a2540]"}`}
             />
           ))}
-        </div>
+        </div> */}
 
         <span
-          className={`mb-4 inline-block rounded-full border-[1.4px] px-4 py-1.5 text-[13px] font-semibold ${
+          className={`mb-4 inline-block rounded-full border-[1.4px] px-4 pt-1.5 pb-1 text-[14px] font-medium ${
             index % 2 === 0 ? "border-white text-white" : "border-[#1a2540] text-[#1a2540]"
           }`}
         >
@@ -41,25 +42,25 @@ export function FeatureCardContent({ data, index }: FeatureCardContentProps) {
         <Text
           as="h3"
           variant="heading3"
-          className={`mb-4 max-w-105 lg:text-[30px] ${
+          className={`mb-4 max-w-105 lg:text-[30px]! ${
             index % 2 === 0 ? "text-white" : "text-black"
           } leading-[1.18] font-semibold!`}
         >
           {data.title}
         </Text>
 
-        <p className="leading- mb-6 max-w-120 text-lg">{data.desc}</p>
+        <p className="leading- mb-6 max-w-120 text-lg! font-medium">{data.desc}</p>
 
-        <a
+        <Link
           href="#"
-          className={`hidden w-full rounded-[10px] px-7 py-3 text-center text-sm font-semibold no-underline lg:inline-block ${
+          className={`mt-auto hidden w-full rounded-[10px] px-7 py-2.5 text-center text-sm font-medium no-underline lg:inline-block ${
             index % 2 === 0
               ? "bg-white text-[#0284C7] hover:bg-[#f0f0f0]"
               : "bg-[#0284C7] text-white hover:bg-[#0269b3]"
           }`}
         >
           {data.cta}
-        </a>
+        </Link>
       </div>
 
       {/* Phone Mockup */}
