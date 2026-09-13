@@ -3,12 +3,8 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/common/layout";
 import { mdxComponents } from "@/components/docs/MdxComponents";
 import TableOfContents from "@/components/docs/TableOfContents";
-import Footer from "@/components/layout/footer/Footer";
 import Navbar from "@/components/layout/header/Navbar";
-import FaqSection from "@/components/reusable/FAQSection";
 import FeedbackWidget from "@/components/reusable/FeedbackWidget";
-import GradientWrapper from "@/components/reusable/GradientWrapper";
-import { GENERAL_FAQS } from "@/constants/faq-content";
 import { getToolDoc } from "@/lib/source";
 import AIFeatureHighlight from "./_components/AIFeatureHighlight";
 import TranslatorHeader from "./_components/TranslatorHeader";
@@ -30,14 +26,11 @@ export default function TranslatorPage() {
 
   return (
     <>
-      <GradientWrapper rootClassName="py-5" src="/temporary/contact-gradient.png">
-        <Navbar />
-        <Container className="relative z-10 pt-20 sm:pt-24 lg:pt-32">
-          <TranslatorHeader />
-          <TranslatorInterface />
-        </Container>
-      </GradientWrapper>
-
+      <Navbar />
+      <Container className="relative z-10 pt-20 sm:pt-24 lg:pt-32">
+        <TranslatorHeader />
+        <TranslatorInterface />
+      </Container>
       <Container className="py-6 sm:py-12">
         <AIFeatureHighlight />
         <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-12 lg:grid-cols-12">

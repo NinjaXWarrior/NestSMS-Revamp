@@ -493,7 +493,7 @@ export const BULK_SMS_FEATURES: BulkSmsFeature[] = [
     previewImage: "/images/home/payments.avif",
     previewBackground: "bg-gradient-to-b from-[#eaf8ff] to-[#f2f7fc]",
     icon: "fluent:wallet-credit-card-16-regular",
-    title: "Real-Time Carrier Analytics",
+    title: "Local Payment Gateways",
     description: "Top up your SMS credit balance instantly using eSewa, Khalti, Fonepay, or direct local bank transfers without traditional complexities."
   }
 ];

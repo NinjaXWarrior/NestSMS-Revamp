@@ -1,3 +1,4 @@
+import TopGradient from "@/app/(marketing)/faq/_components/TopGradient";
 import HeroSection from "@/components/about/HeroSection";
 import JourneyStack from "@/components/about/JourneyStack";
 import MissionVisionSection from "@/components/about/MissionVisionSection";
@@ -13,6 +14,7 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <div className="max-w-screen overflow-hidden">
+      <TopGradient />
       <SmoothScroll>
         <HeroSection />
         <SocialProofSection />

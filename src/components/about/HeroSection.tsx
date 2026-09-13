@@ -9,7 +9,7 @@ import PhotoStack from "./PhotoStack";
 export default function HeroSection() {
   const { title, description, primaryCta, secondaryCta } = ABOUT_HERO;
   return (
-    <section className="relative overflow-hidden rounded-t-xl bg-linear-to-b from-[#AACEFF] via-[#AACEFF]/20 pt-28 pb-14 md:pt-36 lg:m-2">
+    <section className="relative z-50 overflow-hidden pt-28 pb-14 md:pt-36 lg:m-2">
       <div className="absolute inset-0"> </div>
       <Container padding="default" className="relative z-20">
         <FlexColumn className="items-center gap-4 text-center">

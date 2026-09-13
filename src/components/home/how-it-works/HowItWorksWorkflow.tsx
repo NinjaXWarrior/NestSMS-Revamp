@@ -7,26 +7,29 @@ type TabId = "upload" | "compose" | "sent";
 const WORKFLOW_DATA = [
   {
     id: "upload" as TabId,
-    tabLabel: "Upload Contacts",
+    tabLabel: " Upload Contacts",
     tabIcon: "lucide:search",
-    title: "Import Your Audience Easily",
+    title: "Upload Contacts",
     description:
-      "Upload your contact lists in seconds using CSV or Excel formats, and automatically map fields for personalized campaigns.",
+      "Import your customer phone lists easily via a CSV or Excel file, or organize them directly into targeted groups.",
     subFeatures: [
       {
-        title: "Fast CSV Uploads",
+        title: "Spreadsheet Import ",
+        icon: "lucide:file-spreadsheet",
         description:
-          "Quickly import thousands of contacts without formatting errors or manual entry delays.",
+          "Upload your recipient lists easily using standard CSV or Excel document formats for fast contact import.",
       },
       {
-        title: "Automatic Field Mapping",
+        title: "Custom Variables",
+        icon: "lucide:brackets",
         description:
-          "System automatically detects names, numbers, and custom variables for dynamic messaging.",
+          "Use custom data columns like phone numbers and unique codes to personalize every message sent. ",
       },
       {
-        title: "Duplicate Removal",
+        title: "Group Management",
+        icon: "lucide:users",
         description:
-          "Save credits with built-in data cleaning that automatically removes duplicate numbers.",
+          "Choose group contacts from the group list  to easily run targeted batch deliveries for your campaigns.",
       },
     ],
   },
@@ -34,24 +37,27 @@ const WORKFLOW_DATA = [
     id: "compose" as TabId,
     tabLabel: "Compose Message",
     tabIcon: "lucide:file-text",
-    title: "Draft Personalized SMS Campaigns",
+    title: "Compose Message",
     description:
-      "Write compelling messages, use dynamic tags for personalization, and ensure perfect delivery with our built-in character analyzer.",
+      "Create personalized promotional or OTP copy manually, or use our customizable template tools to generate custom drafts.",
     subFeatures: [
       {
-        title: "Dynamic Placeholders",
+        title: "Dynamic Content",
+        icon: "lucide:zap",
         description:
-          "Insert customer names, order IDs, or dates to make every message feel personal.",
+          "Insert custom template variables directly into your text for highly personalized messaging and user engagement.",
       },
       {
-        title: "Multi-language Unicode",
+        title: "Live Encoding",
+        icon: "lucide:activity",
         description:
-          "Type in English or Nepali with full Devanagari support and real-time character counting.",
+          "Track character limits and real-time GSM-7 encoding status while you type to control message parts. ",
       },
       {
-        title: "Template Library",
+        title: "Link Tracking",
+        icon: "lucide:link",
         description:
-          "Save time by choosing from pre-approved templates for OTPs, alerts, and marketing.",
+          "Add smart tracking links to monitor clicks and view detailed individual recipient campaign analytics. ",
       },
     ],
   },
@@ -59,24 +65,26 @@ const WORKFLOW_DATA = [
     id: "sent" as TabId,
     tabLabel: "Send Bulk SMS",
     tabIcon: "lucide:message-square",
-    title: "Launch & Track Instantly",
-    description:
-      "Send your campaign immediately or schedule it for the perfect time. Monitor delivery rates and click-throughs in real time.",
+    title: "Send Bulk SMS",
+    description: "Choose customized pricing tiers with affordable SMS plans for every business.",
     subFeatures: [
       {
-        title: "Smart Scheduling",
+        title: "Instant Delivery",
+        icon: "lucide:send",
         description:
-          "Plan your campaigns ahead of time to hit customer inboxes during peak engagement hours.",
+          "Broadcast your marketing campaigns immediately without any wait times to reach users right away. ",
       },
       {
-        title: "High Delivery Rate",
+        title: "SMS Scheduling",
+        icon: "lucide:calendar-clock",
         description:
-          "Direct carrier connections with NTC and Ncell ensure 99.9% priority delivery.",
+          "Plan your upcoming campaigns by scheduling messages for specific future dates and delivery times. ",
       },
       {
-        title: "Real-time Analytics",
+        title: "Repeating Reminders",
+        icon: "lucide:repeat",
         description:
-          "Track delivered, pending, and failed messages live directly from your dashboard.",
+          "Set up automated schedules to send messages daily or on your preferred recurring cycle smoothly. ",
       },
     ],
   },

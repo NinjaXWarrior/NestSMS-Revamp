@@ -6,6 +6,7 @@ import { Container, FlexColumn, Text } from "@/components/common/layout";
 import { mdxComponents } from "@/components/docs/MdxComponents";
 import { getAllFaqSlugs, getFaqDoc } from "@/lib/source";
 import FaqScrollSpySidebar from "../_components/FaqScrollSpySidebar";
+import TopGradient from "../_components/TopGradient";
 
 type PageProps = {
   params: Promise<{ slug: string[] }>;
@@ -31,8 +32,8 @@ export default async function FaqDetailPage({ params }: PageProps) {
 
   return (
     <main className="relative pb-12">
-      <div className="absolute top-0 right-0 left-0 z-10 h-[60vh] bg-linear-to-b from-[#AACEFF] via-[#AACEFF]/20 lg:m-2 lg:rounded-t-2xl" />
-      <Container className="relative z-20 max-w-7xl! pt-24 lg:pt-32">
+      <TopGradient />
+      <Container className="relative z-50 max-w-7xl! pt-24 lg:pt-32">
         <FlexColumn className="gap-1">
           <Text variant="labelMedium" className="text-primary">
             {doc.category}

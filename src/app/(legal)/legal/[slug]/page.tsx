@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Icon } from "@iconify/react";
 import { DocsBreadcrumbs } from "@/app/(docs)/docs/_components";
+import TopGradient from "@/app/(marketing)/faq/_components/TopGradient";
 import { Container, FlexColumn, Text } from "@/components/common/layout";
 import { mdxComponents } from "@/components/docs/MdxComponents";
 import TableOfContents from "@/components/docs/TableOfContents";
@@ -38,10 +39,10 @@ export default async function LegalDetailPage({ params }: PageProps) {
 
   return (
     <main>
-      <div className="absolute top-0 right-0 left-0 h-[80vh] bg-linear-to-b from-[#AACEFF] via-[#AACEFF]/20 lg:m-2 lg:rounded-t-2xl" />
+      <TopGradient />
       <Navbar />
 
-      <Container className="relative z-20 max-w-6xl! pt-24 pb-12 lg:pt-32">
+      <Container className="relative z-50 max-w-6xl! pt-24 pb-12 lg:pt-32">
         <DocsBreadcrumbs
           items={[{ name: "Home", url: "/" }, { name: "Legal" }, { name: doc.title }]}
         />

@@ -1,3 +1,4 @@
+import TopGradient from "@/app/(marketing)/faq/_components/TopGradient";
 import Navbar from "@/components/layout/header/Navbar";
 import HeroSection from "./components/HeroSection";
 import KnowledgeBaseSection from "./components/KnowledgeBaseSection";
@@ -6,12 +7,11 @@ import PromoBannerSection from "./components/PromoBannerSection";
 
 export default function page() {
   return (
-    <main className="rounded-2xl lg:p-2">
+    <main>
+      <TopGradient />
       <Navbar />
-      <div className="bg-linear-to-b from-[#AACEFF] via-[#AACEFF]/20 lg:rounded-t-xl">
-        <HeroSection />
-        <LocationSection />
-      </div>
+      <HeroSection />
+      <LocationSection />
       <KnowledgeBaseSection />
       <PromoBannerSection />
     </main>

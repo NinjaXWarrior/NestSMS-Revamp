@@ -24,7 +24,7 @@ export default function UnicodeLengthPage() {
 
   return (
     <main>
-      <section className="rounded-t-xl bg-linear-to-b from-[#AACEFF] via-[#AACEFF]/20 pt-24 sm:pt-32 md:pb-12 lg:m-2">
+      <section className="rounded-t-xl pt-24 sm:pt-32 md:pb-12">
         <Container>
           <div className="flex flex-col items-center justify-center">
             <FlexColumn className="items-center gap-3 text-center">
