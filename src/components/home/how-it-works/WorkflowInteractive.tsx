@@ -9,6 +9,7 @@ type TabId = "upload" | "compose" | "sent";
 
 interface Feature {
   title: string;
+  icon?: string;
   description: string;
 }
 
@@ -124,8 +125,14 @@ export default function WorkflowInteractive({ data }: WorkflowInteractiveProps) 
                 <div className="flex flex-col gap-8">
                   {tab.subFeatures.map((feature, idx) => (
                     <div key={idx} className="flex items-start gap-4">
-                      {/* Light Blue Square Icon Placeholder */}
-                      <div className="mt-0.5 size-7 shrink-0 rounded-sm bg-blue-200" />
+                      {/* Icon */}
+                      <div className="text-primary mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#C6DCF9]">
+                        {feature.icon ? (
+                          <Icon name={feature.icon} className="h-5 w-5" />
+                        ) : (
+                          <div className="size-5 rounded-sm" />
+                        )}
+                      </div>
 
                       <div className="flex flex-col gap-1.5">
                         <Text variant="labelLarge" weight="semibold" className="text-slate-900">

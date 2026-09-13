@@ -23,7 +23,7 @@ export default function UrlShortenerPage() {
 
   const MdxContent = doc.body;
   return (
-    <section className="relative bg-linear-to-b from-[#AACEFF] via-[#AACEFF]/20 pt-24 md:pb-16 lg:pt-32">
+    <section className="relative pt-24 md:pb-16 lg:pt-32">
       {/* Decorative subtle clouds background */}
       <div className="pointer-events-none absolute inset-0 bg-[url('/images/shared/clouds-bg.png')] bg-cover bg-top opacity-40 mix-blend-overlay" />
 

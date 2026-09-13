@@ -4,6 +4,7 @@ import Footer from "@/components/layout/footer/Footer";
 import Navbar from "@/components/layout/header/Navbar";
 import FaqSection from "@/components/reusable/FAQSection";
 import { GENERAL_FAQS } from "@/constants/faq-content";
+import TopGradient from "../(marketing)/faq/_components/TopGradient";
 import { AllFeatureDropdown } from "./features/components/AllFeatureDropdown";
 import FeatureSidebar from "./features/components/FeatureSidebar";
 
@@ -11,7 +12,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Navbar />
-      <div className="absolute top-0 right-0 left-0 h-[80vh] bg-linear-to-b from-[#AACEFF] via-[#AACEFF]/20 lg:m-2 lg:rounded-t-2xl" />
+      <TopGradient />
       <Container className="relative z-30 pt-20 pb-12 md:pt-30">
         {/* Page Header */}
         <div className="mb-6 sm:mb-8 lg:mb-12">
