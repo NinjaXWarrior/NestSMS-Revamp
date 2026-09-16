@@ -8,7 +8,7 @@
         {
           "id": "bulk-sms",
           "label": "Bulk SMS",
-          "href": "/features/bulk-sms",
+          "href": "#bulk-sms",
           "searchKeywords": ["bulk", "sms", "message", "send", "broadcast", "mass", "multiple"]
         },
         {

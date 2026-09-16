@@ -77,7 +77,7 @@ export const docsSource = loader({
  *
  * Same pattern as FAQ — flat collection, grouped by the `category` frontmatter
  * field. Route segments are simple file names (e.g. `terms-of-service.mdx` →
- * `/legal/terms-of-service`).
+ * `/terms-of-service`).
  */
 export type LegalDoc = (typeof legal)[number];
 

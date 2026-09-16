@@ -61,7 +61,7 @@ function FeatureList({
                   : "bg-black"
                 : highlighted
                   ? "bg-white/10"
-                  : "bg-black/10",
+                  : "bg-black/20",
             )}
           >
             <Icon
@@ -74,7 +74,7 @@ function FeatureList({
                     : "text-white"
                   : highlighted
                     ? "text-white/50"
-                    : "text-slate-400",
+                    : "text-gray-600",
               )}
             />
           </span>
@@ -88,7 +88,7 @@ function FeatureList({
                   : "text-slate-800"
                 : highlighted
                   ? "text-white/50"
-                  : "text-slate-400",
+                  : "text-gray-800",
             )}
           >
             {feature.name}
@@ -162,7 +162,7 @@ function PricingCard({ plan }: { plan: (typeof PRICING_PLANS)[number] }) {
             weight="semibold"
             className={cn("mb-2 text-base!", highlighted ? "text-white" : "text-slate-900")}
           >
-            VOLUME & RATE
+            VOLUMES
           </Text>
 
           <div className="space-y-2">
@@ -175,7 +175,7 @@ function PricingCard({ plan }: { plan: (typeof PRICING_PLANS)[number] }) {
         </div>
 
         {/* Admin Limits */}
-        <div
+        {/* <div
           className={cn("mb-3 border-b pb-3", highlighted ? "border-white/20" : "border-black/10")}
         >
           <Text
@@ -198,7 +198,7 @@ function PricingCard({ plan }: { plan: (typeof PRICING_PLANS)[number] }) {
               highlighted={highlighted}
             />
           </div>
-        </div>
+        </div> */}
 
         {/* Services */}
         <Text

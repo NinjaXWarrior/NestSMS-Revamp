@@ -67,7 +67,7 @@ export const KNOWLEDGE_BASE = [
     authorCount: 3,
     itemsCount: 4,
     itemsLabel: "articles",
-    link: "/legal/privacy-policy",
+    link: "/privacy-policy",
   },
   {
     id: "faq",

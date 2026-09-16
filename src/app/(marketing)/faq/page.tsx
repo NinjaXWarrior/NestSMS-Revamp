@@ -1,37 +1,32 @@
-"use client";
-
-import { useState } from "react";
 import { Container } from "@/components/common/layout";
 import { getFaqsByCategory } from "@/lib/source";
-import FaqCategorizedList, { FaqItem } from "./_components/FaqCategorizedList";
+import FaqAccordionWrapper from "./_components/FaqAccordionWrapper";
 import FaqHeader from "./_components/FaqHeader";
-import FaqSearch from "./_components/FaqSearch";
 import TopGradient from "./_components/TopGradient";
 
 export default function FaqPage() {
-  const [query, setQuery] = useState("");
   const grouped = getFaqsByCategory();
 
-  // Only pass plain, serializable data across the server -> client boundary.
-  // FaqDoc carries the compiled MDX component (`body`) and functions like
-  // `getText` / `getMDAST`, none of which React can serialize into a Client
-  // Component prop — so we map down to exactly what the list UI needs.
-  const plainGrouped: Record<string, FaqItem[]> = {};
-  for (const [category, docs] of Object.entries(grouped)) {
-    plainGrouped[category] = docs.map((doc) => ({
-      title: doc.title,
-      href: `/faq/${doc.info.path.replace(/\.mdx$/, "")}`,
-    }));
-  }
+  // Extract only serializable data from FaqDoc objects
+  const serializableGrouped = Object.entries(grouped).reduce(
+    (acc, [category, docs]) => {
+      acc[category] = docs.map((doc) => ({
+        title: doc.title,
+        slug: doc.info.path.replace(/\.mdx$/, ""),
+        category: doc.category,
+      }));
+      return acc;
+    },
+    {} as Record<string, Array<{ title: string; slug: string; category: string }>>,
+  );
 
   return (
     <>
       <TopGradient />
       <Container className="z-50 max-w-5xl! pt-24 pb-12 lg:pt-32">
         <div className="relative z-20">
-          <FaqSearch value={query} onQueryChange={setQuery} />
           <FaqHeader />
-          <FaqCategorizedList grouped={plainGrouped} query={query} />
+          <FaqAccordionWrapper grouped={serializableGrouped} />
         </div>
       </Container>
     </>

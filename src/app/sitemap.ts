@@ -22,11 +22,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/features/reseller-dashboard",
     "/features/sms-campaign",
     "/features/url-shortener",
-    "/tools/language-translator",
-    "/tools/sms-length",
-    "/tools/unicode-length",
-    "/tools/url-shortener",
-    "/tools/vcf-to-csv",
+    "/language-translator",
+    "/sms-length",
+    "/unicode-length",
+    "/url-shortener",
+    "/vcf-to-csv",
   ].map((route) => ({
     url: `${BASE_URL}${route}`,
     lastModified: new Date(),
@@ -35,7 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const legalRoutes: MetadataRoute.Sitemap = getAllLegalSlugs().map(({ slug }) => ({
-    url: `${BASE_URL}/legal/${slug}`,
+    url: `${BASE_URL}/${slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly",
     priority: 0.5,

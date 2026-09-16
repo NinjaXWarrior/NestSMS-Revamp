@@ -8,7 +8,7 @@ interface SidebarAccordionProps {
 
 export function SidebarAccordion({ groups, onToggleGroup }: SidebarAccordionProps) {
   return (
-    <nav className="flex flex-col gap-2">
+    <nav className="flex flex-col gap-4">
       {groups.map((group) => (
         <SidebarAccordionGroup key={group.id} group={group} onToggle={onToggleGroup} />
       ))}

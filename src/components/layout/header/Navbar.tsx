@@ -35,7 +35,7 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
       className={cn(
         "fixed inset-x-0 top-0 z-99",
         "flex justify-center",
-        "max-lg:bg-[#FFFFFFB3] max-lg:backdrop-blur-lg max-lg:backdrop-saturate-150",
+        "pointer-events-none max-lg:bg-[#FFFFFFB3] max-lg:backdrop-blur-lg max-lg:backdrop-saturate-150",
         "md:m-2 md:rounded-lg lg:mt-4",
         className,
       )}
@@ -71,7 +71,7 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
             isCollapsed ? "lg:max-w-0 lg:opacity-0" : "lg:max-w-55 lg:pl-4 lg:opacity-100",
           )}
         >
-          <Link href="/" className="shrink-0">
+          <Link href="/" className="pointer-events-auto shrink-0">
             <Image
               src={NEST_SMS_DESKTOP_LOGO_SRC}
               alt="Nest SMS Logo"
