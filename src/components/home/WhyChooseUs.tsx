@@ -1,8 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 import Icon from "@/components/common/icon"; // Assuming standard Iconify wrapper
 
 import { WHY_CHOOSE_US_DATA } from "@/constants/home";
 import { Container, FlexColumn, Text } from "../common/layout";
+import { Button } from "../ui/button";
 
 // --- Main Component ---
 export default function WhyChooseUsSection() {
@@ -54,13 +56,13 @@ export default function WhyChooseUsSection() {
           </ul>
 
           {/* CTA Button */}
-          {/* <div className="pt-3">
+          <div className="pt-3">
             <Link href={cta.href}>
               <Button className="bg-primary hover:bg-primary/80 h-11 rounded-md px-6 font-medium text-white transition-colors">
                 {cta.label}
               </Button>
             </Link>
-          </div> */}
+          </div>
         </FlexColumn>
       </div>
     </Container>

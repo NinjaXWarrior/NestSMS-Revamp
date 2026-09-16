@@ -11,7 +11,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <>
       <Navbar />
       <TopGradient />
-      <Container className="relative z-30 pt-20 pb-12 md:pt-30">
+      <Container className="relative z-30 pt-24 pb-12 lg:pt-34">
         {/* Page Header */}
         <div className="mb-6 sm:mb-8 lg:mb-12">
           <Text as="h1" variant="heading1" weight="bold" className="mb-1 text-slate-900">
@@ -30,7 +30,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <div className="lg:col-span-3 lg:hidden">
             <AllFeatureDropdown />
           </div>
-          <FlexColumn className="gap-6 md:gap-12 lg:col-span-9 lg:gap-16">{children}</FlexColumn>
+          <FlexColumn className="lg:col-span-9">{children}</FlexColumn>
         </div>
       </Container>
       <Footer invertColors />

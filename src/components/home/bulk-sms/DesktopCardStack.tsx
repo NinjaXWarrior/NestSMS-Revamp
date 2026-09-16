@@ -111,14 +111,14 @@ export function DesktopCardStack() {
     <section className="overflow-hidden">
       <div ref={bulkSmmSectionRef} className="relative overflow-visible py-6 sm:py-12">
         <SectionHeading />
-        <div className="relative mx-auto flex min-h-[55vh] w-full max-w-[1100px] flex-col gap-8 max-[1899px]:min-h-[65vh] min-[1900px]:min-h-[55vh] min-[2500px]:min-h-[40vh] min-[3000px]:min-h-[30vh]">
+        <div className="relative z-99 mx-auto flex min-h-[55vh] w-full max-w-275 flex-col gap-8 max-[1899px]:min-h-[67vh] min-[1900px]:min-h-[58vh] min-[2500px]:min-h-[40vh] min-[3000px]:min-h-[30vh]">
           {CARDS.map((data, i) => (
             <div
               key={data.tag}
               ref={(el) => {
                 if (el) cardsRef.current[i] = el;
               }}
-              className="absolute z-10 w-full will-change-transform"
+              className="absolute z-99 w-full will-change-transform"
             >
               <div className="relative mx-auto w-full px-6">
                 <FeatureCardContent data={data} index={i} />

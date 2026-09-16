@@ -2,20 +2,26 @@
 
 import Link from "next/link";
 import { Text } from "@/components/common/layout";
+import { cn } from "@/lib/utils";
 import type { SidebarItem } from "../types";
 
 interface SidebarAccordionItemProps {
   item: SidebarItem;
+  activeId: string;
+  onNavigate: (sectionId: string) => void;
 }
 
-export function SidebarAccordionItem({ item }: SidebarAccordionItemProps) {
+export function SidebarAccordionItem({ item, activeId, onNavigate }: SidebarAccordionItemProps) {
   const isAnchor = item.href.startsWith("#");
+  const sectionId = isAnchor ? item.href.slice(1) : "";
+  const isActive = isAnchor && sectionId === activeId;
 
   const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (!isAnchor) return;
     e.preventDefault();
-    const targetId = item.href.slice(1);
-    const target = document.getElementById(targetId);
+    // Immediately update active state and lock scroll spy before animation starts
+    onNavigate(sectionId);
+    const target = document.getElementById(sectionId);
     if (target) {
       target.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -26,9 +32,20 @@ export function SidebarAccordionItem({ item }: SidebarAccordionItemProps) {
       <Link
         href={item.href}
         onClick={handleAnchorClick}
-        className="flex items-center justify-between px-2 text-slate-600 transition-colors"
+        className={cn(
+          "flex items-center justify-between rounded-md px-2 py-0.5 transition-colors",
+          // isActive
+          //   ? "border-l-2 border-blue-500 bg-blue-50 pl-[6px]"
+          //   : "border-l-2 border-transparent text-slate-600 hover:text-slate-900",
+        )}
       >
-        <Text variant="paragraphSmall" className="inherit font-medium text-[#212121]">
+        <Text
+          variant="paragraphSmall"
+          className={cn(
+            "inherit font-medium transition-colors",
+            isActive ? "text-primary" : "text-[#212121]",
+          )}
+        >
           {item.label}
         </Text>
         {item.badge && (
