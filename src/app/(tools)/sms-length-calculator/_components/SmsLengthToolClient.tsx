@@ -8,7 +8,7 @@ import {
   SMS_TEMPLATES,
 } from "@/constants/sms-tools";
 import { analyzeMessage } from "@/lib/sms/encoding";
-import TemplatePicker from "../../unicode-length/_components/TemplatePicker";
+import TemplatePicker from "../../sms-unicode-checker/_components/TemplatePicker";
 import MessageComposer from "./MessageComposer";
 import PreviewDetails from "./PreviewDetails";
 import PricePanel from "./PricePanel";

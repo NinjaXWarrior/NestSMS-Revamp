@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { Container, FlexColumn, Text } from "@/components/common/layout";
 import { mdxComponents } from "@/components/docs/MdxComponents";
 import TableOfContents from "@/components/docs/TableOfContents";
+import FaqSection from "@/components/reusable/FAQSection";
 import FeedbackWidget from "@/components/reusable/FeedbackWidget";
+import { UNICODE_LENGTH_FAQ } from "@/constants/sms-unicode-checker";
 import { getToolDoc } from "@/lib/source";
 import UnicodeToolClient from "./_components/UnicodeToolClient";
 
@@ -47,7 +49,7 @@ export default function UnicodeLengthPage() {
         </Container>
       </section>
 
-      <Container className="max-w-7xl! py-12">
+      <Container className="max-w-7xl! py-12 lg:pb-16!">
         <div className="grid gap-6 md:gap-8 lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-12">
           <article>
             <MdxContent components={mdxComponents} />
@@ -58,6 +60,8 @@ export default function UnicodeLengthPage() {
           </aside>
         </div>
       </Container>
+
+      <FaqSection faqs={UNICODE_LENGTH_FAQ} />
     </main>
   );
 }

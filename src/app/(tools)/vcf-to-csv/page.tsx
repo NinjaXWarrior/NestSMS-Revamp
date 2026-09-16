@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { Container, FlexColumn, Text } from "@/components/common/layout";
 import { mdxComponents } from "@/components/docs/MdxComponents";
 import TableOfContents from "@/components/docs/TableOfContents";
+import FaqSection from "@/components/reusable/FAQSection";
 import FeedbackWidget from "@/components/reusable/FeedbackWidget";
+import { VCF_TO_CSV_FAQ } from "@/constants/VCFtoCSV";
 import { getToolDoc } from "@/lib/source";
 import VcfToCsvClient from "./_components/VcfToCsvClient";
 
@@ -49,7 +51,7 @@ export default function VcfToCsvPage() {
         </Container>
       </div>
 
-      <Container className="relative z-50 max-w-7xl! py-12">
+      <Container className="relative z-50 max-w-7xl! py-12 lg:pb-16!">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_240px]">
           <article>
             <MdxContent components={mdxComponents} />
@@ -60,6 +62,8 @@ export default function VcfToCsvPage() {
           </aside>
         </div>
       </Container>
+
+      <FaqSection faqs={VCF_TO_CSV_FAQ} />
     </main>
   );
 }

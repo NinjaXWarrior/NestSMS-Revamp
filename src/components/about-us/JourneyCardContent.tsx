@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Text } from "@/components/common/layout";
-import { JOURNEY_IMAGE } from "@/constants/about";
-import type { JourneyMilestone } from "@/types/about";
+import { JOURNEY_IMAGE } from "@/constants/about-us";
+import type { JourneyMilestone } from "@/types/about-us";
 import Icon from "../common/icon";
 
 interface JourneyCardContentProps {

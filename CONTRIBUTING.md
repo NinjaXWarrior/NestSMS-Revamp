@@ -110,7 +110,7 @@ Commits with lint errors are rejected — fix them rather than bypassing the hoo
 <type>/<short-kebab-description>
 ```
 
-Types: `feat`, `fix`, `hotfix`, `build`, `merge`, `docs`, `chores`. Example: `feat/contact-form-validation`.
+Types: `feat`, `fix`, `hotfix`, `build`, `merge`, `docs`, `chores`. Example: `feat/contact-us-form-validation`.
 
 ## 8. Commit rules
 

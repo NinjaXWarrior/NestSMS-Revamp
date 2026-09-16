@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { FlexRow } from "@/components/common/layout";
-import { ABOUT_PHOTOS } from "@/constants/about";
+import { ABOUT_PHOTOS } from "@/constants/about-us";
 import { cn } from "@/lib/utils";
 
 /**

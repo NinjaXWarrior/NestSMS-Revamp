@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Container, Text } from "@/components/common/layout";
-import "./Contact.css";
+import "./contact-us.css";
 
 // --- Constants ---
 const PROMO_CONTENT = {
@@ -9,9 +9,9 @@ const PROMO_CONTENT = {
   subheadline: "The best way to chat in real-time with friends.",
   qrLabel: "SCAN TO GET\nSTARTED WITH\nNEST SMS",
   images: {
-    qrCode: "/images/contact/QR.avif",
+    qrCode: "/images/contact-us/QR.avif",
     arrow: "/images/shared/drawn-arrow.svg",
-    mockup: "/images/contact/promotion_phone.avif",
+    mockup: "/images/contact-us/promotion_phone.avif",
   },
 };
 
@@ -28,7 +28,7 @@ export default function PromoBannerSection() {
             {/* Yellow bubble */}
             <div className="animate-float absolute flex lg:top-[-5%] lg:left-[-7%]">
               <Image
-                src="/images/contact/hello.svg"
+                src="/images/contact-us/hello.svg"
                 alt="Decorative Yellow Bubble"
                 width={50}
                 height={50}
@@ -42,7 +42,7 @@ export default function PromoBannerSection() {
               style={{ animationDelay: "1s" }}
             >
               <Image
-                src="/images/contact/arrow.svg"
+                src="/images/contact-us/arrow.svg"
                 alt="Decorative Arrow"
                 width={50}
                 height={50}

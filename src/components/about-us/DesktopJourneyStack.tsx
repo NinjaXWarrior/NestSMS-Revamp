@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { JOURNEY_MILESTONES } from "@/constants/about";
+import { JOURNEY_MILESTONES } from "@/constants/about-us";
 import { Container } from "../common/layout";
 import TestimonialCarousel from "../reusable/Testimonials";
 import { JourneyCardContent } from "./JourneyCardContent";

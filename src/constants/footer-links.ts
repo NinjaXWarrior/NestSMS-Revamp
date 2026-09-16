@@ -4,20 +4,20 @@ import { FooterLink, FooterNavigationGroups } from "@/types/Footer";
 export const FOOTER_NAVIGATION: FooterNavigationGroups = {
   Product: [
     { label: "Home", href: "/" },
-    { label: "Features", href: "/features/bulk-sms/" },
+    { label: "Features", href: "/features/" },
     { label: "Blog", href: "/blog/" },
   ],
   Company: [
-    { label: "About", href: "/about/" },
-    { label: "Contact us", href: "/contact/" },
+    { label: "About", href: "/about-us/" },
+    { label: "Contact us", href: "/contact-us/" },
     { label: "FAQ", href: "/faq/" },
   ],
   Tools: [
     { label: "VCF to CSV", href: "/vcf-to-csv/" },
     { label: "URL Shortener", href: "/url-shortener/" },
     { label: "Language translator", href: "/language-translator/" },
-    { label: "SMS length calculator", href: "/sms-length/" },
-    { label: "UniCode length calculator", href: "/unicode-length/" },
+    { label: "SMS length calculator", href: "/sms-length-calculator/" },
+    { label: "UniCode length calculator", href: "/sms-unicode-checker/" },
   ],
 };
 

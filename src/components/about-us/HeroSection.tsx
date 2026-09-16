@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container, FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import { Button } from "@/components/ui/button";
-import { ABOUT_HERO } from "@/constants/about";
+import { ABOUT_HERO } from "@/constants/about-us";
 import { CLOUD_BG_URL } from "@/constants/global";
 import PhotoStack from "./PhotoStack";
 

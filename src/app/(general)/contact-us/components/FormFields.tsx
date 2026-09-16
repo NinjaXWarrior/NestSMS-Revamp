@@ -1,6 +1,6 @@
 import type { FieldErrors, UseFormRegister } from "react-hook-form";
 import { Text } from "@/components/common/layout";
-import type { ContactFormSchema } from "@/lib/validations/contact";
+import type { ContactFormSchema } from "@/lib/validations/contact-us";
 import UnderlineInput from "./UnderlineInput";
 
 interface FormFieldsProps {

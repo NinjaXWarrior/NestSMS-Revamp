@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Container, Text } from "@/components/common/layout";
-import { JOURNEY_MILESTONES } from "@/constants/about";
+import { JOURNEY_MILESTONES } from "@/constants/about-us";
 import TestimonialCarousel from "../reusable/Testimonials";
 import { JourneyCardContent } from "./JourneyCardContent";
 import { JourneySectionHeading } from "./JourneySectionHeading";

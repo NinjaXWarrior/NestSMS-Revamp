@@ -4,7 +4,9 @@ import { Container } from "@/components/common/layout";
 import { mdxComponents } from "@/components/docs/MdxComponents";
 import TableOfContents from "@/components/docs/TableOfContents";
 import Navbar from "@/components/layout/header/Navbar";
+import FaqSection from "@/components/reusable/FAQSection";
 import FeedbackWidget from "@/components/reusable/FeedbackWidget";
+import { LANGUAGE_TRANSLATOR_FAQ } from "@/constants/language-translator";
 import { getToolDoc } from "@/lib/source";
 import AIFeatureHighlight from "./_components/AIFeatureHighlight";
 import TranslatorHeader from "./_components/TranslatorHeader";
@@ -31,7 +33,7 @@ export default function TranslatorPage() {
         <TranslatorHeader />
         <TranslatorInterface />
       </Container>
-      <Container className="py-6 sm:py-12">
+      <Container className="py-6 sm:py-12 lg:pb-16!">
         <AIFeatureHighlight />
         <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-12 lg:grid-cols-12">
           <article className="lg:col-span-8">
@@ -43,6 +45,7 @@ export default function TranslatorPage() {
           </aside>
         </div>
       </Container>
+      <FaqSection faqs={LANGUAGE_TRANSLATOR_FAQ} />
     </>
   );
 }

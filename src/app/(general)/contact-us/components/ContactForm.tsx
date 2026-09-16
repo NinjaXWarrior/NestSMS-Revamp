@@ -6,7 +6,7 @@ import { GoogleReCaptchaProvider, useGoogleReCaptcha } from "react-google-recapt
 import { useForm, useWatch } from "react-hook-form";
 import Icon from "@/components/common/icon";
 import { PRICING_PLANS } from "@/constants/home";
-import { contactFormSchema, type ContactFormSchema } from "@/lib/validations/contact";
+import { contactFormSchema, type ContactFormSchema } from "@/lib/validations/contact-us";
 import { PricingPlan } from "@/types/home";
 import FormFields from "./FormFields";
 import SubmitButton from "./SubmitButton";
@@ -49,7 +49,7 @@ function ContactFormInner() {
       const token = await executeRecaptcha("contact_form");
       data.captchaToken = token;
 
-      const response = await fetch("/api/contact", {
+      const response = await fetch("/api/contact-us", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
@@ -93,8 +93,8 @@ function ContactFormInner() {
           className="flex items-start gap-3 rounded-lg border border-green-200 bg-green-50 px-5 py-4"
         >
           <p className="leading-relaxed text-green-700">
-            <strong>Message sent!</strong> We&apos;ve sent our company profile to your inbox. Our team will
-            be in touch within 1–2 business days.
+            <strong>Message sent!</strong> We&apos;ve sent our company profile to your inbox. Our
+            team will be in touch within 1–2 business days.
           </p>
         </div>
       )}

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Container, Text } from "@/components/common/layout";
-import { CONTACTS } from "@/constants/contact";
+import { CONTACTS } from "@/constants/contact-us";
 
 export default function LocationSection() {
   const { location, contact, socials, map } = CONTACTS;

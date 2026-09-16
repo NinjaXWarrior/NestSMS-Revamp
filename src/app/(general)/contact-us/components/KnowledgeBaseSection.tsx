@@ -1,7 +1,7 @@
 "use client";
 
 import { Container, Text } from "@/components/common/layout";
-import { KNOWLEDGE_BASE } from "@/constants/contact";
+import { KNOWLEDGE_BASE } from "@/constants/contact-us";
 import { KnowledgeBaseCard, type KnowledgeBaseItem } from "./KnowledgeBaseCard";
 import { KnowledgeBaseSearch } from "./KnowledgeBaseSearch";
 

@@ -8,7 +8,7 @@ export interface SearchRecord {
   category: string;
   /** Plain text body — frontmatter + MDX syntax stripped */
   body: string;
-  /** The full URL path, e.g. /faq/contacts/upload-csv */
+  /** The full URL path, e.g. /faq/contact-uss/upload-csv */
   href: string;
 }
 

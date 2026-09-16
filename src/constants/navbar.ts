@@ -70,7 +70,7 @@ export type SocialLink = {
 
 // ---------- Desktop nav ----------
 export const NAV_ITEMS: NavItem[] = [
-  { id: 1, label: "Features", link: "/features/bulk-sms" },
+  { id: 1, label: "Features", link: "/features" },
   {
     id: 2,
     label: "Tools",
@@ -80,13 +80,13 @@ export const NAV_ITEMS: NavItem[] = [
           {
             label: "SMS Length & Pricing Calculator",
             description: "Character count, encoding & segment usage",
-            href: "/sms-length/",
+            href: "/sms-length-calculator/",
             iconSrc: "/images/shared/navbar/cash_icon.svg",
           },
           {
             label: "Unicode Character Calculator",
             description: "Character count, encoding & segment usage",
-            href: "/unicode-length/",
+            href: "/sms-unicode-checker/",
             iconSrc: "/images/shared/navbar/calculation_icon.svg",
           },
           {
@@ -106,25 +106,25 @@ export const NAV_ITEMS: NavItem[] = [
     ],
   },
   { id: 3, label: "Blogs", link: "/blogs" },
-  { id: 4, label: "Contact Us", link: "/contact" },
-  { id: 5, label: "About Us", link: "/about" },
+  { id: 4, label: "Contact Us", link: "/contact-us" },
+  { id: 5, label: "About Us", link: "/about-us" },
 ];
 
 // ---------- Mobile nav ----------
 export const MOBILE_NAV_ITEMS: MobileNavItem[] = [
-  { id: 1, label: "Features", link: "/features/bulk-sms" },
+  { id: 1, label: "Features", link: "/features" },
   {
     id: 2,
     label: "Tools",
     subItems: [
       {
         label: "SMS Length & Pricing Calculator",
-        href: "/sms-length/",
+        href: "/sms-length-calculator/",
         iconSrc: "/images/shared/navbar/cash_icon.svg",
       },
       {
         label: "Unicode Character Calculator",
-        href: "/unicode-length/",
+        href: "/sms-unicode-checker/",
         iconSrc: "/images/shared/navbar/calculation_icon.svg",
       },
       {
@@ -140,8 +140,8 @@ export const MOBILE_NAV_ITEMS: MobileNavItem[] = [
     ],
   },
   { id: 3, label: "Blogs", link: "/blogs" },
-  { id: 4, label: "Contact Us", link: "/contact" },
-  { id: 5, label: "About Us", link: "/about" },
+  { id: 4, label: "Contact Us", link: "/contact-us" },
+  { id: 5, label: "About Us", link: "/about-us" },
 ];
 
 // ---------- Social links ----------

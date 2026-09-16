@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Container, FlexColumn, Grid, Text } from "@/components/common/layout";
 import { Button } from "@/components/ui/button";
-import { JOURNEY_IMAGE, JOURNEY_MILESTONES } from "@/constants/about";
+import { JOURNEY_IMAGE, JOURNEY_MILESTONES } from "@/constants/about-us";
 
 export default function JourneySection() {
   return (
