@@ -14,14 +14,14 @@
         {
           "id": "custom-sender",
           "label": "Custom Sender ID",
-          "href": "/features/custom-sender-id",
+          "href": "#custom-sender-id",
           "searchKeywords": ["custom", "sender", "id", "name", "brand", "identity", "personalize"]
         },
         {
           "id": "sms-campaign",
           "label": "SMS Campaign",
           "badge": "New",
-          "href": "/features/sms-campaign",
+          "href": "#sms-campaign",
           "searchKeywords": [
             "sms",
             "campaign",
@@ -35,7 +35,7 @@
         {
           "id": "live-analytics",
           "label": "Live Analytics",
-          "href": "/features/live-analytics",
+          "href": "#live-analytics",
           "searchKeywords": [
             "live",
             "analytics",
@@ -52,7 +52,7 @@
         {
           "id": "dynamic-templates",
           "label": "Dynamic Templates",
-          "href": "/features/dynamic-templates",
+          "href": "#dynamic-templates",
           "searchKeywords": [
             "dynamic",
             "templates",
@@ -75,7 +75,7 @@
         {
           "id": "reseller-dashboard",
           "label": "Reseller Dashboard",
-          "href": "/features/reseller-dashboard",
+          "href": "#reseller-dashboard",
           "searchKeywords": [
             "reseller",
             "dashboard",
@@ -90,7 +90,7 @@
         {
           "id": "reseller-api",
           "label": "Reseller Api",
-          "href": "/features/reseller-api",
+          "href": "#reseller-api",
           "searchKeywords": [
             "reseller",
             "api",
@@ -113,7 +113,7 @@
         {
           "id": "ai-sms-gen",
           "label": "AI SMS Generation",
-          "href": "/features/ai-sms-generation",
+          "href": "#ai-sms-generation",
           "searchKeywords": [
             "ai",
             "artificial",
@@ -131,7 +131,7 @@
         {
           "id": "content-filter",
           "label": "Content Filtering",
-          "href": "/features/content-filtering",
+          "href": "#content-filtering",
           "searchKeywords": [
             "content",
             "filter",
@@ -147,7 +147,7 @@
         {
           "id": "lang-translation",
           "label": "Language Translation",
-          "href": "/features/language-translation",
+          "href": "#language-translation",
           "searchKeywords": [
             "language",
             "translation",
@@ -170,7 +170,7 @@
         {
           "id": "adv-security",
           "label": "Advanced Security",
-          "href": "/features/advanced-security",
+          "href": "#advanced-security",
           "searchKeywords": [
             "security",
             "advanced",
@@ -186,7 +186,7 @@
         {
           "id": "payment-system",
           "label": "Built-in Payment System",
-          "href": "/features/built-in-payment-system",
+          "href": "#built-in-payment-system",
           "searchKeywords": [
             "payment",
             "billing",
@@ -203,7 +203,7 @@
         {
           "id": "url-shortener",
           "label": "URL Shortener",
-          "href": "/features/url-shortener",
+          "href": "#url-shortener",
           "searchKeywords": [
             "url",
             "shortener",

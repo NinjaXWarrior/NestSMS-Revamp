@@ -11,6 +11,17 @@ import featuresData from "@/data/features-page.json";
 export function AllFeatureDropdown() {
   const [open, setOpen] = useState(false);
 
+  const handleLinkClick = (href: string) => {
+    setOpen(false);
+    if (href.startsWith("#")) {
+      const targetId = href.slice(1);
+      const target = document.getElementById(targetId);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  };
+
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
@@ -41,7 +52,12 @@ export function AllFeatureDropdown() {
                       <Link
                         href={item.href}
                         className="font-medium text-gray-800 hover:underline"
-                        onClick={() => setOpen(false)}
+                        onClick={(e) => {
+                          if (item.href.startsWith("#")) {
+                            e.preventDefault();
+                          }
+                          handleLinkClick(item.href);
+                        }}
                       >
                         {item.label}
                       </Link>
