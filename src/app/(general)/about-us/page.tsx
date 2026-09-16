@@ -1,7 +1,7 @@
 import TopGradient from "@/app/(marketing)/faq/_components/TopGradient";
-import HeroSection from "@/components/about/HeroSection";
-import JourneyStack from "@/components/about/JourneyStack";
-import MissionVisionSection from "@/components/about/MissionVisionSection";
+import HeroSection from "@/components/about-us/HeroSection";
+import JourneyStack from "@/components/about-us/JourneyStack";
+import MissionVisionSection from "@/components/about-us/MissionVisionSection";
 import SocialProofSection from "@/components/home/SocialProofSection";
 import SmoothScroll from "@/components/providers/smooth-scroll";
 

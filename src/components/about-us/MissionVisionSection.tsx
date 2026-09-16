@@ -7,7 +7,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Flex, FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import { Button } from "@/components/ui/button";
-import { MISSION_VISION_CARDS } from "@/constants/about";
+import { MISSION_VISION_CARDS } from "@/constants/about-us";
 import { cn } from "@/lib/utils";
 import SocialProofSection from "../home/SocialProofSection";
 import TrustedTeamsSection from "./TrustedTeamsSection";

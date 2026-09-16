@@ -125,7 +125,7 @@ export default function PricePanel({
             Check all volume rates
           </Text>
         </Link>
-        <Button href="/contact" size="lg" className="w-full bg-slate-900">
+        <Button href="/contact-us" size="lg" className="w-full bg-slate-900">
           Get Started
         </Button>
       </FlexColumn>

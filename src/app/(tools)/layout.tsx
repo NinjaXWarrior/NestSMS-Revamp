@@ -14,7 +14,6 @@ export default function ToolsLayout({ children }: { children: React.ReactNode })
       <TopGradient />
       <Navbar />
       <div className="relative z-50">{children}</div>
-      <FaqSection faqs={GENERAL_FAQS} />
       <Footer />
     </>
   );

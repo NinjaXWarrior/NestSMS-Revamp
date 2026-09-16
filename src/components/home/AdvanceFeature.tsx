@@ -17,7 +17,7 @@ export default function AdvancedFeaturesSection() {
           Advanced Features of Nest SMS
         </Text>
         <Link
-          href="/features/bulk-sms"
+          href="/features"
           className="group text-primary flex items-center gap-2 rounded transition-colors hover:underline"
         >
           <Text variant="paragraphMedium" weight="semibold" className="text-primary">

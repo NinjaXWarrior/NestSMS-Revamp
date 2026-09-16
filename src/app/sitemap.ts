@@ -6,13 +6,13 @@ const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://nestsms.com.np";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     "",
-    "/about",
-    "/contact",
+    "/about-us",
+    "/contact-us",
     "/faq",
     "/features/advanced-security",
     "/features/ai-sms-generation",
     "/features/built-in-payment-system",
-    "/features/bulk-sms",
+    "/features",
     "/features/content-filtering",
     "/features/custom-sender-id",
     "/features/dynamic-templates",
@@ -23,8 +23,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/features/sms-campaign",
     "/features/url-shortener",
     "/language-translator",
-    "/sms-length",
-    "/unicode-length",
+    "/sms-length-calculator",
+    "/sms-unicode-checker",
     "/url-shortener",
     "/vcf-to-csv",
   ].map((route) => ({

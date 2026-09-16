@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { Container, Text } from "@/components/common/layout";
 import { mdxComponents } from "@/components/docs/MdxComponents";
 import TableOfContents from "@/components/docs/TableOfContents";
+import FaqSection from "@/components/reusable/FAQSection";
 import FeedbackWidget from "@/components/reusable/FeedbackWidget";
+import { URL_SHORTENER_FAQ } from "@/constants/URLShortener";
 import { getToolDoc } from "@/lib/source";
 import UrlShortenerClient from "./_components/UrlShortenerClient";
 import shortenerData from "./url-shortener.json";
@@ -23,7 +25,7 @@ export default function UrlShortenerPage() {
 
   const MdxContent = doc.body;
   return (
-    <section className="relative pt-24 md:pb-16 lg:pt-32">
+    <section className="relative pt-24 lg:pt-32">
       {/* Decorative subtle clouds background */}
       <div className="pointer-events-none absolute inset-0 bg-[url('/images/shared/clouds-bg.png')] bg-cover bg-top opacity-40 mix-blend-overlay" />
 
@@ -50,7 +52,7 @@ export default function UrlShortenerPage() {
         <UrlShortenerClient />
       </Container>
 
-      <Container className="max-w-7xl! pb-6">
+      <Container className="max-w-7xl! pb-6 md:pb-16">
         <div className="grid gap-6 md:gap-8 lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-12">
           <article>
             <MdxContent components={mdxComponents} />
@@ -61,6 +63,7 @@ export default function UrlShortenerPage() {
           </aside>
         </div>
       </Container>
+      <FaqSection faqs={URL_SHORTENER_FAQ} />
     </section>
   );
 }

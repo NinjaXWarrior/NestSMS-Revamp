@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { Container, FlexColumn, Text } from "@/components/common/layout";
 import { mdxComponents } from "@/components/docs/MdxComponents";
 import TableOfContents from "@/components/docs/TableOfContents";
+import FaqSection from "@/components/reusable/FAQSection";
 import FeedbackWidget from "@/components/reusable/FeedbackWidget";
+import { SMS_LENGTH_FAQ } from "@/constants/sms-length-calculator";
 import { getToolDoc } from "@/lib/source";
 import SmsLengthToolClient from "./_components/SmsLengthToolClient";
 
@@ -53,6 +55,7 @@ export default function SmsLengthPage() {
           </aside>
         </div>
       </Container>
+      <FaqSection faqs={SMS_LENGTH_FAQ} />
     </main>
   );
 }

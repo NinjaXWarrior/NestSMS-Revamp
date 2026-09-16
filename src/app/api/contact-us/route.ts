@@ -1,7 +1,7 @@
 import path from "path";
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
-import { contactFormSchema } from "@/lib/validations/contact";
+import { contactFormSchema } from "@/lib/validations/contact-us";
 
 // ── reCAPTCHA v2 verification ──────────────────────────────────────────────
 async function verifyRecaptcha(token: string): Promise<boolean> {
