@@ -4,7 +4,7 @@ import { z } from "zod";
 /**
  * Long-form copy for the tool pages under `src/app/(tools)`.
  *
- * Each page's prose lives in `content/tools/<route>.mdx` so that marketing can
+ * Each page's prose lives in `content/<route>.mdx` so that marketing can
  * edit the writing without touching the React that renders the tool itself.
  * The frontmatter below is validated at build time — a missing `title` fails
  * the build rather than shipping an empty <h1>.
@@ -58,9 +58,9 @@ export const docs = defineDocs({
 });
 
 /**
- * Legal pages shown at `/legal` and `/legal/<slug>`.
+ * Legal pages shown at `/legal` and `/<slug>`.
  *
- * Each document lives in `content/legal/<slug>.mdx`. The sidebar on the legal
+ * Each document lives in `content/<slug>.mdx`. The sidebar on the legal
  * landing page links to every page; the `category` field groups them visually
  * and `order` controls sort position within each category.
  */

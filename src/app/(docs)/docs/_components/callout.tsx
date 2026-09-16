@@ -8,14 +8,14 @@ interface CalloutProps {
 }
 
 const calloutStyles = {
-  info: "border-blue-200 bg-blue-50 dark:border-blue-800 dark:bg-blue-950/30",
+  info: "border-blue-200 bg-blue-50  dark:border-blue-800 dark:bg-blue-950/0",
   warning: "border-yellow-200 bg-yellow-50 dark:border-yellow-800 dark:bg-yellow-950/30",
   error: "border-red-200 bg-red-50 dark:border-red-800 dark:bg-red-950/30",
   success: "border-green-200 bg-green-50 dark:border-green-800 dark:bg-green-950/30",
 };
 
 const iconStyles = {
-  info: "text-primary dark:text-blue-400",
+  info: "text-primary dark:text-blue-100!",
   warning: "text-yellow-600 dark:text-yellow-400",
   error: "text-red-600 dark:text-red-400",
   success: "text-green-600 dark:text-green-400",

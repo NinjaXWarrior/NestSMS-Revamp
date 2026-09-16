@@ -13,11 +13,11 @@ export const FOOTER_NAVIGATION: FooterNavigationGroups = {
     { label: "FAQ", href: "/faq/" },
   ],
   Tools: [
-    { label: "VCF to CSV", href: "/tools/vcf-to-csv/" },
-    { label: "URL Shortener", href: "/tools/url-shortener/" },
-    { label: "Language translator", href: "/tools/language-translator/" },
-    { label: "SMS length calculator", href: "/tools/sms-length/" },
-    { label: "UniCode length calculator", href: "/tools/unicode-length/" },
+    { label: "VCF to CSV", href: "/vcf-to-csv/" },
+    { label: "URL Shortener", href: "/url-shortener/" },
+    { label: "Language translator", href: "/language-translator/" },
+    { label: "SMS length calculator", href: "/sms-length/" },
+    { label: "UniCode length calculator", href: "/unicode-length/" },
   ],
 };
 
@@ -45,9 +45,8 @@ export const AI_ICONS = [
 ];
 
 export const LEGAL_LINKS = [
-  { label: "Terms of Service", href: "/legal/terms-of-service/" },
-  { label: "Legal", href: "/legal/" },
-  { label: "Privacy Policy", href: "/legal/privacy-policy/" },
+  { label: "Terms and Conditions", href: "/terms-and-conditions/" },
+  { label: "Privacy Policy", href: "/privacy-policy/" },
 ];
 
 export const AI_Model_ICONS = [

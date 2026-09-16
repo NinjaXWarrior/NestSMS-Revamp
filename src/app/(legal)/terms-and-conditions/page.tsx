@@ -4,7 +4,7 @@ import { Icon } from "@iconify/react";
 import { DocsBreadcrumbs } from "@/app/(docs)/docs/_components";
 import TopGradient from "@/app/(marketing)/faq/_components/TopGradient";
 import { Container, FlexColumn, Text } from "@/components/common/layout";
-import { mdxComponents } from "@/components/docs/MdxComponents";
+import { mdxComponents } from "@/components/docs/MdxComponentsFAQ";
 import TableOfContents from "@/components/docs/TableOfContents";
 import Footer from "@/components/layout/footer/Footer";
 import Navbar from "@/components/layout/header/Navbar";
@@ -21,8 +21,7 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const doc = getLegalDoc(slug);
+  const doc = getLegalDoc("terms-and-conditions");
   if (!doc) return {};
   return {
     title: `${doc.title} | Nest SMS`,
@@ -31,8 +30,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function LegalDetailPage({ params }: PageProps) {
-  const { slug } = await params;
-  const doc = getLegalDoc(slug);
+  const doc = getLegalDoc("terms-and-conditions");
   if (!doc) notFound();
 
   const MdxContent = doc.body;
@@ -47,7 +45,7 @@ export default async function LegalDetailPage({ params }: PageProps) {
           items={[{ name: "Home", url: "/" }, { name: "Legal" }, { name: doc.title }]}
         />
 
-        <FlexColumn className="mb-8 gap-1">
+        <FlexColumn className="mb-3 gap-1">
           <Text as="h1" variant="heading2" weight="semibold" className="mt-2 text-slate-900">
             {doc.title}
           </Text>

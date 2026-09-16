@@ -13,7 +13,7 @@ export function SidebarAccordionItem({ item }: SidebarAccordionItemProps) {
         href={item.href}
         className="flex items-center justify-between px-2 text-slate-600 transition-colors"
       >
-        <Text variant="paragraphMedium" className="inherit font-medium text-[#212121]">
+        <Text variant="paragraphSmall" className="inherit font-medium text-[#212121]">
           {item.label}
         </Text>
         {item.badge && (

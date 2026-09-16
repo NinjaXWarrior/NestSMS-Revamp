@@ -16,9 +16,9 @@ export default function HeroSection() {
           as="h1"
           variant="heading1"
           weight={"semibold"}
-          className="max-w-2xl text-center min-[1550px]:text-[52px]!"
+          className="max-w-3xl text-center min-[1550px]:text-[52px]!"
         >
-          Best Bulk SMS Service Provider in Nepal
+          Best Bulk SMS Service in Nepal
         </Text>
 
         <Text variant="subHeading" className="max-w-2xl text-center font-medium">

@@ -55,9 +55,10 @@ export default function FaqSection({
                 </Text>
               </AccordionTrigger>
               <AccordionContent className="pr-12 pb-6">
-                <Text variant="paragraphMedium" className="whitespace-pre-wrap text-white/90">
-                  {faq.answer}
-                </Text>
+                <div
+                  dangerouslySetInnerHTML={{ __html: faq.answer }}
+                  className="text-base text-white/90"
+                />
               </AccordionContent>
             </AccordionItem>
           ))}
