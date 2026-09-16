@@ -74,7 +74,11 @@ export default function FeaturesPage() {
     <>
       <FeatureBanner data={featuresData.banner} />
       {sections.map(({ id, sectionData, gettingStartedData }) => (
-        <div key={id} id={id} className="scroll-mt-24 space-y-4 sm:space-y-6 lg:space-y-8">
+        <div
+          key={id}
+          id={id}
+          className="scroll-mt-24 space-y-4 pt-8 sm:space-y-6 lg:space-y-8 lg:pt-16"
+        >
           <BulkSmsSection data={sectionData} />
           <GettingStartedSection data={gettingStartedData} />
         </div>
