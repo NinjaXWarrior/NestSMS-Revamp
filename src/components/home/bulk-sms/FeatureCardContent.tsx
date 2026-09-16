@@ -97,7 +97,7 @@ export function FeatureCardContent({ data, index }: FeatureCardContentProps) {
             {data.sender}
           </div>
 
-          <div className="mb-auto pt-1 text-[10.5px] text-[#6b7180]">{data.time}</div>
+          <div className="mt-auto mb-3 pt-1 text-[10.5px] text-[#6b7180]">{data.time}</div>
 
           <div className="self-start rounded-xl bg-[#e9ebf2] px-3.5 py-2.5 text-[12.5px] leading-snug text-[#1a2540] shadow-[0_4px_10px_rgba(0,0,0,0.25)]">
             {data.msg}
