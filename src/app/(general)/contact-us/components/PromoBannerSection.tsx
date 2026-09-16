@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Container, Text } from "@/components/common/layout";
-import "./contact-us.css";
+import "./Contact.css";
 
 // --- Constants ---
 const PROMO_CONTENT = {
