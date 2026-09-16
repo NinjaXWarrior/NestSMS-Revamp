@@ -2,8 +2,6 @@ import React from "react";
 import { Container, FlexColumn, Text } from "@/components/common/layout";
 import Footer from "@/components/layout/footer/Footer";
 import Navbar from "@/components/layout/header/Navbar";
-import FaqSection from "@/components/reusable/FAQSection";
-import { GENERAL_FAQS } from "@/constants/faq-content";
 import TopGradient from "../(marketing)/faq/_components/TopGradient";
 import { AllFeatureDropdown } from "./features/components/AllFeatureDropdown";
 import FeatureSidebar from "./features/components/FeatureSidebar";
@@ -35,8 +33,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <FlexColumn className="gap-6 md:gap-12 lg:col-span-9 lg:gap-16">{children}</FlexColumn>
         </div>
       </Container>
-      <FaqSection faqs={GENERAL_FAQS} />
-      <Footer />
+      <Footer invertColors />
     </>
   );
 }

@@ -20,7 +20,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
       <div
         className={cn(
           "relative mx-auto overflow-hidden rounded-xl bg-white py-8 sm:p-8 md:rounded-[12px] 2xl:pt-14",
-          invertColors ? "bg-primary text-white" : "bg-white",
+          invertColors ? "gradient-card text-white" : "bg-white",
         )}
       >
         <div className="container">
@@ -65,7 +65,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                 <FlexColumn className="mt-4 gap-3">
                   <Text
                     variant="labelLarge"
-                    weight="bold"
+                    weight="semibold"
                     className={invertColors ? "text-white" : "text-gray-900"}
                   >
                     Payment Gateways
@@ -93,7 +93,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                 <FlexColumn className="mt-6 gap-3 lg:mt-8">
                   <Text
                     variant="labelLarge"
-                    weight="bold"
+                    weight="semibold"
                     className={invertColors ? "text-white" : "text-gray-900"}
                   >
                     Ask AI about NestSMS
@@ -154,7 +154,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
               <FlexColumn className="gap-3">
                 <Text
                   variant="labelLarge"
-                  weight="bold"
+                  weight="semibold"
                   className={invertColors ? "text-white" : "text-gray-900"}
                 >
                   Payment Gateways
@@ -182,7 +182,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
               <FlexColumn className="gap-3">
                 <Text
                   variant="labelLarge"
-                  weight="bold"
+                  weight="semibold"
                   className={invertColors ? "text-white" : "text-gray-900"}
                 >
                   Ask AI about NestSMS
