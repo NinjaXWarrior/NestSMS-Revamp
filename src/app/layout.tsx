@@ -38,7 +38,7 @@ export default function RootLayout({
     >
       <body className="flex min-h-full flex-col">
         <ThemeProvider
-          attribute="class"
+          attribute="data-docs-theme"
           defaultTheme="light"
           enableSystem
           disableTransitionOnChange

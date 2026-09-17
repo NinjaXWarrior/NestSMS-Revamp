@@ -4,21 +4,31 @@ category: Platform Basics & Account Setup
 order: 1
 ---
 
-Nest SMS is a bulk messaging platform built for businesses sending SMS to customers across Nepal. It connects directly to NTA-approved local telecom gateways, so messages route through compliant, in-country infrastructure rather than international relays.
+Nest SMS is a bulk SMS marketing platform + developer API gateway used by thousands of businesses, organizations, and developers across Nepal. We enable SMS verification codes, flash sale alerts, transaction confirmations, and policy notifications directly to customers' cell phones.
 
-## How it works
+Nest SMS maintains direct high-speed telecom routes with NTC and Ncell, ensuring an average 99.9% message delivery success rate with zero delays.
 
-<Steps>
-  1. Create your account and verify your business details. 2. Register a Sender ID so recipients see
-  your brand name instead of a random number. 3. Upload your contact list or connect it via API. 4.
-  Build and schedule a campaign, or send transactional messages through the API.
-</Steps>
+## **How Nest SMS works in Nepal**
 
-<Callout type="info">
-  All Sender ID registrations are reviewed against NTA (Nepal Telecommunications Authority)
-  compliance requirements before they go live.
-</Callout>
+### **Campaigns Builder or API Activation**
 
-## Who it's for
+You can build and launch your SMS campaigns using our intuitive web dashboard or connect your existing CRMs/billing systems with the Nest SMS API Gateway.
 
-Nest SMS is used for marketing campaigns, order and delivery notifications, OTP verification, and appointment reminders — anywhere a business needs reliable, branded SMS delivery in Nepal.
+- Web Portal: Upload your contact lists as .csv/.xlsx files, pick your audience segments, and write your message body.
+- API Gateway: Inject real-time transactional SMS (e.g., OTP login request, order confirmation) or marketing SMS (e.g., product flash sale alerts) into your application's XHR.
+
+### **AI Content Security, Encoding Detection & Link Branding**
+
+Before message dispatch, the Nest SMS core parses through all outgoing traffic to:
+
+- Encoding Detection: Auto-senses whether your campaign is composed in standard English (GSM-7) or Unicode (Devanagari/Nepali) to billed segments accurately.
+- AI Content Filter: Blocks undesirable content such as illegal betting ads or scam incentives; quarantines phishing URLs for manual admin review.
+- Link Management: Shorten URLs to custom brandable links while preserving click-through analytics for each campaign.
+
+### **Live Monitoring & Analytics**
+
+The Nest SMS platform tracks all delivered and undelivered messages in your central campaign dashboard in real-time. You can monitor:
+
+- Percentage of delivered versus pending messages.
+- NTC and Ncell delivery distribution.
+- Live wallet balance and consumption analytics.

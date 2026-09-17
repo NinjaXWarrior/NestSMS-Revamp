@@ -103,7 +103,7 @@ export function DesktopJourneyStack() {
       <div ref={journeySectionRef} className="relative overflow-visible py-6 sm:py-12">
         <JourneySectionHeading />
 
-        <div className="relative mx-auto flex w-full flex-col gap-8 min-[1900px]:min-h-[58vh]! lg:min-h-[75vh]">
+        <div className="relative mx-auto flex w-full flex-col gap-8 min-[1900px]:min-h-[84vh]! lg:min-h-[60vh]">
           {JOURNEY_MILESTONES.map((data, i) => (
             <div
               key={data.id}
@@ -112,7 +112,7 @@ export function DesktopJourneyStack() {
               }}
               className="absolute z-10 w-full will-change-transform"
             >
-              <div className="relative mx-auto w-full lg:max-w-5xl lg:px-6">
+              <div className="lg:max-w- relative mx-auto w-full lg:px-6">
                 <JourneyCardContent data={data} index={i} />
               </div>
             </div>
