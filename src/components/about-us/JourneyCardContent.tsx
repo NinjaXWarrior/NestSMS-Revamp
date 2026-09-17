@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Text } from "@/components/common/layout";
-import { JOURNEY_IMAGE } from "@/constants/about-us";
 import type { JourneyMilestone } from "@/types/about-us";
 import Icon from "../common/icon";
 
@@ -11,14 +10,12 @@ interface JourneyCardContentProps {
 }
 
 export function JourneyCardContent({ data, index }: JourneyCardContentProps) {
-  const alt = index % 2 !== 0;
-
   return (
     <div
-      className={`relative mx-auto min-h-100 w-full max-w-200 overflow-hidden rounded-lg bg-white text-left`}
+      className={`relative mx-auto min-h-100 w-full max-w-300 overflow-hidden rounded-lg bg-white text-left`}
     >
       {/* Full-width Image on Top */}
-      <div className="relative h-75 w-full overflow-hidden rounded-sm bg-gray-200">
+      <div className="relative h-140 w-full overflow-hidden rounded-sm bg-gray-200">
         <Image
           src={data.img}
           alt={"Nest SMS Journey"}

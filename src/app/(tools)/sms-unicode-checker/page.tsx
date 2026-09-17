@@ -49,13 +49,13 @@ export default function UnicodeLengthPage() {
         </Container>
       </section>
 
-      <Container className="max-w-7xl! py-12 lg:pb-16!">
+      <Container className="max-w-7xl! py-8 lg:pb-16!">
         <div className="grid gap-6 md:gap-8 lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-12">
           <article>
             <MdxContent components={mdxComponents} />
             <FeedbackWidget docSlug={SLUG} docTitle={doc.title} />
           </article>
-          <aside className="hidden lg:block">
+          <aside className="hidden pt-8 lg:block">
             <TableOfContents toc={doc.toc} title={doc.tocTitle} />
           </aside>
         </div>

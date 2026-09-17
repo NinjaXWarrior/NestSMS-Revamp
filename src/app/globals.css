@@ -7,9 +7,7 @@ html {
   @apply scroll-smooth;
 }
 
-@custom-variant dark (&:is(.dark *));
-
-/* @custom-variant dark (&:is(.dark *)); */
+@custom-variant dark (&:is(.docs-dark *));
 
 :root {
   --card: oklch(1 0 0);
@@ -58,7 +56,7 @@ html {
   --sms-character-non-gsm: #fef08a;
 }
 
-/* .dark {
+.docs-dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: #0ea5e9;
@@ -90,7 +88,7 @@ html {
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
-} */
+}
 
 @theme inline {
   --color-background: var(--background);
@@ -216,15 +214,15 @@ button {
   background-color: rgb(156 163 175);
 }
 
-.dark .docs-scrollbar {
+.docs-dark .docs-scrollbar {
   scrollbar-color: rgb(55 65 81) transparent;
 }
 
-.dark .docs-scrollbar::-webkit-scrollbar-thumb {
+.docs-dark .docs-scrollbar::-webkit-scrollbar-thumb {
   background-color: rgb(55 65 81);
 }
 
-.dark .docs-scrollbar::-webkit-scrollbar-thumb:hover {
+.docs-dark .docs-scrollbar::-webkit-scrollbar-thumb:hover {
   background-color: rgb(75 85 99);
 }
 
@@ -304,13 +302,13 @@ button {
 }
 
 /* Shiki dual theme support - hide dark theme in light mode and vice versa */
-html:not(.dark) pre code [data-theme="dark"],
-html:not(.dark) pre code [data-theme="dark"] span {
+:not(.docs-dark) pre code [data-theme="dark"],
+:not(.docs-dark) pre code [data-theme="dark"] span {
   display: none !important;
 }
 
-html.dark pre code [data-theme="light"],
-html.dark pre code [data-theme="light"] span {
+.docs-dark pre code [data-theme="light"],
+.docs-dark pre code [data-theme="light"] span {
   display: none !important;
 }
 

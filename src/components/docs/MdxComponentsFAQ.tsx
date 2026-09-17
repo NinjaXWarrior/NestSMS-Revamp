@@ -63,7 +63,7 @@ export const mdxComponents: MDXComponents = {
   h3: ({ children, ...props }) => (
     <Text
       as="h3"
-      variant="paragraphLarge"
+      variant="paragraphMedium"
       weight="semibold"
       className="mt-1 scroll-mt-28 text-slate-900 md:mt-2"
       {...props}
