@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { useDocsSearch } from "fumadocs-core/search/client";
 import Icon from "@/components/common/icon";
 
@@ -31,7 +32,15 @@ export function DocsSearch() {
   }, []);
 
   useEffect(() => {
-    if (isOpen) inputRef.current?.focus();
+    if (isOpen) {
+      inputRef.current?.focus();
+      // Lock body scroll while the modal is open; restore on close / unmount.
+      const previous = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = previous;
+      };
+    }
   }, [isOpen]);
 
   // `'empty'` means the query was blank, so there is nothing to report.
@@ -46,8 +55,8 @@ export function DocsSearch() {
       >
         <Icon name="lucide:search" />
         <span className="flex-1 text-left text-sm">Search docs...</span>
-        <kbd className="flex items-center justify-center rounded border border-gray-300 bg-gray-100 px-2 pt-1 pb-0.5 text-xs font-semibold dark:border-gray-600 dark:bg-gray-700">
-          ⌘K
+        <kbd className="flex items-center justify-center rounded border border-gray-300 bg-gray-100 px-2 pt-1 pb-0.5 text-xs font-semibold dark:border-gray-600 dark:bg-gray-700 dark:text-white!">
+          CTL + K
         </kbd>
       </button>
     );
@@ -66,7 +75,7 @@ export function DocsSearch() {
         <div className="mx-4 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-2xl dark:border-gray-800 dark:bg-gray-900">
           {/* Search Input */}
           <div className="flex items-center gap-3 border-b border-gray-200 p-4 dark:border-gray-800">
-            <Icon name="lucide:search" />
+            <Icon name="lucide:search" className="size-5 dark:text-white" />
             <input
               ref={inputRef}
               type="text"
@@ -76,7 +85,9 @@ export function DocsSearch() {
               className="flex-1 bg-transparent text-gray-900 placeholder-gray-500 outline-none dark:text-gray-100 dark:placeholder-gray-400"
             />
             {query.isLoading && (
-              <span className="text-sm text-gray-500 dark:text-gray-400">Searching...</span>
+              <span className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+                <Icon name="bx:loader-alt" className="animate-spin dark:text-white" /> Searching...
+              </span>
             )}
           </div>
 
@@ -84,21 +95,30 @@ export function DocsSearch() {
           {results.length > 0 && (
             <div className="max-h-96 overflow-y-auto p-2">
               {results.map((result) => (
-                <a
+                <Link
                   key={result.id}
                   href={result.url}
                   className="block rounded-md p-3 transition-colors hover:bg-gray-100 dark:hover:bg-gray-800"
                   onClick={() => setIsOpen(false)}
                 >
-                  <div className="mb-1 font-semibold text-gray-900 dark:text-gray-100">
-                    {result.content}
-                  </div>
+                  {/* content is a string that may contain <mark> HTML tags
+                      from fumadocs for query highlighting — use
+                      dangerouslySetInnerHTML so they are parsed, not shown
+                      as raw markup. The content comes from the local MDX
+                      index (not user input), so this is safe. */}
+                  <div
+                    className="mb-1 font-semibold text-gray-900 dark:text-gray-100"
+                    dangerouslySetInnerHTML={{ __html: result.content }}
+                  />
                   {result.breadcrumbs && result.breadcrumbs.length > 0 && (
-                    <div className="text-sm text-gray-600 dark:text-gray-400">
-                      {result.breadcrumbs.join(" › ")}
-                    </div>
+                    <div
+                      className="text-sm text-gray-600 dark:text-gray-400"
+                      dangerouslySetInnerHTML={{
+                        __html: result.breadcrumbs.join(" › "),
+                      }}
+                    />
                   )}
-                </a>
+                </Link>
               ))}
             </div>
           )}

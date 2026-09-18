@@ -20,7 +20,7 @@ export function generateStaticParams() {
   return getAllLegalSlugs();
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata() {
   const doc = getLegalDoc("terms-and-conditions");
   if (!doc) return {};
   return {
@@ -41,9 +41,7 @@ export default async function LegalDetailPage({ params }: PageProps) {
       <Navbar />
 
       <Container className="relative z-50 max-w-6xl! pt-24 pb-12 lg:pt-32">
-        <DocsBreadcrumbs
-          items={[{ name: "Home", url: "/" }, { name: "Legal" }, { name: doc.title }]}
-        />
+        <DocsBreadcrumbs items={[{ name: "Home", url: "/" }, { name: doc.title }]} />
 
         <FlexColumn className="mb-3 gap-1">
           <Text as="h1" variant="heading2" weight="semibold" className="mt-2 text-slate-900">

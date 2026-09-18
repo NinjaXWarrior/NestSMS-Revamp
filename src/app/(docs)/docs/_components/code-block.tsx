@@ -40,7 +40,7 @@ export function CodeBlock({
             <span className="text-sm font-medium text-gray-600 dark:text-gray-400">{language}</span>
           )}
           <button
-            className="rounded-md p-1.5 text-gray-600 transition-colors hover:bg-gray-200 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100"
+            className="rounded-md p-1.5 text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
             onClick={copyCode}
             aria-label="Copy code"
           >
@@ -64,7 +64,7 @@ export function CodeBlock({
       </pre>
       {!filename && !language && (
         <button
-          className="absolute top-3 right-3 z-10 rounded-md border border-gray-200 bg-white p-2 text-gray-600 shadow-sm transition-colors hover:bg-gray-100 hover:text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-100"
+          className="absolute top-3 right-3 z-10 rounded-md border-gray-200 text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:text-gray-100"
           onClick={copyCode}
           aria-label="Copy code"
         >

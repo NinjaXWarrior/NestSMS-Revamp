@@ -10,7 +10,7 @@ import { getToolDoc } from "@/lib/source";
 import UrlShortenerClient from "./_components/UrlShortenerClient";
 import shortenerData from "./url-shortener.json";
 
-const SLUG = "unicode-length";
+const SLUG = "url-shortener";
 
 export function generateMetadata(): Metadata {
   const doc = getToolDoc(SLUG);
@@ -25,23 +25,24 @@ export default function UrlShortenerPage() {
 
   const MdxContent = doc.body;
   return (
-    <section className="relative pt-24 lg:pt-32">
+    <section className="relative pt-24 lg:pt-34">
       {/* Decorative subtle clouds background */}
       <div className="pointer-events-none absolute inset-0 bg-[url('/images/shared/clouds-bg.png')] bg-cover bg-top opacity-40 mix-blend-overlay" />
 
       <Container className="relative z-10 flex flex-col items-center pb-6 sm:pb-12">
         {/* Header */}
-        <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-8 lg:mb-10">
+        <div className="mx-auto mb-6 max-w-[550px] text-center sm:mb-8 lg:mb-10">
           <Text
             as="h1"
             variant="heading1"
-            weight="bold"
+            weight="semibold"
             className="mb-4 tracking-tight text-slate-900"
           >
             {shortenerData.header.title}
           </Text>
           <Text
-            variant="paragraphLarge"
+            variant="subHeading"
+            weight={"medium"}
             className="mx-auto max-w-2xl leading-relaxed text-slate-800"
           >
             {shortenerData.header.description}

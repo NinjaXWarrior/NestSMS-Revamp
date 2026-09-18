@@ -1,10 +1,11 @@
 import dynamic from "next/dynamic";
 import HeroSection from "@/components/home/HeroSection";
 import TrustedBrandsSection from "@/components/home/TrustedBrands";
+import WhyChooseUsSection from "@/components/home/WhyChooseUs";
 import SmoothScroll from "@/components/providers/smooth-scroll";
 import FaqSection from "@/components/reusable/FAQSection";
 import HomeSchema from "@/components/schemas/HomeSchema";
-import { GENERAL_FAQS, HOME_FAQS } from "@/constants/faq-content";
+import { HOME_FAQS } from "@/constants/faq-content";
 
 // Lazy-loaded below-the-fold sections
 const SocialProofSection = dynamic(() => import("@/components/home/SocialProofSection"));
@@ -53,13 +54,14 @@ export default function Homepage() {
       <HomeSchema />
       <SmoothScroll>
         <HeroSection />
-        <TrustedBrandsSection />
+        <TrustedBrandsSection rootClassName="sm:pt-10! " />
         <SocialProofSection />
         <BulkSmsFeaturesSection />
         <PricingSection />
         <ResellerSection />
         <AdvancedFeaturesSection />
         <BulkSmsStack />
+        <WhyChooseUsSection />
         <TestimonialCarousel />
         <FaqSection faqs={HOME_FAQS} />
       </SmoothScroll>

@@ -13,7 +13,7 @@ export default function SocialProofSection() {
         <StayConnected />
 
         {/* Card 2: Reliability Stats */}
-        <div className="flex min-h-80 flex-col justify-between rounded-[1.5rem] bg-[#f4f5f7] p-8 lg:min-h-90">
+        <div className="flex min-h-70 flex-col justify-between rounded-[1.5rem] bg-[#f4f5f7] p-8 lg:min-h-70">
           <div className="flex flex-col gap-2">
             <Text variant="labelLarge" weight="bold" className="text-slate-900">
               {reliability.title}

@@ -13,7 +13,7 @@ const SAMPLE = [
   "END:VCARD",
   "BEGIN:VCARD",
   "VERSION:3.0",
-  "N:Gurung;Sita;;;",
+  "N:Gurung;Surendra;;;",
   "TEL:9807654321",
   "END:VCARD",
 ].join("\r\n");
@@ -29,7 +29,7 @@ describe("parseVcf", () => {
   });
 
   test("falls back to the structured N field when FN is missing", () => {
-    expect(parseVcf(SAMPLE)[1].name).toBe("Sita Gurung");
+    expect(parseVcf(SAMPLE)[1].name).toBe("Surendra Gurung");
   });
 
   test("rejoins a folded line", () => {
@@ -52,7 +52,7 @@ describe("contactsToCsv", () => {
     expect(lines[0]).toBe("Name,Phone,Email");
     expect(lines).toHaveLength(4);
     expect(lines[1]).toBe('"Ram Shrestha, Sr.",+9779801234567,ram@example.com');
-    expect(lines[3]).toBe("Sita Gurung,9807654321,");
+    expect(lines[3]).toBe("Surendra Gurung,9807654321,");
   });
 });
 

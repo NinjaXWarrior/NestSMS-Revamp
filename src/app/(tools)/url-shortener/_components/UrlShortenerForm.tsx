@@ -36,7 +36,7 @@ export default function UrlShortenerForm({ onUrlShortened }: UrlShortenerFormPro
 
   return (
     <div className="w-full max-w-4xl">
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-1">
         {/* Main Input Bar */}
         <UrlInput value={mainUrl} onChange={setMainUrl} onSubmit={handleSubmit} />
 

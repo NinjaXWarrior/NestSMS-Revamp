@@ -16,7 +16,7 @@ export default function StayConnected() {
   const { social } = SOCIAL_PROOF;
 
   return (
-    <div className="relative flex min-h-80 flex-col overflow-hidden rounded-[2rem] bg-[#f4f5f7] lg:min-h-90">
+    <div className="relative flex min-h-80 flex-col overflow-hidden rounded-[2rem] bg-[#f4f5f7] lg:min-h-80">
       <Text
         as="h3"
         variant="heading4"
