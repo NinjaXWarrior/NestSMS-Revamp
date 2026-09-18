@@ -4,7 +4,6 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CARDS } from "@/constants/home";
-import WhyChooseUsSection from "../WhyChooseUs";
 import { FeatureCardContent } from "./FeatureCardContent";
 import { SectionHeading } from "./SectionHeading";
 
@@ -109,16 +108,19 @@ export function DesktopCardStack() {
 
   return (
     <section className="overflow-hidden">
-      <div ref={bulkSmmSectionRef} className="relative overflow-visible py-6 sm:py-12">
+      <div ref={bulkSmmSectionRef} className="relative py-6 sm:py-8">
         <SectionHeading />
-        <div className="relative z-99 mx-auto flex min-h-[55vh] w-full max-w-275 flex-col gap-8 max-[1899px]:min-h-[67vh] min-[1900px]:min-h-[58vh] min-[2500px]:min-h-[40vh] min-[3000px]:min-h-[30vh]">
+
+        <div className="relative z-99 mx-auto flex w-full max-w-275 flex-col gap-8 pb-16">
           {CARDS.map((data, i) => (
             <div
               key={data.tag}
               ref={(el) => {
                 if (el) cardsRef.current[i] = el;
               }}
-              className="absolute z-99 w-full will-change-transform"
+              className={`z-99 w-full will-change-transform ${
+                i === 0 ? "relative" : "absolute top-0"
+              }`}
             >
               <div className="relative mx-auto w-full px-6">
                 <FeatureCardContent data={data} index={i} />
@@ -126,8 +128,6 @@ export function DesktopCardStack() {
             </div>
           ))}
         </div>
-
-        <WhyChooseUsSection />
       </div>
     </section>
   );

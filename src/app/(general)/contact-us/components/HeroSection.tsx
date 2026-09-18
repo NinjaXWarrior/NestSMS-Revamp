@@ -24,7 +24,7 @@ export default function HeroSection() {
             </div>
             <div className="relative hidden aspect-square w-full max-w-137.5 overflow-hidden rounded-2xl shadow-lg lg:block">
               <Image
-                src="/images/contact-us/contact-us-hero.avif"
+                src="/images/contact-us/contact-hero.avif"
                 alt="Nest SMS Team"
                 fill
                 className="object-cover object-center"

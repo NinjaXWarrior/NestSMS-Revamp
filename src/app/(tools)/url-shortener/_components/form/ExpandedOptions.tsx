@@ -24,14 +24,14 @@ export default function ExpandedOptions({
   onShuffleAlias,
 }: ExpandedOptionsProps) {
   return (
-    <div className="mt-2 flex w-full flex-col gap-8 rounded-lg bg-white p-6 ring-1 ring-slate-100 sm:p-10">
-      <Text as="h3" variant="heading4" weight="semibold" className="text-slate-900">
+    <div className="mt-2 flex w-full flex-col gap-8 rounded-sm bg-white p-6 sm:p-10">
+      <Text as="p" variant="paragraphMedium" weight="semibold" className="text-slate-900">
         {shortenerData.form.cardTitle}
       </Text>
 
       {/* Destination URL */}
       <div className="flex flex-col gap-2">
-        <Text variant="labelMedium" className="text-slate-500">
+        <Text variant="labelMedium" className="text-[#888888]">
           {shortenerData.form.destinationLabel}
         </Text>
         <div className="flex w-full items-center justify-between rounded-md border border-slate-200 bg-white focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500">
@@ -39,7 +39,7 @@ export default function ExpandedOptions({
             type="text"
             value={destinationUrl}
             onChange={(e) => onDestinationChange(e.target.value)}
-            className="w-full flex-1 bg-transparent px-4 py-3.5 text-slate-800 focus:outline-none"
+            className="w-full flex-1 bg-transparent px-4 py-3.5 focus:outline-none"
           />
           <button
             type="button"
@@ -56,14 +56,14 @@ export default function ExpandedOptions({
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {/* Domain Selection */}
         <div className="flex flex-col gap-2">
-          <Text variant="labelMedium" className="text-slate-500">
+          <Text variant="labelMedium" className="text-[#888888]">
             {shortenerData.form.domainLabel}
           </Text>
           <div className="relative">
             <select
               value={domain}
               onChange={(e) => onDomainChange(e.target.value)}
-              className="w-full appearance-none rounded-md border border-slate-200 bg-white px-4 py-3.5 text-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+              className="w-full appearance-none rounded-md border border-slate-200 bg-white px-4 py-3.5 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
             >
               {shortenerData.form.domainOptions.map((opt) => (
                 <option key={opt} value={opt}>
@@ -79,7 +79,7 @@ export default function ExpandedOptions({
 
         {/* Alias Input */}
         <div className="flex flex-col gap-2">
-          <Text variant="labelMedium" className="text-slate-500">
+          <Text variant="labelMedium" className="text-[#888888]">
             {shortenerData.form.aliasLabel}
           </Text>
           <input
@@ -87,7 +87,7 @@ export default function ExpandedOptions({
             value={alias}
             onChange={(e) => onAliasChange(e.target.value)}
             placeholder={shortenerData.form.aliasPlaceholder}
-            className="w-full rounded-md border border-slate-200 bg-white px-4 py-3.5 text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+            className="w-full rounded-md border border-slate-200 bg-white px-4 py-3.5 placeholder:text-slate-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
           />
         </div>
       </div>

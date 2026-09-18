@@ -6,12 +6,12 @@ import FloatingPathIcons from "./floating-path-icons";
 
 export default function HeroSection() {
   return (
-    <FlexColumn className="relative items-center justify-center overflow-hidden sm:min-h-[95vh] lg:m-2 lg:max-h-screen">
-      <div className="absolute right-0 bottom-0 left-0 z-50 h-70 bg-linear-to-t from-white md:h-[15%] lg:p-2" />
+    <FlexColumn className="relative items-center justify-center overflow-hidden sm:min-h-[95vh] lg:m-2 lg:max-h-[105vh]">
+      <div className="absolute right-0 bottom-0 left-0 z-50 h-40 bg-linear-to-t from-white md:h-[10%] lg:p-2" />
 
       <div className="absolute inset-0 bg-[#D4E7FE] lg:rounded-t-lg" />
 
-      <FlexColumn className="relative z-20 items-center justify-center gap-4 px-4 pt-24 sm:pt-35">
+      <FlexColumn className="relative z-20 items-center justify-center gap-4 px-4 pt-24 sm:pt-32">
         <Text
           as="h1"
           variant="heading1"
@@ -26,7 +26,7 @@ export default function HeroSection() {
           using Nepal’s leading bulk SMS marketing platform.
         </Text>
 
-        <Flex className="flex-row! gap-4" md={"true"}>
+        <Flex className="mt-2 flex-row! gap-4" md={"true"}>
           <Link
             referrerPolicy="no-referrer"
             rel="noopener noreferrer"

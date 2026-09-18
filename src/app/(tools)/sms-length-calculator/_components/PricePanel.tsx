@@ -9,10 +9,10 @@ import { calculateSmsCost, formatRupees } from "@/lib/sms/pricing";
 function CostRow({ label, value }: { label: string; value: string }) {
   return (
     <FlexRow className="items-center justify-between gap-4">
-      <Text variant="paragraphXSmall" className="text-slate-600">
+      <Text variant="paragraphXSmall" weight={"medium"} className="text-[#374151]">
         {label}
       </Text>
-      <Text variant="paragraphSmall" weight="semibold" className="text-slate-900">
+      <Text variant="paragraphSmall" weight="medium" className="text-[#131313]">
         {value}
       </Text>
     </FlexRow>
@@ -45,8 +45,13 @@ export default function PricePanel({
   const cost = calculateSmsCost({ pricePerSms, monthlyVolume, segments });
 
   return (
-    <FlexColumn className="h-full justify-center gap-3 rounded-r-2xl bg-[#E0F2FE] p-6 lg:p-8">
-      <Text as="h2" variant="heading4" weight="semibold" className="text-center text-slate-900">
+    <FlexColumn className="h-full justify-center gap-4 rounded-r-2xl bg-[#E0F2FE] p-6 lg:p-8">
+      <Text
+        as="h2"
+        variant="heading4"
+        weight="semibold"
+        className="text-center text-slate-900 sm:text-[20px]!"
+      >
         Check SMS Price
       </Text>
 
@@ -56,6 +61,7 @@ export default function PricePanel({
             as="label"
             htmlFor="price-per-sms"
             variant="paragraphXSmall"
+            weight={"medium"}
             className="text-slate-700"
           >
             Price Per SMS (Rs.Ex VAT):
@@ -77,8 +83,9 @@ export default function PricePanel({
         <FlexRow className="flex-wrap items-center justify-between gap-3">
           <Text
             as="label"
-            htmlFor="monthly-volume"
+            htmlFor="price-per-sms"
             variant="paragraphXSmall"
+            weight={"medium"}
             className="text-slate-700"
           >
             Monthly Message Volume:
@@ -96,36 +103,37 @@ export default function PricePanel({
         </FlexRow>
       </FlexColumn>
 
-      <div className="h-px w-full bg-gray-300" />
+      <div className="h-px w-full bg-[#9CA3AF]/33" />
 
-      <FlexColumn className="mt-4 gap-1 text-center">
-        <Text variant="paragraphXSmall" className="text-slate-700">
+      <FlexColumn className="mt-1 gap-2 text-center">
+        <Text variant="paragraphMedium" className="text-[#1E2423]">
           Annual Cost (Incl. VAT)
         </Text>
-        <Text as="p" variant="heading2" weight="bold" className="text-slate-900">
+        <Text
+          as="p"
+          variant="heading2"
+          weight="semibold"
+          className="text-[#1E2423] md:text-[36px]!"
+        >
           Rs {formatRupees(cost.annualInclVat)}
         </Text>
       </FlexColumn>
 
-      <FlexColumn className="gap-2">
+      <FlexColumn className="mt-1 gap-2">
         <CostRow label="Monthly Cost (Ex VAT)" value={`Rs ${formatRupees(cost.monthlyExVat)}`} />
         <CostRow label="Annual Cost (Ex VAT)" value={`Rs ${formatRupees(cost.annualExVat)}`} />
-        <CostRow
-          label="Billed segments / month"
-          value={cost.monthlyCredits.toLocaleString("en-NP")}
-        />
       </FlexColumn>
 
       <FlexColumn className="mt-auto items-center gap-4">
         <Link href="/pricing">
           <Text
             variant="paragraphSmall"
-            className="text-slate-600 underline underline-offset-2 hover:text-blue-700"
+            className="hover:text-primary text-[#1E2423] underline underline-offset-2"
           >
             Check all volume rates
           </Text>
         </Link>
-        <Button href="/contact-us" size="lg" className="w-full bg-slate-900">
+        <Button href="/contact-us" size="lg" className="w-full bg-[#1E2423]">
           Get Started
         </Button>
       </FlexColumn>

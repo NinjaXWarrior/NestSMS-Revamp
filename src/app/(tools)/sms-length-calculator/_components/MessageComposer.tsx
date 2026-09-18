@@ -57,17 +57,17 @@ export default function MessageComposer({
         </Text>
 
         <FlexRow className="flex-wrap items-center gap-x-4 gap-y-2">
-          <Text variant="labelMedium" className="text-slate-500">
+          <Text variant="paragraphXSmall" className="text-[#1E2423]">
             Single segment limit: {singleLimit}
           </Text>
           <Text
-            variant="labelMedium"
-            weight="medium"
+            variant="paragraphXSmall"
+            // weight="medium"
             className={cn(
               "rounded-full px-3 py-1",
               analysis.segments > MAX_CONCATENATED_SEGMENTS
                 ? "bg-red-100 text-red-700"
-                : "bg-amber-50 text-amber-800",
+                : "bg-[#F9F3E9] text-[#1E2423]",
             )}
           >
             Concatenated limit: {analysis.segments}/{MAX_CONCATENATED_SEGMENTS}
@@ -75,13 +75,16 @@ export default function MessageComposer({
         </FlexRow>
       </FlexRow>
 
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500">
+      <div className="focus-within:border-primary focus-within:ring-primary overflow-hidden rounded-xl border border-slate-200 bg-white focus-within:ring-1">
         <textarea
           id="sms-length-message"
           value={message}
           onChange={(event) => onMessageChange(event.target.value)}
           placeholder={SMS_LENGTH_PLACEHOLDER}
           className={`min-h-40 w-full touch-pan-y resize-y lg:h-60 ${TEXTAREA_SCROLL_CLASSES} p-4 text-slate-800 placeholder:text-slate-400 focus:outline-none`}
+          style={{
+            scrollbarWidth: "none",
+          }}
         />
 
         <FlexRow className="flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-slate-200 bg-white px-4 py-3">

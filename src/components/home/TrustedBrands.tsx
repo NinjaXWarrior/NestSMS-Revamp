@@ -17,19 +17,22 @@ export default function TrustedBrandsSection({
   cardClassName = "",
   pillClassName = "",
   headerContainerClassName = "",
+  rootClassName = "",
 }: {
   title?: React.ReactNode;
   containerClassName?: string;
   cardClassName?: string;
   pillClassName?: string;
   headerContainerClassName?: string;
+
+  rootClassName?: string;
 }) {
   const brands = TRUSTED_BRANDS as TrustedBrand[];
 
   return (
-    <Container fluid={true} as="section" className="py-6 sm:py-12 sm:pt-20">
+    <Container fluid={true} as="section" className={cn("py-6 sm:py-12 sm:pt-20", rootClassName)}>
       {/* Heading */}
-      <div className={cn("mb-6 flex justify-center min-[1900px]:mb-10", headerContainerClassName)}>
+      <div className={cn("mb-5 flex justify-center min-[1900px]:mb-6", headerContainerClassName)}>
         <Text as="h2" variant="heading4" weight="medium" className="text-center text-[#404C5D]">
           {title}
         </Text>

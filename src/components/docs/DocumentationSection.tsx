@@ -1,0 +1,195 @@
+import Link from "next/link";
+import Icon from "@/components/common/icon";
+import Text from "@/components/common/layout/Text";
+import { cn } from "@/lib/utils";
+
+// --- Local Data Constants ---
+
+const GETTING_STARTED_CARDS = [
+  {
+    id: "quick-start",
+    title: "Quick Start",
+    description:
+      "Dive into detailed API documentation designed to streamline your development process and get your first SMS sent in minutes.",
+    href: "/docs/quick-start",
+  },
+  {
+    id: "api-reference",
+    title: "API Reference",
+    description:
+      "Step into a library of guides dedicated to developers looking to integrate deeply with the Nest SMS platform.",
+    href: "/docs/api-reference",
+  },
+  {
+    id: "xyz-endpoint",
+    title: "Core Endpoints",
+    description:
+      "Explore detailed endpoint specifications, authentication methods, and response schemas for reliable integrations.",
+    href: "/docs/endpoints",
+  },
+];
+
+const FRAMEWORKS = [
+  { name: "ReactJS", icon: "simple-icons:react", color: "text-[#61DAFB]" },
+  { name: "Next.js", icon: "simple-icons:nextdotjs", color: "text-black dark:text-white" },
+  { name: "Angular.js", icon: "simple-icons:angular", color: "text-[#DD0031]" },
+  { name: "Astro.js", icon: "simple-icons:astro", color: "text-[#FF5D01]" },
+  { name: "Vue", icon: "simple-icons:vuedotjs", color: "text-[#4FC08D]" },
+  { name: "Nuxt.js", icon: "simple-icons:nuxtdotjs", color: "text-[#00DC82]" },
+  { name: "iOS Swift", icon: "simple-icons:swift", color: "text-[#F05138]" },
+  { name: "Android Kotlin", icon: "simple-icons:kotlin", color: "text-[#7F52FF]" },
+  { name: "Expo", icon: "simple-icons:expo", color: "text-black dark:text-white" },
+  { name: "Flutter", icon: "simple-icons:flutter", color: "text-[#02569B]" },
+  { name: "Python", icon: "simple-icons:python", color: "text-[#3776AB]" },
+  { name: "Node.js", icon: "simple-icons:nodedotjs", color: "text-[#339933]" },
+];
+
+const SELF_HOST_FEATURES = [
+  { id: "auth", label: "Auth" },
+  { id: "realtime", label: "Realtime" },
+  { id: "storage", label: "Storage" },
+  { id: "analytics", label: "Analytics" },
+];
+
+// --- Main Component ---
+
+export default function DocumentationSection() {
+  return (
+    <div className="py-">
+      {/* Header Area */}
+      <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+        <div className="flex max-w-2xl flex-col gap-0!">
+          <Text
+            as="h1"
+            variant="heading1"
+            weight="bold"
+            className="mb-2! tracking-tight text-slate-900"
+          >
+            Nest SMS Documentation
+          </Text>
+          <Text variant="paragraphLarge" className="leading-relaxed text-slate-600">
+            Not sure where to begin? Browse our guides & API reference to get started. Plus, use our
+            Postman collection for easy API calls.
+          </Text>
+        </div>
+        <div className="hidden h-16 w-16 shrink-0 items-center justify-center text-slate-900 md:flex">
+          <Icon name="lucide:braces" className="h-12 w-12" strokeWidth={1.5} />
+        </div>
+      </div>
+
+      <hr className="my-0! border-slate-100" />
+
+      {/* Getting Started Section */}
+      <div className="mb-16">
+        <Text
+          as="h2"
+          variant="heading3"
+          weight="semibold"
+          className="mt-6! mb-2! border-none! text-slate-900"
+        >
+          Getting started
+        </Text>
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+          {GETTING_STARTED_CARDS.map((card) => (
+            <div key={card.id} className="flex flex-col">
+              {/* Blue Placeholder Graphic */}
+              <div className="mb-1 aspect-4/2.5 w-full rounded-xl bg-[#129eea] shadow-sm" />
+
+              <Text
+                as="h3"
+                variant="heading4"
+                weight="semibold"
+                className="my-2! text-slate-900 lg:text-xl!"
+              >
+                {card.title}
+              </Text>
+              <Text variant="paragraphSmall" className="mb-1.5! flex-1 text-[#525B5A]">
+                {card.description}
+              </Text>
+
+              <Link
+                href={card.href}
+                className="group my-1! flex w-fit items-center gap-2 rounded transition-colors hover:text-blue-700 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+              >
+                <Text variant="labelMedium" weight="semibold" className="inherit my-0!">
+                  Get Started
+                </Text>
+                <Icon
+                  name="lucide:arrow-right"
+                  className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                />
+              </Link>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Connect a Framework Section */}
+      <div className="mb-16 grid grid-cols-1 items-start! gap-12 lg:grid-cols-12">
+        <div className="h flex flex-col gap-3 lg:col-span-4 lg:pr-8">
+          <Text
+            as="h2"
+            variant="heading3"
+            weight="semibold"
+            className="my-0! border-none! text-slate-900"
+          >
+            Connect a framework
+          </Text>
+          <Text variant="paragraphMedium" className="text-slate-600">
+            Start with a framework quickstart and connect your project in minutes.
+          </Text>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:col-span-8">
+          {FRAMEWORKS.map((framework) => (
+            <Link
+              key={framework.name}
+              href={`/docs/frameworks/${framework.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+              className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 transition-all hover:border-slate-300 hover:shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            >
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center">
+                <Icon name={framework.icon} className={cn("h-6 w-6", framework.color)} />
+              </div>
+              <Text variant="labelMedium" weight="medium" className="text-slate-800">
+                {framework.name}
+              </Text>
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      <hr className="mb-16 border-slate-100" />
+
+      {/* Self-Host Section */}
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <div className="flex flex-col gap-3 lg:col-span-4 lg:pr-8">
+          <Text as="h2" variant="heading3" weight="semibold" className="text-slate-900">
+            Self-host Nest SMS
+          </Text>
+          <Text variant="paragraphMedium" className="mb-2 text-slate-600">
+            Get started with self-hosting the core infrastructure.
+          </Text>
+          <Link
+            href="/docs/self-hosting"
+            className="w-fit rounded text-blue-600 transition-colors hover:text-blue-700 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          >
+            <Text variant="labelMedium" weight="semibold" className="inherit">
+              More on Self-Hosting
+            </Text>
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:col-span-8">
+          {SELF_HOST_FEATURES.map((feature) => (
+            <div key={feature.id} className="flex items-center gap-4 p-2">
+              <div className="h-10 w-10 shrink-0 rounded-lg border border-slate-200 bg-slate-50/50" />
+              <Text variant="labelMedium" weight="medium" className="text-slate-800">
+                {feature.label}
+              </Text>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

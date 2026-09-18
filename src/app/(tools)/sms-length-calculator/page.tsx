@@ -32,7 +32,7 @@ export default function SmsLengthPage() {
             <Text as="h1" variant="heading1" weight="semibold" className="max-w-xl text-slate-900">
               {doc.title}
             </Text>
-            <Text variant="subHeading" className="max-w-2xl text-slate-600">
+            <Text variant="subHeading" className="max-w-2xl" weight="medium">
               {doc.description}
             </Text>
           </FlexColumn>

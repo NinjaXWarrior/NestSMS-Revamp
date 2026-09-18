@@ -9,10 +9,10 @@ export default function ResellerSection() {
 
   return (
     <Container className="py-6 sm:py-12">
-      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-24">
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
         {/* Left Side: Text and Features List */}
         <FlexColumn>
-          <FlexColumn className="mb-10 gap-4 pr-4 text-slate-900 lg:mb-12">
+          <FlexColumn className="mb-10 gap-4 text-slate-900 lg:mb-12">
             <Text as="h2" variant="heading2" weight="bold">
               Launch Your Own Bulk SMS Business
             </Text>
@@ -37,7 +37,7 @@ export default function ResellerSection() {
                 </div>
 
                 {/* Content */}
-                <div className="flex flex-col gap-2.5">
+                <div className="flex flex-col gap-1">
                   <Text
                     as="h3"
                     variant="paragraphXLarge"
@@ -58,7 +58,7 @@ export default function ResellerSection() {
           </FlexColumn>
         </FlexColumn>
 
-        <div className="relative flex w-full items-center justify-center overflow-hidden rounded-sm lg:rounded-[2rem]">
+        <div className="relative flex w-full items-center justify-center overflow-hidden rounded-sm lg:rounded-[8px]">
           <Image
             src="/images/home/reseller-dashboard.avif" // Update to your actual image path
             alt="Reseller Dashboard Interface Mockup"

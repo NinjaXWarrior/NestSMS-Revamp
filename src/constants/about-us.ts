@@ -30,28 +30,28 @@ export const ABOUT_HERO = {
  */
 export const ABOUT_PHOTOS: AboutPhoto[] = [
   {
-    src: "/images/about-us/about-us-hero-image3.avif",
+    src: "/images/about-us/about-hero-image3.avif",
     alt: "Nest SMS customers across Nepal",
     className: "z-10 aspect-3/4 w-[22%] rotate-4 max-md:hidden",
   },
   {
-    src: "/images/about-us/about-us-hero-image4.avif",
+    src: "/images/about-us/about-hero-image4.avif",
     alt: "A bulk SMS campaign going out",
     className:
       "z-20 -ml-[4%] aspect-3/4 w-[24%] -rotate-4 max-md:ml-0 max-md:w-[34%]",
   },
   {
-    src: "/images/about-us/about-us-hero-image2.avif",
+    src: "/images/about-us/about-hero-image2.avif",
     alt: "The Nest SMS team",
     className: "z-30 -ml-[5%] aspect-3/4 w-[27%] rotate-4 max-md:w-[38%]",
   },
   {
-    src: "/images/about-us/about-us-hero-image1.avif",
+    src: "/images/about-us/about-hero-image1.avif",
     alt: "The Nest SMS delivery dashboard",
     className: "z-20 -ml-[5%] aspect-3/4 w-[24%] -rotate-4 max-md:w-[34%]",
   },
   {
-    src: "/images/about-us/about-us-hero-image5.avif",
+    src: "/images/about-us/about-hero-image5.avif",
     alt: "Businesses that trust Nest SMS",
     className: "z-10 -ml-[5%] aspect-3/4 w-[22%] rotate-4 max-md:hidden",
   },

@@ -20,7 +20,7 @@ export function DocsThemeWrapper({ children }: { children: ReactNode }) {
   const isDark = mounted && resolvedTheme === "dark";
 
   return (
-    <div className={isDark ? "docs-dark" : ""} data-docs-theme-wrapper="">
+    <div className={isDark ? "docs-dark bg-background" : ""} data-docs-theme-wrapper="">
       {children}
     </div>
   );

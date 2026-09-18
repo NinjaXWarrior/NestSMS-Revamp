@@ -16,14 +16,14 @@ export function FeatureCardContent({ data, index }: FeatureCardContentProps) {
 
   return (
     <div
-      className={`relative grid w-full grid-cols-1 items-center gap-8 rounded-[22px] md:grid-cols-[1.05fr_0.95fr] ${
+      className={`relative mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-8 rounded-[5px] md:grid-cols-[1.05fr_0.95fr] ${
         alt
           ? "bg-[linear-gradient(180deg,#AACEFF_-34.5%,#FFF8EB_99.95%)]"
           : "bg-[#0284C7] text-white"
-      } min-h-100 overflow-hidden text-left 2xl:min-h-110`}
+      } min-h-100 overflow-hidden text-left lg:min-h-115!`}
     >
       {/* Left Content */}
-      <div className="p-4 md:p-6 2xl:p-8">
+      <div className="p-4 md:p-6 xl:pl-13 2xl:p-10!">
         <span
           className={`mb-4 inline-block rounded-full border-[1.4px] px-4 pt-1.5 pb-1 text-[14px] font-medium ${
             index % 2 === 0 ? "border-white text-white" : "border-[#1a2540] text-[#1a2540]"
@@ -82,27 +82,13 @@ export function FeatureCardContent({ data, index }: FeatureCardContentProps) {
           )}
         />
 
-        <div className="relative mt-1.5 flex h-80 w-45 flex-col items-center rounded-[24px] bg-[#0e1320] px-4 py-5 shadow md:mt-0 md:h-87.5 md:w-48">
-          <div className="flex size-12 items-center justify-center rounded-full bg-[#949ba5]">
-            <Image
-              src="/images/shared/icons/user.svg"
-              alt="NN_ALERT"
-              width={90}
-              height={90}
-              className="size-12"
-            />
-          </div>
-
-          <div className="-mt-1 rounded-full bg-white/8 px-3 py-1 text-[11px] font-bold tracking-wider text-[#e8eaf1]">
-            {data.sender}
-          </div>
-
-          <div className="mt-auto mb-3 pt-1 text-[10.5px] text-[#6b7180]">{data.time}</div>
-
-          <div className="self-start rounded-xl bg-[#e9ebf2] px-3.5 py-2.5 text-[12.5px] leading-snug text-[#1a2540] shadow-[0_4px_10px_rgba(0,0,0,0.25)]">
-            {data.msg}
-          </div>
-        </div>
+        <Image
+          src="/images/home/bulk-sms.png"
+          alt="NN_ALERT"
+          width={300}
+          height={150}
+          className="relative z-20"
+        />
       </div>
     </div>
   );
