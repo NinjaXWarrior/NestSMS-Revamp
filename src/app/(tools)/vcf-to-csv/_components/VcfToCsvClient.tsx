@@ -105,7 +105,7 @@ export default function VcfToCsvClient() {
         }}
         className={cn(
           "rounded-2xl border-2 border-dashed bg-white px-6 py-6 transition-colors sm:py-12",
-          isDragging ? "border-blue-500 bg-blue-50/60" : "border-slate-300",
+          isDragging ? "border-primary bg-blue-50/60" : "border-slate-300",
         )}
       >
         {results.length > 0 ? (

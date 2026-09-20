@@ -31,7 +31,7 @@ const ComposeMessageTab = ({
               type="checkbox"
               checked={isNepali}
               onChange={(e) => onToggleNepali(e.target.checked)}
-              className="text-primary h-4 w-4 rounded border-gray-300 focus:ring-blue-500"
+              className="text-primary focus:ring-primary h-4 w-4 rounded border-gray-300"
             />
             <Text variant="paragraphSmall" className="text-slate-700 select-none">
               Type in Nepali
@@ -40,7 +40,7 @@ const ComposeMessageTab = ({
         </FlexRow>
 
         {/* Textarea Editor */}
-        <div className="rounded-xl border border-slate-200 focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500">
+        <div className="focus-within:border-primary focus-within:ring-primary rounded-xl border border-slate-200 focus-within:ring-1">
           <textarea
             rows={8}
             value={message}

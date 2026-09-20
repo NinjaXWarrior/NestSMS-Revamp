@@ -42,7 +42,7 @@ const UploadContactsTab = ({ isUploading, onUpload }: UploadContactsTabProps) =>
       <div
         className={cn(
           "relative w-full rounded-md border-2 border-dashed bg-white p-6 py-10 pb-16! text-center backdrop-blur-sm transition-colors sm:p-10 sm:pb-10! md:p-14",
-          isDragOver ? "border-blue-500 bg-blue-50/50" : "border-slate-300",
+          isDragOver ? "border-primary bg-blue-50/50" : "border-slate-300",
         )}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}

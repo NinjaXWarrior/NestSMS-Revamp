@@ -31,7 +31,7 @@ export default function UnderlineInput({
         aria-describedby={errorId}
         className={cn(
           "w-full border-b bg-transparent py-3 text-slate-900 transition-colors placeholder:text-slate-800 focus:ring-0 focus:outline-none",
-          error ? "border-red-500 focus:border-red-600" : "border-slate-400 focus:border-blue-600",
+          error ? "border-red-500 focus:border-red-600" : "focus:border-primary border-slate-400",
           Component === "textarea"
             ? `h-24 touch-pan-y resize-none ${TEXTAREA_SCROLL_CLASSES}`
             : "h-12",

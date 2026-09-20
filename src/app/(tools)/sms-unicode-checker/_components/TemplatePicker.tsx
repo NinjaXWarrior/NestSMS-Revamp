@@ -24,7 +24,7 @@ export default function TemplatePicker({ activeTemplateId, onSelect }: TemplateP
 
             className={cn(
               "rounded-md border px-4 py-2 text-sm transition-colors",
-              "focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none",
+              "focus-visible:ring-primary focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
               activeTemplateId === template.id
                 ? "border-[#88D880] bg-[#C3EBBF]/30 text-[#1E2423]"
                 : "border-slate-200 bg-white text-slate-700 hover:border-[#88D880] hover:bg-[#C3EBBF]/30",

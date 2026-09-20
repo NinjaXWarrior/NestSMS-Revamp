@@ -54,7 +54,7 @@ export default function SuccessLinkCard({ shortenedUrl }: SuccessLinkCardProps) 
             <div className="flex items-center gap-1">
               <button
                 onClick={handleCopy}
-                className="rounded-md p-1.5 text-slate-700 transition-colors hover:bg-slate-100 hover:text-blue-600 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                className="hover:text-primary focus:ring-primary rounded-md p-1.5 text-slate-700 transition-colors hover:bg-slate-100 focus:ring-2 focus:outline-none"
                 aria-label="Copy link"
                 title="Copy link"
               >
@@ -65,7 +65,7 @@ export default function SuccessLinkCard({ shortenedUrl }: SuccessLinkCardProps) 
               </button>
               <button
                 onClick={handleShare}
-                className="rounded-md p-1.5 text-slate-700 transition-colors hover:bg-slate-100 hover:text-blue-600 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                className="hover:text-primary focus:ring-primary rounded-md p-1.5 text-slate-700 transition-colors hover:bg-slate-100 focus:ring-2 focus:outline-none"
                 aria-label="Share link"
                 title="Share link"
               >

@@ -50,7 +50,7 @@ export function DocsSearch() {
     return (
       <button
         onClick={() => setIsOpen(true)}
-        className="flex w-full max-w-md items-center gap-2 rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-600 transition-colors hover:border-blue-500 hover:text-gray-900 xl:min-w-xs dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:border-blue-500 dark:hover:text-gray-100"
+        className="hover:border-primary dark:hover:border-primary flex w-full max-w-md items-center gap-2 rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-600 transition-colors hover:text-gray-900 xl:min-w-xs dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:text-gray-100"
         aria-label="Search documentation"
       >
         <Icon name="lucide:search" />

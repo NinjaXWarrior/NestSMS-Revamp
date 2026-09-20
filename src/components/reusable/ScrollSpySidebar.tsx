@@ -46,7 +46,7 @@ export default function ScrollSpySidebar({ items, title, className }: ScrollSpyS
           <div className="absolute top-0 left-0 h-full w-1 rounded-full bg-gray-100">
             {/* Sliding indicator */}
             <div
-              className="absolute left-0 w-full rounded-full bg-blue-500 transition-all duration-300"
+              className="bg-primary absolute left-0 w-full rounded-full transition-all duration-300"
               style={{
                 top: indicatorStyle.top,
                 height: indicatorStyle.height,

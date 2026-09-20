@@ -112,7 +112,7 @@ export function KnowledgeBaseSearch() {
         {isLoading ? (
           <Icon
             icon="lucide:loader-circle"
-            className="size-5 animate-spin text-blue-500 lg:size-6"
+            className="text-primary size-5 animate-spin lg:size-6"
           />
         ) : (
           <Icon icon="lucide:search" className="size-5 text-slate-400 lg:size-6" />

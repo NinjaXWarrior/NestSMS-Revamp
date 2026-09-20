@@ -118,7 +118,7 @@ function CountrySelector({
           placeholder="Phone Number"
           value={localValue}
           onChange={(e) => onPhoneChange(formatPhone(e.target.value, selectedCountry))}
-          className="min-w-0 flex-1 rounded-r-md border border-gray-200 px-3 py-2 text-base transition-colors outline-none placeholder:text-gray-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+          className="focus:border-primary focus:ring-primary min-w-0 flex-1 rounded-r-md border border-gray-200 px-3 py-2 text-base transition-colors outline-none placeholder:text-gray-400 focus:ring-1"
         />
       </div>
       {error && <p className="mt-0.5 text-xs text-red-600">{error}</p>}

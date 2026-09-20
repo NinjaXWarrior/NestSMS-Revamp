@@ -27,19 +27,19 @@ export const docsMdxComponents: MDXComponents = {
   },
 
   h1: ({ children, ...props }) => (
-    <h1 {...props} className="mb-6 text-3xl font-semibold text-slate-900">
+    <h1 {...props} className="mb-4 text-3xl font-semibold text-slate-900">
       {children}
     </h1>
   ),
 
   h4: ({ children, ...props }) => (
-    <h4 {...props} className="mt-8 mb-2 font-semibold text-slate-900">
+    <h4 {...props} className="mt-4 mb-2 font-semibold text-slate-900">
       {children}
     </h4>
   ),
 
   blockquote: ({ children, ...props }) => (
-    <blockquote {...props} className="my-6 border-l-4 border-blue-600 pl-5 text-slate-600 italic">
+    <blockquote {...props} className="border-primary my-6 border-l-4 pl-5 text-slate-600 italic">
       {children}
     </blockquote>
   ),

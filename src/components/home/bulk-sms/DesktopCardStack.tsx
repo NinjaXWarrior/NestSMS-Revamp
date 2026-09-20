@@ -24,16 +24,32 @@ export function DesktopCardStack() {
     // Small delay to ensure Lenis is fully initialized
     const timer = setTimeout(() => {
       ctx = gsap.context(() => {
-        // Initial stacking positions
-        cards.forEach((card, i) => {
-          gsap.set(card, {
-            top: `${i * 1}rem`,
-            scale: 1 + i * 0.05,
-            y: 0,
-            rotate: 0,
-            opacity: 1,
-            zIndex: i + 1,
-            transformOrigin: "50% 0%",
+        // Initial stacking positions (responsive top offset)
+        const initMm = gsap.matchMedia();
+        initMm.add("(min-width: 1910px)", () => {
+          cards.forEach((card, i) => {
+            gsap.set(card, {
+              top: `${i * 2}rem`,
+              scale: 1 + i * 0.05,
+              y: 0,
+              rotate: 0,
+              opacity: 1,
+              zIndex: i + 1,
+              transformOrigin: "50% 0%",
+            });
+          });
+        });
+        initMm.add("(max-width: 1909px)", () => {
+          cards.forEach((card, i) => {
+            gsap.set(card, {
+              top: `${i * 1}rem`,
+              scale: 1 + i * 0.05,
+              y: 0,
+              rotate: 0,
+              opacity: 1,
+              zIndex: i + 1,
+              transformOrigin: "50% 0%",
+            });
           });
         });
 
@@ -108,17 +124,17 @@ export function DesktopCardStack() {
 
   return (
     <section className="overflow-hidden">
-      <div ref={bulkSmmSectionRef} className="relative py-6 sm:py-8">
+      <div ref={bulkSmmSectionRef} className="relative min-h-screen! py-6 sm:py-8">
         <SectionHeading />
 
-        <div className="relative z-99 mx-auto flex w-full max-w-275 flex-col gap-8 pb-16">
+        <div className="relative z-99 mx-auto flex w-full max-w-275 flex-col gap-8 pb-12 lg:min-h-115! 2xl:min-h-[60vh]! 2xl:max-w-300">
           {CARDS.map((data, i) => (
             <div
               key={data.tag}
               ref={(el) => {
                 if (el) cardsRef.current[i] = el;
               }}
-              className={`z-99 w-full will-change-transform ${
+              className={`z-99 min-h-100 w-full overflow-hidden text-left will-change-transform ${
                 i === 0 ? "relative" : "absolute top-0"
               }`}
             >

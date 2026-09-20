@@ -35,12 +35,12 @@ export function NavMenu({ onOpenChange }: NavMenuProps) {
                           {group.title}
                         </Text>
 
-                        <ul className="grid w-full grid-cols-4 items-center justify-center gap-4">
+                        <ul className="grid w-full grid-cols-5 items-center justify-center gap-2">
                           {group.items.map(({ label, description, href, icon: Icon, iconSrc }) => (
-                            <li key={label}>
+                            <li key={label} className="flex h-full! flex-1">
                               <NavigationMenuLink
                                 href={href ?? "#"}
-                                className="hover:bg-muted flex flex-col items-center gap-2 rounded-md p-12 text-center"
+                                className="hover:bg-muted flex flex-col items-center gap-2 rounded-md p-2 py-8 text-center"
                               >
                                 <FlexRow className="text-foreground bg-primary/10 size-10 shrink-0 items-center justify-center rounded-md">
                                   {Icon ? (
@@ -55,12 +55,12 @@ export function NavMenu({ onOpenChange }: NavMenuProps) {
                                     />
                                   ) : null}
                                 </FlexRow>
-                                <FlexColumn className="items-center gap-1">
+                                <FlexColumn className="mt-4 items-center gap-1">
                                   <Text
                                     as="span"
                                     variant="paragraphLarge"
                                     weight="medium"
-                                    className="text-foreground xl:whitespace-nowrap"
+                                    className="text-foreground"
                                   >
                                     {label}
                                   </Text>

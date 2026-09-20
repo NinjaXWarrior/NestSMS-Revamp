@@ -70,7 +70,7 @@ export default function PricePanel({
             id="price-per-sms"
             value={pricePerSms}
             onChange={(event) => onPriceChange(Number(event.target.value))}
-            className="h-9 w-25 rounded-lg border-[1.5px] border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-blue-500 focus:outline-none"
+            className="focus:border-primary h-9 w-25 rounded-lg border-[1.5px] border-slate-200 bg-white px-3 text-sm text-slate-800 focus:outline-none"
           >
             {PRICE_PER_SMS_OPTIONS.map((price) => (
               <option key={price} value={price}>

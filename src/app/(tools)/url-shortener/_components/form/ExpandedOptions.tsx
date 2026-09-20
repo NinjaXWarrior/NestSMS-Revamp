@@ -34,7 +34,7 @@ export default function ExpandedOptions({
         <Text variant="labelMedium" className="text-[#888888]">
           {shortenerData.form.destinationLabel}
         </Text>
-        <div className="flex w-full items-center justify-between rounded-md border border-slate-200 bg-white focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500">
+        <div className="focus-within:border-primary focus-within:ring-primary flex w-full items-center justify-between rounded-md border border-slate-200 bg-white focus-within:ring-1">
           <input
             type="text"
             value={destinationUrl}
@@ -63,7 +63,7 @@ export default function ExpandedOptions({
             <select
               value={domain}
               onChange={(e) => onDomainChange(e.target.value)}
-              className="w-full appearance-none rounded-md border border-slate-200 bg-white px-4 py-3.5 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+              className="focus:border-primary focus:ring-primary w-full appearance-none rounded-md border border-slate-200 bg-white px-4 py-3.5 focus:ring-1 focus:outline-none"
             >
               {shortenerData.form.domainOptions.map((opt) => (
                 <option key={opt} value={opt}>
@@ -87,7 +87,7 @@ export default function ExpandedOptions({
             value={alias}
             onChange={(e) => onAliasChange(e.target.value)}
             placeholder={shortenerData.form.aliasPlaceholder}
-            className="w-full rounded-md border border-slate-200 bg-white px-4 py-3.5 placeholder:text-slate-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+            className="focus:border-primary focus:ring-primary w-full rounded-md border border-slate-200 bg-white px-4 py-3.5 placeholder:text-slate-400 focus:ring-1 focus:outline-none"
           />
         </div>
       </div>

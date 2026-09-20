@@ -12,6 +12,10 @@ const ICON_STYLES = [
   "right-[4%] bottom-20 size-16 md:size-18 rotate-12",
 ];
 
+function openLink(href?: string) {
+  if (href) window.open(href, "_blank", "noopener,noreferrer");
+}
+
 export default function StayConnected() {
   const { social } = SOCIAL_PROOF;
 
@@ -38,9 +42,17 @@ export default function StayConnected() {
           {social.icons.map((icon, index) => (
             <div
               key={icon.name}
-              className={`pointer-events-none absolute drop-shadow-lg ${ICON_STYLES[index] || ""}`}
+              onDoubleClick={() => openLink(icon.href)}
+              className={`absolute cursor-grabbing! drop-shadow-lg ${ICON_STYLES[index] || ""}`}
             >
-              <Image src={icon.src} alt={icon.name} fill className="object-contain" />
+              <Image
+                src={icon.src}
+                alt={icon.name}
+                fill
+                className="object-contain"
+                draggable={false}
+                onDragStart={(e) => e.preventDefault()}
+              />
             </div>
           ))}
         </FallingText>
@@ -51,9 +63,17 @@ export default function StayConnected() {
         {social.icons.map((icon, index) => (
           <div
             key={`static-${icon.name}`}
+            onDoubleClick={() => openLink(icon.href)}
             className={`absolute drop-shadow-lg ${ICON_STYLES[index] || ""}`}
           >
-            <Image src={icon.src} alt={icon.name} fill className="object-contain" />
+            <Image
+              src={icon.src}
+              alt={icon.name}
+              fill
+              draggable={false}
+              onDragStart={(e) => e.preventDefault()}
+              className="pointer-events-none! object-contain"
+            />
           </div>
         ))}
       </div>

@@ -143,7 +143,7 @@ export default function ImprovedScrollSpySidebar({
 
           {/* Animated indicator - perfectly overlaps the border */}
           <div
-            className={`absolute left-0 w-1 rounded-full bg-blue-500 ${
+            className={`bg-primary absolute left-0 w-1 rounded-full ${
               isInitialized ? "transition-all duration-300 ease-out" : ""
             }`}
             style={{

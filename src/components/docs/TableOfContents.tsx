@@ -10,28 +10,12 @@ interface TableOfContentsProps {
   title: string;
 }
 
-/**
- * The sticky heading rail beside the article.
- *
- * `AnchorProvider` watches the headings as they scroll through the viewport and
- * marks the current one; `TOCItem` renders an anchor that receives
- * `data-active` when its heading is the one on screen. Both come from
- * `fumadocs-core` and ship no styling of their own, so the look below is
- * entirely this project's.
- */
 export default function TableOfContents({ toc, title }: TableOfContentsProps) {
   if (toc.length === 0) return null;
 
   return (
     <AnchorProvider toc={toc} single>
       <nav aria-label={title} className="sticky top-28">
-        <Text
-          variant="labelMedium"
-          weight="semibold"
-          className="mb-4 text-slate-900 dark:text-white"
-        >
-          {title}
-        </Text>
         <FlexColumn className="gap-1 border-l-2 border-slate-200 dark:border-slate-800">
           {toc.map((item) => (
             <TOCItem

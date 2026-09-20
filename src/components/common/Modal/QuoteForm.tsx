@@ -51,7 +51,7 @@ function QuoteForm({
               placeholder="First Name"
               value={quoteData.firstName}
               onChange={(e) => setTextField("firstName", e.target.value)}
-              className="w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-base transition-all outline-none placeholder:text-gray-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+              className="focus:border-primary focus:ring-primary w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-base transition-all outline-none placeholder:text-gray-400 focus:ring-1"
             />
             {errors.firstName && <p className="mt-0.5 text-xs text-red-600">{errors.firstName}</p>}
           </div>
@@ -66,7 +66,7 @@ function QuoteForm({
               placeholder="Last Name"
               value={quoteData.lastName}
               onChange={(e) => setTextField("lastName", e.target.value)}
-              className="w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-base transition-all outline-none placeholder:text-gray-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+              className="focus:border-primary focus:ring-primary w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-base transition-all outline-none placeholder:text-gray-400 focus:ring-1"
             />
             {errors.lastName && <p className="mt-0.5 text-xs text-red-600">{errors.lastName}</p>}
           </div>
@@ -90,7 +90,7 @@ function QuoteForm({
               placeholder="Email Address"
               value={quoteData.email}
               onChange={(e) => setTextField("email", e.target.value)}
-              className="w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-base transition-all outline-none placeholder:text-gray-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+              className="focus:border-primary focus:ring-primary w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-base transition-all outline-none placeholder:text-gray-400 focus:ring-1"
             />
             {errors.email && <p className="mt-0.5 text-xs text-red-600">{errors.email}</p>}
           </div>
@@ -112,7 +112,7 @@ function QuoteForm({
             placeholder="Enter your requirements"
             value={quoteData.message}
             onChange={(e) => setTextField("message", e.target.value)}
-            className="w-full resize-none rounded-md border border-gray-200 px-3 py-2 text-base transition-all outline-none placeholder:text-gray-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+            className="focus:border-primary focus:ring-primary w-full resize-none rounded-md border border-gray-200 px-3 py-2 text-base transition-all outline-none placeholder:text-gray-400 focus:ring-1"
           />
           {errors.message && <p className="mt-0.5 text-xs text-red-600">{errors.message}</p>}
         </div>
