@@ -78,15 +78,21 @@ export const NAV_ITEMS: NavItem[] = [
       {
         items: [
           {
-            label: "SMS Length & Pricing Calculator",
+            label: "SMS Length  Calculator",
             description: "Character count, encoding & segment usage",
             href: "/sms-length-calculator/",
             iconSrc: "/images/shared/navbar/cash_icon.svg",
           },
           {
-            label: "Unicode Character Calculator",
+            label: "Unicode  Detection",
             description: "Character count, encoding & segment usage",
             href: "/sms-unicode-checker/",
+            iconSrc: "/images/shared/navbar/calculation_icon.svg",
+          },
+          {
+            label: "URL Shortener",
+            description: "URL shortening and click tracking service for SMS",
+            href: "/url-shortener/",
             iconSrc: "/images/shared/navbar/calculation_icon.svg",
           },
           {

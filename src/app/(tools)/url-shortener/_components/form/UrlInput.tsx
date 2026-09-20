@@ -23,7 +23,7 @@ export default function UrlInput({ value, onChange }: UrlInputProps) {
       />
       <button
         type="submit"
-        className="group flex w-fit shrink-0 items-center justify-center gap-2 rounded-md bg-[#1ba1f5] px-4 py-3.5 transition-all hover:bg-[#1588d4] focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none sm:w-auto sm:px-6 md:px-8"
+        className="group focus:ring-primary flex w-fit shrink-0 items-center justify-center gap-2 rounded-md bg-[#1ba1f5] px-4 py-3.5 transition-all hover:bg-[#1588d4] focus:ring-2 focus:ring-offset-2 focus:outline-none sm:w-auto sm:px-6 md:px-8"
       >
         <Text variant="labelMedium" weight="medium" className="text-white">
           {shortenerData.form.buttonText}

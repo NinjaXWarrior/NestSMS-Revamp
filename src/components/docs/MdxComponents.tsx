@@ -37,7 +37,7 @@ export function Callout({
   return (
     <aside
       className={cn(
-        "my-4 rounded-xl border-l-4 px-4 py-4 text-slate-700 md:my-6 lg:my-6 lg:px-5",
+        "my-4 rounded-xl px-4 py-4 text-slate-700 md:my-6 lg:my-6 lg:px-5",
         type === "warn" ? "border-amber-400 bg-amber-50" : "border-primary bg-primary",
       )}
     >
@@ -52,7 +52,7 @@ export const mdxComponents: MDXComponents = {
       as="h2"
       variant="heading3"
       weight="semibold"
-      className="mt-6 scroll-mt-28 border-none! pb-0! leading-snug! text-slate-900 first:mt-0 sm:mb-1! md:mt-8 lg:mt-8!"
+      className="mt-6 scroll-mt-28 border-none! pb-0! leading-snug! text-slate-900 first:mt-0"
       {...props}
     >
       {children}
@@ -63,7 +63,7 @@ export const mdxComponents: MDXComponents = {
       as="h3"
       variant="heading4"
       weight="semibold"
-      className="mt-6 scroll-mt-28 text-slate-900 sm:mb-3 md:mt-8"
+      className="mt-6 scroll-mt-28 text-slate-900 sm:mb-3 md:mt-2"
       {...props}
     >
       {children}
@@ -105,14 +105,14 @@ export const mdxComponents: MDXComponents = {
   a: ({ href, children, ...props }) => (
     <Link
       href={href ?? "#"}
-      className="text-blue-600 underline underline-offset-2 hover:text-blue-700"
+      className="underline underline-offset-2 hover:text-blue-700"
       {...props}
     >
       {children}
     </Link>
   ),
   table: ({ children, ...props }) => (
-    <div className="my-8 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+    <div className="my-8 overflow-x-auto rounded border border-slate-200 dark:border-slate-800">
       <table className="w-full border-collapse text-left" {...props}>
         {children}
       </table>

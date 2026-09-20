@@ -30,7 +30,7 @@ export function CodeBlock({
   }
 
   return (
-    <div className="not-prose relative overflow-hidden rounded-lg border border-gray-200 bg-gray-50 pb-0 dark:border-gray-800 dark:bg-gray-800">
+    <div className="not-pros e relative mb-8! overflow-hidden rounded-sm border border-gray-200 bg-gray-50 pb-0 dark:border-gray-800 dark:bg-gray-800">
       {(filename || language) && (
         <div className="flex items-center justify-between border-b border-gray-200 bg-gray-50 px-4 py-3 dark:border-gray-800 dark:bg-gray-900">
           {filename && (

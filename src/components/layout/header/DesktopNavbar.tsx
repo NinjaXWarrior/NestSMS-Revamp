@@ -22,7 +22,7 @@ export function DesktopNavbar({ onSubmenuOpenChange, isCollapsed, onExpand }: De
       <div
         className={cn(
           "pointer-events-auto hidden overflow-hidden lg:block",
-          "transition-[max-width,opacity] duration-500 ease-in-out",
+          "relative transition-[max-width,opacity] duration-500 ease-in-out",
           isCollapsed ? "max-w-0 opacity-0" : "max-w-150 opacity-100",
         )}
       >

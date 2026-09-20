@@ -44,7 +44,7 @@ function ProductSelector({ selectedProducts, onToggle, onRemove, error }: Produc
           <button
             type="button"
             onClick={() => setPopoverOpen((prev) => !prev)}
-            className="flex w-full items-center justify-between rounded-md border border-gray-200 bg-[#E8E8EE]/5 px-3 py-3 text-left text-sm font-medium text-gray-700 transition-all outline-none focus:ring-1 focus:ring-blue-500"
+            className="focus:ring-primary flex w-full items-center justify-between rounded-md border border-gray-200 bg-[#E8E8EE]/5 px-3 py-3 text-left text-sm font-medium text-gray-700 transition-all outline-none focus:ring-1"
           >
             <span
               className={
@@ -100,7 +100,7 @@ function ProductSelector({ selectedProducts, onToggle, onRemove, error }: Produc
                       }`}
                     >
                       {product}
-                      {selected && <Check size={14} className="text-blue-600" />}
+                      {selected && <Check size={14} className="text-primary" />}
                     </div>
                   );
                 })

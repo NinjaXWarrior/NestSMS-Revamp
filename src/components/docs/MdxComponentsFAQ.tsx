@@ -111,7 +111,7 @@ export const mdxComponents: MDXComponents = {
   a: ({ href, children, ...props }) => (
     <Link
       href={href ?? "#"}
-      className="text-blue-600 underline underline-offset-2 hover:text-blue-700"
+      className="underline underline-offset-2 hover:text-blue-700"
       {...props}
     >
       {children}

@@ -16,11 +16,11 @@ export function FeatureCardContent({ data, index }: FeatureCardContentProps) {
 
   return (
     <div
-      className={`relative mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-8 rounded-[5px] md:grid-cols-[1.05fr_0.95fr] ${
+      className={`relative mx-auto grid w-full grid-cols-1 items-center gap-8 rounded-[5px] md:grid-cols-[1.05fr_0.95fr] ${
         alt
           ? "bg-[linear-gradient(180deg,#AACEFF_-34.5%,#FFF8EB_99.95%)]"
           : "bg-[#0284C7] text-white"
-      } min-h-100 overflow-hidden text-left lg:min-h-115!`}
+      } min-h-100 overflow-hidden text-left lg:min-h-115! 2xl:min-h-[55vh]!`}
     >
       {/* Left Content */}
       <div className="p-4 md:p-6 xl:pl-13 2xl:p-10!">

@@ -139,6 +139,35 @@ export function useFallingPhysics(
     Runner.run(runner, engine);
     Render.run(render);
 
+    // Prevent the browser from creating a native drag ghost image when the
+    // user clicks and moves on any child element (images are draggable by default).
+    const handleDragStart = (e: DragEvent) => e.preventDefault();
+    const handleMouseDown = (e: MouseEvent) => {
+      // Only prevent default for primary button clicks to stop native image drag
+      if (e.button === 0) e.preventDefault();
+    };
+    container.addEventListener("dragstart", handleDragStart);
+    container.addEventListener("mousedown", handleMouseDown);
+
+    // Mark every physics child as non-draggable at the DOM level
+    bodies.forEach(({ elem }) => {
+      elem.setAttribute("draggable", "false");
+      elem.querySelectorAll("img, a").forEach((child) => {
+        (child as HTMLElement).setAttribute("draggable", "false");
+      });
+    });
+
+    // Release any active drag when the mouse button is released anywhere on the
+    // page (including outside the canvas). Without this, Matter.js never sees
+    // the mouseup if the pointer leaves the container, so the body stays
+    // locked to the cursor.
+    const handleWindowMouseUp = () => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (mouseConstraint as any).body = null;
+      mouse.button = -1;
+    };
+    window.addEventListener("mouseup", handleWindowMouseUp);
+
     let animationFrameId = 0;
     const updateLoop = () => {
       bodies.forEach(({ body, elem }) => {
@@ -153,6 +182,9 @@ export function useFallingPhysics(
 
     return () => {
       cancelAnimationFrame(animationFrameId);
+      window.removeEventListener("mouseup", handleWindowMouseUp);
+      container.removeEventListener("dragstart", handleDragStart);
+      container.removeEventListener("mousedown", handleMouseDown);
       Render.stop(render);
       Runner.stop(runner);
       Mouse.clearSourceEvents(mouse);

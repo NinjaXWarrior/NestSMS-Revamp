@@ -21,7 +21,7 @@ export function DynamicToc() {
       const article = document.querySelector(".docs-content");
       if (!article) return;
 
-      const headings = article.querySelectorAll("h1, h2, h3, h4, h5, h6");
+      const headings = article.querySelectorAll("h1, h2");
       const items: TocItem[] = [];
 
       headings.forEach((heading) => {
@@ -30,7 +30,7 @@ export function DynamicToc() {
         const level = parseInt(heading.tagName.substring(1));
 
         // Only include h2 and h3 for cleaner TOC
-        if (id && (level === 2 || level === 3)) {
+        if (id && level === 2) {
           items.push({ id, title, level });
         }
       });
@@ -164,16 +164,12 @@ export function DynamicToc() {
 
   return (
     <nav className="relative pb-8 pl-5">
-      <h4 className="mb-4 text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-100!">
-        On this page
-      </h4>
-
       {/* Background border track */}
       <div className="absolute top-10 bottom-8 left-5 w-px rounded-full bg-gray-200 dark:bg-gray-800" />
 
       {/* Animated indicator - perfectly overlaps the border */}
       <div
-        className={`absolute w-px rounded-full bg-blue-500 dark:bg-blue-400 ${
+        className={`bg-primary absolute w-px rounded-full dark:bg-blue-400 ${
           isInitialized ? "transition-all duration-300 ease-out" : ""
         }`}
         style={{

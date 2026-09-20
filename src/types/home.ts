@@ -165,6 +165,7 @@ export interface ResellerFeature {
 export interface SocialIcon {
   name: string;
   src: string;
+  href?: string;
 }
 
 export interface SocialData {

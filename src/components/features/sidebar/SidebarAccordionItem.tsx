@@ -35,7 +35,7 @@ export function SidebarAccordionItem({ item, activeId, onNavigate }: SidebarAcco
         className={cn(
           "flex items-center justify-between rounded-md px-2 py-0.5 transition-colors",
           // isActive
-          //   ? "border-l-2 border-blue-500 bg-blue-50 pl-[6px]"
+          //   ? "border-l-2 border-primary bg-blue-50 pl-[6px]"
           //   : "border-l-2 border-transparent text-slate-600 hover:text-slate-900",
         )}
       >

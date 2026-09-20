@@ -23,14 +23,18 @@ const iconStyles = {
 
 export function Callout({ title, children, type = "info" }: CalloutProps) {
   return (
-    <aside className={`bg-background my-6 flex gap-3 rounded-lg border p-4 ${calloutStyles[type]}`}>
-      <div className={`shrink-0 ${iconStyles[type]}`}>
-        <CalloutIcon type={type} />
-      </div>
-
+    <aside className={`bg-background my-6 flex gap-3 rounded-[4px] p-4 ${calloutStyles[type]}`}>
       <div className="flex-1 text-sm leading-relaxed text-gray-900 dark:text-gray-100">
-        {title && <strong className="mb-1.5 block font-semibold">{title}</strong>}
-        <div className="[&_p]:my-0 [&_ul]:my-2 [&_ul]:pl-5">{children}</div>
+        {title && (
+          <strong className="mb-1.5 inline-flex gap-2 font-semibold">
+            {" "}
+            <div className={`shrink-0 ${iconStyles[type]}`}>
+              <CalloutIcon type={type} />
+            </div>{" "}
+            {title}
+          </strong>
+        )}
+        <div className="[&_p]:my-0 [&_ul]:my-2">{children}</div>
       </div>
     </aside>
   );
