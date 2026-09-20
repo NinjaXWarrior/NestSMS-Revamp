@@ -399,3 +399,11 @@ th {
 
   transform: rotate(-15deg);
 }
+
+/* ── Hide reCAPTCHA v3 floating badge ──────────────────────────────────────
+   The badge is hidden visually but kept in the DOM so the SDK still works.
+   Per Google policy, usage must be disclosed in your privacy policy / ToS.
+   ─────────────────────────────────────────────────────────────────────── */
+.grecaptcha-badge {
+  visibility: hidden !important;
+}

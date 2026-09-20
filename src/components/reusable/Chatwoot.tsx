@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { MessageCircle } from "lucide-react";
 
 declare global {
@@ -25,6 +25,17 @@ declare global {
 const Chatwoot = () => {
   const [isChatLoaded, setIsChatLoaded] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [isWidgetOpen, setIsWidgetOpen] = useState(false);
+
+  // Track widget open/close state via Chatwoot's custom event
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent<{ isOpen: boolean }>).detail;
+      setIsWidgetOpen(detail?.isOpen ?? false);
+    };
+    window.addEventListener("chatwoot:widget-toggle", handler);
+    return () => window.removeEventListener("chatwoot:widget-toggle", handler);
+  }, []);
 
   const loadChatwoot = () => {
     if (isChatLoaded || isLoading) return;
@@ -58,7 +69,6 @@ const Chatwoot = () => {
             clearInterval(checkChatwoot);
             setIsChatLoaded(true);
             setIsLoading(false);
-
             window.$chatwoot.toggle();
           }
         }, 500);
@@ -66,9 +76,12 @@ const Chatwoot = () => {
     })(document, "script");
   };
 
+  // Hide our button when the widget is open — Chatwoot has its own close button
+  const showButton = !isChatLoaded && !isWidgetOpen;
+
   return (
     <div className="fixed bottom-6 left-6 z-70">
-      {!isChatLoaded && (
+      {showButton && (
         <>
           {isLoading ? (
             <div

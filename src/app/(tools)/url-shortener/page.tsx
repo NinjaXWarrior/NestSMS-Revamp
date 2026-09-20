@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Container, Text } from "@/components/common/layout";
-import { mdxComponents } from "@/components/docs/MdxComponents";
+import { mdxComponentsTools } from "@/components/docs/MdxComponentsTools";
 import TableOfContents from "@/components/docs/TableOfContents";
 import FaqSection from "@/components/reusable/FAQSection";
 import FeedbackWidget from "@/components/reusable/FeedbackWidget";
@@ -56,7 +56,7 @@ export default function UrlShortenerPage() {
       <Container className="max-w-7xl! pb-6 md:pb-16">
         <div className="grid gap-6 md:gap-8 lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-12">
           <article>
-            <MdxContent components={mdxComponents} />
+            <MdxContent components={mdxComponentsTools} />
             <FeedbackWidget docSlug={SLUG} docTitle={doc.title} />
           </article>
           <aside className="hidden lg:block">

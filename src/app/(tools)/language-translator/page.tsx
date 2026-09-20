@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/common/layout";
-import { mdxComponents } from "@/components/docs/MdxComponents";
+import { mdxComponentsTools } from "@/components/docs/MdxComponentsTools";
 import TableOfContents from "@/components/docs/TableOfContents";
 import Navbar from "@/components/layout/header/Navbar";
 import FaqSection from "@/components/reusable/FAQSection";
@@ -37,7 +37,7 @@ export default function TranslatorPage() {
         <AIFeatureHighlight />
         <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-12 lg:grid-cols-12">
           <article className="lg:col-span-8">
-            <MdxContent components={mdxComponents} />
+            <MdxContent components={mdxComponentsTools} />
             <FeedbackWidget docSlug={SLUG} docTitle={doc.title} />
           </article>
           <aside className="hidden lg:col-span-4 lg:block">

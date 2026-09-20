@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
  * Returns a function that lazily loads the Chatwoot SDK (once) and
- * toggles the chat widget open.
+ * toggles the chat widget open, plus a reactive `isChatwootOpen` boolean
+ * that tracks whether the widget is currently open.
  *
  * Safe to call multiple times — subsequent calls simply toggle
  * the already-loaded widget.
@@ -12,6 +13,17 @@ import { useCallback, useRef } from "react";
 export function useChatwoot() {
   const loadingRef = useRef(false);
   const loadedRef = useRef(false);
+  const [isChatwootOpen, setIsChatwootOpen] = useState(false);
+
+  // Mirror the widget's open/close state from Chatwoot's custom event
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent<{ isOpen: boolean }>).detail;
+      setIsChatwootOpen(detail?.isOpen ?? false);
+    };
+    window.addEventListener("chatwoot:widget-toggle", handler);
+    return () => window.removeEventListener("chatwoot:widget-toggle", handler);
+  }, []);
 
   const openChatwoot = useCallback(() => {
     // Already loaded → just toggle open
@@ -59,5 +71,5 @@ export function useChatwoot() {
     };
   }, []);
 
-  return { openChatwoot };
+  return { openChatwoot, isChatwootOpen };
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Container, FlexColumn, Text } from "@/components/common/layout";
-import { mdxComponents } from "@/components/docs/MdxComponents";
+import { mdxComponentsTools } from "@/components/docs/MdxComponentsTools";
 import TableOfContents from "@/components/docs/TableOfContents";
 import FaqSection from "@/components/reusable/FAQSection";
 import FeedbackWidget from "@/components/reusable/FeedbackWidget";
@@ -47,7 +47,7 @@ export default function SmsLengthPage() {
       <Container className="max-w-7xl! py-16">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_240px]">
           <article>
-            <MdxContent components={mdxComponents} />
+            <MdxContent components={mdxComponentsTools} />
             <FeedbackWidget docSlug={SLUG} docTitle={doc.title} />
           </article>
           <aside className="hidden lg:block">

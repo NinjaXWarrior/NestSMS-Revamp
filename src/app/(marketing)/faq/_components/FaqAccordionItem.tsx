@@ -14,7 +14,7 @@ interface FaqAccordionItemProps {
 
 export default function FaqAccordionItem({ title, slug, isOpen, onToggle }: FaqAccordionItemProps) {
   return (
-    <div className="overflow-hidden">
+    <div id={slug} className="scroll-mt-28 overflow-hidden">
       <button
         onClick={onToggle}
         className={cn(

@@ -100,10 +100,10 @@ export function DesktopJourneyStack() {
 
   return (
     <section className="overflow-hidden" id="our-story">
-      <div ref={journeySectionRef} className="relative overflow-visible py-6 sm:py-12">
+      <div ref={journeySectionRef} className="relative overflow-visible py-6 sm:pt-12">
         <JourneySectionHeading />
 
-        <div className="relative mx-auto flex w-full flex-col gap-8 min-[1900px]:min-h-[84vh]! lg:min-h-[60vh]">
+        <div className="relative mx-auto flex w-full flex-col gap-8 min-[1900px]:min-h-[78vh]! lg:min-h-[60vh]">
           {JOURNEY_MILESTONES.map((data, i) => (
             <div
               key={data.id}
