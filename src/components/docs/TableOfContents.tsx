@@ -16,7 +16,7 @@ export default function TableOfContents({ toc, title }: TableOfContentsProps) {
   return (
     <AnchorProvider toc={toc} single>
       <nav aria-label={title} className="sticky top-28">
-        <FlexColumn className="gap-1 border-l-2 border-slate-200 dark:border-slate-800">
+        <FlexColumn className="gap-0.5 border-l-2 border-slate-200 dark:border-slate-800">
           {toc.map((item) => (
             <TOCItem
               key={item.url}

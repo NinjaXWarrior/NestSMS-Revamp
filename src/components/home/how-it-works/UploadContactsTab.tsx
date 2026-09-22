@@ -111,7 +111,7 @@ const UploadContactsTab = ({ isUploading, onUpload }: UploadContactsTabProps) =>
             draggable
             onDragStart={(e) => handleSampleDragStart(e, file.filename)}
             className="group flex cursor-grab flex-col items-center gap-3 rounded-lg p-3 transition-colors hover:bg-blue-50 focus:outline-none active:cursor-grabbing"
-            title={`Drag "${file.filename}" into the drop area or click to upload`}
+            title={`Drag "${file.filename}"into the drop area or click to upload`}
           >
             <Image
               src="/images/home/csv.svg"

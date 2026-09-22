@@ -9,13 +9,13 @@ interface JourneyCardContentProps {
   index: number;
 }
 
-export function JourneyCardContent({ data, index }: JourneyCardContentProps) {
+export function JourneyCardContent({ data }: JourneyCardContentProps) {
   return (
     <div
       className={`relative mx-auto min-h-100 w-full max-w-300 overflow-hidden rounded-lg bg-white text-left`}
     >
       {/* Full-width Image on Top */}
-      <div className="relative h-140 w-full overflow-hidden rounded-sm bg-gray-200">
+      <div className="relative h-130 w-full overflow-hidden rounded-sm bg-gray-200">
         <Image
           src={data.img}
           alt={"Nest SMS Journey"}
@@ -46,7 +46,7 @@ export function JourneyCardContent({ data, index }: JourneyCardContentProps) {
               {data.ctaLabel}
             </div>
             <div className="bg-primary flex size-10 h-full items-center justify-center rounded-full">
-              <Icon name="akar-icons:arrow-up-right" className="size-6 text-white" />
+              <Icon name="akar-icons:arrow-up-right" className="size-5 text-white" />
             </div>
           </Link>
         </div>

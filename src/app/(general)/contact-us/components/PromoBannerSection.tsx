@@ -84,7 +84,8 @@ export default function PromoBannerSection() {
                 </span>
 
                 <span className="text-center! lg:hidden">
-                  <span className="text-primary">{PROMO_CONTENT.headlineBlue}</span>{" "}
+                  <span className="text-primary">{PROMO_CONTENT.headlineBlue}</span>
+                  {""}
                   {PROMO_CONTENT.headlineDark}
                 </span>
               </Text>

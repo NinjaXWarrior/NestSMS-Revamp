@@ -9,6 +9,7 @@ import {
   LEGAL_LINKS,
   PAYMENT_GATEWAYS,
 } from "@/constants/footer-links";
+import { SOCIAL_PROOF } from "@/constants/home";
 import { cn } from "@/lib/utils";
 import NavigationColumn from "./NavigationColumn";
 
@@ -24,30 +25,58 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
         )}
       >
         <div className="container">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <Link
+              href="/"
+              aria-label="Nest SMS Homepage"
+              title="Nest SMS Homepage"
+              className="w-fit"
+            >
+              <Image
+                src={cn(
+                  invertColors
+                    ? "/images/shared/logo/white-logo.svg"
+                    : "/images/shared/logo/nestsms-logo.svg",
+                )}
+                alt="Nest SMS Logo"
+                width={215}
+                height={32}
+                className="relative z-20 cursor-pointer"
+              />
+            </Link>
+
+            <div className="flex items-center gap-2">
+              <Text className="">Our Socials :</Text>
+              <div className="flex items-center gap-1">
+                {SOCIAL_PROOF.social.icons.map((icon) => (
+                  <Link
+                    key={icon.name}
+                    href={icon.href || "#"}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit our ${icon.name} page`}
+                    className="mx-1 inline-block"
+                  >
+                    <Image
+                      src={icon.src}
+                      className={cn(
+                        "hover:text-primary size-6 cursor-pointer transition-colors",
+                        invertColors && "text-white",
+                      )}
+                      height={50}
+                      width={50}
+                      alt={icon.name}
+                    />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
           {/* Main Footer Content */}
           <div className="relative z-10 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
             {/* Left Column: Branding + Description + Desktop Payment + Desktop AI */}
             <FlexColumn className="col-span-1 gap-4 lg:col-span-4">
               {/* Logo */}
-              <Link
-                href="/"
-                aria-label="Nest SMS Homepage"
-                title="Nest SMS Homepage"
-                className="w-fit"
-              >
-                <Image
-                  src={cn(
-                    invertColors
-                      ? "/images/shared/logo/white-logo.svg"
-                      : "/images/shared/logo/nestsms-logo.svg",
-                  )}
-                  alt="Nest SMS Logo"
-                  width={160}
-                  height={40}
-                  className="relative z-20 h-8 w-auto cursor-pointer object-contain lg:h-10"
-                  priority
-                />
-              </Link>
 
               {/* Description */}
               <Text

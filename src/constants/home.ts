@@ -391,10 +391,10 @@ export const SOCIAL_PROOF: SocialProofData = {
   social: {
     title: "Stay Connected\nWith Us",
     icons: [
-      { name: "LinkedIn", src: "/images/shared/social/linkedin.svg", href: "https://www.linkedin.com/company/nest-nepal" },
-      { name: "WhatsApp", src: "/images/shared/social/whatsapp.svg", href: "https://wa.me/9779801234567" },
-      { name: "Instagram", src: "/images/shared/social/instagram.svg", href: "https://www.instagram.com/nestnepal" },
-      { name: "Facebook", src: "/images/shared/social/facebook.svg", href: "https://www.facebook.com/nestnepal" }
+      { name: "LinkedIn", src: "/images/icons/youtube.svg", href: "https://www.linkedin.com/company/nest-nepal" },
+      { name: "WhatsApp", src: "/images/icons/twiteer.svg", href: "https://wa.me/9779801234567" },
+      { name: "Instagram", src: "/images/icons/instagram.svg", href: "https://www.instagram.com/nestnepal" },
+      { name: "Facebook", src: "/images/icons/facebook.svg", href: "https://www.facebook.com/nestnepal" }
     ]
   },
   reliability: {

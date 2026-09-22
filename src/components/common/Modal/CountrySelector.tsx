@@ -47,7 +47,7 @@ function CountrySelector({
   const handleClose = useCallback(() => setCountryOpen(false), []);
   const handleToggle = useCallback(() => setCountryOpen((prev) => !prev), []);
 
-  const prefix = selectedCountry.code + " ";
+  const prefix = selectedCountry.code + "";
   const localValue = phoneValue.startsWith(prefix) ? phoneValue.slice(prefix.length) : phoneValue;
 
   return (

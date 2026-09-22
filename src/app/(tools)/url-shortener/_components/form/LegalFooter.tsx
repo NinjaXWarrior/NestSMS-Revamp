@@ -17,7 +17,7 @@ export default function LegalFooter() {
               {link.label}
             </Link>
             {idx < shortenerData.form.legalLinks.length - 2 && ", "}
-            {idx === shortenerData.form.legalLinks.length - 2 && " and "}
+            {idx === shortenerData.form.legalLinks.length - 2 && "and "}
           </React.Fragment>
         ))}
       </Text>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Container, FlexColumn, Text } from "@/components/common/layout";
-import { mdxComponents } from "@/components/docs/MdxComponents";
+import { mdxComponentsTools } from "@/components/docs/MdxComponentsTools";
 import TableOfContents from "@/components/docs/TableOfContents";
 import FaqSection from "@/components/reusable/FAQSection";
 import FeedbackWidget from "@/components/reusable/FeedbackWidget";
@@ -11,12 +11,34 @@ import SmsLengthToolClient from "./_components/SmsLengthToolClient";
 
 const SLUG = "sms-length";
 
-export function generateMetadata(): Metadata {
-  const doc = getToolDoc(SLUG);
-  if (!doc) return {};
-
-  return { title: doc.title, description: doc.description };
-}
+export const metadata = {
+  title: "SMS Character Counter - Count SMS Length, Limit and Price",
+  description:
+    "Count your SMS characters, check SMS length and character limits, and estimate the price of your message with our free SMS Character Counter.",
+  openGraph: {
+    title: "SMS Character Counter - Count SMS Length, Limit and Price",
+    description:
+      "Count your SMS characters, check SMS length and character limits, and estimate the price of your message with our free SMS Character Counter.",
+    url: "/images/seo/nest_sms_og_image.png",
+    siteName: "NestSMS",
+    images: [
+      {
+        url: "/images/seo/nest_sms_og_image.png",
+        width: 1200,
+        height: 630,
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SMS Character Counter - Count SMS Length, Limit and Price",
+    description:
+      "Count your SMS characters, check SMS length and character limits, and estimate the price of your message with our free SMS Character Counter.",
+    images: ["/images/seo/nest_sms_og_image.png"],
+  },
+};
 
 export default function SmsLengthPage() {
   const doc = getToolDoc(SLUG);
@@ -47,7 +69,7 @@ export default function SmsLengthPage() {
       <Container className="max-w-7xl! py-16">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_240px]">
           <article>
-            <MdxContent components={mdxComponents} />
+            <MdxContent components={mdxComponentsTools} />
             <FeedbackWidget docSlug={SLUG} docTitle={doc.title} />
           </article>
           <aside className="hidden lg:block">

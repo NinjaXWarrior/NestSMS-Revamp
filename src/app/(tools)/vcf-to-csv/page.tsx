@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Container, FlexColumn, Text } from "@/components/common/layout";
-import { mdxComponents } from "@/components/docs/MdxComponents";
+import { mdxComponentsTools } from "@/components/docs/MdxComponentsTools";
 import TableOfContents from "@/components/docs/TableOfContents";
 import FaqSection from "@/components/reusable/FAQSection";
 import FeedbackWidget from "@/components/reusable/FeedbackWidget";
@@ -11,13 +11,34 @@ import VcfToCsvClient from "./_components/VcfToCsvClient";
 
 const SLUG = "vcf-to-csv";
 
-export function generateMetadata(): Metadata {
-  const doc = getToolDoc(SLUG);
-  if (!doc) return {};
-
-  return { title: doc.title, description: doc.description };
-}
-
+export const metadata = {
+  title: "VCF to CSV Converter Online - Convert Contacts Easily",
+  description:
+    "Convert VCF files to CSV online with our free VCF to CSV converter. Easily export your contacts to CSV format without installing any software.",
+  openGraph: {
+    title: "VCF to CSV Converter Online - Convert Contacts Easily",
+    description:
+      "Convert VCF files to CSV online with our free VCF to CSV converter. Easily export your contacts to CSV format without installing any software.",
+    url: "/images/seo/nest_sms_og_image.png",
+    siteName: "NestSMS",
+    images: [
+      {
+        url: "/images/seo/nest_sms_og_image.png",
+        width: 1200,
+        height: 630,
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "VCF to CSV Converter Online - Convert Contacts Easily",
+    description:
+      "Convert VCF files to CSV online with our free VCF to CSV converter. Easily export your contacts to CSV format without installing any software.",
+    images: ["/images/seo/nest_sms_og_image.png"],
+  },
+};
 export default function VcfToCsvPage() {
   const doc = getToolDoc(SLUG);
   if (!doc) notFound();
@@ -54,7 +75,7 @@ export default function VcfToCsvPage() {
       <Container className="relative z-50 max-w-7xl! py-12 lg:pb-16!">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_240px]">
           <article>
-            <MdxContent components={mdxComponents} />
+            <MdxContent components={mdxComponentsTools} />
             <FeedbackWidget docSlug={SLUG} docTitle={doc.title} />
           </article>
           <aside className="hidden lg:block">

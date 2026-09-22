@@ -4,7 +4,6 @@ description: Deploy your fully branded SMS service to clients with NestSMS white
 ---
 
 import { Callout } from "@/app/(docs)/docs/_components/callout";
-import { CodeBlock } from "@/app/(docs)/docs/_components/code-block";
 
 # White-Label Setup Guide
 
@@ -72,7 +71,7 @@ Do not enable the proxy (orange cloud) on these CNAME records. Set them to **DNS
 Back in **Settings → Organizations**, scroll to the **Domain Configuration** section.
 
 1. In the **Frontend URL** field, enter the full URL of your frontend CNAME:
-   ```
+   ```text
    https://app.yourdomain.com
    ```
 2. Replace `app.yourdomain.com` with your actual subdomain and domain
@@ -82,7 +81,7 @@ Back in **Settings → Organizations**, scroll to the **Domain Configuration** s
 In the same **Domain Configuration** section:
 
 1. In the **Backend URL** field, enter the full URL of your API CNAME:
-   ```
+   ```text
    https://api.yourdomain.com
    ```
 2. Click **Save** to generate your verification token
@@ -93,7 +92,7 @@ After saving, the platform generates a unique TXT verification token for your do
 
 1. Copy the generated token shown on the settings page — it will look like:
 
-   ```
+   ```text
    nestsms-verify=abc123xyzxxxxxxxxxxxxxxxx
    ```
 
@@ -130,7 +129,7 @@ You can check DNS propagation progress at [whatsmydns.net](https://whatsmydns.ne
 
 Once your domain shows **Verified**, open a browser and navigate to your frontend URL:
 
-```
+```text
 https://app.yourdomain.com
 ```
 

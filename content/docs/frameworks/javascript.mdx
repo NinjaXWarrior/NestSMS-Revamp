@@ -3,22 +3,20 @@ title: JavaScript / Node.js Integration
 description: Integrate NestSMS API with JavaScript and Node.js applications using fetch, axios, and practical examples
 ---
 
+---
+
 import { Callout } from "@/app/(docs)/docs/_components/callout";
 import { CodeTabs } from "@/app/(docs)/docs/_components/code-tabs";
 
-# JavaScript / Node.js Integration
-
 Learn how to integrate NestSMS into your JavaScript and Node.js applications with practical examples using native fetch and popular HTTP clients.
 
-## Installation
+## Installation and Setup
 
 For Node.js projects, you can use the built-in `fetch` (Node 18+) or install an HTTP client:
 
 <CodeTabs npm="npm install axios" yarn="yarn add axios" pnpm="pnpm add axios" bun="bun add axios" />
 
-## Setup
-
-### Environment Variables
+**Environment Variables**
 
 Create a `.env` file:
 
@@ -33,9 +31,11 @@ For Node.js, install dotenv to load environment variables:
 npm install dotenv
 ```
 
-## Using Native Fetch (Node.js 18+)
+## Native Fetch
 
-### Send SMS
+Use the built-in `fetch` available in Node.js 18+ to make requests directly to the NestSMS API.
+
+**Send SMS**
 
 ```javascript
 // send-sms.js
@@ -79,7 +79,7 @@ async function sendSMS(phoneNumber, message) {
 sendSMS("9840123456", "Hello from NestSMS API!");
 ```
 
-### Send Bulk SMS
+**Send Bulk SMS**
 
 ```javascript
 // send-bulk-sms.js
@@ -117,7 +117,7 @@ const recipients = ["9840123456", "9851234567", "9861345678"];
 sendBulkSMS(recipients, "Special offer! Get 50% off today.");
 ```
 
-### Check SMS Status
+**Check SMS Status**
 
 ```javascript
 // check-status.js
@@ -151,7 +151,7 @@ async function checkSMSStatus(messageId) {
 checkSMSStatus("550e8400-e29b-41d4-a716-446655440000");
 ```
 
-### Get Account Balance
+**Get Account Balance**
 
 ```javascript
 // get-balance.js
@@ -185,9 +185,9 @@ async function getBalance() {
 getBalance();
 ```
 
-## Using Axios
+## Axios and API Client
 
-### Send SMS with Axios
+**Send SMS with Axios**
 
 ```javascript
 // send-sms-axios.js
@@ -232,7 +232,7 @@ async function sendSMS(phoneNumber, message) {
 sendSMS("9840123456", "Your OTP is 123456. Valid for 5 minutes.");
 ```
 
-### Complete API Client Class
+**Complete API Client Class**
 
 ```javascript
 // nestsms-client.js
@@ -322,9 +322,9 @@ module.exports = NestSMSClient;
 // await client.sendSMS("9840123456", "Hello!");
 ```
 
-## Express.js Integration
+## Express.js and OTP
 
-### Setup Express Server
+**Setup Express Server**
 
 ```javascript
 // server.js
@@ -430,7 +430,7 @@ app.listen(PORT, () => {
 });
 ```
 
-## OTP Verification Example
+**OTP Verification Example**
 
 ```javascript
 // otp-service.js
@@ -491,7 +491,7 @@ class OTPService {
 module.exports = OTPService;
 ```
 
-## Browser JavaScript (Client-Side)
+## Browser JavaScript
 
 <Callout type="error" title="Security Warning">
 
@@ -499,7 +499,7 @@ Never expose your API key in client-side JavaScript. Always proxy requests throu
 
 </Callout>
 
-### Client-Side Example
+**Client-Side Example**
 
 ```javascript
 // client.js
@@ -547,9 +547,9 @@ document.getElementById("smsForm").addEventListener("submit", async (e) => {
 });
 ```
 
-## Response Examples
+## Responses and Best Practices
 
-### Successful Send Response
+**Successful Send Response**
 
 ```json
 {
@@ -561,7 +561,7 @@ document.getElementById("smsForm").addEventListener("submit", async (e) => {
 }
 ```
 
-### Error Response
+**Error Response**
 
 ```json
 {
@@ -571,7 +571,7 @@ document.getElementById("smsForm").addEventListener("submit", async (e) => {
 }
 ```
 
-## Error Handling
+**Error Handling**
 
 ```javascript
 async function sendSMSWithRetry(phoneNumber, message, maxRetries = 3) {
@@ -593,7 +593,7 @@ async function sendSMSWithRetry(phoneNumber, message, maxRetries = 3) {
 }
 ```
 
-## Best Practices
+**Best Practices**
 
 1. **Never expose API keys in client-side code**
 2. **Use environment variables for sensitive data**
@@ -609,7 +609,7 @@ Your JavaScript/Node.js application is now integrated with NestSMS API!
 
 </Callout>
 
-## Next Steps
+**Next Steps**
 
 - [View complete API Reference](/docs/api-reference)
 - [Learn about Python/Django integration](/docs/frameworks/python)

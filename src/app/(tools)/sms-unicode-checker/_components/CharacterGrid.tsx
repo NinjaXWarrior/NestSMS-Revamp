@@ -62,7 +62,7 @@ export default function CharacterGrid({ message }: { message: string }) {
 
                 // A space costs a character like any other, so it gets a cell;
                 // ␣ marks it without looking like typed punctuation.
-                const isSpace = item.character === " ";
+                const isSpace = item.character === "";
                 return (
                   <div
                     key={index}

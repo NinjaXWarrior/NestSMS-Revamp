@@ -3,6 +3,8 @@ title: Python / Django Integration
 description: Integrate NestSMS API with Python and Django applications using requests library and practical examples
 ---
 
+---
+
 import { Callout } from "@/app/(docs)/docs/_components/callout";
 import { CodeTabs } from "@/app/(docs)/docs/_components/code-tabs";
 
@@ -20,8 +22,6 @@ pip install requests python-dotenv
 
 ## Setup
 
-### Environment Variables
-
 Create a `.env` file:
 
 ```bash
@@ -31,7 +31,7 @@ NESTSMS_API_KEY=nsms_live_your_api_key_here
 
 ## Python Examples
 
-### Send SMS
+**Send SMS**
 
 ```python
 # send_sms.py
@@ -85,7 +85,7 @@ if __name__ == '__main__':
     send_sms('9840123456', 'Hello from NestSMS API!')
 ```
 
-### Send Bulk SMS
+**Send Bulk SMS**
 
 ```python
 # send_bulk_sms.py
@@ -128,7 +128,7 @@ recipients = ['9840123456', '9851234567', '9861345678']
 send_bulk_sms(recipients, 'Special offer! Get 50% off today.')
 ```
 
-### Check SMS Status
+**Check SMS Status**
 
 ```python
 # check_status.py
@@ -160,7 +160,7 @@ def check_sms_status(message_id):
 check_sms_status('550e8400-e29b-41d4-a716-446655440000')
 ```
 
-### Get Account Balance
+**Get Account Balance**
 
 ```python
 # get_balance.py
@@ -192,7 +192,7 @@ def get_balance():
 get_balance()
 ```
 
-## Complete Python Client Class
+## Complete Python Client
 
 ```python
 # nestsms_client.py
@@ -294,7 +294,7 @@ if __name__ == '__main__':
 
 ## Django Integration
 
-### Django Settings
+**Django Settings**
 
 ```python
 # settings.py
@@ -309,7 +309,7 @@ NESTSMS_BASE_URL = 'https://api.nestsms.com/api/v1'
 NESTSMS_SENDER_ID = 'YourBrand'
 ```
 
-### Django Service Class
+**Django Service Class**
 
 ```python
 # sms/services.py
@@ -388,7 +388,7 @@ class SMSService:
             raise Exception(f'Failed to check status: {str(e)}')
 ```
 
-### Django Views
+**Django Views**
 
 ```python
 # sms/views.py
@@ -484,7 +484,7 @@ class SMSStatusView(View):
             }, status=500)
 ```
 
-### Django URLs
+**Django URLs**
 
 ```python
 # sms/urls.py
@@ -505,6 +505,8 @@ urlpatterns = [
 ```
 
 ## OTP Verification in Django
+
+**OTP Service**
 
 ```python
 # sms/otp_service.py
@@ -570,7 +572,7 @@ class OTPService:
         }
 ```
 
-### OTP Views
+**OTP Views**
 
 ```python
 # sms/views.py (add these views)
@@ -666,7 +668,7 @@ class Command(BaseCommand):
 
 ## Response Examples
 
-### Successful Response
+**Successful Response**
 
 ```json
 {
@@ -678,7 +680,7 @@ class Command(BaseCommand):
 }
 ```
 
-### Error Response
+**Error Response**
 
 ```json
 {

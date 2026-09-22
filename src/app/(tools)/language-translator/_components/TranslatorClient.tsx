@@ -12,8 +12,8 @@ export default function TranslatorClient() {
   // State
   const [text, setText] = useState("");
   const [translatedText, setTranslatedText] = useState("");
-  const [sourceLang, setSourceLang] = useState("english");
-  const [targetLang, setTargetLang] = useState("nepali");
+  const [sourceLang, setSourceLang] = useState("English");
+  const [targetLang, setTargetLang] = useState("Nepali");
   const [correctionsOnly, setCorrectionsOnly] = useState(false);
 
   // Refs

@@ -78,7 +78,7 @@ export const NAV_ITEMS: NavItem[] = [
       {
         items: [
           {
-            label: "SMS Length  Calculator",
+            label: "Character Counter ",
             description: "Character count, encoding & segment usage",
             href: "/sms-length-calculator/",
             iconSrc: "/images/shared/navbar/cash_icon.svg",

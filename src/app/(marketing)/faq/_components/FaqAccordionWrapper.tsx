@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { Text } from "@/components/common/layout";
 import FaqCategorySection from "./FaqCategorySection";
@@ -17,19 +17,51 @@ interface FaqAccordionWrapperProps {
 
 export default function FaqAccordionWrapper({ grouped }: FaqAccordionWrapperProps) {
   const [query, setQuery] = useState("");
-  const [openItems, setOpenItems] = useState<Set<string>>(new Set());
+
+  const [openItems, setOpenItems] = useState<Set<string>>(() => {
+    if (typeof window === "undefined") {
+      return new Set();
+    }
+
+    const hash = window.location.hash.slice(1);
+
+    return hash ? new Set([hash]) : new Set();
+  });
 
   const toggleItem = (slug: string) => {
-    const newOpenItems = new Set(openItems);
-    if (newOpenItems.has(slug)) {
-      newOpenItems.delete(slug);
-    } else {
-      newOpenItems.add(slug);
-    }
-    setOpenItems(newOpenItems);
+    setOpenItems((prev) => {
+      const newOpenItems = new Set(prev);
+
+      if (newOpenItems.has(slug)) {
+        newOpenItems.delete(slug);
+      } else {
+        newOpenItems.add(slug);
+      }
+
+      return newOpenItems;
+    });
   };
 
-  // Convert grouped object to array for easier filtering
+  // Scroll to the FAQ item when the page contains a hash.
+  useEffect(() => {
+    const hash = window.location.hash.slice(1);
+
+    if (!hash) return;
+
+    const timer = setTimeout(() => {
+      const el = document.getElementById(hash);
+
+      if (el) {
+        el.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }
+    }, 120);
+
+    return () => clearTimeout(timer);
+  }, []);
+
   const categories = useMemo(() => {
     return Object.entries(grouped).map(([category, items]) => ({
       category,
@@ -41,6 +73,7 @@ export default function FaqAccordionWrapper({ grouped }: FaqAccordionWrapperProp
     if (!query.trim()) return categories;
 
     const q = query.toLowerCase();
+
     return categories
       .map((cat) => ({
         ...cat,
@@ -55,6 +88,7 @@ export default function FaqAccordionWrapper({ grouped }: FaqAccordionWrapperProp
       <div className="mt-6 mb-8">
         <div className="relative">
           <Search className="absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-slate-400" />
+
           <input
             type="text"
             placeholder="How do i upload my contacts?"

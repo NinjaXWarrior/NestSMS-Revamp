@@ -29,7 +29,7 @@ export default function FaqCategorySection({
           {category}
         </Text>
       </div>
-      <div className=" ">
+      <div className="">
         {items.map((item) => (
           <FaqAccordionItem
             key={item.slug}

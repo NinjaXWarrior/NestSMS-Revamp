@@ -11,7 +11,7 @@ Complete guide to integrate NestSMS into your PHP applications with practical ex
 
 ## Setup
 
-### Environment Variables
+#### Environment Variables
 
 Create a `.env` file or use `php.ini`:
 
@@ -32,7 +32,7 @@ Never commit your API keys to version control. Store them in environment variabl
 
 ## PHP Examples
 
-### Send SMS
+#### Send SMS
 
 ```php
 <?php
@@ -81,7 +81,7 @@ sendSMS('9840123456', 'Hello from NestSMS API!');
 ?>
 ```
 
-### Send Bulk SMS
+#### Send Bulk SMS
 
 ```php
 <?php
@@ -131,7 +131,7 @@ sendBulkSMS($recipients, 'Special offer! Get 50% off today.');
 ?>
 ```
 
-### Check SMS Status
+#### Check SMS Status
 
 ```php
 <?php
@@ -167,7 +167,7 @@ checkSMSStatus('550e8400-e29b-41d4-a716-446655440000');
 ?>
 ```
 
-### Get Account Balance
+#### Get Account Balance
 
 ```php
 <?php
@@ -203,7 +203,9 @@ getBalance();
 ?>
 ```
 
-## Complete PHP Client Class
+## PHP Client and Framework Integration
+
+#### Complete PHP Client Class
 
 ```php
 <?php
@@ -316,9 +318,7 @@ try {
 ?>
 ```
 
-## Laravel Integration
-
-### Laravel Configuration
+#### Laravel Configuration
 
 ```php
 <?php
@@ -331,7 +331,7 @@ return [
 ?>
 ```
 
-### Laravel Service Class
+#### Laravel Service Class
 
 ```php
 <?php
@@ -418,7 +418,7 @@ class SMSService {
 ?>
 ```
 
-### Laravel Controller
+#### Laravel Controller
 
 ```php
 <?php
@@ -510,7 +510,7 @@ class SMSController extends Controller {
 ?>
 ```
 
-### Laravel Routes
+#### Laravel Routes
 
 ```php
 <?php
@@ -525,7 +525,9 @@ Route::prefix('sms')->group(function () {
 ?>
 ```
 
-## OTP Verification in PHP
+## OTP Verification
+
+#### OTP Service
 
 ```php
 <?php
@@ -613,9 +615,9 @@ $result = $otpService->verifyOTP('9840123456', '123456');
 ?>
 ```
 
-## Response Examples
+## Responses and Error Handling
 
-### Successful Response
+#### Successful Response
 
 ```json
 {
@@ -627,7 +629,7 @@ $result = $otpService->verifyOTP('9840123456', '123456');
 }
 ```
 
-### Error Response
+#### Error Response
 
 ```json
 {
@@ -637,7 +639,7 @@ $result = $otpService->verifyOTP('9840123456', '123456');
 }
 ```
 
-## Error Handling
+#### Error Handling
 
 ```php
 <?php

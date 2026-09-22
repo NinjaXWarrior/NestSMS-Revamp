@@ -1,6 +1,35 @@
 import { BulkSmsSection, FeatureBanner, GettingStartedSection } from "@/components/features";
 import featuresData from "@/data/features-page.json";
 
+export const metadata = {
+  title: "Nest SMS Features - Explore Our Bulk SMS Platform",
+  description:
+    "Discover Nest SMS features for easier messaging, including SMS campaigns, Sender ID, live analytics, scheduling, reseller tools, AI features and more.",
+  openGraph: {
+    title: "Nest SMS Features - Explore Our Bulk SMS Platform",
+    description:
+      "Discover Nest SMS features for easier messaging, including SMS campaigns, Sender ID, live analytics, scheduling, reseller tools, AI features and more.",
+    url: "/images/seo/nest_sms_og_image.png",
+    siteName: "NestSMS",
+    images: [
+      {
+        url: "/images/seo/nest_sms_og_image.png",
+        width: 1200,
+        height: 630,
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Nest SMS Features - Explore Our Bulk SMS Platform",
+    description:
+      "Discover Nest SMS features for easier messaging, including SMS campaigns, Sender ID, live analytics, scheduling, reseller tools, AI features and more.",
+    images: ["/images/seo/nest_sms_og_image.png"],
+  },
+};
+
 export default function FeaturesPage() {
   const sections = [
     {

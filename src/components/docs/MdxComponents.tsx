@@ -38,7 +38,7 @@ export function Callout({
     <aside
       className={cn(
         "my-4 rounded-xl px-4 py-4 text-slate-700 md:my-6 lg:my-6 lg:px-5",
-        type === "warn" ? "border-amber-400 bg-amber-50" : "border-primary bg-primary",
+        type === "warn" ? "border-amber-400 bg-amber-50" : "border-primary bg-gray-100",
       )}
     >
       {children}
@@ -95,19 +95,12 @@ export const mdxComponents: MDXComponents = {
     </strong>
   ),
   code: ({ children, ...props }) => (
-    <code
-      className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.9em] text-slate-800"
-      {...props}
-    >
+    <code className="rounded font-mono text-[0.9em] text-slate-800" {...props}>
       {children}
     </code>
   ),
   a: ({ href, children, ...props }) => (
-    <Link
-      href={href ?? "#"}
-      className="underline underline-offset-2 hover:text-blue-700"
-      {...props}
-    >
+    <Link href={href ?? "#"} className="hover:text-primary underline underline-offset-2" {...props}>
       {children}
     </Link>
   ),

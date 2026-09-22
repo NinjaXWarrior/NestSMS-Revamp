@@ -70,7 +70,10 @@ export function buildSearchIndex(): SearchRecord[] {
         const body = stripMdx(raw);
         const fileSlug = entry.name.replace(/\.mdx$/, "");
         const slug = [...slugParts, fileSlug];
-        const href = `/faq/${slug.join("/")}`;
+        // FAQ was refactored to a single page — all answers live on /faq.
+        // Use a hash anchor so clicking a search result opens & scrolls to
+        // the correct accordion item (id="<slug-joined-with-slash>").
+        const href = `/faq#${slug.join("/")}`;
 
         records.push({ slug, title, category, body, href });
       }

@@ -31,8 +31,8 @@ function ModalInfoPane({ onMigrateClick }: { onMigrateClick?: () => void }) {
 
         <p className="text-sm leading-relaxed text-gray-100">
           Connect with Nest Nepal to scale your digital infrastructure. We provide customized,
-          high-performance cloud server environments designed specifically for your business
-          goals.{" "}
+          high-performance cloud server environments designed specifically for your business goals.
+          {""}
         </p>
       </div>
 

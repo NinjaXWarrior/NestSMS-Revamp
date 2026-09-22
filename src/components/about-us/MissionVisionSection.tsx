@@ -9,7 +9,6 @@ import { Flex, FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import { Button } from "@/components/ui/button";
 import { MISSION_VISION_CARDS } from "@/constants/about-us";
 import { cn } from "@/lib/utils";
-import SocialProofSection from "../home/SocialProofSection";
 import TrustedTeamsSection from "./TrustedTeamsSection";
 
 if (typeof window !== "undefined") {
@@ -39,7 +38,7 @@ export default function MissionVisionSection() {
         trigger: section,
         pin: true,
         start: "top 5%",
-        end: "+=1000px",
+        end: "+=500px",
         scrub: 1,
         anticipatePin: 1,
 
