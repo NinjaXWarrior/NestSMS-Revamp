@@ -32,7 +32,7 @@ export function TestimonialSlide({
               width={80}
               height={80}
               className="h-16 w-16 text-gray-300 md:h-20 md:w-20"
-            />{" "}
+            />{""}
           </div> */}
         </div>
 

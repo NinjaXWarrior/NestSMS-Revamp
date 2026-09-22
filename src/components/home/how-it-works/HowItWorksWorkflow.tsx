@@ -7,7 +7,7 @@ type TabId = "upload" | "compose" | "sent";
 const WORKFLOW_DATA = [
   {
     id: "upload" as TabId,
-    tabLabel: " Upload Contacts",
+    tabLabel: "Upload Contacts",
     tabIcon: "lucide:search",
     title: "Upload Contacts",
     description:

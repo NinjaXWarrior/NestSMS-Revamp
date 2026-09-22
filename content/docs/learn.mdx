@@ -4,7 +4,6 @@ description: Complete guide for bulk SMS file formats, contact imports, and temp
 ---
 
 import { Callout } from "@/app/(docs)/docs/_components/callout";
-import { CodeBlock } from "@/app/(docs)/docs/_components/code-block";
 
 # Bulk SMS & File Formats
 
@@ -12,15 +11,15 @@ Everything you need to upload contacts and send personalized messages via CSV & 
 
 ## Send SMS through UI
 
-### Log In to Dashboard
+**Log In to Dashboard**
 
 Sign in to your NestSMS dashboard with your account credentials and open the messaging workspace.
 
-### Compose a Message
+**Compose a Message**
 
 Go to the send page, enter your sender name, and write the message you want to deliver.
 
-### Select Recipients
+**Select Recipients**
 
 Add numbers manually, upload a list, or choose a saved group, then review and send.
 
@@ -28,7 +27,7 @@ Add numbers manually, upload a list, or choose a saved group, then review and se
 
 ## Bulk SMS File Format Guide
 
-### Supported Formats
+**Supported Formats**
 
 | Format                       | Extensions      |
 | ---------------------------- | --------------- |
@@ -43,7 +42,7 @@ Add numbers manually, upload a list, or choose a saved group, then review and se
 
 </Callout>
 
-### Required Column: Phone Number
+**Required Column: Phone Number**
 
 Your file must contain a phone number column. The header can be any of the following (case-insensitive):
 
@@ -61,7 +60,7 @@ Your file must contain a phone number column. The header can be any of the follo
 - `recipient_number`
 - `to`
 
-### Valid Phone Number Formats
+**Valid Phone Number Formats**
 
 All numbers must be Nepali mobile numbers (10 digits starting with 98 or 97).
 
@@ -79,7 +78,7 @@ Rows with invalid or empty phone numbers are silently skipped and reported in th
 
 </Callout>
 
-### Optional Column: Name
+**Optional Column: Name**
 
 If a name column is present, it is attached to each message as the recipient name. Any of these headers are accepted:
 
@@ -98,7 +97,7 @@ Any column in your file can be used as a placeholder in your message template us
 
 Column headers are lowercased and spaces replaced with underscores. So `First Name` → `{first_name}`.
 
-### Common Aliases
+**Common Aliases**
 
 | Template Variable | Also Resolved From                                          |
 | ----------------- | ----------------------------------------------------------- |
@@ -120,7 +119,7 @@ If a placeholder has no matching column in the row, it is left as-is in the mess
 
 ## Examples
 
-### 1. Simple — No Variables
+**1. Simple — No Variables**
 
 Every recipient gets the same message.
 
@@ -134,7 +133,7 @@ phone
 
 **Message Template:**
 
-```
+```text
 Your order has been placed.
 ```
 
@@ -145,7 +144,7 @@ Your order has been placed.
 
 ---
 
-### 2. Personalized with Name
+**2. Personalized with Name**
 
 Each recipient gets a personalized greeting using `{name}`.
 
@@ -159,7 +158,7 @@ phone,name
 
 **Message Template:**
 
-```
+```text
 Hello {name}, your OTP is 4521.
 ```
 
@@ -170,7 +169,7 @@ Hello {name}, your OTP is 4521.
 
 ---
 
-### 3. Multiple Custom Variables
+**3. Multiple Custom Variables**
 
 Payment reminders with amount and due date per recipient.
 
@@ -182,9 +181,9 @@ phone,name,amount,due_date
 9867654321,Surendra,3200,2025-04-05
 ```
 
-**💬 Template:**
+**Template:**
 
-```
+```text
 Dear {name}, your payment of Rs.{amount} is due on {due_date}.
 ```
 
@@ -211,7 +210,7 @@ Dear {name}, your payment of Rs.{amount} is due on {due_date}.
 
 Upload your contacts in CSV or Excel format — fast, flexible, and forgiving.
 
-### Supported File Types
+**Supported File Types**
 
 | Format                       | Extension |
 | ---------------------------- | --------- |
@@ -221,11 +220,11 @@ Upload your contacts in CSV or Excel format — fast, flexible, and forgiving.
 
 **File Size Limit:** Maximum file size is **50 MB**
 
-### Required Columns
+**Required Columns**
 
 Your file must contain both of the following columns. Column names are case-insensitive.
 
-#### Name (REQUIRED)
+**Name (REQUIRED)**
 
 - `name`
 - `full_name`
@@ -234,7 +233,7 @@ Your file must contain both of the following columns. Column names are case-inse
 - `customer_name`
 - `contact_name`
 
-#### Phone (REQUIRED)
+**Phone (REQUIRED)**
 
 - `phone`
 - `phone_number`
@@ -255,7 +254,7 @@ Any other columns in the file are ignored and will not cause errors.
 
 </Callout>
 
-### Phone Number Format
+**Phone Number Format**
 
 All phone numbers must be valid Nepali mobile numbers.
 
@@ -271,7 +270,7 @@ All phone numbers must be valid Nepali mobile numbers.
 
 **Auto-Strip:** The `+977` / `977` prefix is automatically stripped before saving.
 
-### CSV Example
+**CSV Example**
 
 **Basic CSV:**
 
@@ -291,7 +290,7 @@ Ram Bahadur,9841234567,ram@example.com,Kathmandu
 Surendra Sharma,9801112233,Surendra@example.com,Pokhara
 ```
 
-### Excel Example
+**Excel Example**
 
 | name            | phone      |
 | --------------- | ---------- |
@@ -305,7 +304,7 @@ For Excel files, data must be on the **first sheet**. Other sheets are ignored.
 
 </Callout>
 
-### What Gets Skipped
+**What Gets Skipped**
 
 Rows are silently skipped (counted in "Skipped") if any of the following apply:
 
@@ -317,7 +316,7 @@ Rows are silently skipped (counted in "Skipped") if any of the following apply:
 | **Duplicate (Existing)** | Phone already exists in your contacts                         |
 | **Duplicate (In File)**  | Same number appears twice — only the first occurrence is kept |
 
-### Import Result
+**Import Result**
 
 After a successful import, you will see:
 
@@ -343,11 +342,11 @@ Before uploading your file, verify:
 
 Create and use reusable message templates with dynamic variables. Templates let you define a message once and reuse it with placeholders.
 
-### Creating a Template
+**Creating a Template**
 
 Go to **Settings → Templates → New Template** and define your message with placeholders:
 
-```
+```text
 Hello {name}, your payment of Rs.{amount} is due on {due_date}. Please pay at {link}.
 ```
 
@@ -357,7 +356,7 @@ Templates that have been pre-approved by your carrier can bypass content filteri
 
 </Callout>
 
-### Using a Template in the API
+**Using a Template in the API**
 
 Pass the `template_id` and a `variables` map instead of a raw message:
 
@@ -386,10 +385,112 @@ The API will replace `{name}`, `{amount}`, `{due_date}`, and `{link}` with the p
 
 1. **Test with small batches** before sending to large lists
 2. **Validate phone numbers** before uploading
-3. **Use descriptive column names** for better template readability
-4. **Keep messages under 160 characters** to avoid multi-part SMS charges
-5. **Preview messages** before sending to verify variable replacements
-6. **Store job IDs** from API responses for delivery tracking
+3. **Use descriptive column names** for bette
+   import { Callout } from "@/app/(docs)/docs/\_components/callout";
+   import { CodeTabs } from "@/app/(docs)/docs/\_components/code-tabs";
+
+# Quick Start
+
+Complete guide to integrate with the NestSMS API. Use your API token to authenticate all requests and send SMS messages programmatically.
+
+## 1. Generate an API Key
+
+Go to **API Integration → API Token** in the sidebar and click **Add Token**. Copy the key immediately — it will only be shown once.
+
+<Callout type="warning" title="Save Your Key">
+
+The API key is only shown once during generation. Make sure to copy and store it securely before closing the dialog.
+
+</Callout>
+
+## 2. Add the Key to Your Request
+
+Include your API key using the `X-API-Key` header (recommended):
+
+```bash
+X-API-Key: your_api_key_here
+```
+
+## 3. Send Your First SMS
+
+Use the `POST /api/v1/sms/send` endpoint:
+
+```bash
+curl -X POST https://api.nestsms.com/api/v1/sms/send \
+  -H "X-API-Key: your_api_key_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "to": "9840123456",
+    "message": "Hello from NestSMS!",
+    "sender_id": "YourBrand"
+  }'
+```
+
+## 4. Save the job_id
+
+The response includes a `job_id`. Use it with `GET /api/v1/sms/status/:messageId` to track delivery status.
+
+```json
+{
+  "success": true,
+  "job_id": "550e8400-e29b-41d4-a716-446655440000",
+  "message": "SMS sent successfully"
+}
+```
+
+## Authentication
+
+### Method 1: X-API-Key Header (Recommended)
+
+Send your API key in the `X-API-Key` header. This is the preferred method for all API requests.
+
+```javascript
+fetch("https://api.nestsms.com/api/v1/sms/send", {
+  method: "POST",
+  headers: {
+    "X-API-Key": "your_api_key_here",
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    to: "9840123456",
+    message: "Hello World",
+  }),
+});
+```
+
+### Method 2: Authorization Bearer Token
+
+Alternatively, pass your API key as a Bearer token in the `Authorization` header.
+
+```bash
+curl -X POST https://api.nestsms.com/api/v1/sms/send \
+  -H "Authorization: Bearer your_api_key_here" \
+  -H "Content-Type: application/json" \
+  -d '{"to": "9840123456", "message": "Hello World"}'
+```
+
+### Key Prefixes
+
+- `nsms_live_` — Live key for production. Charges real balance.
+- `nsms_test_` — Test key for development. No charges applied.
+
+<Callout type="error" title="Security Warning">
+
+Never hardcode API keys in source code. Use environment variables. Never expose keys in client-side JavaScript or mobile apps.
+
+</Callout>
+
+## Next Steps
+
+Now that you understand the basics:
+
+1. [View complete API Reference](/docs/api-reference)
+2. [Learn about authentication](/docs/api-keys)
+3. [Explore framework integrations](/docs/frameworks/nextjs)
+4. [Setup white-label platform](/docs/developers)
+
+Need help? Contact our support team at support@nestsms.com.
+r template readability 4. **Keep messages under 160 characters** to avoid multi-part SMS charges 5. **Preview messages** before sending to verify variable replacements 6. **Store job IDs** from API responses for delivery tracking
 
 <Callout type="success" title="Ready to Send">
 

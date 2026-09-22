@@ -4,7 +4,7 @@ import { Button } from "../ui/button";
 interface CarouselNavButtonsProps {
   onPrev: () => void;
   onNext: () => void;
-  /** Tailwind size class for the button container, e.g. "size-10" or "size-12" */
+  /** Tailwind size class for the button container, e.g. "size-10"or "size-12"*/
   buttonSize?: string;
   className?: string;
 }

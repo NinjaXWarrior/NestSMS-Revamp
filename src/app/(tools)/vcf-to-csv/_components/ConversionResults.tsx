@@ -63,9 +63,9 @@ export default function ConversionResults({
                   {result.contactCount} contacts
                 </Text>
 
-                {/* <Button size={"md"} className="bg-white border-none!  ring-gray-200!" variant={"outline"} type="button" onClick={() => onDownload(result)}>
+                {/* <Button size={"md"} className="bg-white border-none!  ring-gray-200!"variant={"outline"} type="button"onClick={() => onDownload(result)}>
                   Download
-                  <Icon name="flowbite:download-outline" className="size-5" />
+                  <Icon name="flowbite:download-outline"className="size-5"/>
                 </Button> */}
                 <button
                   onClick={() => onDownload(result)}

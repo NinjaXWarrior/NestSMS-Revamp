@@ -11,12 +11,34 @@ import UnicodeToolClient from "./_components/UnicodeToolClient";
 
 const SLUG = "unicode-length";
 
-export function generateMetadata(): Metadata {
-  const doc = getToolDoc(SLUG);
-  if (!doc) return {};
-
-  return { title: doc.title, description: doc.description };
-}
+export const metadata = {
+  title: "SMS Character Counter - Count SMS Length, Limit and Price",
+  description:
+    "Check your SMS for Unicode characters, encoding, and character limits. Use our free SMS Unicode Checker to see how your message will be counted before sending.",
+  openGraph: {
+    title: "SMS Character Counter - Count SMS Length, Limit and Price",
+    description:
+      "Check your SMS for Unicode characters, encoding, and character limits. Use our free SMS Unicode Checker to see how your message will be counted before sending.",
+    url: "/images/seo/nest_sms_og_image.png",
+    siteName: "NestSMS",
+    images: [
+      {
+        url: "/images/seo/nest_sms_og_image.png",
+        width: 1200,
+        height: 630,
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SMS Character Counter - Count SMS Length, Limit and Price",
+    description:
+      "Check your SMS for Unicode characters, encoding, and character limits. Use our free SMS Unicode Checker to see how your message will be counted before sending.",
+    images: ["/images/seo/nest_sms_og_image.png"],
+  },
+};
 
 export default function UnicodeLengthPage() {
   const doc = getToolDoc(SLUG);

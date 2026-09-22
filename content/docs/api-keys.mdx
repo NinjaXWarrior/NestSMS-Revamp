@@ -4,21 +4,16 @@ description: Learn how to generate and manage your NestSMS API keys for authenti
 ---
 
 import { Callout } from "@/app/(docs)/docs/_components/callout";
-import { CodeBlock } from "@/app/(docs)/docs/_components/code-block";
-
-# API Keys
-
-API keys are used to authenticate all requests to the NestSMS API. This guide covers everything you need to know about generating, managing, and securing your API credentials.
 
 ## Generating an API Key
 
-### Step 1: Navigate to API Integration
+**Step 1: Navigate to API Integration**
 
 1. Log in to your [NestSMS Dashboard](https://nestsms.com/login)
 2. In the left sidebar, go to **API Integration → API Token**
 3. Click the **Add Token** button
 
-### Step 2: Configure Your Key
+**Step 2: Configure Your Key**
 
 Enter a descriptive name for your API key to help you identify its purpose later.
 
@@ -28,11 +23,11 @@ Optionally, you can configure:
 - **Permissions**: Limit what the key can do (send SMS, check balance, etc.)
 - **Expiry Date**: Set an expiration date for the key
 
-### Step 3: Copy Your API Key
+**Step 3: Copy Your API Key**
 
 Once generated, your API key will be displayed. **Copy it immediately** — it will only be shown once for security reasons.
 
-```
+```text
 nsms_live_abc123xyz789def456ghi012jkl345mno678
 ```
 
@@ -46,7 +41,7 @@ The API key is only shown once during generation. Store it securely in your pass
 
 Include your API key in every request using one of these methods:
 
-### Method 1: X-API-Key Header (Recommended)
+**Method 1: X-API-Key Header (Recommended)**
 
 ```bash
 curl -X POST https://api.nestsms.com/api/v1/sms/send \
@@ -55,7 +50,7 @@ curl -X POST https://api.nestsms.com/api/v1/sms/send \
   -d '{"to": "9840123456", "message": "Test SMS"}'
 ```
 
-### Method 2: Authorization Bearer Token
+**Method 2: Authorization Bearer Token**
 
 ```bash
 curl -X POST https://api.nestsms.com/api/v1/sms/send \
@@ -81,7 +76,7 @@ Always use test keys (`nsms_test_*`) during development and live keys (`nsms_liv
 
 ## Storing API Keys Securely
 
-### Environment Variables
+**Environment Variables**
 
 Never hardcode API keys in your source code. Use environment variables instead:
 
@@ -90,7 +85,7 @@ Never hardcode API keys in your source code. Use environment variables instead:
 NESTSMS_API_KEY=nsms_live_your_api_key_here
 ```
 
-### In Your Application
+**In Your Application**
 
 Access the key from environment variables:
 
@@ -120,7 +115,7 @@ Never:
 
 ## Managing API Keys
 
-### Viewing Your Keys
+**Viewing Your Keys**
 
 Go to **API Integration → API Token** to see all your active keys. You'll see:
 
@@ -130,7 +125,7 @@ Go to **API Integration → API Token** to see all your active keys. You'll see:
 - Last used date
 - Permissions
 
-### Revoking Keys
+**Revoking Keys**
 
 To revoke a compromised or unused key:
 
@@ -141,7 +136,7 @@ To revoke a compromised or unused key:
 
 Revoked keys are immediately invalidated and cannot be recovered.
 
-### Rotating Keys
+**Rotating Keys**
 
 For security best practices, rotate your API keys regularly:
 
@@ -180,7 +175,7 @@ You can create keys with limited permissions for specific use cases:
 
 ## Troubleshooting
 
-### Invalid API Key
+**Invalid API Key**
 
 ```json
 {
@@ -196,7 +191,7 @@ You can create keys with limited permissions for specific use cases:
 - Ensure the key hasn't been revoked
 - Check that you're using the correct environment (test vs live)
 
-### API Key Expired
+**API Key Expired**
 
 ```json
 {
@@ -211,7 +206,7 @@ You can create keys with limited permissions for specific use cases:
 - Generate a new API key
 - Remove expiry dates from keys that should remain active
 
-### IP Restricted
+**IP Restricted**
 
 ```json
 {

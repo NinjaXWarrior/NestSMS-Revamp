@@ -2,7 +2,7 @@ import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-// Base class "container" always applies.
+// Base class "container"always applies.
 // Variants below add extra classes on top depending on props passed in.
 const containerVariants = cva("container", {
   variants: {
@@ -34,7 +34,7 @@ const containerVariants = cva("container", {
 
 export interface ContainerProps
   extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof containerVariants> {
-  // auto-generates "padding" & "fluid" prop types from the variants above
+  // auto-generates "padding"& "fluid"prop types from the variants above
   as?: "div" | "section" | "main" | "article" | "header" | "footer"; // lets you change the rendered tag
   ref?: React.Ref<HTMLDivElement>; // allows passing a ref to the container
 }

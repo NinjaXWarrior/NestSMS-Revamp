@@ -142,7 +142,7 @@ export function ActiveToc() {
 
       {/* Animated indicator - aligned with the border */}
       <div
-        className="bg-primary absolute left-[1.2188rem] w-0.5 transition-all duration-300 ease-out dark:bg-blue-400"
+        className="bg-primary dark:bg-primary absolute left-[1.2188rem] w-0.5 transition-all duration-300 ease-out"
         style={{
           top: `${indicatorStyle.top}px`,
           height: `${indicatorStyle.height}px`,
@@ -169,10 +169,10 @@ export function ActiveToc() {
                 className={`block transition-all duration-200 ${
                   section.nested
                     ? isActive
-                      ? "text-primary pl-6 font-medium dark:text-blue-400"
+                      ? "text-primary dark:text-primary pl-6 font-medium"
                       : "pl-6 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
                     : isActive
-                      ? "text-primary pl-3 font-medium dark:text-blue-400"
+                      ? "text-primary dark:text-primary pl-3 font-medium"
                       : "pl-3 text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-gray-100"
                 }`}
               >

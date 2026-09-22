@@ -185,10 +185,11 @@ export function KnowledgeBaseSearch() {
               </ul>
               <div className="flex items-center justify-end border-t border-slate-200 px-4 py-3 lg:justify-between">
                 <span className="hidden text-sm text-slate-400 lg:block">
-                  Press{" "}
+                  Press{""}
                   <kbd className="rounded border border-slate-200 bg-slate-50 px-1 py-0.5 font-mono text-[10px]">
                     Esc
-                  </kbd>{" "}
+                  </kbd>
+                  {""}
                   to close
                 </span>
                 <Link

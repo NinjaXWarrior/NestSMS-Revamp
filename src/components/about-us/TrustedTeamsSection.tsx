@@ -33,7 +33,7 @@ export default function TrustedTeamsSection() {
             }
             containerClassName="lg:max-w-4xl lg:gap-10"
             cardClassName="flex justify-center items-center"
-            headerContainerClassName=" mb-10! lg:mb-10!"
+            headerContainerClassName="mb-10! lg:mb-10!"
           />
         </Container>
       </Container>

@@ -55,7 +55,7 @@ function ProductSelector({ selectedProducts, onToggle, onRemove, error }: Produc
                 ? selectedProducts.map((p) => (
                     <span
                       key={p}
-                      className="flex items-center gap-1 rounded-full bg-blue-100 px-2 py-0.5 text-base text-blue-800"
+                      className="text-primary flex items-center gap-1 rounded-full bg-blue-100 px-2 py-0.5 text-base"
                     >
                       {p}
                       <X

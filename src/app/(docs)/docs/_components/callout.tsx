@@ -8,7 +8,7 @@ interface CalloutProps {
 }
 
 const calloutStyles = {
-  info: "border-blue-200 bg-blue-50  dark:border-blue-800 dark:bg-blue-950/0",
+  info: "border-blue-200 bg-blue-50  dark:border-primary dark:bg-blue-950/0",
   warning: "border-yellow-200 bg-yellow-50 dark:border-yellow-800 dark:bg-yellow-950/30",
   error: "border-red-200 bg-red-50 dark:border-red-800 dark:bg-red-950/30",
   success: "border-green-200 bg-green-50 dark:border-green-800 dark:bg-green-950/30",
@@ -27,10 +27,11 @@ export function Callout({ title, children, type = "info" }: CalloutProps) {
       <div className="flex-1 text-sm leading-relaxed text-gray-900 dark:text-gray-100">
         {title && (
           <strong className="mb-1.5 inline-flex gap-2 font-semibold">
-            {" "}
+            {""}
             <div className={`shrink-0 ${iconStyles[type]}`}>
               <CalloutIcon type={type} />
-            </div>{" "}
+            </div>
+            {""}
             {title}
           </strong>
         )}

@@ -116,7 +116,8 @@ function NavigationMenuTrigger({
       className={cn(navigationMenuTriggerStyle(), "group", className)}
       {...props}
     >
-      {children}{" "}
+      {children}
+      {""}
       <Icon
         name="lucide:chevron-down"
         strokeWidth={3}
@@ -164,7 +165,7 @@ function NavigationMenuPositioner({
         align={align}
         alignOffset={alignOffset}
         className={cn(
-          // "peer" makes this element referenceable by the backdrop below
+          // "peer"makes this element referenceable by the backdrop below
           "peer isolate z-50 h-(--positioner-height)",
           "!right-0 !left-0 container mx-auto max-w-7xl",
           "transition-[top,left,right,bottom] duration-[0.35s] ease-[cubic-bezier(0.22,1,0.36,1)] data-instant:transition-none data-[side=bottom]:before:top-[-10px] data-[side=bottom]:before:right-0 data-[side=bottom]:before:left-0",

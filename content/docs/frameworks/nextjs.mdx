@@ -6,19 +6,13 @@ description: Integrate NestSMS API with Next.js using Server Actions, API Routes
 import { Callout } from "@/app/(docs)/docs/_components/callout";
 import { CodeTabs } from "@/app/(docs)/docs/_components/code-tabs";
 
-# Next.js Integration
-
-Complete guide to integrate NestSMS into your Next.js application with practical examples for sending SMS, handling responses, and tracking delivery status.
-
-## Installation
+## Installation and Setup
 
 Install the HTTP client for making API requests:
 
 <CodeTabs npm="npm install axios" yarn="yarn add axios" pnpm="pnpm add axios" bun="bun add axios" />
 
-## Setup
-
-### Environment Variables
+**Environment Variables**
 
 Create a `.env.local` file:
 
@@ -34,9 +28,11 @@ Never commit your `.env.local` file to version control. Add it to `.gitignore`.
 
 </Callout>
 
-## Using Server Actions (App Router)
+## Server Actions
 
-### Send SMS Server Action
+Use Server Actions to securely communicate with the NestSMS API from your Next.js application without exposing your API key to the client.
+
+**Send SMS Server Action**
 
 Create a server action to send SMS:
 
@@ -81,7 +77,7 @@ export async function sendSMS(phoneNumber: string, message: string) {
 }
 ```
 
-### Check SMS Status
+**Check SMS Status**
 
 ```typescript
 // app/actions/sms.ts
@@ -117,7 +113,7 @@ export async function checkSMSStatus(messageId: string) {
 }
 ```
 
-### Get Account Balance
+**Get Account Balance**
 
 ```typescript
 // app/actions/sms.ts
@@ -153,7 +149,7 @@ export async function getBalance() {
 }
 ```
 
-### Client Component Usage
+**Client Component Usage**
 
 ```tsx
 // app/components/sms-form.tsx
@@ -231,9 +227,11 @@ export function SMSForm() {
 }
 ```
 
-## Using API Routes
+## API Routes
 
-### Create API Route
+Use Next.js API Routes when you want to expose your own backend endpoint that communicates with the NestSMS API.
+
+**Create API Route**
 
 ```typescript
 // app/api/sms/send/route.ts
@@ -286,7 +284,7 @@ export async function POST(request: NextRequest) {
 }
 ```
 
-### Bulk SMS API Route
+**Bulk SMS API Route**
 
 ```typescript
 // app/api/sms/bulk/route.ts
@@ -328,7 +326,7 @@ export async function POST(request: NextRequest) {
 }
 ```
 
-### Status Check API Route
+**Status Check API Route**
 
 ```typescript
 // app/api/sms/status/[messageId]/route.ts
@@ -354,9 +352,11 @@ export async function GET(request: NextRequest, { params }: { params: { messageI
 }
 ```
 
-## OTP Verification Example
+## OTP Verification
 
-### Send OTP
+Use the NestSMS API to send one-time passwords for authentication and verification workflows.
+
+**Send OTP**
 
 ```typescript
 // app/actions/otp.ts
@@ -417,9 +417,9 @@ export async function verifyOTP(phoneNumber: string, enteredOTP: string) {
 }
 ```
 
-## Response Examples
+## Responses, Errors, and Best Practices
 
-### Successful SMS Send Response
+**Successful SMS Send Response**
 
 ```json
 {
@@ -431,7 +431,7 @@ export async function verifyOTP(phoneNumber: string, enteredOTP: string) {
 }
 ```
 
-### Bulk SMS Response
+**Bulk SMS Response**
 
 ```json
 {
@@ -443,7 +443,7 @@ export async function verifyOTP(phoneNumber: string, enteredOTP: string) {
 }
 ```
 
-### Status Check Response
+**Status Check Response**
 
 ```json
 {
@@ -459,7 +459,7 @@ export async function verifyOTP(phoneNumber: string, enteredOTP: string) {
 }
 ```
 
-### Error Response
+**Error Response**
 
 ```json
 {
@@ -475,7 +475,7 @@ All NestSMS API responses include a `success` boolean field and follow consisten
 
 </Callout>
 
-## Error Handling
+**Error Handling**
 
 ```typescript
 async function sendSMSWithErrorHandling(phone: string, message: string) {
@@ -516,7 +516,7 @@ async function sendSMSWithErrorHandling(phone: string, message: string) {
 }
 ```
 
-## Best Practices
+**Best Practices**
 
 1. **Environment Variables**: Always use environment variables for API keys
 2. **Error Handling**: Implement comprehensive error handling
@@ -531,7 +531,7 @@ Your Next.js application is now integrated with NestSMS API!
 
 </Callout>
 
-## Next Steps
+**Next Steps**
 
 - [View complete API Reference](/docs/api-reference)
 - [Learn about JavaScript/Node.js integration](/docs/frameworks/javascript)

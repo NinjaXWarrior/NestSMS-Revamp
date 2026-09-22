@@ -79,6 +79,14 @@ export default function DocumentationSection() {
             width={60}
             height={36}
             alt="Nest sms logo"
+            className="dark:hidden"
+          />
+          <Image
+            src={"/images/shared/logo/icon-logo-white.svg"}
+            width={60}
+            height={36}
+            alt="Nest sms logo"
+            className="hidden dark:block"
           />
         </div>
       </div>
@@ -99,7 +107,7 @@ export default function DocumentationSection() {
           {GETTING_STARTED_CARDS.map((card) => (
             <div key={card.id} className="flex flex-col">
               {/* Blue Placeholder Graphic */}
-              <div className="mb-1 aspect-4/2.5 w-full rounded-xl bg-[#129eea] shadow-sm" />
+              <div className="mb-1 aspect-4/2.5 w-full rounded-xl bg-[#129eea] shadow-sm dark:bg-slate-900" />
 
               <Text
                 as="h3"
@@ -115,7 +123,7 @@ export default function DocumentationSection() {
 
               <Link
                 href={card.href}
-                className="group my-1 flex w-fit items-center gap-2 rounded transition-colors hover:text-blue-700"
+                className="group hover:text-primary my-1 flex w-fit items-center gap-2 rounded transition-colors"
               >
                 <Text
                   as="p"
@@ -156,7 +164,7 @@ export default function DocumentationSection() {
             <Link
               key={framework.name}
               href={`/docs/frameworks/${framework.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-              className="focus:ring-primary flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 transition-all hover:border-slate-300 hover:shadow-sm focus:ring-2 focus:outline-none"
+              className="focus:ring-primary flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 transition-all hover:border-slate-300 hover:shadow-sm focus:ring-2 focus:outline-none dark:border-slate-600 dark:bg-zinc-900"
             >
               <div className="flex h-8 w-8 shrink-0 items-center justify-center">
                 <Icon name={framework.icon} className={cn("h-6 w-6", framework.color)} />
@@ -182,7 +190,7 @@ export default function DocumentationSection() {
           </Text>
           <Link
             href="/docs/self-hosting"
-            className="text-primary focus:ring-primary w-fit rounded transition-colors hover:text-blue-700 focus:ring-2 focus:outline-none"
+            className="text-primary focus:ring-primary hover:text-primary w-fit rounded transition-colors focus:ring-2 focus:outline-none"
           >
             <Text variant="labelMedium" weight="medium" className="inherit text-primary!">
               More on Self-Hosting
@@ -190,10 +198,10 @@ export default function DocumentationSection() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-1 sm:grid-cols-2 lg:col-span-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:col-span-6">
           {SELF_HOST_FEATURES.map((feature) => (
-            <div key={feature.id} className="flex gap-4">
-              <div className="size-8 shrink-0 rounded-sm border border-slate-200 bg-slate-50/50" />
+            <div key={feature.id} className="flex items-center gap-4">
+              <div className="size-7 shrink-0 rounded-sm border border-slate-200 bg-slate-50/50 dark:border-slate-700 dark:bg-gray-800" />
               <Text variant="labelMedium" weight="medium" className="my-0! text-slate-800">
                 {feature.label}
               </Text>

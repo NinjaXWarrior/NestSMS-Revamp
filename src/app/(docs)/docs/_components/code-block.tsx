@@ -1,7 +1,7 @@
 "use client";
 
 import type { HTMLAttributes, ReactNode } from "react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Icon from "@/components/common/icon";
 
 interface CodeBlockProps extends HTMLAttributes<HTMLPreElement> {
@@ -20,58 +20,78 @@ export function CodeBlock({
   ...props
 }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
-
-  const codeContent = typeof children === "string" ? children : extractTextContent(children);
+  const codeRef = useRef<HTMLElement>(null);
 
   async function copyCode() {
-    await navigator.clipboard.writeText(codeContent);
+    const text = codeRef.current?.innerText || codeRef.current?.textContent || "";
+    await navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   }
 
   return (
-    <div className="not-pros e relative mb-8! overflow-hidden rounded-sm border border-gray-200 bg-gray-50 pb-0 dark:border-gray-800 dark:bg-gray-800">
-      {(filename || language) && (
-        <div className="flex items-center justify-between border-b border-gray-200 bg-gray-50 px-4 py-3 dark:border-gray-800 dark:bg-gray-900">
-          {filename && (
-            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{filename}</span>
-          )}
-          {!filename && language && (
-            <span className="text-sm font-medium text-gray-600 dark:text-gray-400">{language}</span>
-          )}
+    <>
+      <style suppressHydrationWarning>{`
+        pre.shiki code span {
+          color: var(--shiki-light) !important;
+          font-style: var(--shiki-light-font-style, inherit);
+        }
+        .docs-dark pre.shiki code span {
+          color: var(--shiki-dark) !important;
+          font-style: var(--shiki-dark-font-style, inherit);
+        }
+        pre.shiki .line:last-child:empty {
+          display: none !important;
+        }
+      `}</style>
+      <div className="not-pros e relative mb-8! overflow-hidden rounded-sm border border-gray-200 bg-gray-50 pb-0 dark:border-gray-800 dark:bg-gray-800">
+        {(filename || language) && (
+          <div className="flex items-center justify-between border-b border-gray-200 bg-gray-50 px-4 py-3 dark:border-gray-800 dark:bg-gray-900">
+            {filename && (
+              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                {filename}
+              </span>
+            )}
+            {!filename && language && (
+              <span className="text-sm font-medium text-gray-600 dark:text-gray-400">
+                {language}
+              </span>
+            )}
+            <button
+              className="rounded-md p-1.5 text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
+              onClick={copyCode}
+              aria-label="Copy code"
+            >
+              {copied ? <CheckIcon /> : <CopyIcon />}
+            </button>
+          </div>
+        )}
+        <pre
+          {...props}
+          className={`!m-0 overflow-x-auto border-0 bg-transparent text-sm ${
+            showLineNumbers ? "line-numbers" : ""
+          } ${className || ""}`}
+        >
+          <code
+            ref={codeRef}
+            className={`block h-full rounded bg-transparent font-mono text-gray-900 dark:text-gray-100 ${
+              language ? `language-${language}` : ""
+            }`}
+          >
+            {children}
+          </code>
+        </pre>
+        {!filename && !language && (
           <button
-            className="rounded-md p-1.5 text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
+            className="absolute top-3 right-3 z-10 rounded-md border-gray-200 text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:text-gray-100"
             onClick={copyCode}
             aria-label="Copy code"
           >
             {copied ? <CheckIcon /> : <CopyIcon />}
           </button>
-        </div>
-      )}
-      <pre
-        {...props}
-        className={`!m-0 overflow-x-auto border-0 bg-transparent text-sm ${
-          showLineNumbers ? "line-numbers" : ""
-        } ${className || ""}`}
-      >
-        <code
-          className={`block h-full rounded bg-transparent font-mono text-gray-900 dark:text-gray-100 ${
-            language ? `language-${language}` : ""
-          }`}
-        >
-          {children}
-        </code>
-      </pre>
-      {!filename && !language && (
-        <button
-          className="absolute top-3 right-3 z-10 rounded-md border-gray-200 text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:text-gray-100"
-          onClick={copyCode}
-          aria-label="Copy code"
-        >
-          {copied ? <CheckIcon /> : <CopyIcon />}
-        </button>
-      )}
-    </div>
+        )}
+      </div>
+    </>
   );
 }
 

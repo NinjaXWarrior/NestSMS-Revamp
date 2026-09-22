@@ -11,12 +11,34 @@ import SmsLengthToolClient from "./_components/SmsLengthToolClient";
 
 const SLUG = "sms-length";
 
-export function generateMetadata(): Metadata {
-  const doc = getToolDoc(SLUG);
-  if (!doc) return {};
-
-  return { title: doc.title, description: doc.description };
-}
+export const metadata = {
+  title: "SMS Character Counter - Count SMS Length, Limit and Price",
+  description:
+    "Count your SMS characters, check SMS length and character limits, and estimate the price of your message with our free SMS Character Counter.",
+  openGraph: {
+    title: "SMS Character Counter - Count SMS Length, Limit and Price",
+    description:
+      "Count your SMS characters, check SMS length and character limits, and estimate the price of your message with our free SMS Character Counter.",
+    url: "/images/seo/nest_sms_og_image.png",
+    siteName: "NestSMS",
+    images: [
+      {
+        url: "/images/seo/nest_sms_og_image.png",
+        width: 1200,
+        height: 630,
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SMS Character Counter - Count SMS Length, Limit and Price",
+    description:
+      "Count your SMS characters, check SMS length and character limits, and estimate the price of your message with our free SMS Character Counter.",
+    images: ["/images/seo/nest_sms_og_image.png"],
+  },
+};
 
 export default function SmsLengthPage() {
   const doc = getToolDoc(SLUG);

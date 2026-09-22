@@ -88,7 +88,7 @@ export default function Icon({
 
   // if (!iconData && process.env.NODE_ENV !== "production") {
   //   console.warn(
-  //     `Icon: "${name}" not in the pre-bundled icons map — falling back to Iconify's runtime API. ` +
+  //     `Icon: "${name}"not in the pre-bundled icons map — falling back to Iconify's runtime API. ` +
   //       `Add it to src/components/common/icon/index.tsx to bundle it and avoid the network fetch.`,
   //   );
   // }

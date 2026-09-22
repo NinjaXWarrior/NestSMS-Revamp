@@ -8,10 +8,10 @@ const MAX_LISTED_NON_GSM_CHARACTERS = 8;
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <Flex className="flex-row items-center gap-1 gap-2 text-[#1E2423]">
-      <Text variant="labelMedium" className=" ">
+      <Text variant="labelMedium" className="">
         {label}
-      </Text>{" "}
-      :
+      </Text>
+      {""}:
       <Text variant="labelMedium" className="">
         {value}
       </Text>
@@ -46,8 +46,9 @@ export default function EncodingStats({ analysis }: { analysis: SmsAnalysis }) {
       {analysis.nonGsmCharacters.length > 0 && (
         <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3">
           <Text variant="paragraphSmall" className="text-amber-900">
-            These characters forced Unicode, cutting each segment to {analysis.segmentCapacity}{" "}
-            characters: <span className="font-mono font-semibold">{shownCharacters.join(" ")}</span>
+            These characters forced Unicode, cutting each segment to {analysis.segmentCapacity}
+            {""}
+            characters: <span className="font-mono font-semibold">{shownCharacters.join("")}</span>
             {hiddenCharacterCount > 0 && ` and ${hiddenCharacterCount} more`}
           </Text>
         </div>

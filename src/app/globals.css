@@ -330,7 +330,7 @@ button {
 }
 
 .docs-content blockquote {
-  @apply border-primary mb-6 border-l-4 bg-blue-50 py-2 pr-4 pl-4 text-gray-700 italic dark:border-blue-400 dark:bg-blue-950/30 dark:text-gray-300;
+  @apply border-primary dark:border-primary mb-6 border-l-4 bg-blue-50 py-2 pr-4 pl-4 text-gray-700 italic dark:bg-blue-950/30 dark:text-gray-300;
 }
 
 .docs-content hr {
@@ -406,4 +406,24 @@ th {
    ─────────────────────────────────────────────────────────────────────── */
 .grecaptcha-badge {
   visibility: hidden !important;
+}
+
+/* Shiki Syntax Highlighting Variables Mapping */
+code.shiki span,
+pre.shiki code span,
+.shiki code span {
+  color: var(--shiki-light) !important;
+  font-style: var(--shiki-light-font-style, inherit);
+}
+
+.docs-dark code.shiki span,
+.docs-dark pre.shiki code span,
+.docs-dark .shiki code span {
+  color: var(--shiki-dark) !important;
+  font-style: var(--shiki-dark-font-style, inherit);
+}
+
+/* Hide Shiki trailing empty lines */
+pre.shiki .line:last-child:empty {
+  display: none;
 }

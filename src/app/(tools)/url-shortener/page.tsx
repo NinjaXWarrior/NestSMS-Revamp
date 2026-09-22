@@ -12,13 +12,34 @@ import shortenerData from "./url-shortener.json";
 
 const SLUG = "url-shortener";
 
-export function generateMetadata(): Metadata {
-  const doc = getToolDoc(SLUG);
-  if (!doc) return {};
-
-  return { title: doc.title, description: doc.description };
-}
-
+export const metadata = {
+  title: "Best Free URL Shortener - Track & Optimize Links",
+  description:
+    "Shorten and track your links with NestSMS’s free URL shortener. Create clean, shareable URLs, track clicks, and optimize your SMS campaigns with ease.",
+  openGraph: {
+    title: "Best Free URL Shortener - Track & Optimize Links",
+    description:
+      "Shorten and track your links with NestSMS’s free URL shortener. Create clean, shareable URLs, track clicks, and optimize your SMS campaigns with ease.",
+    url: "/images/seo/nest_sms_og_image.png",
+    siteName: "NestSMS",
+    images: [
+      {
+        url: "/images/seo/nest_sms_og_image.png",
+        width: 1200,
+        height: 630,
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Best Free URL Shortener - Track & Optimize Links",
+    description:
+      "Shorten and track your links with NestSMS’s free URL shortener. Create clean, shareable URLs, track clicks, and optimize your SMS campaigns with ease.",
+    images: ["/images/seo/nest_sms_og_image.png"],
+  },
+};
 export default function UrlShortenerPage() {
   const doc = getToolDoc(SLUG);
   if (!doc) notFound();
@@ -31,7 +52,7 @@ export default function UrlShortenerPage() {
 
       <Container className="relative z-10 flex flex-col items-center pb-6 sm:pb-12">
         {/* Header */}
-        <div className="mx-auto mb-6 max-w-[550px] text-center sm:mb-8 lg:mb-10">
+        <div className="mx-auto mb-6 max-w-[650px] text-center sm:mb-8 lg:mb-10">
           <Text
             as="h1"
             variant="heading1"

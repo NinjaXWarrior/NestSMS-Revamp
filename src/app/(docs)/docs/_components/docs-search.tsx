@@ -114,7 +114,7 @@ export function DocsSearch() {
                     <div
                       className="text-sm text-gray-600 dark:text-gray-400"
                       dangerouslySetInnerHTML={{
-                        __html: result.breadcrumbs.join(" › "),
+                        __html: result.breadcrumbs.join("› "),
                       }}
                     />
                   )}

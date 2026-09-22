@@ -32,7 +32,7 @@ export default function ScrollToTop() {
         visible
           ? "pointer-events-auto translate-y-0 opacity-100"
           : "pointer-events-none translate-y-4 opacity-0",
-      ].join(" ")}
+      ].join("")}
     >
       <Icon icon="bi:arrow-up" className="size-5 lg:size-6" />
     </button>

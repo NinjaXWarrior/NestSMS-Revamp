@@ -28,13 +28,15 @@ export default function LocationSection() {
             </Text>
             <div className="flex flex-col gap-1.5">
               <Text variant="paragraphLarge" className="text-slate-600">
-                {contact.phoneLabel}{" "}
+                {contact.phoneLabel}
+                {""}
                 <Text as="span" weight="bold" className="text-slate-700">
                   {contact.phone}
                 </Text>
               </Text>
               <Text variant="paragraphLarge" className="text-slate-600">
-                {contact.emailLabel}{" "}
+                {contact.emailLabel}
+                {""}
                 <Text as="span" weight="bold" className="text-slate-700">
                   {contact.email}
                 </Text>

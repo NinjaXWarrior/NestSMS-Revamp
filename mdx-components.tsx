@@ -7,7 +7,7 @@ import { CopyButton } from "./src/app/(docs)/docs/_components/copy-button";
 /** Safely derive a slug id from MDX heading/paragraph children.
  *  Only produces an id when children is a plain string — React elements
  *  (arrays, objects) cannot be meaningfully slugified and would throw
- *  String(reactElement) → "[object Object]" during SSR. */
+ *  String(reactElement) → "[object Object]"during SSR. */
 function toId(children: React.ReactNode): string | undefined {
   if (typeof children !== "string") return undefined;
   return children.toLowerCase().replace(/\s+/g, "-");

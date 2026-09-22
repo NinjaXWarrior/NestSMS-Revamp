@@ -17,21 +17,21 @@ const BulkSmsStack = dynamic(() => import("@/components/home/bulk-sms/BulkSmsSta
 const TestimonialCarousel = dynamic(() => import("@/components/reusable/Testimonials"));
 
 export const metadata = {
-  title: "Bulk SMS in Nepal - #1 Bulk SMS Service in Nepal by NestSMS",
+  title: " Bulk SMS in Nepal - #1 Bulk SMS Service in Nepal by NestSMS",
   description:
     "NestSMS provides reliable and affordable bulk SMS service in Nepal. Send OTPs, promotional SMS, alerts and reminders with fast, secure bulk SMS in Nepal.",
   keywords:
-    " bulk sms service in nepal, bulk sms nepal, bulk sms service, bulk sms in nepal, bulk sms service provider in nepa",
+    "bulk sms service in nepal, bulk sms nepal, bulk sms service, bulk sms in nepal, bulk sms service provider in nepa",
 
   openGraph: {
     title: "Bulk SMS in Nepal - #1 Bulk SMS Service in Nepal by NestSMS",
     description:
       "NestSMS provides reliable and affordable bulk SMS service in Nepal. Send OTPs, promotional SMS, alerts and reminders with fast, secure bulk SMS in Nepal.",
-    url: "https://www.nestsms.com/",
+    url: "/images/seo/nest_sms_og_image.png",
     siteName: "NestSMS",
     images: [
       {
-        url: "/images/shared/nestsms-og-image.png",
+        url: "/images/seo/nest_sms_og_image.png",
         width: 1200,
         height: 630,
       },
@@ -44,7 +44,7 @@ export const metadata = {
     title: "Bulk SMS in Nepal - #1 Bulk SMS Service in Nepal by NestSMS",
     description:
       "NestSMS provides reliable and affordable bulk SMS service in Nepal. Send OTPs, promotional SMS, alerts and reminders with fast, secure bulk SMS in Nepal.",
-    images: ["/images/shared/nestsms-og-image.png"],
+    images: ["/images/seo/nest_sms_og_image.png"],
   },
 };
 

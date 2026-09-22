@@ -16,7 +16,7 @@ export function DocsBreadcrumbs({ items }: { items: BreadcrumbItem[] }) {
           {item.url ? (
             <Link
               href={item.url}
-              className="hover:text-primary transition-colors dark:hover:text-blue-400"
+              className="hover:text-primary dark:hover:text-primary transition-colors"
             >
               {item.name}
             </Link>

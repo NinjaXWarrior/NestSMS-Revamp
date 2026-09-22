@@ -32,7 +32,7 @@ export function DocsNavbar() {
               alt="Nest SMS logo"
             />
 
-            <span className="ml-1 text-sm font-medium text-[#606D78]">v1.0</span>
+            <span className="ml-1 text-sm font-medium text-[#606D78] dark:text-gray-200">v1.0</span>
           </Link>
           <Link
             href="/docs"
@@ -45,7 +45,7 @@ export function DocsNavbar() {
               alt="Nest SMS logo"
             />
 
-            <span className="ml-1 text-sm font-medium text-[#606D78]">v1.0</span>
+            <span className="ml-1 text-sm font-medium text-[#e6e6e6]">v1.0</span>
           </Link>
 
           {/* Navigation Tabs */}
@@ -54,7 +54,7 @@ export function DocsNavbar() {
               href="/docs"
               className={`relative flex h-full items-center border-b-2 px-3 text-sm font-medium transition-colors ${
                 isGuides
-                  ? "border-[#0842C5] text-[#0842C5] dark:text-blue-400"
+                  ? "dark:text-primary border-[#0842C5] text-[#0842C5]"
                   : "border-transparent text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
               }`}
             >
@@ -64,7 +64,7 @@ export function DocsNavbar() {
               href="/docs/api-reference"
               className={`relative flex h-full items-center border-b-2 px-3 text-sm font-medium transition-colors ${
                 isApiReference
-                  ? "border-[#0842C5] text-[#0842C5] dark:text-blue-400"
+                  ? "dark:text-primary border-[#0842C5] text-[#0842C5]"
                   : "border-transparent text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
               }`}
             >
@@ -81,7 +81,7 @@ export function DocsNavbar() {
           </div>
 
           {/* Login Button */}
-          <Link href="/login" className="">
+          <Link href="/login" className="dark:text-white">
             Login
           </Link>
 

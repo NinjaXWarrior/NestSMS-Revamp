@@ -176,11 +176,11 @@ function PricingCard({ plan }: { plan: (typeof PRICING_PLANS)[number] }) {
 
         {/* Admin Limits */}
         {/* <div
-          className={cn("mb-3 border-b pb-3", highlighted ? "border-white/20" : "border-black/10")}
+          className={cn("mb-3 border-b pb-3", highlighted ? "border-white/20": "border-black/10")}
         >
           <Text
             weight="semibold"
-            className={cn("mb-2 text-base!", highlighted ? "text-white" : "text-slate-900")}
+            className={cn("mb-2 text-base!", highlighted ? "text-white": "text-slate-900")}
           >
             ADMIN LIMITS
           </Text>

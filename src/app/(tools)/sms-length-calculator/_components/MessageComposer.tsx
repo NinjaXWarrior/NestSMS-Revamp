@@ -9,7 +9,7 @@ import {
 } from "@/lib/sms/encoding";
 import { cn, TEXTAREA_SCROLL_CLASSES } from "@/lib/utils";
 
-/** One "Label: value" pair in the strip under the message box. */
+/** One "Label: value"pair in the strip under the message box. */
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <Text variant="paragraphXSmall" className="text-slate-600">

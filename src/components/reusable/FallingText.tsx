@@ -42,7 +42,7 @@ export default function FallingText({
   useEffect(() => {
     if (children || !contentRef.current) return;
 
-    const words = text.split(" ");
+    const words = text.split("");
     contentRef.current.innerHTML = words
       .map((word) => {
         const isHighlighted = highlightWords.some((hw) => word.startsWith(hw));
@@ -50,7 +50,7 @@ export default function FallingText({
           isHighlighted ? "text-cyan-500 font-bold" : ""
         }">${word}</span>`;
       })
-      .join(" ");
+      .join("");
   }, [children, text, highlightWords]);
 
   useFallingPhysics(containerRef, contentRef, canvasContainerRef, {

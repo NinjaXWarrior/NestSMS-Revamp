@@ -41,11 +41,12 @@ export default function Error({
         <Text variant="paragraphXSmall" weight="medium" className="max-w-xl">
           We’re performing some maintenance to improve your experience. This page is temporarily
           unavailable. Please try again in a few moments. If the issue persists, contact our support
-          team at{" "}
+          team at{""}
           <Link href="tel:+977-9715111199" className="text-primary hover:underline">
             +977-9715111199
-          </Link>{" "}
-          or{" "}
+          </Link>
+          {""}
+          or{""}
           <Link href="mailto:support@nestsms.com" className="text-primary hover:underline">
             support@nestsms.com
           </Link>

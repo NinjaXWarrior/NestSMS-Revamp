@@ -14,12 +14,34 @@ import TranslatorInterface from "./_components/TranslatorInterface";
 
 const SLUG = "language-translation";
 
-export function generateMetadata(): Metadata {
-  const doc = getToolDoc(SLUG);
-  if (!doc) return {};
-  return { title: doc.title, description: doc.description };
-}
-
+export const metadata = {
+  title: " English to Nepali SMS Converter - Convert Messages Easily",
+  description:
+    "Convert English messages to Nepali SMS easily with our free online converter. Translate your text quickly and prepare Nepali messages for sending with ease.",
+  openGraph: {
+    title: " English to Nepali SMS Converter - Convert Messages Easily",
+    description:
+      "Convert English messages to Nepali SMS easily with our free online converter. Translate your text quickly and prepare Nepali messages for sending with ease.",
+    url: "/images/seo/nest_sms_og_image.png",
+    siteName: "NestSMS",
+    images: [
+      {
+        url: "/images/seo/nest_sms_og_image.png",
+        width: 1200,
+        height: 630,
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: " English to Nepali SMS Converter - Convert Messages Easily",
+    description:
+      "Convert English messages to Nepali SMS easily with our free online converter. Translate your text quickly and prepare Nepali messages for sending with ease.",
+    images: ["/images/seo/nest_sms_og_image.png"],
+  },
+};
 export default function TranslatorPage() {
   const doc = getToolDoc(SLUG);
   if (!doc) notFound();

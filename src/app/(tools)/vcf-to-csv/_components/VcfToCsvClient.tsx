@@ -172,11 +172,12 @@ export default function VcfToCsvClient() {
 
       <Text variant="paragraphSmall" className="text-center text-slate-500">
         Your files are converted in your browser and never uploaded. By using this tool you agree to
-        our{" "}
+        our{""}
         <Link href="/terms" className="underline underline-offset-2">
           Terms of Service
-        </Link>{" "}
-        and{" "}
+        </Link>
+        {""}
+        and{""}
         <Link href="/privacy" className="underline underline-offset-2">
           Privacy Policy
         </Link>
