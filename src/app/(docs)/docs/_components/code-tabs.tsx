@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Icon from "@/components/common/icon";
+import { CopyButton } from "./copy-button";
 
 interface CodeTabsProps {
   npm?: string;
@@ -13,10 +14,10 @@ interface CodeTabsProps {
 export function CodeTabs({ npm, yarn, pnpm, bun }: CodeTabsProps) {
   const tabs: Array<{ key: string; label: string; code?: string }> = [];
 
-  if (npm) tabs.push({ key: "npm", label: "NPM", code: npm });
-  if (yarn) tabs.push({ key: "yarn", label: "Yarn", code: yarn });
-  if (pnpm) tabs.push({ key: "pnpm", label: "PNPM", code: pnpm });
-  if (bun) tabs.push({ key: "bun", label: "Bun", code: bun });
+  if (npm) tabs.push({ key: "npm", label: "npm", code: npm });
+  if (yarn) tabs.push({ key: "yarn", label: "yarn", code: yarn });
+  if (pnpm) tabs.push({ key: "pnpm", label: "pnpm", code: pnpm });
+  if (bun) tabs.push({ key: "bun", label: "bun", code: bun });
 
   const [active, setActive] = useState(tabs[0]?.key || "npm");
 
@@ -51,13 +52,7 @@ export function CodeTabs({ npm, yarn, pnpm, bun }: CodeTabsProps) {
           {currentCode}
         </code>
 
-        <button
-          className="absolute top-3 right-3 rounded-md bg-white p-2 text-gray-600 shadow-sm transition-colors hover:bg-gray-100 hover:text-gray-900 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-100"
-          onClick={copyCode}
-          aria-label="Copy code"
-        >
-          <Icon name="lucide:copy" className="h-4 w-4" />
-        </button>
+        <CopyButton text={currentCode} />
       </div>
     </div>
   );

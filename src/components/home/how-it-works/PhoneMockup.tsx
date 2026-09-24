@@ -77,7 +77,7 @@ const PhoneMockup = ({ message, variant = "ios", className, shadow, size }: Phon
       </div>
 
       {shadow && (
-        <div className="absolute right-0 -bottom-20 left-0 z-60 h-10 rotate-x-60 rounded-full bg-black/35 blur-[13px]" />
+        <div className="absolute -bottom-19 left-1/2 mt-2 h-10 w-[250px] -translate-x-1/2 bg-[radial-gradient(43.56%_20.27%_at_50%_50%,#333333_14%,rgba(217,217,217,0)_100%)] opacity-60 sm:-mt-4 sm:h-12 sm:w-[300px] lg:h-16" />
       )}
     </div>
   );

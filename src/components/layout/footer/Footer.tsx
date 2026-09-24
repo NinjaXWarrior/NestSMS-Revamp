@@ -46,7 +46,11 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
             </Link>
 
             <div className="flex items-center gap-2">
-              <Text className="">Our Socials :</Text>
+              <Text
+                className={cn("text-sm font-medium", invertColors ? "text-white" : "text-gray-600")}
+              >
+                Our Socials :
+              </Text>
               <div className="flex items-center gap-1">
                 {SOCIAL_PROOF.social.icons.map((icon) => (
                   <Link
@@ -89,7 +93,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
               </Text>
 
               {/* Desktop Payment + AI */}
-              <div className="hidden flex-wrap justify-between gap-4 sm:flex lg:flex-col">
+              <div className="hidden flex-wrap justify-between gap-2 sm:flex lg:flex-col">
                 {/* Payment Gateways */}
                 <FlexColumn className="mt-4 gap-3">
                   <Text
@@ -290,6 +294,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                     className={cn(
                       invertColors ? "text-white/70" : "text-gray-500",
                       invertColors ? "hover:text-white" : "hover:text-gray-900",
+                      "hover:text-primary hover:underline",
                     )}
                   >
                     {link.label}

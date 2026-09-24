@@ -24,11 +24,10 @@ export function CopyButton({ text }: CopyButtonProps) {
     <button
       type="button"
       onClick={copy}
-      className="inline-flex items-center gap-2 text-sm font-medium text-gray-700 transition-colors dark:text-gray-300"
+      className="absolute top-2 right-2 inline-flex items-center gap-2 text-sm font-medium text-gray-700 transition-colors dark:text-gray-300"
       aria-label="Copy code"
     >
-      <Icon name="lucide:copy" />
-      <span>{copied ? "Copied" : "Copy"}</span>
+      {copied ? <Icon name="akar-icons:check" /> : <Icon name="lucide:copy" />}
     </button>
   );
 }

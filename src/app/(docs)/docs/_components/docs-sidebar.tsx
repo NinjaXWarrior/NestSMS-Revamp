@@ -77,8 +77,8 @@ function TreeNodes({ nodes, pathname }: { nodes: Node[]; pathname: string | null
                   href={item.url}
                   className={`block text-sm font-medium transition-colors ${
                     pathname === item.url
-                      ? "dark:text-primary text-black"
-                      : "text-[#4B5563]/80 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
+                      ? "text-primary"
+                      : "hover:text-primary text-[#4B5563]/80 dark:text-gray-400 dark:hover:text-gray-100"
                   }`}
                 >
                   {item.name}

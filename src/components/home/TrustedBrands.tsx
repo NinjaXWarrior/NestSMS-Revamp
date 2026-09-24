@@ -18,14 +18,16 @@ export default function TrustedBrandsSection({
   pillClassName = "",
   headerContainerClassName = "",
   rootClassName = "",
+  SLICE = 9,
 }: {
   title?: React.ReactNode;
   containerClassName?: string;
   cardClassName?: string;
   pillClassName?: string;
   headerContainerClassName?: string;
-
+  slide?: number;
   rootClassName?: string;
+  SLICE?: number;
 }) {
   const brands = TRUSTED_BRANDS as TrustedBrand[];
 
@@ -46,7 +48,7 @@ export default function TrustedBrandsSection({
             containerClassName,
           )}
         >
-          {brands.map((brand) => (
+          {brands.slice(0, SLICE).map((brand) => (
             <div
               key={brand.id}
               className={cn("min-w-0 flex-[0_0_auto] shrink-0 rounded-full", cardClassName)}
@@ -64,7 +66,7 @@ export default function TrustedBrandsSection({
                     alt={`${brand.name} logo`}
                     height={60}
                     width={135}
-                    className={cn("object-contain object-center px-4 lg:px-6", brand.className)}
+                    className={cn("object-contain object-center px-4 xl:px-6", brand.className)}
                     sizes="(max-width: 640px) 144px, 150px"
                   />
                 </div>

@@ -25,6 +25,7 @@ export default function TrustedTeamsSection() {
       <Container className="py-12">
         <Container fluid={true} className="! rounded-xl bg-white">
           <TrustedBrandsSection
+            SLICE={10}
             title={
               <span className="font-medium">
                 Already Helping <span className="text-primary">Hundreds</span> of Teams. Why Not

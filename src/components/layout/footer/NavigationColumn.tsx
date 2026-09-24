@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Text } from "@/components/common/layout";
+import { cn } from "@/lib/utils";
 import { FooterLink } from "@/types/Footer";
 
 export default function NavigationColumn({
@@ -33,11 +34,12 @@ export default function NavigationColumn({
             >
               <Text
                 variant="paragraphMedium"
-                className={
+                className={cn(
                   invertColors
                     ? "text-white/80 group-hover:text-white"
-                    : "group-hover:text-primary text-gray-600"
-                }
+                    : "group-hover:text-primary text-gray-600",
+                  "hover:underline",
+                )}
               >
                 {link.label}
               </Text>

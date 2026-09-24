@@ -35,7 +35,7 @@ export default function WhyChooseUsSection() {
             </Text>
             <Text
               variant="paragraphMedium"
-              className="text-xl! font-medium text-gray-600 lg:leading-relaxed!"
+              className="text-base font-medium text-gray-600 lg:leading-relaxed! xl:text-xl!"
             >
               {description}
             </Text>

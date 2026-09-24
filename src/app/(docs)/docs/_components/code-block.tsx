@@ -83,7 +83,7 @@ export function CodeBlock({
         </pre>
         {!filename && !language && (
           <button
-            className="absolute top-3 right-3 z-10 rounded-md border-gray-200 text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:text-gray-100"
+            className="absolute top-3 right-3 z-10 rounded-md border-gray-200 bg-transparent! text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:text-gray-100"
             onClick={copyCode}
             aria-label="Copy code"
           >
