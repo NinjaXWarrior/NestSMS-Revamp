@@ -131,7 +131,10 @@ export default function MissionVisionSection() {
                     {`0${index + 1}`}
                   </Text>
                 </div>
-                <div className="relative aspect-square w-full overflow-hidden rounded-2xl lg:max-w-sm">
+                <div
+                  className="relative aspect-square w-full overflow-hidden rounded-2xl lg:max-w-sm"
+                  style={{ position: "relative" }}
+                >
                   <Image
                     src={card.image}
                     alt={card.imageAlt}

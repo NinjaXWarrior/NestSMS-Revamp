@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/providers/ThemeProvider";
 import "./globals.css";
 import Chatwoot from "@/components/reusable/Chatwoot";
 import ScrollToTop from "@/components/reusable/ScrollToTop";
+import Signature from "../components/home/Signature";
 
 export const metadata: Metadata = {
   title: "Nest SMS | Bulk SMS Service in Nepal | SMS Marketing Platform",
@@ -44,6 +45,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <Signature />
           <Chatwoot />
           <ScrollToTop />
           <LocaleProvider>{children}</LocaleProvider>

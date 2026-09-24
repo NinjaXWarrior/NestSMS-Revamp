@@ -2,7 +2,7 @@ import { Text } from "@/components/common/layout";
 
 export function JourneySectionHeading() {
   return (
-    <div className="mx-auto mb-6 max-w-3xl px-6 text-center lg:mb-10">
+    <div className="mx-auto mb-6 max-w-3xl px-6 text-center lg:mb-6">
       <Text
         as="h2"
         variant="heading2"

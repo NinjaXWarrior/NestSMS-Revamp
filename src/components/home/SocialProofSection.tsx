@@ -35,6 +35,7 @@ export default function SocialProofSection() {
                 <div
                   key={i}
                   className="relative size-12 overflow-hidden rounded-full border-2 border-white bg-gray-200"
+                  style={{ position: "relative" }}
                 >
                   <Image src={avatar} alt={`User ${i + 1}`} fill className="object-cover" />
                 </div>
@@ -55,7 +56,7 @@ export default function SocialProofSection() {
         {/* Card 3 & 4 Stack: Messages & Brands */}
         <div className="flex flex-col gap-4">
           {/* Top: Messages Delivered */}
-          <div className="flex flex-1 flex-col justify-between rounded-[1.5rem] bg-gradient-to-br from-[#dce8fd] to-[#f2f6fb] p-8">
+          <div className="flex flex-1 flex-col justify-between rounded-[1.5rem] bg-linear-to-br from-[#dce8fd] to-[#f2f6fb] p-8">
             <div className="flex flex-col gap-2">
               <Text variant="labelLarge" weight="bold" className="text-slate-900">
                 {messages.title}

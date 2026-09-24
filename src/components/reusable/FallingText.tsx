@@ -35,7 +35,7 @@ export default function FallingText({
   const canvasContainerRef = useRef<HTMLDivElement>(null);
 
   const [isTriggered, setIsTriggered] = useState(trigger === "auto");
-  const inView = useInViewTrigger(containerRef, 0.2, "0px 0px -10% 0px", trigger === "scroll");
+  const inView = useInViewTrigger(containerRef, 0.2, "10px 0px -12% 10px", trigger === "scroll");
 
   const shouldRun = trigger === "scroll" ? inView : isTriggered;
 
