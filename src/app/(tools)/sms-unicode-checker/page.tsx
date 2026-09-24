@@ -12,11 +12,11 @@ import UnicodeToolClient from "./_components/UnicodeToolClient";
 const SLUG = "unicode-length";
 
 export const metadata = {
-  title: "SMS Character Counter - Count SMS Length, Limit and Price",
+  title: "SMS Unicode Checker - Check Unicode SMS Characters",
   description:
     "Check your SMS for Unicode characters, encoding, and character limits. Use our free SMS Unicode Checker to see how your message will be counted before sending.",
   openGraph: {
-    title: "SMS Character Counter - Count SMS Length, Limit and Price",
+    title: "SMS Unicode Checker - Check Unicode SMS Characters",
     description:
       "Check your SMS for Unicode characters, encoding, and character limits. Use our free SMS Unicode Checker to see how your message will be counted before sending.",
     url: "/images/seo/nest_sms_og_image.png",
@@ -33,7 +33,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SMS Character Counter - Count SMS Length, Limit and Price",
+    title: "SMS Unicode Checker - Check Unicode SMS Characters",
     description:
       "Check your SMS for Unicode characters, encoding, and character limits. Use our free SMS Unicode Checker to see how your message will be counted before sending.",
     images: ["/images/seo/nest_sms_og_image.png"],

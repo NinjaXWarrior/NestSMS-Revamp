@@ -22,7 +22,7 @@ export const FOOTER_NAVIGATION: FooterNavigationGroups = {
 };
 
 export const CONTACT_INFO: FooterLink[] = [
-  { label: "Call us : +977-9815-1111-99", href: "tel:+9779815111199" },
+  { label: "Call us : +977-9715-1111-99", href: "tel:+9779815111199" },
   {
     label: "Kupondole, Lalitpur, Nepal",
     href: "https://maps.app.goo.gl/UgZPuiogk4TA9qPaA",

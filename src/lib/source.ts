@@ -16,18 +16,6 @@ export function getToolDoc(slug: string) {
 
 export type ToolDoc = NonNullable<ReturnType<typeof getToolDoc>>;
 
-/**
- * FAQ articles under `/faq`.
- *
- * Like `toolDocs`, this is a flat collection with no `meta.json` — grouping
- * comes from the `category` frontmatter field, not folder structure, so
- * authors can nest files into subfolders purely for their own organization
- * without it affecting the site.
- *
- * Route segments can be nested (e.g. `content/faq/sender-ids/foo.mdx` ->
- * `/faq/sender-ids/foo`), so lookups take the full slug array joined back
- * into a path, mirroring how `info.path` is stored.
- */
 export type FaqDoc = (typeof faq)[number];
 
 export function getAllFaqs(): FaqDoc[] {

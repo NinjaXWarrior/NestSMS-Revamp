@@ -1,4 +1,12 @@
 {
   "title": "Framework Quickstarts",
-  "pages": ["nextjs", "javascript", "python", "php", "react", "vue"]
+  "pages": [
+    "[Get Started](/docs/frameworks)",
+    "nextjs",
+    "javascript",
+    "python",
+    "php",
+    "react",
+    "vue"
+  ]
 }

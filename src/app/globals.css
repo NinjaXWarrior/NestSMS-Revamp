@@ -286,7 +286,7 @@ button {
 }
 
 .docs-content code:not(pre code) {
-  @apply text-primary rounded px-1.5 py-0.5 font-mono text-sm dark:border-gray-700 dark:bg-gray-800 dark:text-[#BE7AF0];
+  @apply text-primary;
 }
 
 .docs-content pre {

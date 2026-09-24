@@ -50,13 +50,13 @@ export function DocsSearch() {
     return (
       <button
         onClick={() => setIsOpen(true)}
-        className="hover:border-primary dark:hover:border-primary flex w-full max-w-md items-center gap-2 rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-600 transition-colors hover:text-gray-900 xl:min-w-xs dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:text-gray-100"
+        className="hover:border-primary dark:hover:border-primary flex w-full max-w-md items-center gap-2 rounded-sm border border-gray-300 bg-white px-1.5 py-1.5 text-sm text-gray-600 transition-colors hover:text-gray-900 xl:min-w-xs dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:text-gray-100"
         aria-label="Search documentation"
       >
         <Icon name="lucide:search" />
         <span className="flex-1 text-left text-sm">Search docs...</span>
-        <kbd className="flex items-center justify-center rounded border border-gray-300 bg-gray-100 px-2 pt-1 pb-0.5 text-xs font-semibold dark:border-gray-600 dark:bg-gray-700 dark:text-white!">
-          CTL + K
+        <kbd className="flex items-center justify-center rounded border-gray-300 bg-gray-100 px-2 pt-1 pb-0.5 text-xs font-semibold dark:border-gray-600 dark:bg-gray-700 dark:text-white!">
+          CTL+K
         </kbd>
       </button>
     );

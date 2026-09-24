@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getBreadcrumbItems } from "fumadocs-core/breadcrumb";
 import { DocsBreadcrumbs, docsMdxComponents } from "@/app/(docs)/docs/_components";
 import TableOfContents from "@/components/docs/TableOfContents";
@@ -14,7 +14,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { mdxPath } = await params;
-  const page = docsSource.getPage(mdxPath);
+  const page = getDocsPage(mdxPath);
   if (!page) return {};
 
   return { title: page.data.title, description: page.data.description };
@@ -22,7 +22,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function DocsPage({ params }: PageProps) {
   const { mdxPath } = await params;
-  const page = docsSource.getPage(mdxPath);
+
+  if (mdxPath?.join("/") === "frameworks/get-started") {
+    redirect("/docs/frameworks");
+  }
+
+  const page = getDocsPage(mdxPath);
 
   if (!page) notFound();
 
@@ -48,4 +53,12 @@ export default async function DocsPage({ params }: PageProps) {
       </div>
     </div>
   );
+}
+
+function getDocsPage(mdxPath?: string[]) {
+  if (mdxPath?.join("/") === "frameworks") {
+    return docsSource.getPage(["frameworks", "get-started"]);
+  }
+
+  return docsSource.getPage(mdxPath);
 }
