@@ -124,7 +124,10 @@ export function DesktopCardStack() {
 
   return (
     <section className="overflow-hidden">
-      <div ref={bulkSmmSectionRef} className="relative min-h-screen! py-6 sm:py-8">
+      <div
+        ref={bulkSmmSectionRef}
+        className="relative py-6 sm:py-8 lg:min-h-screen 2xl:min-h-[85vh]!"
+      >
         <SectionHeading />
 
         <div className="relative z-99 mx-auto flex w-full max-w-275 flex-col gap-8 pb-12 lg:min-h-115! 2xl:min-h-[60vh]! 2xl:max-w-300">

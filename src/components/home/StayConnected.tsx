@@ -6,7 +6,7 @@ import { Text } from "../common/layout";
 import FallingText from "../reusable/FallingText";
 
 const ICON_STYLES = [
-  "right-[60%] bottom-8 -rotate-6 size-16 md:size-15",
+  "right-[60%] bottom-8 -rotate-6 size-16 md:size-15 ",
   "right-[40%] bottom-6 size-16 md:size-18 rotate-6",
   "right-[20%] bottom-7 size-16 md:size-18 -rotate-6",
   "right-[4%] bottom-20 size-16 md:size-18 rotate-12",
@@ -44,6 +44,7 @@ export default function StayConnected() {
               key={icon.name}
               onDoubleClick={() => openLink(icon.href)}
               className={`absolute cursor-grabbing! drop-shadow-lg ${ICON_STYLES[index] || ""}`}
+              style={{ position: "absolute" }}
             >
               <Image
                 src={icon.src}
@@ -65,6 +66,7 @@ export default function StayConnected() {
             key={`static-${icon.name}`}
             onDoubleClick={() => openLink(icon.href)}
             className={`absolute drop-shadow-lg ${ICON_STYLES[index] || ""}`}
+            style={{ position: "absolute" }}
           >
             <Image
               src={icon.src}

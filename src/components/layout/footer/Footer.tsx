@@ -249,7 +249,10 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
           </div>
 
           {/* Decorative Background Graphic - Desktop */}
-          <div className="pointer-events-none relative hidden h-25 w-full items-end justify-center opacity-40 select-none sm:flex md:mt-6! md:h-32 lg:h-64">
+          <div
+            className="pointer-events-none relative hidden h-25 w-full items-end justify-center opacity-40 select-none sm:flex md:mt-6! md:h-32 lg:h-64"
+            style={{ position: "relative" }}
+          >
             <Image
               src="/images/shared/footer/nestsms.svg"
               alt="Nest SMS Background"

@@ -188,9 +188,7 @@ export function useFallingPhysics(
       Render.stop(render);
       Runner.stop(runner);
       Mouse.clearSourceEvents(mouse);
-      if (render.canvas && canvasContainer.contains(render.canvas)) {
-        canvasContainer.removeChild(render.canvas);
-      }
+      render.canvas?.remove();
       World.clear(engine.world, false);
       Engine.clear(engine);
     };

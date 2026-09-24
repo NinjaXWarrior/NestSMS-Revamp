@@ -392,7 +392,7 @@ export const SOCIAL_PROOF: SocialProofData = {
     title: "Stay Connected\nWith Us",
     icons: [
       { name: "LinkedIn", src: "/images/icons/youtube.svg", href: "https://www.linkedin.com/company/nest-nepal" },
-      { name: "WhatsApp", src: "/images/icons/twiteer.svg", href: "https://wa.me/9779801234567" },
+      { name: "twitter X", src: "/images/icons/twiteer.svg", href: "https://x.com/NestSMS" },
       { name: "Instagram", src: "/images/icons/instagram.svg", href: "https://www.instagram.com/nestnepal" },
       { name: "Facebook", src: "/images/icons/facebook.svg", href: "https://www.facebook.com/nestnepal" }
     ]
@@ -440,7 +440,7 @@ export const WHY_CHOOSE_US_DATA: WhyChooseUsData = {
   ],
   cta: {
     label: "Get started",
-    href: "/contact-us",
+    href: "https://myaccount.nestsms.com/",
   },
 };
 

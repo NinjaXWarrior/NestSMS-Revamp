@@ -22,6 +22,7 @@ export default function PhotoStack() {
       {ABOUT_PHOTOS.map((photo) => (
         <div
           key={photo.src}
+          style={{ position: "relative" }}
           className={cn(
             "relative shrink-0 overflow-hidden rounded-lg border-[6px] border-white",
             "shadow-[0_12px_32px_-10px_#0f172a66]",

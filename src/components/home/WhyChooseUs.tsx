@@ -45,7 +45,7 @@ export default function WhyChooseUsSection() {
           <ul className="flex flex-col gap-3">
             {features.map((feature, index) => (
               <li key={index} className="flex items-start gap-3">
-                <div className="mt-0.5 flex-shrink-0">
+                <div className="mt-0.5 shrink-0">
                   <Icon name="lucide:check" className="text-primary h-5 w-5" />
                 </div>
                 <Text variant="paragraphMedium" className="text-gray-700">
