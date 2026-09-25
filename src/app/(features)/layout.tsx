@@ -30,7 +30,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <div className="lg:col-span-3 lg:hidden">
             <AllFeatureDropdown />
           </div>
-          <FlexColumn className="lg:col-span-9">{children}</FlexColumn>
+          <FlexColumn className="relative lg:col-span-9">{children}</FlexColumn>
         </div>
       </Container>
       <Footer invertColors />

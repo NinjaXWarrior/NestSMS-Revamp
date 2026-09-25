@@ -18,7 +18,7 @@ export default function FaqAccordionItem({ title, slug, isOpen, onToggle }: FaqA
       <button
         onClick={onToggle}
         className={cn(
-          "group flex w-full items-center justify-between rounded-sm px-4 py-3.5 text-left transition-colors hover:bg-blue-50 sm:px-5",
+          "group flex w-full justify-between rounded-sm px-2 py-2.5 text-left transition-colors hover:bg-blue-50 sm:px-5 sm:py-3.5",
           isOpen && "bg-blue-50",
         )}
       >
@@ -33,8 +33,8 @@ export default function FaqAccordionItem({ title, slug, isOpen, onToggle }: FaqA
         </Text>
         <ChevronDown
           className={cn(
-            "h-4 w-4 shrink-0 transition-all duration-200",
-            isOpen ? "rotate-180 text-[#0565EB]" : "text-slate-300 group-hover:text-[#0565EB]",
+            "mt-0.5 h-4 w-4 shrink-0 transition-all duration-200",
+            isOpen ? "text-primary rotate-180" : "group-hover:text-primary text-slate-300",
           )}
         />
       </button>

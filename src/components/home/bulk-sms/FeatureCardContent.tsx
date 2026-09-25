@@ -25,7 +25,7 @@ export function FeatureCardContent({ data, index }: FeatureCardContentProps) {
       {/* Left Content */}
       <div className="p-4 md:p-6 xl:pl-13 2xl:p-10!">
         <span
-          className={`mb-4 inline-block rounded-full border-[1.4px] px-4 pt-1.5 pb-1 text-[14px] font-medium ${
+          className={`mb-4 hidden rounded-full border-[1.4px] px-4 pt-1.5 pb-1 text-[14px] font-medium lg:inline-block ${
             index % 2 === 0 ? "border-white text-white" : "border-[#1a2540] text-[#1a2540]"
           }`}
         >
@@ -35,12 +35,20 @@ export function FeatureCardContent({ data, index }: FeatureCardContentProps) {
         <Text
           as="h3"
           variant="heading3"
-          className={`mb-4 max-w-105 lg:text-[30px]! ${
+          className={`mb-2 max-w-105 lg:mb-4 lg:text-[30px]! ${
             index % 2 === 0 ? "text-white" : "text-black"
           } leading-[1.18] font-semibold!`}
         >
           {data.title}
         </Text>
+
+        <span
+          className={`inline-block pb-1 font-semibold lg:hidden ${
+            index % 2 === 0 ? "border-white text-white" : "border-[#1a2540] text-[#6B7280]"
+          }`}
+        >
+          {data.tag}
+        </span>
 
         <p className="leading- mb-6 max-w-120 text-lg! font-medium">{data.desc}</p>
 

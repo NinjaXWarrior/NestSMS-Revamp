@@ -45,9 +45,9 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <ScrollToTop />
           <Signature />
           <Chatwoot />
-          <ScrollToTop />
           <LocaleProvider>{children}</LocaleProvider>
         </ThemeProvider>
       </body>

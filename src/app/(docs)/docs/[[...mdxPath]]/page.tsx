@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { getBreadcrumbItems } from "fumadocs-core/breadcrumb";
 import { DocsBreadcrumbs, docsMdxComponents } from "@/app/(docs)/docs/_components";
+import TopGradient from "@/app/(marketing)/faq/_components/TopGradient";
 import TableOfContents from "@/components/docs/TableOfContents";
 import { docsSource } from "@/lib/source";
 import { cn } from "@/lib/utils";
@@ -33,14 +34,15 @@ export default async function DocsPage({ params }: PageProps) {
 
   const MdxContent = page.data.body;
   const breadcrumbs = getBreadcrumbItems(page.url, docsSource.pageTree);
-  const isApiReference = mdxPath?.join("/") === "api-reference";
+  const isApiReference = mdxPath?.join("/") === "frameworks";
   const hideAside = (page.data as { hideAside?: boolean }).hideAside ?? isApiReference;
 
   return (
-    <div className="mx-auto py-8 sm:px-6 sm:py-12 md:px-8 lg:py-6">
+    <div className="relative mx-auto py-8 sm:px-6 sm:py-12 md:px-8 lg:py-6">
       <div
         className={cn("grid gap-4 lg:gap-12", !hideAside && "xl:grid-cols-[minmax(0,1fr)_250px]")}
       >
+        {hideAside && <TopGradient />}
         <article className="docs-content min-w-0 pb-20">
           <DocsBreadcrumbs items={breadcrumbs} />
           <MdxContent components={docsMdxComponents} />

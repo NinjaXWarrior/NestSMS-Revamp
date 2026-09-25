@@ -264,6 +264,19 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
 
           {/* Mobile Decorative NEST SMS */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden sm:hidden">
+            {invertColors ? (
+              <div className="absolute top-[25%] right-0 -translate-y-full min-[500px]:top-[25%] min-[600px]:top-[22%]">
+                <p className="relative z-99 mr-6 origin-right -rotate-90 bg-linear-to-b from-white/20 to-white/0 bg-clip-text text-[42vw] leading-none font-semibold tracking-tighter whitespace-nowrap text-transparent min-[400px]:text-[28vw]">
+                  NEST SMS
+                </p>
+              </div>
+            ) : (
+              <div className="absolute top-[25%] right-0 -translate-y-full min-[500px]:top-[25%] min-[600px]:top-[22%]">
+                <p className="mr-6 origin-right -rotate-90 bg-linear-to-b from-[#0EA5E9]/1 via-[#0EA5E9]/5 to-white bg-clip-text text-[42vw] leading-none font-semibold tracking-tighter whitespace-nowrap text-transparent min-[400px]:text-[28vw]">
+                  NEST SMS
+                </p>
+              </div>
+            )}
             <div className="absolute top-[25%] right-0 -translate-y-full min-[500px]:top-[25%] min-[600px]:top-[22%]">
               <p className="mr-6 origin-right -rotate-90 bg-linear-to-b from-[#0EA5E9]/30 via-[#0EA5E9]/5 to-white bg-clip-text text-[42vw] leading-none font-semibold tracking-tighter whitespace-nowrap text-transparent min-[400px]:text-[28vw]">
                 NEST SMS
