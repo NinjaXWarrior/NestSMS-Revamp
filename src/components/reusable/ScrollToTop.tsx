@@ -25,14 +25,14 @@ export default function ScrollToTop() {
       aria-label="Scroll to top"
       onClick={scrollToTop}
       className={[
-        "fixed right-6 bottom-6 z-[9999]",
-        "flex h-11 w-11 items-center justify-center rounded-full lg:size-14",
+        "z fixed right-6 bottom-6 z-999 flex items-center justify-center bg-black",
+        "flex size-14 items-center justify-center rounded-full text-center",
         "bg-black text-white shadow-lg",
         "transition-all duration-300",
         visible
           ? "pointer-events-auto translate-y-0 opacity-100"
           : "pointer-events-none translate-y-4 opacity-0",
-      ].join("")}
+      ].join(" ")}
     >
       <Icon icon="bi:arrow-up" className="size-5 lg:size-6" />
     </button>

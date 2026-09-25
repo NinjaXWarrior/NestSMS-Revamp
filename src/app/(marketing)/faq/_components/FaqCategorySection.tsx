@@ -24,7 +24,7 @@ export default function FaqCategorySection({
 }: FaqCategorySectionProps) {
   return (
     <div className="rounded-sm bg-white p-2 ring-[0.8px] ring-[#E6E6E6]">
-      <div className="px-4 py-4 sm:px-5">
+      <div className="px-2 py-4 sm:px-5">
         <Text variant="paragraphLarge" weight="semibold" className="text-slate-900">
           {category}
         </Text>

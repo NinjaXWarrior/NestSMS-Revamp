@@ -62,7 +62,7 @@ export default function FaqResultsList({
                   >
                     {item.title}
                   </Text>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-slate-300 group-hover:text-[#0565EB]" />
+                  <ChevronRight className="group-hover:text-primary h-4 w-4 shrink-0 text-slate-300" />
                 </Link>
               ))}
             </div>

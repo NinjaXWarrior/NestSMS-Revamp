@@ -400,6 +400,26 @@ th {
   transform: rotate(-15deg);
 }
 
+@media screen and (max-width: 1025px) {
+  .gradient-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    /* Make it larger so rotation doesn't expose corners */
+    inset: -30%;
+
+    background:
+      linear-gradient(to bottom right, #13acf1 0%, #096a95 50.2%) bottom right / 50.2% 50.2%
+        no-repeat,
+      linear-gradient(to bottom left, #13acf1 0%, #096a95 50.2%) bottom left / 50.2% 50.2% no-repeat,
+      linear-gradient(to top left, #13acf1 0%, #096a95 50.2%) top left / 50.2% 50% no-repeat,
+      linear-gradient(to top right, #13acf1 0%, #096a95 50.2%) top right / 50.2% 50.2% no-repeat;
+
+    transform: rotate(-10deg);
+  }
+}
+
 /* ── Hide reCAPTCHA v3 floating badge ──────────────────────────────────────
    The badge is hidden visually but kept in the DOM so the SDK still works.
    Per Google policy, usage must be disclosed in your privacy policy / ToS.

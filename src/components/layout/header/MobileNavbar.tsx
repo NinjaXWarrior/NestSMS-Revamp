@@ -29,19 +29,24 @@ export function MobileNavbar() {
 
   // locks the scroll behaviour when menu panel is opened
   useEffect(() => {
-    if (typeof document !== "undefined") {
-      document.body.style.overflow = isMenuOpen ? "hidden" : "";
-    }
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = isMenuOpen ? "hidden" : previousOverflow;
+
     if (isMenuOpen) {
       lenis?.stop();
     } else {
       lenis?.start();
     }
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      lenis?.start();
+    };
   }, [isMenuOpen, lenis]);
 
   return (
     <>
-      <FlexRow className="items-center gap-2 lg:hidden">
+      <FlexRow className="pointer-events-auto items-center gap-2 lg:hidden">
         <Link href={GET_STARTED_URL} passHref>
           <Button variant="default" size="md" className="w-auto">
             Get Started
@@ -52,7 +57,7 @@ export function MobileNavbar() {
           type="button"
           onClick={() => setIsMenuOpen((prev) => !prev)}
           className="flex items-center justify-center rounded-sm p-2"
-          aria-label="Toggle menu"
+          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMenuOpen}
         >
           <AnimatedMenuIcon isOpen={isMenuOpen} className="h-7 w-7" />

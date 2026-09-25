@@ -3,8 +3,8 @@ import Image from "next/image";
 export default function TopGradient() {
   return (
     <div className="">
-      <div className="absolute top-2 right-2 left-2 z-30 h-screen overflow-hidden bg-linear-to-t from-white lg:rounded-t-2xl" />
-      <div className="absolute top-2 right-2 left-2 z-20 h-screen overflow-hidden bg-linear-to-b from-[#AACEFF] via-[#AACEFF]/20 lg:rounded-t-2xl">
+      <div className="absolute top-0 right-0 left-0 z-30 h-screen overflow-hidden bg-linear-to-t from-white lg:top-2 lg:right-2 lg:left-2 lg:rounded-t-2xl" />
+      <div className="absolute top-0 right-0 left-0 z-20 h-screen overflow-hidden from-[#AACEFF] via-[#AACEFF]/20 lg:top-2 lg:right-2 lg:left-2 lg:rounded-t-2xl lg:bg-linear-to-b">
         <Image
           src={"/images/shared/backgrounds/sms_background.avif"}
           alt="Clouds background"

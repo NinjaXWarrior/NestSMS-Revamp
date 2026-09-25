@@ -18,7 +18,7 @@ export default function MenuPanel({ isMenuOpen, openItemId, toggleItem, onClose 
   return (
     <div
       className={cn(
-        "fixed inset-x-0 bottom-0 z-40 overflow-y-auto lg:hidden",
+        "fixed inset-x-0 bottom-0 z-999 overflow-y-auto overscroll-contain lg:hidden",
         "top-15 bg-[#F3F4F6] px-4 pt-4 pb-8",
         "transition-all duration-300 ease-in-out",
         isMenuOpen ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-3 opacity-0",
