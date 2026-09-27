@@ -220,7 +220,7 @@ export default function PricingSection() {
       {/* Section Header */}
       <FlexColumn className="mb-12 items-center text-center">
         <Text as="h2" variant="heading2" weight="bold" className="mb-4 text-slate-900">
-          Flexible Bulk SMS Pricing in Nepal
+          Flexible Bulk SMS Price in Nepal
         </Text>
 
         <Text variant="paragraphMedium" className="text-[16px]! font-medium text-[#374151]">

@@ -112,6 +112,7 @@ export interface SmsCard {
   sender: string;
   time: string;
   msg: string;
+  mockup: string;
 }
 
 

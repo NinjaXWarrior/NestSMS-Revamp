@@ -4,7 +4,7 @@ import TrustedBrandsSection from "@/components/home/TrustedBrands";
 import WhyChooseUsSection from "@/components/home/WhyChooseUs";
 import SmoothScroll from "@/components/providers/smooth-scroll";
 import FaqSection from "@/components/reusable/FAQSection";
-import HomeSchema from "@/components/schemas/HomeSchema";
+import SEOSchema from "@/components/schemas/HomeSchema";
 import { HOME_FAQS } from "@/constants/faq-content";
 
 // Lazy-loaded below-the-fold sections
@@ -51,7 +51,7 @@ export const metadata = {
 export default function Homepage() {
   return (
     <div className="max-w-screen overflow-hidden">
-      <HomeSchema />
+      <SEOSchema />
       <SmoothScroll>
         <HeroSection />
         <TrustedBrandsSection rootClassName="sm:pt-10! " />

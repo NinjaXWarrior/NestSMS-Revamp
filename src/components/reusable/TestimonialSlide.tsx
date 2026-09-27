@@ -46,28 +46,27 @@ export function TestimonialSlide({
 
             {elements}
           </div>
-          <div className="mb-8 text-lg leading-relaxed! text-gray-800 lg:mb-12 lg:text-2xl">
+          <div className="mb-8 text-lg leading-relaxed! text-gray-800 lg:mb-6 lg:text-2xl">
             <div dangerouslySetInnerHTML={{ __html: testimonial.quote }} />
-          </div>
-
-          {/* Rating */}
-          <div
-            className="mb-2 flex items-center gap-0.5"
-            role="img"
-            aria-label={`Rated ${testimonial.rating} out of 5 stars`}
-          >
-            {Array.from({ length: 5 }).map((_, i) => (
-              <Icon
-                key={i}
-                icon="ant-design:star-filled"
-                className="size-5 stroke-2 text-[#FEB100]!"
-              />
-            ))}
           </div>
 
           {/* Author Details & Logo */}
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-1">
+              {/* Rating */}
+              <div
+                className="mb-2 flex items-center gap-0.5"
+                role="img"
+                aria-label={`Rated ${testimonial.rating} out of 5 stars`}
+              >
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Icon
+                    key={i}
+                    icon="ant-design:star-filled"
+                    className="size-5 stroke-2 text-[#FEB100]!"
+                  />
+                ))}
+              </div>
               <Text variant="paragraphLarge" weight="semibold" color="brand" className="">
                 {testimonial.authorName}
               </Text>
@@ -77,10 +76,7 @@ export function TestimonialSlide({
             </div>
 
             {testimonial.companyLogo && (
-              <div
-                className={cn("relative h-8 w-24", testimonial.imageClassName)}
-                style={{ position: "relative" }}
-              >
+              <div className={cn("relative h-20 w-35")} style={{ position: "relative" }}>
                 <Image
                   src={testimonial.companyLogo}
                   alt="Company Logo"

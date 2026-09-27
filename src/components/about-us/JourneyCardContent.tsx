@@ -12,10 +12,10 @@ interface JourneyCardContentProps {
 export function JourneyCardContent({ data }: JourneyCardContentProps) {
   return (
     <div
-      className={`relative mx-auto min-h-100 w-full max-w-250 overflow-hidden rounded-lg bg-white text-left`}
+      className={`relative mx-auto min-h-100 w-full max-w-250 overflow-hidden rounded-xs bg-white text-left`}
     >
       {/* Full-width Image on Top */}
-      <div className="relative h-90 w-full overflow-hidden rounded-sm bg-gray-200 min-[1910px]:h-110!">
+      <div className="relative h-90 w-full overflow-hidden bg-gray-200 min-[1910px]:h-110!">
         <Image
           src={data.img}
           alt={"Nest SMS Journey"}
@@ -26,22 +26,22 @@ export function JourneyCardContent({ data }: JourneyCardContentProps) {
       </div>
 
       {/* Bottom Content: Date/Button on Left, Description on Right */}
-      <div className="grid grid-cols-1 gap-6 p-6 px-0! md:grid-cols-2 md:gap-8">
+      <div className="grid grid-cols-1 gap-6 p-6 px-0! md:grid-cols-5 md:gap-8">
         {/* Left Side: Date and Button */}
-        <div className="flex flex-col justify-between">
+        <div className="flex flex-col md:col-span-2">
           <div>
             <Text
               as="h3"
               variant="heading3"
-              className={`text-2xl leading-tight font-bold md:text-3xl lg:text-4xl`}
+              className={`text-2xl! leading-tight font-bold md:text-3xl`}
             >
               {data.period}
             </Text>
           </div>
 
-          <Link href={data.ctaHref} className="mt-6 flex items-center">
+          <Link href={data.ctaHref} className="mt-3 flex items-center">
             <div
-              className={`bg-primary inline-block h-10 w-fit! rounded-full px-7 py-2 text-center font-semibold text-white no-underline md:w-auto`}
+              className={`bg-primary inline-block h-10 w-fit! rounded-full px-5 py-2 text-center text-sm! font-semibold text-white no-underline md:w-auto`}
             >
               {data.ctaLabel}
             </div>
@@ -52,8 +52,8 @@ export function JourneyCardContent({ data }: JourneyCardContentProps) {
         </div>
 
         {/* Right Side: Description */}
-        <div className="flex items-center">
-          <p className={`text-base leading-relaxed`}>{data.description}</p>
+        <div className="flex items-center md:col-span-3">
+          <p className={`text-base font-medium sm:text-xl!`}>{data.description}</p>
         </div>
       </div>
     </div>

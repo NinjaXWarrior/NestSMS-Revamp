@@ -95,6 +95,7 @@ export const CARDS: SmsCard[] = [
     sender: "TNN_ALERT",
     time: "Today at 6:12 PM",
     msg: "🏷️ Flash sale starts now — 30% off sitewide till midnight.",
+    mockup:"/images/home/promotional.avif"
   },
   {
     tag: "Informational SMS",
@@ -104,6 +105,8 @@ export const CARDS: SmsCard[] = [
     sender: "NN_ALERT",
     time: "Today at 2:47 PM",
     msg: "⚠️ Water supply maintenance in Baneshwor, 10 AM–2 PM.",
+        mockup:"/images/home/information.avif"
+
   },
   {
     tag: "Transactional SMS",
@@ -113,6 +116,8 @@ export const CARDS: SmsCard[] = [
     sender: "NN_ALERT",
     time: "Today at 9:03 AM",
     msg: "✅ Order #4821 confirmed. Rs. 2,450 charged. Arriving Thu.",
+        mockup:"/images/home/transactional.avif"
+
   },
   {
     tag: "OTP SMS",
@@ -122,6 +127,8 @@ export const CARDS: SmsCard[] = [
     sender: "NN_AlERT",
     time: "Today at 7:30 AM",
     msg: "Your verification code is 482 913. Valid for 5 minutes.",
+        mockup:"/images/home/otp.avif"
+
   }
 ];
 
@@ -398,8 +405,8 @@ export const SOCIAL_PROOF: SocialProofData = {
     ]
   },
   reliability: {
-    title: "Commitment to Reliable Delivery",
-    stat: "99.9%",
+    title: "Commitment to Delivery",
+    stat: "98%",
     avatars: [
       "/images/home/aditya.png",
        "/images/home/somita.png",
@@ -411,7 +418,7 @@ export const SOCIAL_PROOF: SocialProofData = {
   },
   messages: {
     title: "Messages Delivered",
-    stat: "700 k+",
+    stat: "700k+",
     description: "Transactional and marketing SMS messages delivered by our valued clients."
   },
   brands: {
@@ -460,6 +467,15 @@ export const BULK_SMS_FEATURES: BulkSmsFeature[] = [
     title: "All Over Nepal Coverage",
     description: "Guaranteed message delivery across all 77 districts in Nepal with fast, high-priority direct channels over NTC and Ncell networks."
   },
+      {
+    id: "local-payments",
+    cardTitle: "Local Payment Gateways",
+    previewImage: "/images/home/payments.avif",
+    previewBackground: "bg-gradient-to-b from-[#eaf8ff] to-[#f2f7fc]",
+    icon: "fluent:wallet-credit-card-16-regular",
+    title: "Local Payment Gateways",
+    description: "Top up your SMS credit balance instantly using eSewa, Khalti, Fonepay, or direct local bank transfers without traditional complexities."
+  },
   {
     id: "security-2fa",
     cardTitle: "Advance 2FA Security",
@@ -487,13 +503,5 @@ export const BULK_SMS_FEATURES: BulkSmsFeature[] = [
     title: "Real-Time Carrier Analytics",
     description: "Track delivery receipts, open rates, and network performance in real-time across both NTC and Ncell telecom routes."
   },
-    {
-    id: "local-payments",
-    cardTitle: "Local Payment Gateways",
-    previewImage: "/images/home/payments.avif",
-    previewBackground: "bg-gradient-to-b from-[#eaf8ff] to-[#f2f7fc]",
-    icon: "fluent:wallet-credit-card-16-regular",
-    title: "Local Payment Gateways",
-    description: "Top up your SMS credit balance instantly using eSewa, Khalti, Fonepay, or direct local bank transfers without traditional complexities."
-  }
+
 ];
