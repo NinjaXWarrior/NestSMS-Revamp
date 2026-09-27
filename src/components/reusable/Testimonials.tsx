@@ -1,14 +1,16 @@
 "use client";
 
 import { useCallback } from "react";
+import { Icon } from "@iconify/react";
 import useEmblaCarousel from "embla-carousel-react";
 import { REVIEWS } from "@/constants/reviews";
+import { cn } from "@/lib/utils";
 import { Testimonial } from "@/types/Carousel";
 import { Container, Text } from "../common/layout";
 import { CarouselNavButtons } from "./CarouselNavButtons";
 import { TestimonialSlide } from "./TestimonialSlide";
 
-export default function TestimonialCarousel() {
+export default function TestimonialCarousel({ className }: { className?: string }) {
   // Initialize Embla with looping enabled
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
 
@@ -23,7 +25,7 @@ export default function TestimonialCarousel() {
   const testimonials = REVIEWS as Testimonial[];
 
   return (
-    <Container className="mb-6 py-6 sm:py-12">
+    <Container className={cn("mb-6 py-6 sm:py-12", className)}>
       {/* Header */}
       <div className="mb-6 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
         <div className="flex flex-col gap-2">
@@ -44,23 +46,29 @@ export default function TestimonialCarousel() {
         />
       </div>
 
-      {/* Carousel Viewport */}
-      <div className="overflow-hidden" ref={emblaRef}>
-        <div className="flex touch-pan-y">
-          {testimonials.map((testimonial) => (
-            <TestimonialSlide
-              key={testimonial.id}
-              testimonial={testimonial}
-              elements={
-                <CarouselNavButtons
-                  className="lg:hidden"
-                  onPrev={scrollPrev}
-                  onNext={scrollNext}
-                  buttonSize="size-10"
-                />
-              }
+      <div className="relative">
+        {/* Keep mobile controls outside Embla's moving track. */}
+        <div className="absolute inset-0 z-10 flex w-full flex-col gap-8 bg-transparent lg:hidden">
+          <div className="aspect-video h-fit w-full"></div>
+
+          <div className="relative z-99 flex items-center justify-between">
+            <Icon icon={"boxicons:quote-right-filled"} className="text-primary size-10" />
+            <CarouselNavButtons
+              className="lg:hidden"
+              onPrev={scrollPrev}
+              onNext={scrollNext}
+              buttonSize="size-10"
             />
-          ))}
+          </div>
+        </div>
+
+        {/* Carousel Viewport */}
+        <div className="overflow-hidden" ref={emblaRef}>
+          <div className="flex touch-pan-y">
+            {testimonials.map((testimonial) => (
+              <TestimonialSlide key={testimonial.id} testimonial={testimonial} />
+            ))}
+          </div>
         </div>
       </div>
     </Container>

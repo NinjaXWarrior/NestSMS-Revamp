@@ -13,7 +13,7 @@ export function TestimonialSlide({
 }) {
   return (
     <div className="min-w-0 flex-[0_0_100%]">
-      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-10 xl:grid-cols-5">
+      <div className="grid grid-cols-1 items-center gap-4 md:gap-8 lg:grid-cols-2 lg:gap-10 xl:grid-cols-5">
         {/* Left Side: Video/Image Placeholder */}
         <div
           className="relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-gray-50 lg:aspect-square xl:col-span-2"
@@ -24,7 +24,7 @@ export function TestimonialSlide({
               src={testimonial.videoThumbnail}
               alt="Testimonial video thumbnail"
               fill
-              className={cn("object-cover")}
+              className={cn("object-cover object-top")}
             />
           ) : null}
           {/* Play Button Overlay */}
@@ -41,10 +41,8 @@ export function TestimonialSlide({
 
         {/* Right Side: Content */}
         <div className="flex flex-col justify-center py-4 pr-4 lg:py-8 xl:col-span-3">
-          <div className="mb-8 flex items-center justify-between lg:mb-6">
+          <div className="mb-8 flex items-center justify-between opacity-0 lg:mb-6 lg:opacity-100">
             <Icon icon={"boxicons:quote-right-filled"} className="text-primary size-10" />
-
-            {elements}
           </div>
           <div className="mb-8 text-lg leading-relaxed! text-gray-800 lg:mb-6 lg:text-2xl">
             <div dangerouslySetInnerHTML={{ __html: testimonial.quote }} />

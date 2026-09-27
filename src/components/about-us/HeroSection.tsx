@@ -7,7 +7,7 @@ import PhotoStack from "./PhotoStack";
 export default function HeroSection() {
   const { title, description, primaryCta, secondaryCta } = ABOUT_HERO;
   return (
-    <section className="relative z-50 min-h-screen overflow-hidden pt-24 pb-14 md:pt-32 lg:m-2">
+    <section className="relative z-50 overflow-hidden pt-24 pb-14 md:pt-32 lg:m-2 lg:min-h-screen">
       <Container padding="default" className="relative z-20">
         <FlexColumn className="items-center gap-4 text-center">
           <Text
@@ -18,6 +18,7 @@ export default function HeroSection() {
           >
             {title}
           </Text>
+
           <Text variant="paragraphLarge" weight="semibold" className="max-w-2xl text-balance">
             {description}
           </Text>

@@ -31,7 +31,7 @@ export default function UnicodeChecker({
 
   return (
     <div className="grid items-end gap-8 backdrop-blur-sm lg:grid-cols-[1fr_auto] lg:gap-12 lg:p-8">
-      <FlexColumn className="gap-6 rounded-xl border! border-slate-200 bg-white/80 px-4 py-6 sm:px-6 md:rounded-2xl md:px-8 lg:h-125">
+      <FlexColumn className="gap-6 rounded-xl border! border-slate-200 bg-white/80 px-4 py-6 sm:px-6 md:rounded-2xl md:px-8 lg:min-h-125">
         <FlexColumn className="gap-2">
           <Flex className="mb-1 items-center justify-between">
             <Text
@@ -77,7 +77,7 @@ export default function UnicodeChecker({
         >
           Preview
         </Text>
-        <PhoneMockup shadow message={message} className="shrink-0 lg:h-125" />
+        <PhoneMockup iphoneFrame shadow message={message} className="shrink-0" />
       </FlexColumn>
     </div>
   );

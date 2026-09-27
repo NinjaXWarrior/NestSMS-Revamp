@@ -75,7 +75,7 @@ export default function MissionVisionSection() {
                 card.surfaceClassName,
               )}
             >
-              <FlexColumn className="max-w-[60%]! gap-4 lg:gap-6">
+              <FlexColumn className="gap-4 lg:max-w-[60%]! lg:gap-6">
                 <FlexRow className="items-start justify-between gap-4">
                   <Text as="h2" variant="heading3" weight="bold" className="text-slate-900">
                     {card.eyebrow}
