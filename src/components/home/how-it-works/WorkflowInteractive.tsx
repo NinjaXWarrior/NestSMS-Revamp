@@ -59,7 +59,7 @@ export default function WorkflowInteractive({ data }: WorkflowInteractiveProps) 
         }
       `}</style>
 
-      <div className="mx-auto mb-14 flex w-fit max-w-full flex-wrap items-center justify-center rounded-md bg-white/35 p-1 ring-slate-900/5">
+      <div className="mx-auto mb-6 flex w-fit max-w-full items-center justify-center rounded-md bg-white/35 p-1 ring-slate-900/5 md:mb-14">
         {data.map((tab, index) => {
           const isActive = activeIndex === index;
           return (
@@ -68,7 +68,7 @@ export default function WorkflowInteractive({ data }: WorkflowInteractiveProps) 
               type="button"
               onClick={() => handleManualClick(index)}
               className={cn(
-                "relative flex items-center gap-2 overflow-hidden rounded-[6px]! px-6 py-2.5 shadow-none! transition-all duration-300 focus:outline-none",
+                "relative flex items-center gap-2 overflow-hidden rounded-[6px]! px-4 py-2.5 shadow-none! transition-all duration-300 focus:outline-none sm:px-6",
                 isActive
                   ? "bg-white text-slate-900 shadow-sm"
                   : "text-slate-600 hover:bg-white/50 hover:text-slate-900",
@@ -84,7 +84,9 @@ export default function WorkflowInteractive({ data }: WorkflowInteractiveProps) 
 
               <Icon name={tab.tabIcon} className="relative z-10 h-4 w-4" />
               <Text variant="labelMedium" weight="semibold" className="inherit relative z-10">
-                {tab.tabLabel}
+                {tab.tabLabel.split(" ")[0]}{" "}
+                <span className="hidden sm:inline-flex">{tab.tabLabel.split(" ")[1]}</span>
+                {index == 2 && <span className="sm:hidden">SMS</span>}
               </Text>
             </button>
           );
@@ -93,7 +95,7 @@ export default function WorkflowInteractive({ data }: WorkflowInteractiveProps) 
 
       {/* Tab Content Area */}
       {/* We need relative layout for absolute positioning, but we also need a fixed or min-height so it doesn't collapse */}
-      <div className="relative mx-auto min-h-187.5 max-w-6xl lg:min-h-125">
+      <div className="relative mx-auto min-h-210 max-w-6xl lg:min-h-125">
         {data.map((tab, index) => {
           const isActive = activeIndex === index;
           return (
@@ -135,10 +137,17 @@ export default function WorkflowInteractive({ data }: WorkflowInteractiveProps) 
                       </div>
 
                       <div className="flex flex-col gap-1.5">
-                        <Text variant="labelLarge" weight="semibold" className="text-slate-900">
+                        <Text
+                          variant="paragraphMedium"
+                          weight="semibold"
+                          className="text-xl! text-slate-900"
+                        >
                           {feature.title}
                         </Text>
-                        <Text variant="paragraphSmall" className="leading-relaxed text-slate-600">
+                        <Text
+                          variant="paragraphSmall"
+                          className="text-base! leading-relaxed text-slate-600"
+                        >
                           {feature.description}
                         </Text>
                       </div>

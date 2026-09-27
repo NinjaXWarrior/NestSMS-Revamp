@@ -50,6 +50,7 @@ export interface SentTabProps {
 export interface PhoneMockupProps {
   message: string;
   variant?: "ios" | "android";
+  iphoneFrame?: boolean;
   className?: string;
   shadow?: boolean;
   size?: "small" | "medium" | "large";

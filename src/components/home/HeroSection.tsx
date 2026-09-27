@@ -64,7 +64,7 @@ export default function HeroSection() {
         </Flex>
       </FlexColumn>
 
-      <div className="min-h-[55vh] w-full border min-[1900px]:min-h-[40vh] lg:min-h-[50vh]">
+      <div className="w-full border min-[1900px]:min-h-[40vh] sm:min-h-[55vh] lg:min-h-[50vh]">
         <video
           src="/video/vdo.mp4"
           autoPlay

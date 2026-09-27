@@ -99,6 +99,15 @@ export const JOURNEY_IMAGE = {
 
 export const JOURNEY_MILESTONES: JourneyMilestone[] = [
   {
+    id: "2023-2025 ",
+    period: "2025-Present ",
+    description:
+      "Beginning with just a handful of clients, we have grown to support hundreds of organizations by delivering reliable, high-performance SMS solutions and dependable communication services that help every business succeed. ",
+    ctaLabel: "Learn more",
+    ctaHref: "/contact-us",
+    img:"/images/about-us/DSC03462.avif"
+  },
+    {
     id: "2025-Present ",
     period: "2025-Present ",
     description:

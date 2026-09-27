@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Container, FlexColumn, Text } from "@/components/common/layout";
 import { mdxComponentsTools } from "@/components/docs/MdxComponentsTools";

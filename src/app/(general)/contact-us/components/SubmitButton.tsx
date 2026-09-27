@@ -9,7 +9,7 @@ interface SubmitButtonProps {
 
 export default function SubmitButton({ isLoading = false, onWhatsAppClick }: SubmitButtonProps) {
   return (
-    <div className="flex items-center gap-4">
+    <div className="flex flex-col items-center gap-4 md:flex-row">
       <Button
         type="submit"
         disabled={isLoading}

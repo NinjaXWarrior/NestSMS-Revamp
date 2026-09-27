@@ -11,15 +11,17 @@ interface JourneyCardContentProps {
 
 export function JourneyCardContent({ data }: JourneyCardContentProps) {
   return (
-    <div className={`relative mx-auto min-h-100 overflow-hidden bg-white text-left`}>
+    <div
+      className={`relative mx-auto min-h-100 w-full max-w-300 overflow-hidden rounded-xs bg-white text-left lg:px-10`}
+    >
       {/* Full-width Image on Top */}
-      <div className="relative h-90 w-full overflow-hidden rounded-sm bg-gray-200 lg:min-h-120">
+      <div className="relative h-90 w-full overflow-hidden bg-gray-200 min-[1910px]:h-110!">
         <Image
           src={data.img}
           alt={"Nest SMS Journey"}
           fill
           className="object-cover object-top"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1800px"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1400px"
         />
       </div>
 
