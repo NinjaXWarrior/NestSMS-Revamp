@@ -93,7 +93,7 @@ const WORKFLOW_DATA = [
 // --- Main Component ---
 export default function HowItWorksWorkflow() {
   return (
-    <section className="relative mb-12! overflow-hidden bg-linear-to-b from-[#AACEFF] to-[#FFF8EB]/20 pt-10 sm:pt-20">
+    <section className="relative mb-12! overflow-hidden bg-linear-to-b from-[#AACEFF] to-[#FFF8EB]/20 pt-10 lg:pt-20">
       <div className="absolute top-0 right-0 left-0 h-10 bg-linear-to-b from-white"></div>
       <Container className="relative z-10">
         {/* Section Heading */}

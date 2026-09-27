@@ -99,30 +99,12 @@ export const JOURNEY_IMAGE = {
 
 export const JOURNEY_MILESTONES: JourneyMilestone[] = [
   {
-    id: "2024-present",
-    period: "2024 - Present",
+    id: "2025-Present ",
+    period: "2025-Present ",
     description:
-      "Nest SMS grew from a single delivery route into the platform hundreds of Nepali businesses send from every day — bulk campaigns, OTPs, and system alerts on one panel.",
+      "Beginning with just a handful of clients, we have grown to support hundreds of organizations by delivering reliable, high-performance SMS solutions and dependable communication services that help every business succeed. ",
     ctaLabel: "Learn more",
     ctaHref: "/contact-us",
-    img:"/images/about-us/mission.avif"
-  },
-  {
-    id: "2023",
-    period: "2023 - 2024",
-    description:
-      "We expanded our infrastructure to support high-volume messaging, partnering with both NTC and Ncell to ensure 99.9% delivery success across all 77 districts of Nepal.",
-    ctaLabel: "Explore features",
-    ctaHref: "/features",
-    img:"/images/about-us/mission.avif"
-  },
-  {
-    id: "2022",
-    period: "2022 - 2023",
-    description:
-      "Launched our developer-friendly API and comprehensive dashboard, making it easier than ever for businesses to integrate SMS into their workflows and track performance in real-time.",
-    ctaLabel: "View API docs",
-    ctaHref: "/docs",
-    img:"/images/about-us/mission.avif"
+    img:"/images/about-us/DSC03462.avif"
   },
 ];

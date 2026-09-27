@@ -47,7 +47,7 @@ export default function VcfToCsvPage() {
 
   return (
     <main>
-      <div className="relative z-50 rounded-t-xl pt-32 pb-6 md:pb-16 lg:m-2 lg:pt-32">
+      <div className="relative z-50 rounded-t-xl pt-32 pb-6 md:pb-16 lg:m-2 lg:pt-35!">
         <Container>
           <div className="flex flex-col items-center justify-center">
             <FlexColumn className="items-center gap-2 text-center">

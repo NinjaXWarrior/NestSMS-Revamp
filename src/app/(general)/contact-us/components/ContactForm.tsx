@@ -76,6 +76,17 @@ function ContactFormInner() {
     void handleSubmit(handleFormSubmit)(e);
   };
 
+  const handleWhatsApp = (data: ContactFormSchema) => {
+    const message = `Hello, my name is ${data.fullName} from ${data.organisation}. My email is ${data.email} and phone number is ${data.phone}. ${data.message} - Tier: ${data.tier}`;
+    const whatsappUrl = `https://wa.me/9779715111199?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+  };
+
+  const onWhatsAppClick = () => {
+    void handleSubmit(handleWhatsApp)();
+  };
+
   return (
     <form onSubmit={onFormSubmit} className="flex flex-col gap-10" noValidate>
       <FormFields register={register} errors={errors} />
@@ -90,11 +101,11 @@ function ContactFormInner() {
       {submitStatus === "success" && (
         <div
           role="status"
-          className="flex items-start gap-3 rounded-lg border border-green-200 bg-green-50 px-5 py-4"
+          className="flex items-start gap-3 rounded-lg border border-green-200 bg-green-100 px-5 py-4"
         >
           <p className="leading-relaxed text-green-700">
-            <strong>Message sent!</strong> We&apos;ve sent our company profile to your inbox. Our
-            team will be in touch within 1–2 business days.
+            <>Message sent! </> We&apos;ve sent our company profile to your inbox. Our team will be
+            in touch within 24 hrs.
           </p>
         </div>
       )}
@@ -110,7 +121,7 @@ function ContactFormInner() {
         </div>
       )}
 
-      <SubmitButton isLoading={isSubmitting} />
+      <SubmitButton isLoading={isSubmitting} onWhatsAppClick={onWhatsAppClick} />
     </form>
   );
 }

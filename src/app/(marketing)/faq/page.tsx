@@ -24,7 +24,7 @@ export default function FaqPage() {
     <>
       <FAQSchema />
       <TopGradient />
-      <Container className="z-50 max-w-5xl! pt-24 pb-12 lg:pt-32">
+      <Container className="z-50 max-w-5xl! pt-24 pb-12 lg:pt-35!">
         <div className="relative z-20">
           <FaqAccordionWrapper grouped={serializableGrouped} />
         </div>
