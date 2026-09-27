@@ -51,7 +51,7 @@ export default function TranslatorPage() {
   return (
     <>
       <Navbar />
-      <Container className="relative z-10 pt-20 sm:pt-24 lg:pt-32">
+      <Container className="relative z-10 pt-20 sm:pt-24 lg:pt-35!">
         <TranslatorHeader />
         <TranslatorInterface />
       </Container>

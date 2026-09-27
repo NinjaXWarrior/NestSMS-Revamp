@@ -41,7 +41,7 @@ export default async function LegalDetailPage({ params }: PageProps) {
       <TopGradient />
       <Navbar />
 
-      <Container className="relative z-50 max-w-6xl! pt-24 pb-12 lg:pt-32">
+      <Container className="relative z-50 max-w-6xl! pt-24 pb-12 lg:pt-35!">
         <DocsBreadcrumbs items={[{ name: "Home", url: "/" }, { name: doc.title }]} />
 
         <FlexColumn className="mb-4 gap-1">

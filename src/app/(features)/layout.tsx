@@ -11,7 +11,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <>
       <Navbar />
       <TopGradient />
-      <Container className="relative z-30 pt-24 pb-12 lg:pt-34">
+      <Container className="relative z-30 pt-24 pb-12 lg:pt-35!">
         {/* Page Header */}
         <div className="mb-6 sm:mb-8 lg:mb-12">
           <Text as="h1" variant="heading1" weight="bold" className="mb-1 text-slate-900">

@@ -46,7 +46,7 @@ export default function UrlShortenerPage() {
 
   const MdxContent = doc.body;
   return (
-    <section className="relative pt-24 lg:pt-34">
+    <section className="relative pt-24 lg:pt-35!">
       {/* Decorative subtle clouds background */}
       <div className="pointer-events-none absolute inset-0 bg-[url('/images/shared/clouds-bg.png')] bg-cover bg-top opacity-40 mix-blend-overlay" />
 

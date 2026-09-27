@@ -1,14 +1,13 @@
-import Link from "next/link";
 import Icon from "@/components/common/icon";
 import { Text } from "@/components/common/layout";
 import { Button } from "@/components/ui/button";
-import { PHONE_HREF } from "@/constants/navbar";
 
 interface SubmitButtonProps {
   isLoading?: boolean;
+  onWhatsAppClick: () => void;
 }
 
-export default function SubmitButton({ isLoading = false }: SubmitButtonProps) {
+export default function SubmitButton({ isLoading = false, onWhatsAppClick }: SubmitButtonProps) {
   return (
     <div className="flex items-center gap-4">
       <Button
@@ -36,21 +35,20 @@ export default function SubmitButton({ isLoading = false }: SubmitButtonProps) {
         )}
       </Button>
       OR
-      <Link href={PHONE_HREF}>
-        <Button
-          type="submit"
-          disabled={isLoading}
-          className="group flex h-12 w-full items-center gap-2 rounded-full bg-green-500 px-6 transition-colors hover:bg-green-600 disabled:cursor-not-allowed disabled:opacity-70 sm:w-fit"
-        >
-          <Text variant="labelMedium" weight="semibold" className="text-base text-white">
-            Whatsapp Now
-          </Text>
-          <Icon
-            name="logos:whatsapp-icon"
-            className="size-5 text-white transition-transform duration-200 group-hover:translate-x-1"
-          />
-        </Button>
-      </Link>
+      <Button
+        type="button"
+        disabled={isLoading}
+        onClick={onWhatsAppClick}
+        className="group flex h-12 w-full items-center gap-2 rounded-full bg-green-500 px-6 transition-colors hover:bg-green-600 disabled:cursor-not-allowed disabled:opacity-70 sm:w-fit"
+      >
+        <Text variant="labelMedium" weight="semibold" className="text-base text-white">
+          WhatsApp Now
+        </Text>
+        <Icon
+          name="logos:whatsapp-icon"
+          className="size-5 text-white transition-transform duration-200 group-hover:translate-x-1"
+        />
+      </Button>
     </div>
   );
 }

@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
         pathname: "/w20/**",
       },
     ],
+    contentDispositionType: "inline",
   },
 
   reactCompiler: true,
