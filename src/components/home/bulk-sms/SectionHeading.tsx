@@ -12,7 +12,7 @@ export function SectionHeading() {
       </Text>
 
       <p className="m-0 text-[18px] font-medium text-[#374151]">
-        Send every type of message your business needs across all of Nepal.
+        Send every type of message your business needs with reliable bulk SMS service in Nepal.
       </p>
     </div>
   );

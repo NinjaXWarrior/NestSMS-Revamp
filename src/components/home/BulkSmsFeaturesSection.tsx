@@ -66,9 +66,12 @@ export default function BulkSmsFeaturesSection() {
     <>
       <div ref={sectionRef} className="relative">
         <Container className="relative z-50 flex w-full flex-col justify-center bg-white py-6 sm:py-12">
-          <div className="mb-8 w-full shrink-0">
+          <div className="mb-8 w-full shrink-0 space-y-1">
             <Text as="h2" variant="heading2" weight="bold" className="text-slate-900">
               Powerful Bulk SMS Features
+            </Text>
+            <Text as="p" variant="paragraphMedium" weight="semibold" className="text-slate-900">
+              Explore powerful features with the best SMS provider in Nepal.
             </Text>
           </div>
           <div className="w-full overflow-visible">

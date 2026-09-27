@@ -75,7 +75,7 @@ export default function MissionVisionSection() {
                 card.surfaceClassName,
               )}
             >
-              <FlexColumn className="gap-4 lg:gap-6">
+              <FlexColumn className="max-w-[60%]! gap-4 lg:gap-6">
                 <FlexRow className="items-start justify-between gap-4">
                   <Text as="h2" variant="heading3" weight="bold" className="text-slate-900">
                     {card.eyebrow}
@@ -94,7 +94,7 @@ export default function MissionVisionSection() {
                   as="h3"
                   variant="paragraphXLarge"
                   weight="semibold"
-                  className="text-base font-medium text-slate-900 sm:text-2xl! sm:font-semibold lg:max-w-md"
+                  className="text-base leading-snug! font-medium text-slate-900 sm:text-2xl! sm:font-semibold lg:max-w-md"
                 >
                   {card.heading}
                 </Text>
@@ -132,7 +132,7 @@ export default function MissionVisionSection() {
                   </Text>
                 </div>
                 <div
-                  className="relative aspect-square w-full overflow-hidden rounded-2xl lg:max-w-sm"
+                  className="relative aspect-square w-full overflow-hidden rounded-lg lg:max-w-md"
                   style={{ position: "relative" }}
                 >
                   <Image

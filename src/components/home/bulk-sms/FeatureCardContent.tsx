@@ -91,11 +91,11 @@ export function FeatureCardContent({ data, index }: FeatureCardContentProps) {
         />
 
         <Image
-          src="/images/home/bulk-sms.png"
+          src={data.mockup}
           alt="NN_ALERT"
-          width={300}
+          width={250}
           height={150}
-          className="relative z-20"
+          className="relative z-20 my-10"
         />
       </div>
     </div>

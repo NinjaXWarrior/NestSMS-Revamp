@@ -86,6 +86,7 @@ export function DesktopCardStack() {
                 scale: frontSlotScale * 0.9,
                 duration: 1,
                 ease: "power2.inOut",
+                delay: 0.5,
               },
               label,
             );
@@ -99,6 +100,7 @@ export function DesktopCardStack() {
                   scale: 1 + targetSlot * 0.05,
                   duration: 1,
                   ease: "power2.inOut",
+                  delay: 0.5,
                 },
                 label,
               );
@@ -123,14 +125,14 @@ export function DesktopCardStack() {
   }, []);
 
   return (
-    <section className="overflow-hidden">
+    <section className="min-h-screen overflow-hidden">
       <div
         ref={bulkSmmSectionRef}
         className="relative py-6 sm:py-8 lg:min-h-screen 2xl:min-h-[85vh]!"
       >
         <SectionHeading />
 
-        <div className="relative z-99 mx-auto flex w-full max-w-275 flex-col gap-8 pb-12 lg:min-h-115! 2xl:min-h-[60vh]! 2xl:max-w-300">
+        <div className="relative z-99 mx-auto flex w-full max-w-275 flex-col gap-8 pb-12 lg:min-h-115! 2xl:min-h-[50vh]! 2xl:max-w-300">
           {CARDS.map((data, i) => (
             <div
               key={data.tag}
