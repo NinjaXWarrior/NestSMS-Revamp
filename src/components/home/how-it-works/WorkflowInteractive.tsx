@@ -171,7 +171,7 @@ export default function WorkflowInteractive({ data }: WorkflowInteractiveProps) 
 
               {/* Right Column: Video */}
               <div className="flex h-full w-full items-center justify-center lg:justify-end lg:pb-12">
-                <div className="group relative flex aspect-4/3 w-full items-center justify-center overflow-hidden rounded-xl bg-white ring-1 ring-black/5 transition-transform duration-500 lg:aspect-square xl:aspect-4/3">
+                <div className="group relative flex aspect-4/3 w-full items-center justify-center overflow-hidden rounded-sm bg-white ring-1 ring-black/5 transition-transform duration-500 lg:aspect-square xl:aspect-4/3">
                   {playingIndex === index ? (
                     <iframe
                       src={`https://drive.google.com/file/d/${WORKFLOW_VIDEOS[tab.id]}/preview`}

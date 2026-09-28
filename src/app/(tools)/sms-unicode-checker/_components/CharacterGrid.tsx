@@ -28,7 +28,7 @@ export default function CharacterGrid({ message }: { message: string }) {
     <FlexColumn className="gap-4 lg:gap-6">
       <Text
         as="h2"
-        variant="heading4"
+        variant="heading3"
         weight="semibold"
         className="px-4 text-slate-900 sm:px-6 lg:px-8"
       >
@@ -42,9 +42,6 @@ export default function CharacterGrid({ message }: { message: string }) {
           </Text>
         ) : (
           <>
-            {/* The grid spells the message out one cell at a time, which is
-                unusable read aloud — the same text is already in the message
-                box, so screen readers get the summary below instead. */}
             <Text variant="paragraphSmall" className="sr-only">
               {`${characters.length} characters: ` +
                 CHARACTER_LEGEND.map(
@@ -54,14 +51,9 @@ export default function CharacterGrid({ message }: { message: string }) {
 
             <div className="flex flex-wrap gap-2" aria-hidden="true">
               {characters.map((item, index) => {
-                // A newline is a real GSM character, but drawing it as a cell
-                // would hide the line break the sender actually typed.
                 if (item.character === "\n") {
                   return <div key={index} className="basis-full" />;
                 }
-
-                // A space costs a character like any other, so it gets a cell;
-                // ␣ marks it without looking like typed punctuation.
                 const isSpace = item.character === "";
                 return (
                   <div
@@ -80,7 +72,7 @@ export default function CharacterGrid({ message }: { message: string }) {
         )}
       </div>
 
-      <FlexRow className="mx-8 flex-wrap gap-x-10 gap-y-4">
+      <FlexRow className="mt-4 flex-wrap gap-x-10 gap-y-4 lg:mx-8 lg:mt-0">
         {CHARACTER_LEGEND.map((entry) => (
           <FlexRow key={entry.kind} className="max-w-xs items-start gap-3">
             <div className={cn("mt-0.5 size-7 shrink-0 rounded", entry.className)} />

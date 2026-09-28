@@ -30,7 +30,7 @@ export default function UnicodeChecker({
   const analysis = analyzeMessage(message);
 
   return (
-    <div className="grid items-end gap-8 backdrop-blur-sm lg:grid-cols-[1fr_auto] lg:gap-12 lg:p-8">
+    <div className="grid items-end gap-8 py-6 pb-16! backdrop-blur-sm lg:grid-cols-[1fr_auto] lg:gap-12 lg:p-8 lg:py-0 lg:pb-0!">
       <FlexColumn className="gap-6 rounded-xl border! border-slate-200 bg-white/80 px-4 py-6 sm:px-6 md:rounded-2xl md:px-8 lg:min-h-125">
         <FlexColumn className="gap-2">
           <Flex className="mb-1 items-center justify-between">

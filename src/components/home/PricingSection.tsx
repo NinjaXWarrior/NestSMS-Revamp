@@ -232,7 +232,7 @@ export default function PricingSection() {
   );
 
   return (
-    <Container className="mt-4 py-6 sm:py-12">
+    <Container className="mt-4 py-6 sm:py-12 2xl:pt-6!">
       {/* Section Header */}
       <FlexColumn className="mb-12 items-center text-center">
         <Text as="h2" variant="heading2" weight="bold" className="mb-4 text-slate-900">
