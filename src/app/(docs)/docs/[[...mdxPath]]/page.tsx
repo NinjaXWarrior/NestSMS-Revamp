@@ -61,6 +61,5 @@ function getDocsPage(mdxPath?: string[]) {
   if (mdxPath?.join("/") === "frameworks") {
     return docsSource.getPage(["frameworks", "get-started"]);
   }
-
   return docsSource.getPage(mdxPath);
 }
