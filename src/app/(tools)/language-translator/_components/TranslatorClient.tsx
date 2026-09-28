@@ -162,7 +162,7 @@ export default function TranslatorClient() {
         charCount={text.length}
       />
 
-      <div className="overflow-hidden! rounded-2xl border">
+      <div className="overflow-hidden! rounded-lg border lg:rounded-2xl">
         <TranslatorTextArea
           ref={textareaRef}
           value={text}

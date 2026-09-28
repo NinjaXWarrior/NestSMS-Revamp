@@ -17,16 +17,17 @@ export const SMS_TEMPLATES: SmsTemplate[] = [
     label: "Informational SMS",
     body: "Reminder: [Brand Name] will be closed on Sunday for the public holiday. Normal hours resume Monday at 9 AM.",
   },
+    {
+    id: "otp",
+    label: "OTP SMS",
+    body: "482109 is your [Brand Name] verification code. It expires in 10 minutes. Do not share this code with anyone.",
+  },
   {
     id: "transactional",
     label: "Transactional SMS",
     body: "Your order #48210 has been confirmed and will be delivered by Friday. Track it any time at nestsms.com.np/track.",
   },
-  {
-    id: "otp",
-    label: "OTP SMS",
-    body: "482109 is your [Brand Name] verification code. It expires in 10 minutes. Do not share this code with anyone.",
-  },
+
   {
     id: "unicode",
     label: "Unicode SMS",

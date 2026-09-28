@@ -111,14 +111,14 @@ export const NAV_ITEMS: NavItem[] = [
       },
     ],
   },
-  { id: 3, label: "Blogs", link: "/blogs" },
-  { id: 4, label: "Contact Us", link: "/contact-us" },
-  { id: 5, label: "About Us", link: "/about-us" },
+  { id: 3, label: "Blogs", link: "/blogs/" },
+  { id: 4, label: "Contact Us", link: "/contact-us/" },
+  { id: 5, label: "About Us", link: "/about-us/" },
 ];
 
 // ---------- Mobile nav ----------
 export const MOBILE_NAV_ITEMS: MobileNavItem[] = [
-  { id: 1, label: "Features", link: "/features" },
+  { id: 1, label: "Features", link: "/features/" },
   {
     id: 2,
     label: "Tools",
@@ -145,9 +145,9 @@ export const MOBILE_NAV_ITEMS: MobileNavItem[] = [
       },
     ],
   },
-  { id: 3, label: "Blogs", link: "/blogs" },
-  { id: 4, label: "Contact Us", link: "/contact-us" },
-  { id: 5, label: "About Us", link: "/about-us" },
+  { id: 3, label: "Blogs", link: "/blogs/" },
+  { id: 4, label: "Contact Us", link: "/contact-us/" },
+  { id: 5, label: "About Us", link: "/about-us/" },
 ];
 
 // ---------- Social links ----------

@@ -33,7 +33,7 @@ const textVariants = cva("text-foreground font-sans", {
       paragraphLarge:
         "text-[16px] leading-6 md:text-[18px] md:leading-6.5 lg:text-[18px] lg:leading-7 2xl:text-[20px] 2xl:leading-7",
       paragraphMedium:
-        "text-[14px] leading-5 md:text-[16px] md:leading-5.5 lg:text-[16px] lg:leading-6 2xl:text-[18px] 2xl:leading-6.5",
+        "text-[16px] leading-5 md:text-[16px] md:leading-5.5 lg:text-[16px] lg:leading-6 2xl:text-[18px] 2xl:leading-6.5",
       paragraphSmall:
         "text-[14px] leading-5 md:text-[14px] md:leading-5 lg:text-[14px] lg:leading-5 2xl:text-[16px] 2xl:leading-5.5",
       paragraphXSmall:

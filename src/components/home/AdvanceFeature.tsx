@@ -110,7 +110,7 @@ export default function AdvancedFeaturesSection() {
                     </div>
                   </div>
 
-                  <FlexColumn className="mt-auto gap-3 p-8 pt-0 lg:p-10 lg:pt-0">
+                  <FlexColumn className="mt-auto gap-3 p-8 pt-6 lg:p-10 lg:pt-0">
                     <Text as="h3" variant="heading4" weight="bold" className="text-slate-900">
                       {feature.title}
                     </Text>

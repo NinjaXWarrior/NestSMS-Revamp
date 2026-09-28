@@ -67,7 +67,7 @@ export const ADVANCE_FEATURES = [
       "Integrate our SMS API with your website or software to automate OTP verification, alerts, and customer communication.",
     theme: "light",
     layout: "image-top",
-    image: "/images/home/campaigns.avif",
+    image: "/images/home/campaign.avif",
   },
   {
     id: "secure-api",

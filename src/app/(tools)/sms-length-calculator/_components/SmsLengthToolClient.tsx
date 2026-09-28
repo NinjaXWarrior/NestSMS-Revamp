@@ -27,8 +27,8 @@ export default function SmsLengthToolClient() {
 
   return (
     <FlexColumn className="gap-12">
-      <div className="relative z-10 grid gap-6 rounded-3xl bg-white/80 backdrop-blur-sm lg:grid-cols-[minmax(0,1fr)_400px]">
-        <FlexColumn className="gap-8 p-6 pr-6! 2xl:p-8">
+      <div className="relative z-10 grid gap-6 rounded-[10px] bg-white/80 backdrop-blur-sm md:rounded-3xl lg:grid-cols-[minmax(0,1fr)_400px]">
+        <FlexColumn className="gap-8 p-4 pr-6! sm:p-6 2xl:p-8">
           <MessageComposer
             message={message}
             onMessageChange={(newMessage) => {

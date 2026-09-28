@@ -26,7 +26,7 @@ export default function ScrollToTop() {
       onClick={scrollToTop}
       className={[
         "z fixed right-6 bottom-6 z-999 flex items-center justify-center bg-black",
-        "flex size-14 items-center justify-center rounded-full text-center",
+        "flex size-12 items-center justify-center rounded-full text-center sm:size-14",
         "bg-black text-white shadow-lg",
         "transition-all duration-300",
         visible

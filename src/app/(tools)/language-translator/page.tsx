@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/common/layout";
 import { mdxComponentsTools } from "@/components/docs/MdxComponentsTools";
@@ -51,7 +50,7 @@ export default function TranslatorPage() {
   return (
     <>
       <Navbar />
-      <Container className="relative z-10 pt-20 sm:pt-24 lg:pt-35!">
+      <Container className="relative z-10 pt-24 lg:pt-35!">
         <TranslatorHeader />
         <TranslatorInterface />
       </Container>

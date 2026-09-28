@@ -48,7 +48,7 @@ export default function SmsLengthPage() {
 
   return (
     <main>
-      <section className="relative z-10 pt-32 pb-6 lg:rounded-t-xl">
+      <section className="relative z-10 pt-24 pb-6 lg:rounded-t-xl lg:pt-34">
         <div className="flex flex-col items-center justify-center">
           <FlexColumn className="items-center gap-4 text-center">
             <Text as="h1" variant="heading1" weight="semibold" className="max-w-xl text-slate-900">
@@ -66,7 +66,7 @@ export default function SmsLengthPage() {
         </div>
       </section>
 
-      <Container className="max-w-7xl! py-16">
+      <Container className="max-w-7xl! py-6 sm:py-16">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_240px]">
           <article>
             <MdxContent components={mdxComponentsTools} />

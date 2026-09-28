@@ -32,7 +32,7 @@ export default function FaqSection({
               loading="lazy"
             />
           </div>
-          <Text as="h2" variant="displaySmall" weight="bold" className="text-white">
+          <Text as="h2" variant="heading2" weight="bold" className="text-white">
             {title}
           </Text>
         </div>

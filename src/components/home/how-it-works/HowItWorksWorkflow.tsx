@@ -93,12 +93,12 @@ const WORKFLOW_DATA = [
 // --- Main Component ---
 export default function HowItWorksWorkflow() {
   return (
-    <section className="relative mb-12! overflow-hidden bg-linear-to-b from-[#AACEFF] to-[#FFF8EB]/20 pt-10 lg:pt-20">
+    <section className="relative mb-12! overflow-hidden bg-linear-to-b from-[#AACEFF]/60 to-[#FFF8EB]/20 pt-18 sm:from-[#AACEFF] lg:pt-20">
       <div className="absolute top-0 right-0 left-0 h-10 bg-linear-to-b from-white"></div>
       <Container className="relative z-10">
         {/* Section Heading */}
         <div className="mb-10 text-center">
-          <Text as="h2" variant="heading2" weight="bold" className="text-slate-900">
+          <Text as="h2" variant="heading2" weight="semibold" className="text-slate-900">
             How to Send Bulk SMS in Nepal?
           </Text>
         </div>
