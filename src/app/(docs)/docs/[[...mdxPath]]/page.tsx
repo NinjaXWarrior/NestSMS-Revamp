@@ -42,7 +42,7 @@ export default async function DocsPage({ params }: PageProps) {
       <div
         className={cn("grid gap-4 lg:gap-12", !hideAside && "xl:grid-cols-[minmax(0,1fr)_250px]")}
       >
-        {hideAside && <TopGradient className="lg:right-0" />}
+        {hideAside && <TopGradient className="hidden lg:right-0 lg:block" />}
         <article className="docs-content relative z-35 min-w-0 sm:pb-6 lg:pb-20">
           <DocsBreadcrumbs items={breadcrumbs} />
           <MdxContent components={docsMdxComponents} />
