@@ -19,7 +19,7 @@ export default function HeroSection() {
             {title}
           </Text>
 
-          <Text variant="paragraphLarge" weight="semibold" className="max-w-2xl text-balance">
+          <Text variant="subHeading" weight="medium" className="max-w-2xl text-balance">
             {description}
           </Text>
           <FlexRow className="mt-4 flex-wrap justify-center gap-3">

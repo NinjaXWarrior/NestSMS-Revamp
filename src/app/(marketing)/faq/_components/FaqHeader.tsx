@@ -9,7 +9,7 @@ const FaqHeader = () => {
         <div className="mt-4 flex size-[56px] items-center justify-center rounded-md bg-blue-50">
           <Icon name="lucide:help-circle" className="text-primary size-8" />
         </div>
-        <Text as="h1" variant="displaySmall" className="mt-4 font-medium! text-slate-900 lg:mt-2">
+        <Text as="h1" variant="heading1" className="mt-4 text-slate-900 lg:mt-2">
           FAQ
         </Text>
         <Text variant="paragraphMedium" className="text-slate-500">

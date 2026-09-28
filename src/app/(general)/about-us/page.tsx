@@ -4,6 +4,7 @@ import JourneyStack from "@/components/about-us/JourneyStack";
 import MissionVisionSection from "@/components/about-us/MissionVisionSection";
 import SocialProofSection from "@/components/home/SocialProofSection";
 import SmoothScroll from "@/components/providers/smooth-scroll";
+import TestimonialCarousel from "@/components/reusable/Testimonials";
 
 export const metadata = {
   title: "About Us | Nest SMS",
@@ -20,6 +21,7 @@ export default function AboutPage() {
         <SocialProofSection />
         <MissionVisionSection />
         <JourneyStack />
+        <TestimonialCarousel />
       </SmoothScroll>
     </div>
   );
