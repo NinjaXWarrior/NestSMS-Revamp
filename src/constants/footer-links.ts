@@ -47,6 +47,7 @@ export const AI_ICONS = [
 export const LEGAL_LINKS = [
   { label: "Terms and Conditions", href: "/terms-and-conditions/" },
   { label: "Privacy Policy", href: "/privacy-policy/" },
+  {label:"Docs", href:"/docs/"},
 ];
 
 export const AI_Model_ICONS = [

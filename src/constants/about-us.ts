@@ -98,22 +98,23 @@ export const JOURNEY_IMAGE = {
 };
 
 export const JOURNEY_MILESTONES: JourneyMilestone[] = [
+      {
+    id: "2026-Present ",
+    period: "2026-Present ",
+    description:
+      "NestSMS became a certified VAS (Value Added Service) provider and continued to expand its platform with AI-powered features and useful built-in tools. We introduced features such as language translation, URL shortening, SMS character counting, and other tools designed to make business messaging simpler and more efficient.",
+    ctaLabel: "Learn more",
+    ctaHref: "/contact-us",
+    img:"/images/about-us/DSC03462.avif"
+  },
   {
-    id: "2023-2025 ",
-    period: "2025-Present ",
+    id: "2024-2025",
+    period: "2024-2025",
     description:
-      "Beginning with just a handful of clients, we have grown to support hundreds of organizations by delivering reliable, high-performance SMS solutions and dependable communication services that help every business succeed. ",
+      "We planned, developed, and launched NestSMS as a bulk SMS service in Nepal. During this period, we focused on building a reliable SMS platform. We then started providing SMS services as a reseller and helped businesses communicate with their customers through simple and dependable messaging solutions. ",
     ctaLabel: "Learn more",
     ctaHref: "/contact-us",
     img:"/images/about-us/DSC03462.avif"
   },
-    {
-    id: "2025-Present ",
-    period: "2025-Present ",
-    description:
-      "Beginning with just a handful of clients, we have grown to support hundreds of organizations by delivering reliable, high-performance SMS solutions and dependable communication services that help every business succeed. ",
-    ctaLabel: "Learn more",
-    ctaHref: "/contact-us",
-    img:"/images/about-us/DSC03462.avif"
-  },
+
 ];

@@ -19,6 +19,7 @@ export default function TrustedBrandsSection({
   headerContainerClassName = "",
   rootClassName = "",
   SLICE = 9,
+  titleClassName = "",
 }: {
   title?: React.ReactNode;
   containerClassName?: string;
@@ -28,6 +29,7 @@ export default function TrustedBrandsSection({
   slide?: number;
   rootClassName?: string;
   SLICE?: number;
+  titleClassName?: string;
 }) {
   const brands = TRUSTED_BRANDS as TrustedBrand[];
 
@@ -35,7 +37,12 @@ export default function TrustedBrandsSection({
     <Container fluid={true} as="section" className={cn("py-6 sm:py-12 sm:pt-20", rootClassName)}>
       {/* Heading */}
       <div className={cn("mb-5 flex justify-center min-[1900px]:mb-6", headerContainerClassName)}>
-        <Text as="h2" variant="heading4" weight="medium" className="text-center text-[#404C5D]">
+        <Text
+          as="h2"
+          variant="heading4"
+          weight="medium"
+          className={cn("text-center text-[#404C5D]", titleClassName)}
+        >
           {title}
         </Text>
       </div>

@@ -5,9 +5,9 @@ import { DocsThemeWrapper } from "../_components/docs-theme-wrapper";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <DocsThemeWrapper>
+    <>
       <DocsLayout>{children}</DocsLayout>
       <Footer invertColors />
-    </DocsThemeWrapper>
+    </>
   );
 }
