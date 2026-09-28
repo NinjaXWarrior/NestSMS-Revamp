@@ -1,4 +1,8 @@
+"use client";
+
 import Link from "next/link";
+import Autoplay from "embla-carousel-autoplay";
+import useEmblaCarousel from "embla-carousel-react";
 import Icon from "@/components/common/icon";
 import { PRICING_PLANS } from "@/constants/home";
 import { cn } from "@/lib/utils";
@@ -105,7 +109,7 @@ function PricingCard({ plan }: { plan: (typeof PRICING_PLANS)[number] }) {
   return (
     <FlexColumn
       className={cn(
-        "relative justify-between rounded-[2rem] p-6 lg:p-8",
+        "relative h-full justify-between rounded-[2rem] p-6 lg:p-8",
         highlighted
           ? "bg-primary text-white"
           : "bg-linear-to-b from-[#AACEFF] to-[#FFF8EB] text-slate-900",
@@ -215,6 +219,18 @@ function PricingCard({ plan }: { plan: (typeof PRICING_PLANS)[number] }) {
 }
 
 export default function PricingSection() {
+  const [emblaRef] = useEmblaCarousel(
+    {
+      align: "start",
+      containScroll: "trimSnaps",
+      dragFree: true,
+      breakpoints: {
+        "(min-width: 1024px)": { active: false },
+      },
+    },
+    [Autoplay({ delay: 5000, stopOnInteraction: false })],
+  );
+
   return (
     <Container className="mt-4 py-6 sm:py-12">
       {/* Section Header */}
@@ -229,10 +245,14 @@ export default function PricingSection() {
       </FlexColumn>
 
       {/* Pricing Cards */}
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3 xl:gap-8">
-        {PRICING_PLANS.map((plan) => (
-          <PricingCard key={plan.id} plan={plan} />
-        ))}
+      <div ref={emblaRef} className="overflow-hidden lg:overflow-visible">
+        <div className="flex touch-pan-y gap-4 lg:grid lg:grid-cols-2 lg:gap-6 xl:grid-cols-3 xl:gap-8">
+          {PRICING_PLANS.map((plan) => (
+            <div key={plan.id} className="min-w-0 flex-[0_0_88%] sm:basis-[48%] lg:flex-auto">
+              <PricingCard plan={plan} />
+            </div>
+          ))}
+        </div>
       </div>
     </Container>
   );

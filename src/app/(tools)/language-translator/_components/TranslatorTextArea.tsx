@@ -25,7 +25,7 @@ export const TranslatorTextArea = forwardRef<HTMLTextAreaElement, TranslatorText
     ref,
   ) => {
     return (
-      <div className="grid grid-cols-1 divide-y divide-slate-100 rounded-t-2xl bg-white sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+      <div className="grid grid-cols-1 divide-y divide-slate-100 rounded-t-lg bg-white sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:rounded-t-2xl">
         {/* Source */}
         <div className="relative flex min-h-45 flex-col p-6 sm:min-h-62.5 lg:min-h-80">
           <textarea

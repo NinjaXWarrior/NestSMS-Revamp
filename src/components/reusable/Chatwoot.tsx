@@ -80,7 +80,7 @@ const Chatwoot = () => {
   const showButton = !isChatLoaded && !isWidgetOpen;
 
   return (
-    <div className="fixed bottom-6 left-6 z-70">
+    <div className="fixed bottom-6 left-6 z-999">
       {showButton && (
         <>
           {isLoading ? (
@@ -99,7 +99,7 @@ const Chatwoot = () => {
           ) : (
             <button
               onClick={loadChatwoot}
-              className="flex cursor-pointer items-center gap-2 rounded-full bg-black px-5 py-3 text-white transition-all hover:shadow-[0_8px_24px_rgba(0,0,0,0.16)_!important]"
+              className="flex cursor-pointer items-center gap-2 rounded-full bg-black px-4 py-2.5 text-white transition-all hover:shadow-[0_8px_24px_rgba(0,0,0,0.16)_!important] sm:px-5 sm:py-3"
               style={{
                 fontFamily:
                   "system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen-Sans, Ubuntu, Cantarell, Helvetica Neue, Arial, sans-serif",

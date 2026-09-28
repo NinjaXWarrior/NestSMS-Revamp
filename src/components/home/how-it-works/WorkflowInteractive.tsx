@@ -106,19 +106,19 @@ export default function WorkflowInteractive({ data }: WorkflowInteractiveProps) 
         })}
       </div>
 
-      {/* Tab Content Area */}
-      {/* We need relative layout for absolute positioning, but we also need a fixed or min-height so it doesn't collapse */}
-      <div className="relative mx-auto min-h-210 max-w-6xl lg:min-h-125">
+      {/* Mobile content stays in normal flow so the video cannot be clipped.
+          Desktop panels are layered for the animated tab transition. */}
+      <div className="relative mx-auto max-w-6xl lg:min-h-125">
         {data.map((tab, index) => {
           const isActive = activeIndex === index;
           return (
             <div
               key={tab.id}
               className={cn(
-                "absolute inset-0 grid w-full grid-cols-1 gap-12 transition-all duration-700 ease-in-out lg:grid-cols-2 lg:gap-20",
+                "w-full grid-cols-1 gap-12 transition-all duration-700 ease-in-out lg:absolute lg:inset-0 lg:grid lg:grid-cols-2 lg:gap-20",
                 isActive
-                  ? "pointer-events-auto z-10 translate-y-0 opacity-100 delay-100"
-                  : "pointer-events-none z-0 translate-y-4 opacity-0",
+                  ? "relative z-10 grid translate-y-0 opacity-100 delay-100"
+                  : "pointer-events-none hidden translate-y-4 opacity-0 lg:grid",
               )}
             >
               {/* Left Column: Text & Features */}
@@ -141,7 +141,7 @@ export default function WorkflowInteractive({ data }: WorkflowInteractiveProps) 
                   {tab.subFeatures.map((feature, idx) => (
                     <div key={idx} className="flex items-start gap-4">
                       {/* Icon */}
-                      <div className="text-primary mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#C6DCF9]">
+                      <div className="text-primary mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-sm bg-[#C6DCF9] sm:rounded-lg">
                         {feature.icon ? (
                           <Icon name={feature.icon} className="h-5 w-5" />
                         ) : (

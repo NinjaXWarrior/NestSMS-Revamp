@@ -5,7 +5,7 @@ export const FOOTER_NAVIGATION: FooterNavigationGroups = {
   Product: [
     { label: "Home", href: "/" },
     { label: "Features", href: "/features/" },
-    { label: "Blog", href: "/blog/" },
+    { label: "Blog", href: "/blogs/" },
   ],
   Company: [
     { label: "About", href: "/about-us/" },

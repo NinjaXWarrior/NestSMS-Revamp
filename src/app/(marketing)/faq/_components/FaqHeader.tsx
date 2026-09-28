@@ -6,7 +6,7 @@ const FaqHeader = () => {
     <div className="mt-1">
       <FlexColumn className="gap-1">
         <Text className="mt-3 text-sm! text-[#1A1A1A]">All Collections &nbsp;›&nbsp; FAQ</Text>
-        <div className="mt-4 flex size-[56px] items-center justify-center rounded-md bg-blue-50">
+        <div className="mt-4 flex size-14 items-center justify-center rounded-md bg-blue-50">
           <Icon name="lucide:help-circle" className="text-primary size-8" />
         </div>
         <Text as="h1" variant="heading1" className="mt-4 text-slate-900 lg:mt-2">

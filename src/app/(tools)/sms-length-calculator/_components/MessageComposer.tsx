@@ -51,7 +51,7 @@ export default function MessageComposer({
           htmlFor="sms-length-message"
           variant="labelLarge"
           weight="semibold"
-          className="text-slate-900"
+          className="text-base! text-slate-900 uppercase"
         >
           Message
         </Text>

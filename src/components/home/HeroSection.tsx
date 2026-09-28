@@ -6,7 +6,7 @@ import FloatingPathIcons from "./floating-path-icons";
 
 export default function HeroSection() {
   return (
-    <FlexColumn className="relative items-center justify-center overflow-hidden sm:min-h-[95vh] lg:m-2 lg:max-h-[105vh]">
+    <FlexColumn className="relative items-center justify-center overflow-hidden sm:min-h-[95vh] lg:m-2 lg:min-h-[115vh] xl:max-h-[105vh]">
       <div className="absolute right-0 bottom-0 left-0 z-50 h-40 bg-linear-to-t from-white md:h-[10%] lg:p-2" />
 
       <div className="absolute inset-0 bg-[#D4E7FE] lg:rounded-t-lg" />

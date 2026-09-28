@@ -6,13 +6,13 @@ export default function TopGradient({ className }: { className?: string }) {
     <>
       <div
         className={cn(
-          "absolute top-0 right-0 left-0 z-30 h-screen overflow-hidden bg-linear-to-t from-white lg:top-2 lg:right-2 lg:left-2 lg:rounded-t-2xl",
+          "absolute top-0 right-0 left-0 z-30 hidden h-screen overflow-hidden bg-linear-to-t from-white sm:block lg:top-2 lg:right-2 lg:left-2 lg:rounded-t-2xl",
           className,
         )}
       />
       <div
         className={cn(
-          "absolute top-0 right-0 left-0 z-20 h-screen overflow-hidden from-[#AACEFF] via-[#AACEFF]/20 lg:top-2 lg:right-2 lg:left-2 lg:rounded-t-2xl lg:bg-linear-to-b",
+          "absolute top-0 right-0 left-0 z-20 hidden h-screen overflow-hidden from-[#AACEFF] via-[#AACEFF]/20 sm:block lg:top-2 lg:right-2 lg:left-2 lg:rounded-t-2xl lg:bg-linear-to-b",
           className,
         )}
       >
@@ -25,6 +25,8 @@ export default function TopGradient({ className }: { className?: string }) {
           fetchPriority="high"
         />
       </div>
+
+      <div className="absolute top-0 right-0 left-0 h-screen bg-linear-to-b from-[#AACEFF] sm:hidden"></div>
     </>
   );
 }

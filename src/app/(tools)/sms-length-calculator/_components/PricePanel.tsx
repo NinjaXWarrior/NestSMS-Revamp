@@ -45,7 +45,7 @@ export default function PricePanel({
   const cost = calculateSmsCost({ pricePerSms, monthlyVolume, segments });
 
   return (
-    <FlexColumn className="h-full justify-center gap-4 rounded-r-2xl bg-[#E0F2FE] p-6 lg:p-8">
+    <FlexColumn className="h-full justify-center gap-4 rounded-b-xl bg-[#E0F2FE] p-6 lg:rounded-r-2xl lg:rounded-b-none lg:p-8">
       <Text
         as="h2"
         variant="heading4"

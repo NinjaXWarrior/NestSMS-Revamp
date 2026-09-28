@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Container, FlexColumn, Text } from "@/components/common/layout";
 import { mdxComponentsTools } from "@/components/docs/MdxComponentsTools";
@@ -47,7 +46,7 @@ export default function VcfToCsvPage() {
 
   return (
     <main>
-      <div className="relative z-50 rounded-t-xl pt-32 pb-6 md:pb-16 lg:m-2 lg:pt-35!">
+      <div className="relative z-50 rounded-t-xl pt-24 pb-6 md:pb-16 lg:m-2 lg:pt-35!">
         <Container>
           <div className="flex flex-col items-center justify-center">
             <FlexColumn className="items-center gap-2 text-center">
@@ -65,14 +64,14 @@ export default function VcfToCsvPage() {
             </FlexColumn>
 
             {/* Parsing runs in the browser — no upload, so no server component here. */}
-            <div className="mt-6 w-full max-w-4xl px-4 sm:px-6 md:mt-10 lg:px-8">
+            <div className="relative z-40! mt-6 w-full max-w-4xl px-4 sm:px-6 md:mt-10 lg:px-8">
               <VcfToCsvClient />
             </div>
           </div>
         </Container>
       </div>
 
-      <Container className="relative z-50 max-w-7xl! py-12 lg:pb-16!">
+      <Container className="relative z-50 max-w-7xl! py-6 sm:py-12 lg:pb-16!">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_240px]">
           <article>
             <MdxContent components={mdxComponentsTools} />

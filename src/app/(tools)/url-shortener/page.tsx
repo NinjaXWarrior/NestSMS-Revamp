@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
+import TopGradient from "@/app/(marketing)/faq/_components/TopGradient";
 import { Container, Text } from "@/components/common/layout";
 import { mdxComponentsTools } from "@/components/docs/MdxComponentsTools";
 import TableOfContents from "@/components/docs/TableOfContents";
@@ -47,8 +48,7 @@ export default function UrlShortenerPage() {
   const MdxContent = doc.body;
   return (
     <section className="relative pt-24 lg:pt-35!">
-      {/* Decorative subtle clouds background */}
-      <div className="pointer-events-none absolute inset-0 bg-[url('/images/shared/clouds-bg.png')] bg-cover bg-top opacity-40 mix-blend-overlay" />
+      {/* <TopGradient /> */}
 
       <Container className="relative z-10 flex flex-col items-center pb-6 sm:pb-12">
         {/* Header */}

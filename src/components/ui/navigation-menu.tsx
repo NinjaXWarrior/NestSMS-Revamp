@@ -166,7 +166,7 @@ function NavigationMenuPositioner({
         alignOffset={alignOffset}
         className={cn(
           // "peer"makes this element referenceable by the backdrop below
-          "peer isolate z-50 h-(--positioner-height)",
+          "peer isolate z-[109] h-(--positioner-height)",
           "!right-0 !left-0 container mx-auto max-w-7xl",
           "transition-[top,left,right,bottom] duration-[0.35s] ease-[cubic-bezier(0.22,1,0.36,1)] data-instant:transition-none data-[side=bottom]:before:top-[-10px] data-[side=bottom]:before:right-0 data-[side=bottom]:before:left-0",
           className,
@@ -189,11 +189,12 @@ function NavigationMenuPositioner({
       </NavigationMenuPrimitive.Positioner>
 
       {/* Backdrop — must come AFTER the peer in the DOM for peer-* to work.
-          z-40 keeps it below the navbar (z-50) and the Positioner (z-50). */}
+          It sits above page sections (which reach z-99), but below the navbar
+          and dropdown positioner. */}
       <div
         aria-hidden="true"
         className={cn(
-          "fixed inset-0 z-40 bg-[#00000070]",
+          "fixed inset-0 z-[108] bg-[#00000070]",
           "pointer-events-none opacity-0",
           "transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
           "peer-data-open:pointer-events-auto peer-data-open:opacity-100",
