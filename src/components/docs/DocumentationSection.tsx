@@ -62,7 +62,7 @@ export default function DocumentationSection() {
         <div className="flex max-w-2xl flex-col gap-0">
           <Text
             as="h1"
-            variant="heading2"
+            variant="heading1"
             weight="semibold"
             className="mb-1! tracking-tight text-slate-900 md:text-[32px]!"
           >
@@ -73,7 +73,7 @@ export default function DocumentationSection() {
             Postman collection for easy API calls.
           </Text>
         </div>
-        <div className="">
+        <div className="hidden lg:block">
           <Image
             src={"/images/shared/logo/icon-logo.svg"}
             width={60}
@@ -94,7 +94,7 @@ export default function DocumentationSection() {
       <hr className="my-4! mb-8! border-slate-100" />
 
       {/* Getting Started Section */}
-      <div className="mb-16">
+      <div className="mb-6 sm:mb-10 lg:mb-16">
         <Text
           as="h2"
           variant="heading3"
@@ -117,7 +117,7 @@ export default function DocumentationSection() {
               >
                 {card.title}
               </Text>
-              <Text variant="paragraphSmall" className="mb-1.5 flex-1 text-[#525B5A]">
+              <Text variant="paragraphSmall" className="flex-1 text-[#525B5A] sm:mb-1.5">
                 {card.description}
               </Text>
 
@@ -144,7 +144,7 @@ export default function DocumentationSection() {
       </div>
 
       {/* Connect a Framework Section */}
-      <div className="mb-4 grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+      <div className="mb-1 grid grid-cols-1 items-start gap-6 sm:mb-4 sm:gap-12 lg:grid-cols-12">
         <div className="flex flex-col gap-3 lg:col-span-4 lg:pr-8">
           <Text
             as="h2"
@@ -159,12 +159,12 @@ export default function DocumentationSection() {
           </Text>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:col-span-8">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:col-span-8">
           {FRAMEWORKS.map((framework) => (
             <Link
               key={framework.name}
               href={`/docs/frameworks/${framework.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-              className="focus:ring-primary flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 transition-all hover:border-slate-300 hover:shadow-sm focus:ring-2 focus:outline-none dark:border-slate-600 dark:bg-zinc-900"
+              className="focus:ring-primary flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-3 transition-all hover:border-slate-300 hover:shadow-sm focus:ring-2 focus:outline-none sm:p-4 dark:border-slate-600 dark:bg-zinc-900"
             >
               <div className="flex h-8 w-8 shrink-0 items-center justify-center">
                 <Icon name={framework.icon} className={cn("h-6 w-6", framework.color)} />
@@ -177,10 +177,10 @@ export default function DocumentationSection() {
         </div>
       </div>
 
-      <hr className="mb-4! border-slate-100" />
+      <hr className="mb-1 border-slate-100 sm:mb-4!" />
 
       {/* Self-Host Section */}
-      <div className="my-10! grid grid-cols-1 gap-12 lg:grid-cols-12">
+      <div className="my-6 grid grid-cols-1 gap-4 sm:my-10! sm:gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="flex flex-col lg:col-span-4 lg:pr-8">
           <Text as="h2" variant="heading3" weight="semibold" className="my-0! text-slate-900">
             Self-host Nest SMS
@@ -198,7 +198,7 @@ export default function DocumentationSection() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:col-span-6">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-2 lg:col-span-6">
           {SELF_HOST_FEATURES.map((feature) => (
             <div key={feature.id} className="flex items-center gap-4">
               <div className="size-7 shrink-0 rounded-sm border border-slate-200 bg-slate-50/50 dark:border-slate-700 dark:bg-gray-800" />

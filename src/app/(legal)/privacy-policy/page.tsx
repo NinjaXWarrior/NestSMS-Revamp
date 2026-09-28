@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@iconify/react";
 import { DocsBreadcrumbs } from "@/app/(docs)/docs/_components";
@@ -72,20 +73,17 @@ export default async function LegalDetailPage({ params }: PageProps) {
                   />
                   <PopoverContent align="center" className="max-h-[60vh] overflow-y-auto px-4 py-3">
                     <nav aria-label="On this page mobile">
-                      <Text variant="labelMedium" weight="semibold" className="mb-3 text-slate-900">
-                        On this page
-                      </Text>
                       <div className="flex flex-col gap-1">
                         {doc.toc.map((item) => (
-                          <a
+                          <Link
                             key={item.url}
                             href={item.url}
-                            className={`py-1.5 text-sm text-slate-500 transition-colors hover:text-slate-900 ${
+                            className={`py-1.5 text-sm font-medium! transition-colors hover:text-slate-900 ${
                               item.depth > 2 ? "pl-1" : "pl-1"
                             }`}
                           >
                             {item.title}
-                          </a>
+                          </Link>
                         ))}
                       </div>
                     </nav>
