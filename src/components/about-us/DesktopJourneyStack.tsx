@@ -100,10 +100,10 @@ export function DesktopJourneyStack() {
 
   return (
     <section className="hidden overflow-hidden lg:block" id="our-story">
-      <div ref={journeySectionRef} className="relative overflow-visible py-6 sm:pt-6">
+      <div ref={journeySectionRef} className="relative min-h-[90vh] overflow-visible py-6 sm:pt-6">
         <JourneySectionHeading />
 
-        <div className="relative mx-auto flex w-full flex-col gap-8 lg:min-h-[80vh] 2xl:min-h-[65vh]!">
+        <div className="relative mx-auto flex w-full flex-col gap-8 lg:min-h-[70vh] 2xl:min-h-[65vh]!">
           {JOURNEY_MILESTONES.map((data, i) => (
             <div
               key={data.id}
@@ -112,16 +112,12 @@ export function DesktopJourneyStack() {
               }}
               className="absolute z-10 w-full will-change-transform"
             >
-              <div className="lg:max-w- relative mx-auto w-full lg:px-6">
+              <div className="relative mx-auto w-full lg:px-6">
                 <JourneyCardContent data={data} index={i} />
               </div>
             </div>
           ))}
         </div>
-
-        <Container className="overflow-hidden">
-          <TestimonialCarousel />
-        </Container>
       </div>
     </section>
   );

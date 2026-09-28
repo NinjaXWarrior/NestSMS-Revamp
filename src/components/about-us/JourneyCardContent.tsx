@@ -12,10 +12,10 @@ interface JourneyCardContentProps {
 export function JourneyCardContent({ data }: JourneyCardContentProps) {
   return (
     <div
-      className={`relative mx-auto min-h-100 w-full max-w-300 overflow-hidden rounded-xs bg-white text-left lg:px-10`}
+      className={`relative mx-auto min-h-100 w-full overflow-hidden rounded-xs bg-white text-left lg:max-w-280 lg:px-10 2xl:max-w-300`}
     >
       {/* Full-width Image on Top */}
-      <div className="relative h-90 w-full overflow-hidden bg-gray-200 min-[1910px]:h-110!">
+      <div className="relative h-90 w-full overflow-hidden bg-gray-200 min-[1910px]:h-140!">
         <Image
           src={data.img}
           alt={"Nest SMS Journey"}
@@ -53,7 +53,7 @@ export function JourneyCardContent({ data }: JourneyCardContentProps) {
 
         {/* Right Side: Description */}
         <div className="flex items-center md:col-span-3">
-          <p className={`text-base font-medium sm:text-xl!`}>{data.description}</p>
+          <p className={`text-base font-medium sm:text-lg 2xl:text-xl!`}>{data.description}</p>
         </div>
       </div>
     </div>

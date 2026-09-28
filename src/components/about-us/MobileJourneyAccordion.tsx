@@ -87,8 +87,6 @@ export function MobileJourneyAccordion() {
           })}
         </div>
       </div>
-
-      <TestimonialCarousel className="mb-0 pb-0" />
     </section>
   );
 }
