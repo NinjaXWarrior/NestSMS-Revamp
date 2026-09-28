@@ -64,7 +64,7 @@ export default function VcfToCsvPage() {
             </FlexColumn>
 
             {/* Parsing runs in the browser — no upload, so no server component here. */}
-            <div className="relative z-40! mt-6 w-full max-w-4xl px-4 sm:px-6 md:mt-10 lg:px-8">
+            <div className="relative z-40! mt-6 w-full max-w-4xl sm:px-6 md:mt-10 lg:px-8">
               <VcfToCsvClient />
             </div>
           </div>

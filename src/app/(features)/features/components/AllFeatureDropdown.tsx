@@ -38,9 +38,12 @@ export function AllFeatureDropdown() {
           </Button>
         }
       />
-      <PopoverContent className="w-full border-0! bg-transparent shadow-none">
-        <div className="container p-0! min-[840px]:px-8! sm:px-6!">
-          <div className="container rounded-md border bg-white p-5! shadow-2xl">
+      <PopoverContent
+        align="start"
+        className="w-(--anchor-width) border-0! bg-transparent p-0! shadow-none"
+      >
+        <div className="w-full">
+          <div className="w-full rounded-md border bg-white p-5! shadow-2xl">
             {featuresData.sidebar.map((group) => (
               <div key={group.id} className="mb-2">
                 <Text as="p" variant={"paragraphLarge"} weight={"semibold"} className="mb-2">
