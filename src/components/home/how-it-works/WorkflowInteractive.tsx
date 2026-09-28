@@ -26,8 +26,15 @@ interface WorkflowInteractiveProps {
   data: WorkflowData[];
 }
 
+const WORKFLOW_VIDEOS: Record<TabId, string> = {
+  upload: "1y8bO8_fD912mIrvDU88lhy3Hslc2F5ZZ",
+  compose: "1bf9DV0LPgbpb8UhDtoFlFbm66s3vZePD",
+  sent: "1BPwNKtBzCMxZSHgQrlhLzVz2guL54lGK",
+};
+
 export default function WorkflowInteractive({ data }: WorkflowInteractiveProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [playingIndex, setPlayingIndex] = useState<number | null>(null);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   const startTimer = useCallback(() => {
@@ -46,8 +53,14 @@ export default function WorkflowInteractive({ data }: WorkflowInteractiveProps) 
 
   const handleManualClick = (index: number) => {
     setActiveIndex(index);
+    setPlayingIndex(null);
     // Restart timer on manual click
     startTimer();
+  };
+
+  const handlePlayClick = (index: number) => {
+    if (timerRef.current) clearInterval(timerRef.current);
+    setPlayingIndex(index);
   };
 
   return (
@@ -156,16 +169,38 @@ export default function WorkflowInteractive({ data }: WorkflowInteractiveProps) 
                 </div>
               </div>
 
-              {/* Right Column: Video Placeholder */}
+              {/* Right Column: Video */}
               <div className="flex h-full w-full items-center justify-center lg:justify-end lg:pb-12">
-                <div className="group relative flex aspect-4/3 w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-white ring-1 ring-black/5 transition-transform duration-500 hover:-translate-y-1 lg:aspect-square xl:aspect-4/3">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-slate-100/80 backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
-                    <Icon
-                      name="lucide:play"
-                      className="ml-1 h-6 w-6 text-slate-400"
-                      fill="currentColor"
+                <div className="group relative flex aspect-4/3 w-full items-center justify-center overflow-hidden rounded-xl bg-white ring-1 ring-black/5 transition-transform duration-500 lg:aspect-square xl:aspect-4/3">
+                  {playingIndex === index ? (
+                    <iframe
+                      src={`https://drive.google.com/file/d/${WORKFLOW_VIDEOS[tab.id]}/preview`}
+                      title={`${tab.title} demonstration video`}
+                      className="absolute inset-0 h-full w-full border-0"
+                      allow="autoplay; fullscreen"
+                      allowFullScreen
+                      referrerPolicy="strict-origin-when-cross-origin"
                     />
-                  </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => handlePlayClick(index)}
+                      className="absolute inset-0 h-full w-full cursor-pointer border-0 bg-cover bg-center p-0"
+                      style={{
+                        backgroundImage: `url(https://drive.google.com/thumbnail?id=${WORKFLOW_VIDEOS[tab.id]}&sz=w1200)`,
+                      }}
+                      aria-label={`Play ${tab.title} demonstration video`}
+                    >
+                      <span className="absolute inset-0 bg-black/10 transition-colors group-hover:bg-black/20" />
+                      <span className="absolute top-1/2 left-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 shadow-lg backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+                        <Icon
+                          name="lucide:play"
+                          className="ml-1 h-6 w-6 text-slate-600"
+                          fill="currentColor"
+                        />
+                      </span>
+                    </button>
+                  )}
                 </div>
               </div>
             </div>

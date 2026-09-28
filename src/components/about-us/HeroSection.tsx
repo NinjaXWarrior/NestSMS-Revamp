@@ -12,7 +12,7 @@ export default function HeroSection() {
         <FlexColumn className="items-center gap-4 text-center">
           <Text
             as="h1"
-            variant="displaySmall"
+            variant="heading1"
             weight="semibold"
             className="max-w-lg text-slate-900 md:max-w-xl"
           >

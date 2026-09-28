@@ -38,12 +38,12 @@ export default async function DocsPage({ params }: PageProps) {
   const hideAside = (page.data as { hideAside?: boolean }).hideAside ?? isApiReference;
 
   return (
-    <div className="relative mx-auto py-8 sm:px-6 sm:py-12 md:px-8 lg:py-6">
+    <div className="relative mx-auto py-4 sm:px-6 sm:py-12 md:px-8 lg:py-6">
       <div
         className={cn("grid gap-4 lg:gap-12", !hideAside && "xl:grid-cols-[minmax(0,1fr)_250px]")}
       >
-        {hideAside && <TopGradient />}
-        <article className="docs-content min-w-0 pb-20">
+        {hideAside && <TopGradient className="lg:right-0" />}
+        <article className="docs-content relative z-35 min-w-0 sm:pb-6 lg:pb-20">
           <DocsBreadcrumbs items={breadcrumbs} />
           <MdxContent components={docsMdxComponents} />
         </article>

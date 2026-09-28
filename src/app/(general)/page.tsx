@@ -54,7 +54,7 @@ export default function Homepage() {
       <SEOSchema />
       <SmoothScroll>
         <HeroSection />
-        <TrustedBrandsSection rootClassName="sm:pt-10! " />
+        <TrustedBrandsSection titleClassName="text-xl!" rootClassName="sm:pt-10! " />
         <SocialProofSection />
         <BulkSmsFeaturesSection />
         <PricingSection />

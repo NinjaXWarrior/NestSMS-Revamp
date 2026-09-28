@@ -7,7 +7,7 @@ import { ScrollableSidebar } from "./scrollable-sidebar";
 export function DocsLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <DocsNavbar />
+      <DocsNavbar tree={docsSource.pageTree} />
       <div className="container mx-auto grid grid-cols-1 lg:grid-cols-[280px_1fr]">
         <aside className="dark:bg-background hidden border-r border-gray-200 bg-white lg:block dark:border-gray-800">
           <ScrollableSidebar>

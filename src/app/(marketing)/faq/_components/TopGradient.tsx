@@ -1,10 +1,21 @@
 import Image from "next/image";
+import { cn } from "@/lib/utils";
 
-export default function TopGradient() {
+export default function TopGradient({ className }: { className?: string }) {
   return (
-    <div className="">
-      <div className="absolute top-0 right-0 left-0 z-30 h-screen overflow-hidden bg-linear-to-t from-white lg:top-2 lg:right-2 lg:left-2 lg:rounded-t-2xl" />
-      <div className="absolute top-0 right-0 left-0 z-20 h-screen overflow-hidden from-[#AACEFF] via-[#AACEFF]/20 lg:top-2 lg:right-2 lg:left-2 lg:rounded-t-2xl lg:bg-linear-to-b">
+    <>
+      <div
+        className={cn(
+          "absolute top-0 right-0 left-0 z-30 h-screen overflow-hidden bg-linear-to-t from-white lg:top-2 lg:right-2 lg:left-2 lg:rounded-t-2xl",
+          className,
+        )}
+      />
+      <div
+        className={cn(
+          "absolute top-0 right-0 left-0 z-20 h-screen overflow-hidden from-[#AACEFF] via-[#AACEFF]/20 lg:top-2 lg:right-2 lg:left-2 lg:rounded-t-2xl lg:bg-linear-to-b",
+          className,
+        )}
+      >
         <Image
           src={"/images/shared/backgrounds/sms_background.avif"}
           alt="Clouds background"
@@ -14,6 +25,6 @@ export default function TopGradient() {
           fetchPriority="high"
         />
       </div>
-    </div>
+    </>
   );
 }

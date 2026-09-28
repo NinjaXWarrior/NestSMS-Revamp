@@ -13,23 +13,34 @@ import Icon from "@/components/common/icon";
  * listing it in `meta.json` is all it takes to appear here. Nothing about the
  * navigation is duplicated in this file.
  */
-export function DocsSidebar({ tree }: { tree: Root }) {
+export function DocsSidebar({ tree, onNavigate }: { tree: Root; onNavigate?: () => void }) {
   const pathname = usePathname();
 
   return (
     <div className="space-y-6 pb-6">
-      <TreeNodes nodes={tree.children} pathname={pathname} />
+      <TreeNodes nodes={tree.children} pathname={pathname} onNavigate={onNavigate} />
 
       {/* Bottom Navigation */}
       <div className="border-t border-gray-200 pt-6 dark:border-gray-800">
         <nav className="space-y-2.5">
-          <SidebarBottomItem icon={<Icon name="lucide:file-text" />} href="/docs" label="Docs" />
+          <SidebarBottomItem
+            icon={<Icon name="lucide:file-text" />}
+            href="/docs"
+            label="Docs"
+            onNavigate={onNavigate}
+          />
           <SidebarBottomItem
             icon={<Icon name="lucide:code" />}
             href="/docs/developers"
             label="Developers"
+            onNavigate={onNavigate}
           />
-          <SidebarBottomItem icon={<Icon name="lucide:video" />} href="/docs/learn" label="Learn" />
+          <SidebarBottomItem
+            icon={<Icon name="lucide:video" />}
+            href="/docs/learn"
+            label="Learn"
+            onNavigate={onNavigate}
+          />
         </nav>
       </div>
     </div>
@@ -44,7 +55,15 @@ export function DocsSidebar({ tree }: { tree: Root }) {
  * folder or separator fall under "Getting Started", which is what the old
  * hand-written navigation called them.
  */
-function TreeNodes({ nodes, pathname }: { nodes: Node[]; pathname: string | null }) {
+function TreeNodes({
+  nodes,
+  pathname,
+  onNavigate,
+}: {
+  nodes: Node[];
+  pathname: string | null;
+  onNavigate?: () => void;
+}) {
   const groups: { title: React.ReactNode; items: Node[] }[] = [
     { title: "Getting Started", items: [] },
   ];
@@ -75,6 +94,7 @@ function TreeNodes({ nodes, pathname }: { nodes: Node[]; pathname: string | null
               <li key={item.url}>
                 <Link
                   href={item.url}
+                  onClick={onNavigate}
                   className={`block text-sm font-medium transition-colors ${
                     pathname === item.url
                       ? "text-primary"
@@ -95,14 +115,17 @@ function SidebarBottomItem({
   href,
   label,
   icon,
+  onNavigate,
 }: {
   href: string;
   label: string;
   icon: React.ReactNode;
+  onNavigate?: () => void;
 }) {
   return (
     <Link
       href={href}
+      onClick={onNavigate}
       className="flex items-center gap-3 text-sm font-medium text-gray-700 transition-colors hover:text-gray-900 dark:text-gray-300 dark:hover:text-gray-100"
     >
       {icon}
