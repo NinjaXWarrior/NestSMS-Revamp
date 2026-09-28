@@ -45,7 +45,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
               />
             </Link>
 
-            <div className="flex items-center gap-2">
+            <div className="hidden items-center gap-2 sm:flex">
               <Text
                 className={cn("text-sm font-medium", invertColors ? "text-white" : "text-gray-600")}
               >
@@ -77,7 +77,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
             </div>
           </div>
           {/* Main Footer Content */}
-          <div className="relative z-10 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="relative z-10 grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-8">
             {/* Left Column: Branding + Description + Desktop Payment + Desktop AI */}
             <FlexColumn className="col-span-1 gap-4 lg:col-span-4">
               {/* Logo */}
@@ -161,7 +161,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
 
             {/* Right Columns: Navigation Links */}
             <div className="col-span-1 lg:col-span-8 lg:pl-4">
-              <div className="grid gap-4 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4 lg:gap-2">
+              <div className="grid gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4 lg:gap-2">
                 {/* Dynamic Navigation Columns */}
                 {Object.entries(FOOTER_NAVIGATION).map(([category, links]) => (
                   <NavigationColumn
@@ -183,6 +183,41 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
 
             {/* Mobile Payment + AI */}
             <FlexColumn className="col-span-1 gap-8 sm:hidden">
+              <div className="flex items-center gap-2">
+                <Text
+                  className={cn(
+                    "text-sm font-medium",
+                    invertColors ? "text-white" : "text-gray-600",
+                  )}
+                >
+                  Our Socials :
+                </Text>
+                <div className="flex items-center gap-1">
+                  {SOCIAL_PROOF.social.icons.map((icon) => (
+                    <Link
+                      key={icon.name}
+                      href={icon.href || "#"}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Visit our ${icon.name} page`}
+                      className="mx-1 inline-block"
+                    >
+                      <Image
+                        src={icon.src}
+                        className={cn(
+                          "hover:text-primary size-7 cursor-pointer transition-colors",
+                          invertColors && "text-white",
+                          icon.name == "Facebook" && "size-8!",
+                        )}
+                        height={50}
+                        width={50}
+                        alt={icon.name}
+                      />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
               {/* Payment Gateways */}
               <FlexColumn className="gap-3">
                 <Text

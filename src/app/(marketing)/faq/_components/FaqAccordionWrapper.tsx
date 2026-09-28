@@ -26,6 +26,7 @@ const FAQ_SOCIAL = [
 export default function FaqAccordionWrapper({ grouped }: FaqAccordionWrapperProps) {
   const [query, setQuery] = useState("");
   const [openItems, setOpenItems] = useState<Set<string>>(() => new Set());
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   const validSlugs = useMemo(
     () => new Set(Object.values(grouped).flatMap((items) => items.map((item) => item.slug))),
@@ -115,6 +116,43 @@ export default function FaqAccordionWrapper({ grouped }: FaqAccordionWrapperProp
       .filter((cat) => cat.items.length > 0);
   }, [categories, query]);
 
+  const searchResults = useMemo(
+    () => filtered.flatMap(({ category, items }) => items.map((item) => ({ ...item, category }))),
+    [filtered],
+  );
+
+  useEffect(() => {
+    if (!isSearchOpen) return;
+
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsSearchOpen(false);
+    };
+
+    document.addEventListener("keydown", closeOnEscape);
+
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [isSearchOpen]);
+
+  const selectSearchResult = (slug: string) => {
+    setOpenItems((previous) => new Set(previous).add(slug));
+    setQuery("");
+    setIsSearchOpen(false);
+    window.history.replaceState(null, "", `#${encodeURIComponent(slug)}`);
+
+    window.setTimeout(() => {
+      document.getElementById(slug)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 50);
+  };
+
   const handleShare = (platform: string) => {
     const pageUrl = encodeURIComponent(window.location.href);
 
@@ -146,16 +184,68 @@ export default function FaqAccordionWrapper({ grouped }: FaqAccordionWrapperProp
     <>
       <div className="mb-8">
         <div className="flex flex-col gap-4 md:flex-row lg:items-end">
-          <div className="relative h-full flex-1">
-            <Search className="absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-slate-400" />
+          {isSearchOpen && (
+            <button
+              type="button"
+              aria-label="Close search results"
+              className="fixed inset-0 z-40 cursor-default bg-transparent"
+              onClick={() => setIsSearchOpen(false)}
+            />
+          )}
+
+          <div className="relative z-50 h-full flex-1">
+            <Search className="pointer-events-none absolute top-1/2 left-4 z-10 h-5 w-5 -translate-y-1/2 text-slate-400" />
 
             <input
               type="text"
               placeholder="How do I upload my contacts?"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                const value = e.target.value;
+                setQuery(value);
+                setIsSearchOpen(value.trim().length > 0);
+              }}
+              onFocus={() => setIsSearchOpen(query.trim().length > 0)}
               className="focus:border-primary focus:ring-primary/10 w-full rounded-lg border border-slate-200 bg-white py-4 pr-4 pl-12 text-[15px] text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:outline-none"
+              role="combobox"
+              aria-expanded={isSearchOpen}
+              aria-controls="faq-search-results"
+              aria-autocomplete="list"
             />
+
+            {isSearchOpen && (
+              <div
+                id="faq-search-results"
+                role="listbox"
+                aria-label="FAQ search results"
+                className="absolute top-full right-0 left-0 mt-2 max-h-[min(26rem,60vh)] overflow-y-auto rounded-lg border border-slate-200 bg-white shadow-2xl"
+              >
+                {searchResults.length > 0 ? (
+                  <ul className="divide-y divide-slate-100 py-1">
+                    {searchResults.map((item) => (
+                      <li key={item.slug} role="option" aria-selected="false">
+                        <button
+                          type="button"
+                          onClick={() => selectSearchResult(item.slug)}
+                          className="w-full px-4 py-3 text-left transition-colors hover:bg-slate-50 focus:bg-slate-50 focus:outline-none"
+                        >
+                          <span className="block text-sm font-semibold text-slate-900">
+                            {item.title}
+                          </span>
+                          <span className="mt-0.5 block text-xs text-slate-500">
+                            {item.category}
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="px-4 py-8 text-center text-sm text-slate-500">
+                    No articles match &ldquo;{query}&rdquo;.
+                  </p>
+                )}
+              </div>
+            )}
           </div>
 
           <div className="space-y-1">
