@@ -9,9 +9,9 @@ export default function HeroSection() {
     <FlexColumn className="relative items-center justify-center overflow-hidden sm:min-h-[95vh] lg:m-2 lg:min-h-[115vh] 2xl:min-h-screen!">
       <div className="absolute right-0 bottom-0 left-0 z-99 h-40 bg-linear-to-t from-white via-white md:h-[10%] lg:p-2" />
 
-      <div className="absolute inset-0 bg-linear-to-r from-[#D3E5FE] via-[#D3E5FE] to-[#D3E5FE] lg:rounded-t-lg" />
+      <div className="absolute inset-0 bg-[#d8e8ff] lg:rounded-t-lg" />
 
-      <FlexColumn className="relative z-20 items-center justify-center gap-4 px-4 pt-24 lg:pt-34!">
+      <FlexColumn className="relative z-66 items-center justify-center gap-4 px-4 pt-24 lg:pt-34!">
         <Text
           as="h1"
           variant="heading1"
@@ -63,6 +63,8 @@ export default function HeroSection() {
           />
         </Flex>
       </FlexColumn>
+
+      <div className="absolute inset-0 top-[20%] z-55 h-full w-full rounded-lg bg-linear-to-b from-[#d8e8ff] via-transparent object-cover object-top lg:top-[15%]!"></div>
 
       <div className="w-full border min-[1900px]:min-h-[40vh] sm:min-h-[55vh] lg:min-h-[50vh]">
         <video
@@ -129,7 +131,7 @@ export default function HeroSection() {
             fetchPriority="high"
             width={800}
             height={800}
-            className="min-w-[1900px]:max-w-600! min-w-[1900px]:min-w-300! relative z-20 mt-auto! h-auto w-full max-w-120 lg:min-w-150"
+            className="min-w-[1900px]:max-w-600! min-w-[1900px]:min-w-300! relative z-66 mt-auto! h-auto w-full max-w-120 lg:min-w-150"
           />
         </div>
       </div>
