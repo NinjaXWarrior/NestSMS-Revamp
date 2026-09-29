@@ -23,8 +23,8 @@ const PhoneMockup = ({
   return (
     <div
       className={cn(
-        "relative flex aspect-9/17 h-112.5 w-60 flex-col rounded-[44px] border-6 border-slate-900 bg-white p-3 shadow-2xl",
-        isAndroid && "rounded-[26px] border-6 border-slate-800",
+        "relative flex aspect-9/17 h-130 w-65 flex-col rounded-[44px] border-6 border-slate-900 bg-white p-3 shadow-2xl",
+        isAndroid && "rounded-[26px] border-8 border-slate-800",
         iphoneFrame &&
           "h-130 w-65 rounded-[35px] border-8 border-zinc-900 bg-transparent p-0 shadow-[0_0_2px_2px_rgba(255,255,255,0.1)]",
         className,
@@ -50,7 +50,7 @@ const PhoneMockup = ({
         {/* Status Bar */}
         <FlexRow
           className={cn(
-            "mb-2 shrink-0 items-center justify-between px-3 text-xs font-semibold text-slate-800",
+            "mb-5 shrink-0 items-center justify-between px-3 text-xs font-semibold text-slate-800",
             iphoneFrame && "pt-",
           )}
         >
@@ -66,7 +66,7 @@ const PhoneMockup = ({
             </div>
           )}
 
-          <div className="flex w-13 items-center gap-1.5">
+          <div className={cn("flex items-center gap-1.5", iphoneFrame ? "w-13" : "w-10")}>
             <div className="flex items-end gap-0.5">
               {[...Array(4)].map((_, i) => (
                 <div
@@ -84,7 +84,7 @@ const PhoneMockup = ({
         </FlexRow>
 
         {/* Contact Header */}
-        <FlexColumn className="mb-4 shrink-0 items-center">
+        <FlexColumn className="mb-2 shrink-0 items-center">
           <div className="flex size-12 items-center justify-center rounded-full bg-[#949ba5]">
             <Image
               src="/images/shared/icons/user.svg"
@@ -103,12 +103,12 @@ const PhoneMockup = ({
           </Text>
         </FlexColumn>
 
-        <div className="mt-auto mb-2">
+        <div className="mt-auto mb-2 flex min-h-0 w-full flex-1 flex-col">
           <Text variant="labelXSmall" className="pb-4 text-center text-[#909093]">
             <span className="font-medium">Today</span> at 11:24 PM
           </Text>
           {/* Message Container Area */}
-          <div className="flex min-h-0 w-full flex-1 flex-col items-start overflow-hidden">
+          <div className="flex min-h-0 w-full flex-1 flex-col items-start justify-end overflow-hidden">
             {/* Message Bubble */}
             <div
               onWheel={handleWheel}

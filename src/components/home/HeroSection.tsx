@@ -6,12 +6,12 @@ import FloatingPathIcons from "./floating-path-icons";
 
 export default function HeroSection() {
   return (
-    <FlexColumn className="relative items-center justify-center overflow-hidden sm:min-h-[95vh] lg:m-2 lg:min-h-[115vh] xl:max-h-[105vh]">
-      <div className="absolute right-0 bottom-0 left-0 z-50 h-40 bg-linear-to-t from-white md:h-[10%] lg:p-2" />
+    <FlexColumn className="relative items-center justify-center overflow-hidden sm:min-h-[95vh] lg:m-2 lg:min-h-[115vh] 2xl:min-h-screen!">
+      <div className="absolute right-0 bottom-0 left-0 z-99 h-40 bg-linear-to-t from-white via-white md:h-[10%] lg:p-2" />
 
-      <div className="absolute inset-0 bg-[#D4E7FE] lg:rounded-t-lg" />
+      <div className="absolute inset-0 bg-linear-to-r from-[#D3E5FE] via-[#D3E5FE] to-[#D3E5FE] lg:rounded-t-lg" />
 
-      <FlexColumn className="relative z-20 items-center justify-center gap-4 px-4 pt-24 sm:pt-32">
+      <FlexColumn className="relative z-20 items-center justify-center gap-4 px-4 pt-24 lg:pt-34!">
         <Text
           as="h1"
           variant="heading1"
@@ -129,7 +129,7 @@ export default function HeroSection() {
             fetchPriority="high"
             width={800}
             height={800}
-            className="min-w-[1900px]:max-w-600! min-w-[1900px]:min-w-290! relative z-20 mt-auto h-auto w-full max-w-120 lg:min-w-150"
+            className="min-w-[1900px]:max-w-600! min-w-[1900px]:min-w-300! relative z-20 mt-auto! h-auto w-full max-w-120 lg:min-w-150"
           />
         </div>
       </div>

@@ -4,7 +4,6 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Text } from "@/components/common/layout";
 import { JOURNEY_MILESTONES } from "@/constants/about-us";
-import TestimonialCarousel from "../reusable/Testimonials";
 import { JourneyCardContent } from "./JourneyCardContent";
 import { JourneySectionHeading } from "./JourneySectionHeading";
 
@@ -12,16 +11,16 @@ export function MobileJourneyAccordion() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="overflow-x-clip pt-6 sm:py-12" style={{ overflowAnchor: "none" }}>
+    <section className="container overflow-x-clip pt-6 sm:py-4" style={{ overflowAnchor: "none" }}>
       <JourneySectionHeading />
 
-      <div className="mx-auto w-full max-w-2xl px-4 sm:px-6">
+      <div className="mx-auto w-full">
         <div className="mb-6 space-y-3 rounded-lg">
           {JOURNEY_MILESTONES.map((data, i) => {
             const isOpen = openIndex === i;
 
             return (
-              <div key={`${data.id}-${i}`} className="overflow-hidden rounded-lg bg-[#F7F7F7]">
+              <div key={`${data.id}-${i}`} className="overflow-hidden rounded-lg">
                 <div
                   aria-hidden={isOpen}
                   inert={isOpen}
@@ -35,7 +34,7 @@ export function MobileJourneyAccordion() {
                       onClick={() => setOpenIndex(i)}
                       aria-expanded={isOpen}
                       aria-controls={`journey-milestone-${i}`}
-                      className={`flex w-full items-center justify-between gap-4 px-4 py-4 text-left transition-[background-color,opacity,transform] duration-200 hover:bg-slate-100 sm:px-5 ${
+                      className={`flex w-full items-center justify-between gap-4 bg-[#F7F7F7] px-4 py-4 text-left transition-[background-color,opacity,transform] duration-200 hover:bg-slate-100 sm:px-5 ${
                         isOpen ? "-translate-y-2 opacity-0" : "translate-y-0 opacity-100"
                       }`}
                     >
@@ -66,7 +65,7 @@ export function MobileJourneyAccordion() {
                 >
                   <div className="min-h-0 overflow-hidden">
                     <div
-                      className={`transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none sm:px-3 sm:pb-3 ${
+                      className={`transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none sm:pb-3 ${
                         isOpen
                           ? "translate-y-0 opacity-100 delay-100"
                           : "-translate-y-2 px-2 pb-2 opacity-0"

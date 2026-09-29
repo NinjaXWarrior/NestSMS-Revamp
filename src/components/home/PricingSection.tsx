@@ -112,7 +112,7 @@ function PricingCard({ plan }: { plan: (typeof PRICING_PLANS)[number] }) {
         "relative h-full justify-between rounded-[2rem] p-6 lg:p-8",
         highlighted
           ? "bg-primary text-white"
-          : "bg-linear-to-b from-[#AACEFF] to-[#FFF8EB] text-slate-900",
+          : "bg-linear-to-b from-[#ADE2FA] to-[#F0F9FF] text-slate-900",
       )}
     >
       <div>

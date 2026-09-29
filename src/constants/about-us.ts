@@ -114,7 +114,7 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
       "We planned, developed, and launched NestSMS as a bulk SMS service in Nepal. During this period, we focused on building a reliable SMS platform. We then started providing SMS services as a reseller and helped businesses communicate with their customers through simple and dependable messaging solutions. ",
     ctaLabel: "Learn more",
     ctaHref: "/contact-us",
-    img:"/images/about-us/DSC03462.avif"
+    img:"/images/about-us/journey.avif"
   },
 
 ];

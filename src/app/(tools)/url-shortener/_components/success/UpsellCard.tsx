@@ -16,14 +16,14 @@ const UPSELL_CONTENT = {
 export default function UpsellCard({ onCreateAnother }: UpsellCardProps) {
   return (
     <div className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-100 sm:flex-row">
-      <div className="flex w-full shrink-0 items-center justify-center bg-[#84c5ff] py-6 sm:w-24 sm:py-0">
+      <div className="flex w-full shrink-0 items-center justify-center bg-[#84c5ff] py-4 sm:w-24 sm:py-0">
         <Icon
           icon="lucide:mouse-pointer-click"
           className="h-8 w-8 text-slate-900"
           strokeWidth="2.5"
         />
       </div>
-      <div className="flex flex-1 flex-col justify-between gap-6 p-5 sm:flex-row sm:items-center sm:p-6 sm:pl-8">
+      <div className="flex flex-1 flex-col justify-between gap-6 p-4 sm:flex-row sm:items-center sm:pl-8">
         <div className="flex flex-col gap-1.5">
           <Text variant="paragraphLarge" weight="bold" className="text-slate-900">
             {UPSELL_CONTENT.title}

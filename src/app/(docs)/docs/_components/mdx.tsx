@@ -27,7 +27,7 @@ export const docsMdxComponents: MDXComponents = {
   },
 
   h1: ({ children, ...props }) => (
-    <h1 {...props} className="mb-4 text-3xl font-semibold text-slate-900">
+    <h1 {...props} className="font-bricolage! mb-2 text-3xl font-semibold text-slate-900 lg:mb-4">
       {children}
     </h1>
   ),
