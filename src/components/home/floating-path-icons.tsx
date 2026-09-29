@@ -116,7 +116,7 @@ function FloatingIcon({
 
 export default function FloatingPathIcons() {
   return (
-    <div className="absolute inset-0 z-20 mt-30 hidden md:block">
+    <div className="absolute inset-0 z-60 mt-30 hidden md:block">
       <FloatingIcon
         pathId="hero-path-1"
         fromSrc={DUMMY_IMAGES[0]}
