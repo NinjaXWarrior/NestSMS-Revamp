@@ -24,13 +24,21 @@ export default function SuccessLinkCard({ shortenedUrl }: SuccessLinkCardProps) 
   };
 
   const handleShare = async () => {
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: "Shortened URL",
-          url: shortenedUrl,
-        });
-      } catch (error) {
+    const shareUrl = new URL(shortenedUrl, window.location.origin).toString();
+
+    if (!navigator.share) {
+      await handleCopy();
+      return;
+    }
+
+    try {
+      await navigator.share({
+        title: "Shortened URL",
+        text: "Open this link:",
+        url: shareUrl,
+      });
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === "AbortError")) {
         console.error("Share failed:", error);
       }
     }
@@ -54,7 +62,7 @@ export default function SuccessLinkCard({ shortenedUrl }: SuccessLinkCardProps) 
             <div className="flex items-center gap-1">
               <button
                 onClick={handleCopy}
-                className="hover:text-primary focus:ring-primary rounded-md p-1.5 text-slate-700 transition-colors hover:bg-slate-100 focus:ring-2 focus:outline-none"
+                className="hover:text-primary rounded-md p-1.5 text-slate-700 transition-colors hover:bg-slate-100 focus:outline-none"
                 aria-label="Copy link"
                 title="Copy link"
               >
@@ -64,8 +72,9 @@ export default function SuccessLinkCard({ shortenedUrl }: SuccessLinkCardProps) 
                 />
               </button>
               <button
+                type="button"
                 onClick={handleShare}
-                className="hover:text-primary focus:ring-primary rounded-md p-1.5 text-slate-700 transition-colors hover:bg-slate-100 focus:ring-2 focus:outline-none"
+                className="hover:text-primary rounded-md p-1.5 text-slate-700 transition-colors hover:bg-slate-100 focus:outline-none"
                 aria-label="Share link"
                 title="Share link"
               >

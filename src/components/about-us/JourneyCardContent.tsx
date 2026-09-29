@@ -26,7 +26,7 @@ export function JourneyCardContent({ data }: JourneyCardContentProps) {
       </div>
 
       {/* Bottom Content: Date/Button on Left, Description on Right */}
-      <div className="grid grid-cols-1 gap-6 p-6 px-0! md:grid-cols-5 md:gap-8">
+      <div className="grid grid-cols-1 gap-6 p-6 px-0! md:gap-8 lg:grid-cols-5">
         {/* Left Side: Date and Button */}
         <div className="flex flex-col md:col-span-2">
           <div>

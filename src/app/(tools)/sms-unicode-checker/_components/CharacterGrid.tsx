@@ -35,7 +35,7 @@ export default function CharacterGrid({ message }: { message: string }) {
         Detailed view
       </Text>
 
-      <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:rounded-2xl sm:p-6 lg:mx-8 lg:p-8">
+      <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 lg:mx-8">
         {characters.length === 0 ? (
           <Text variant="paragraphSmall" className="text-slate-400">
             Your message breakdown will appear here as you type.
@@ -59,7 +59,7 @@ export default function CharacterGrid({ message }: { message: string }) {
                   <div
                     key={index}
                     className={cn(
-                      "flex size-8 items-center justify-center rounded font-mono text-sm text-slate-800 md:size-10",
+                      "flex size-8 items-center justify-center rounded font-mono text-sm text-slate-800 md:size-9",
                       CELL_CLASS_BY_KIND[item.kind],
                     )}
                   >

@@ -70,7 +70,7 @@ export const mdxComponents: MDXComponents = {
     </Text>
   ),
   p: ({ children, ...props }) => (
-    <Text variant="paragraphMedium" className="my-2 text-slate-600" {...props}>
+    <Text variant="paragraphMedium" className="my-1 text-slate-600 lg:my-2" {...props}>
       {children}
     </Text>
   ),

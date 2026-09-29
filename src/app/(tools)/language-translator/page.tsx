@@ -54,7 +54,7 @@ export default function TranslatorPage() {
         <TranslatorHeader />
         <TranslatorInterface />
       </Container>
-      <Container className="py-6 sm:py-12 lg:pb-16!">
+      <Container className="py-6 lg:py-10 lg:pb-16!">
         <AIFeatureHighlight />
         <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-12 lg:grid-cols-12">
           <article className="lg:col-span-8">

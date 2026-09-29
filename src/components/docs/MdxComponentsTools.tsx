@@ -52,7 +52,7 @@ export const mdxComponentsTools: MDXComponents = {
       as="h2"
       variant="heading3"
       weight="semibold"
-      className="mt-6 scroll-mt-28 border-none! pb-0! leading-snug! text-slate-900 first:mt-0 md:text-[28px]!"
+      className="mt-6 scroll-mt-28 border-none! pb-0! leading-snug! text-slate-900 first:mt-0 md:text-[26px]!"
       {...props}
     >
       {children}

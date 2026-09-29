@@ -49,8 +49,8 @@ export default function FeedbackWidget({ docSlug, docTitle }: FeedbackWidgetProp
   };
 
   return (
-    <section className="space-y-6 border-t border-slate-200 pt-6">
-      <Text variant="heading4" weight="semibold">
+    <section className="mt-4 space-y-6 border-t border-slate-200 pt-4 lg:pt-6">
+      <Text variant="heading4" weight="semibold" className="md:text-[26px]!">
         Related Articles
       </Text>
       <div className="rounded-lg border border-slate-200/60 bg-slate-100/70 p-8 text-center">

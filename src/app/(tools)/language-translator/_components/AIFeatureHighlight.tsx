@@ -4,7 +4,7 @@ import { Text } from "@/components/common/layout";
 
 export default function AIFeatureHighlight() {
   return (
-    <div className="mx-auto mb-10 flex max-w-5xl flex-col items-center gap-8 md:mb-16 md:flex-row md:gap-12 lg:mb-20">
+    <div className="mx-auto mb-10 flex max-w-5xl flex-col gap-8 py-6 md:mb-10 md:gap-12 lg:mb-16 lg:flex-row lg:items-center lg:py-0">
       <div className="relative flex h-45 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 lg:w-75">
         {/* Note: Save the actual screenshot of the translation comparison to your public folder */}
         <Image
