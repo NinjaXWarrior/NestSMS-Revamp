@@ -141,7 +141,7 @@ export default function WorkflowInteractive({ data }: WorkflowInteractiveProps) 
                   {tab.subFeatures.map((feature, idx) => (
                     <div key={idx} className="flex items-start gap-4">
                       {/* Icon */}
-                      <div className="text-primary bg-primary/20 mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-sm sm:rounded-lg">
+                      <div className="text-primary mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-sm bg-white sm:rounded-lg">
                         {feature.icon ? (
                           <Icon name={feature.icon} className="h-5 w-5" />
                         ) : (
