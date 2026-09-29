@@ -108,14 +108,14 @@ export default function WorkflowInteractive({ data }: WorkflowInteractiveProps) 
 
       {/* Mobile content stays in normal flow so the video cannot be clipped.
           Desktop panels are layered for the animated tab transition. */}
-      <div className="relative mx-auto max-w-6xl lg:min-h-125">
+      <div className="relative mx-auto max-w-[1300px] lg:min-h-125">
         {data.map((tab, index) => {
           const isActive = activeIndex === index;
           return (
             <div
               key={tab.id}
               className={cn(
-                "w-full grid-cols-1 gap-12 transition-all duration-700 ease-in-out lg:absolute lg:inset-0 lg:grid lg:grid-cols-2 lg:gap-20",
+                "w-full grid-cols-1 gap-12 transition-all duration-700 ease-in-out lg:absolute lg:inset-0 lg:grid lg:grid-cols-2 lg:gap-16",
                 isActive
                   ? "relative z-10 grid translate-y-0 opacity-100 delay-100"
                   : "pointer-events-none hidden translate-y-4 opacity-0 lg:grid",
@@ -171,7 +171,7 @@ export default function WorkflowInteractive({ data }: WorkflowInteractiveProps) 
 
               {/* Right Column: Video */}
               <div className="flex h-full w-full items-center justify-center lg:justify-end lg:pb-12">
-                <div className="group relative flex aspect-4/3 w-full items-center justify-center overflow-hidden rounded-sm bg-white ring-1 ring-black/5 transition-transform duration-500 lg:aspect-square xl:aspect-4/3">
+                <div className="group relative flex aspect-4/3 max-h-100 w-full items-center justify-center overflow-hidden rounded-sm bg-white ring-1 ring-black/5 transition-transform duration-500 lg:aspect-square xl:aspect-4/3">
                   {playingIndex === index ? (
                     <iframe
                       src={`https://drive.google.com/file/d/${WORKFLOW_VIDEOS[tab.id]}/preview`}
