@@ -66,6 +66,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                       className={cn(
                         "hover:text-primary size-6 cursor-pointer transition-colors",
                         invertColors && "text-white",
+                        icon.name == "Facebook" && "size-7!",
                       )}
                       height={50}
                       width={50}
