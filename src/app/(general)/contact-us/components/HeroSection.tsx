@@ -5,7 +5,10 @@ import ContactForm from "./ContactForm";
 export default function HeroSection() {
   return (
     <section className="relative z-50 overflow-hidden py-6 pt-24! sm:py-12 md:py-6 lg:pt-35!">
-      <div className="pointer-events-none absolute top-0 left-0 h-full w-full bg-[url('/images/shared/clouds-bg.png')] bg-cover bg-center opacity-30" />
+      <div
+        className="pointer-events-none absolute top-0 left-0 h-full w-full bg-[url('/images/shared/backgrounds/cloud-bg.avif')] bg-cover bg-center opacity-30"
+        aria-hidden="true"
+      />
       <Container className="relative z-10">
         <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2 lg:gap-12">
           {/* Left Column */}

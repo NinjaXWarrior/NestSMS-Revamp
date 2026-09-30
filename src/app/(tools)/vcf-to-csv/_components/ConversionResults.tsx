@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Icon from "@/components/common/icon";
+import { ArrowUpRight, RotateCcw } from "lucide-react";
 import { Flex, FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import { Button } from "@/components/ui/button";
 import type { ConversionResult } from "@/types/vcf-tool";
@@ -41,7 +41,7 @@ export default function ConversionResults({
                     : result.sourceName}
                 </Text>
               </Flex>
-              <Icon name="bi:arrow-up-right" className="size-4 shrink-0 rotate-45" />
+              <ArrowUpRight className="size-4 shrink-0 rotate-45" aria-hidden="true" />
 
               <Flex className="shrink-0 items-center gap-2">
                 <Image src={"/images/icons/csv.svg"} height={28} width={24} alt="File Icon" />
@@ -110,7 +110,7 @@ export default function ConversionResults({
           onClick={onReset}
           className="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-slate-900"
         >
-          <Icon name="bytesize:reload" className="size-4 rotate-180" />
+          <RotateCcw className="size-4" aria-hidden="true" />
           Convert another file
         </button>
       </FlexColumn>

@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Icon } from "@iconify/react";
 import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import {
   AI_Model_ICONS,
@@ -134,7 +133,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                   </Text>
 
                   <FlexRow className="mt-2 items-center gap-4">
-                    {AI_Model_ICONS.map(({ name, link, src, iconclassNzame }) =>
+                    {AI_Model_ICONS.map(({ name, link, src }) =>
                       link ? (
                         <Link
                           href={link}
@@ -143,14 +142,12 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                           rel="noopener noreferrer"
                           aria-label={`Ask ${name} about Nest SMS`}
                         >
-                          <Icon
-                            icon={src}
-                            aria-hidden="true"
-                            className={cn(
-                              "size-8 cursor-pointer object-contain",
-                              invertColors && "stroke-white!",
-                              iconclassNzame,
-                            )}
+                          <Image
+                            src={src}
+                            alt=""
+                            width={32}
+                            height={32}
+                            className="size-8 cursor-pointer object-contain"
                           />
                         </Link>
                       ) : null,
@@ -258,7 +255,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                 </Text>
 
                 <div className="mt-1 flex items-center gap-4">
-                  {AI_Model_ICONS.map(({ name, link, src, iconclassNzame }) =>
+                  {AI_Model_ICONS.map(({ name, link, src }) =>
                     link ? (
                       <Link
                         href={link}
@@ -267,14 +264,12 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                         rel="noopener noreferrer"
                         aria-label={`Ask ${name} about Nest SMS`}
                       >
-                        <Icon
-                          icon={src}
-                          aria-hidden="true"
-                          className={cn(
-                            "size-8 cursor-pointer object-contain",
-                            invertColors && "stroke-white!",
-                            iconclassNzame,
-                          )}
+                        <Image
+                          src={src}
+                          alt=""
+                          width={32}
+                          height={32}
+                          className="size-8 cursor-pointer object-contain"
                         />
                       </Link>
                     ) : null,

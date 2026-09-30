@@ -29,6 +29,7 @@ export default function PhotoStack() {
             "transition-[transform,translate,scale,rotate,box-shadow] duration-500 ease-out",
             "hover:z-40 hover:-translate-y-2 hover:scale-[1.06] hover:rotate-0",
             "hover:shadow-[0_20px_44px_-10px_#0f172a80]",
+            "motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100",
             photo.className,
           )}
         >

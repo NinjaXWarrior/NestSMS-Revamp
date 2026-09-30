@@ -56,7 +56,7 @@ export default function SocialProofSection() {
         {/* Card 3 & 4 Stack: Messages & Brands */}
         <div className="flex flex-col gap-4">
           {/* Top: Messages Delivered */}
-          <div className="flex flex-1 flex-col justify-between rounded-[1.5rem] bg-linear-to-br from-[#dce8fd] to-[#f2f6fb] p-8">
+          <div className="flex flex-1 flex-col justify-between rounded-[1.5rem] bg-linear-to-b from-[#ADE2FA] to-[#F0F9FF] p-8">
             <div className="flex flex-col gap-2">
               <Text variant="labelLarge" weight="bold" className="text-slate-900">
                 {messages.title}

@@ -29,7 +29,7 @@ export default function MissionVisionSection() {
     const mm = gsap.matchMedia();
 
     // For screens from lg (1024px) to 2xl (1536px)
-    mm.add("(min-width: 1024px)", () => {
+    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
       const getScrollAmount = () => track.scrollWidth - viewport.clientWidth + 200;
 
       gsap.set(track, { x: 0 });

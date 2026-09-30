@@ -1,7 +1,5 @@
 import Footer from "@/components/layout/footer/Footer";
 import Navbar from "@/components/layout/header/Navbar";
-import FaqSection from "@/components/reusable/FAQSection";
-import { GENERAL_FAQS } from "@/constants/faq-content";
 import TopGradient from "../(marketing)/faq/_components/TopGradient";
 
 /**

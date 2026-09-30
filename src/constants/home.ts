@@ -497,7 +497,7 @@ export const BULK_SMS_FEATURES: BulkSmsFeature[] = [
   {
     id: "real-time-analytics",
     cardTitle: "Live Analytics",
-    previewImage: "/images/home/analytics.avif",
+    previewImage: "/images/home/advancedReporting.avif",
     previewBackground: "bg-gradient-to-b from-[#eaf8ff] to-[#f2f7fc]",
     icon: "lucide:bar-chart-3",
     title: "Real-Time Carrier Analytics",

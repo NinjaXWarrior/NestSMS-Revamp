@@ -1,10 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Lottie } from "lottie-react";
-import happyEmoji from "../../../public/images/shared/emoji/happylottie.json";
-import neutralEmoji from "../../../public/images/shared/emoji/Neutrallottie.json";
-import sadEmoji from "../../../public/images/shared/emoji/sadlottie.json";
 import { Text } from "../common/layout";
 
 type FeedbackRating = "sad" | "neutral" | "happy";
@@ -18,23 +14,22 @@ const feedbackOptions = [
   {
     rating: "sad" as const,
     label: "Sad feedback",
-    animation: sadEmoji,
+    emoji: "😞",
   },
   {
     rating: "neutral" as const,
     label: "Neutral feedback",
-    animation: neutralEmoji,
+    emoji: "😐",
   },
   {
     rating: "happy" as const,
     label: "Happy feedback",
-    animation: happyEmoji,
+    emoji: "😊",
   },
 ];
 
 export default function FeedbackWidget({ docSlug, docTitle }: FeedbackWidgetProps) {
   const [submitted, setSubmitted] = useState(false);
-  const [hoveredRating, setHoveredRating] = useState<FeedbackRating | null>(null);
 
   const handleSelect = (rating: FeedbackRating) => {
     setSubmitted(true);
@@ -65,30 +60,17 @@ export default function FeedbackWidget({ docSlug, docTitle }: FeedbackWidgetProp
             </Text>
 
             <div className="flex justify-center gap-6">
-              {feedbackOptions.map(({ rating, label, animation }) => {
-                const isHovered = hoveredRating === rating;
-
-                return (
-                  <button
-                    key={rating}
-                    type="button"
-                    onClick={() => handleSelect(rating)}
-                    onMouseEnter={() => setHoveredRating(rating)}
-                    onMouseLeave={() => setHoveredRating(null)}
-                    className="size-12 transition-transform hover:scale-125 focus:outline-none"
-                    aria-label={label}
-                  >
-                    <Lottie
-                      key={`${rating}-${isHovered}`}
-                      src={animation}
-                      autoplay={isHovered}
-                      loop={false}
-                      className="size-full"
-                      aria-hidden="true"
-                    />
-                  </button>
-                );
-              })}
+              {feedbackOptions.map(({ rating, label, emoji }) => (
+                <button
+                  key={rating}
+                  type="button"
+                  onClick={() => handleSelect(rating)}
+                  className="flex size-12 items-center justify-center rounded-full text-4xl transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 motion-reduce:transform-none"
+                  aria-label={label}
+                >
+                  <span aria-hidden="true">{emoji}</span>
+                </button>
+              ))}
             </div>
           </>
         )}

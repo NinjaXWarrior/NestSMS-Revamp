@@ -3,8 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import JSZip from "jszip";
-import Icon from "@/components/common/icon";
+import { Upload } from "lucide-react";
 import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import { cn } from "@/lib/utils";
 import { vcfToCsv } from "@/lib/vcf/parse";
@@ -76,6 +75,7 @@ export default function VcfToCsvClient() {
     const downloadable = results.filter((result) => !result.error);
     if (downloadable.length === 0) return;
 
+    const JSZip = (await import("jszip")).default;
     const zip = new JSZip();
     downloadable.forEach((result) => {
       zip.file(result.csvName, result.csv);
@@ -130,32 +130,23 @@ export default function VcfToCsvClient() {
             <input
               ref={inputRef}
               type="file"
+              aria-label="Choose VCF contact files"
               accept=".vcf,text/vcard"
               multiple
               className="sr-only"
               onChange={(event) => void handleFiles(event.target.files)}
             />
-            <div className="inline-flex rounded-lg">
-              <button
-                type="button"
-                onClick={() => inputRef.current?.click()}
-                disabled={isConverting}
-                className="bg-primary-nestsms bg-primary flex items-center gap-2 rounded-l-sm px-6 py-4 text-white transition-colors focus:outline-none"
-              >
-                <Icon name="lucide:upload" className="h-4 w-4" />
-                <Text variant="labelMedium" weight="semibold" className="text-white">
-                  {isConverting ? "UPLOADING..." : "UPLOAD CONTACTS"}
-                </Text>
-              </button>
-              <button
-                type="button"
-                onClick={() => inputRef.current?.click()}
-                className="bg-primary-nestsms bg-primary flex items-center justify-center rounded-r-sm border-l border-gray-200/30 px-3 text-white transition-colors"
-                aria-label="More upload options"
-              >
-                <Icon name="lucide:chevron-down" className="h-4 w-4" />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => inputRef.current?.click()}
+              disabled={isConverting}
+              className="bg-primary-nestsms bg-primary inline-flex items-center gap-2 rounded-sm px-6 py-4 text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 disabled:cursor-wait disabled:opacity-70"
+            >
+              <Upload className="size-4" aria-hidden="true" />
+              <Text variant="labelMedium" weight="semibold" className="text-white">
+                {isConverting ? "CONVERTING..." : "UPLOAD CONTACTS"}
+              </Text>
+            </button>
 
             <Text
               variant="paragraphSmall"
@@ -163,7 +154,7 @@ export default function VcfToCsvClient() {
             >
               Start by uploading the file ↑
             </Text>
-            <Text variant="paragraphSmall" className="text-slate-400">
+            <Text variant="paragraphSmall" className="text-slate-600">
               or drop files here
             </Text>
           </FlexColumn>
@@ -172,13 +163,12 @@ export default function VcfToCsvClient() {
 
       <Text variant="paragraphSmall" className="text-center text-slate-500">
         Your files are converted in your browser and never uploaded. By using this tool you agree to
-        our{""}
-        <Link href="/terms" className="underline underline-offset-2">
+        our{" "}
+        <Link href="/terms-and-conditions/" className="underline underline-offset-2">
           Terms of Service
-        </Link>
-        {""}
-        and{""}
-        <Link href="/privacy" className="underline underline-offset-2">
+        </Link>{" "}
+        and{" "}
+        <Link href="/privacy-policy/" className="underline underline-offset-2">
           Privacy Policy
         </Link>
         .
