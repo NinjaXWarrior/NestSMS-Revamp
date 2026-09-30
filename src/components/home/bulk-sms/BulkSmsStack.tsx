@@ -1,8 +1,12 @@
 "use client";
 
-import { DesktopCardStack } from "./DesktopCardStack";
+import dynamic from "next/dynamic";
 import { MobileFeatureAccordion } from "./MobileFeatureAccordion";
 import { useIsDesktop } from "./useIsDesktop";
+
+const DesktopCardStack = dynamic(() =>
+  import("./DesktopCardStack").then((module) => module.DesktopCardStack),
+);
 
 export default function BulkSmsStack() {
   const { isDesktop, mounted } = useIsDesktop();

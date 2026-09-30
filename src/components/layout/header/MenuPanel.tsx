@@ -92,6 +92,7 @@ export default function MenuPanel({ isMenuOpen, openItemId, toggleItem, onClose 
             <Link
               key={item.id}
               href={item.link ?? "#"}
+              prefetch={item.link !== "/blogs/"}
               onClick={onClose}
               className="block rounded-sm bg-white px-4 py-5 shadow-xs"
             >

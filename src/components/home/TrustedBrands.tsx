@@ -73,8 +73,9 @@ export default function TrustedBrandsSection({
                     alt={`${brand.name} logo`}
                     height={60}
                     width={135}
+                    quality={50}
                     className={cn("object-contain object-center px-4 xl:px-6", brand.className)}
-                    sizes="(max-width: 640px) 144px, 150px"
+                    sizes="(max-width: 640px) 92px, (max-width: 1024px) 160px, 128px"
                   />
                 </div>
               </div>

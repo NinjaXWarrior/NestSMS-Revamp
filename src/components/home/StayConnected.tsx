@@ -1,9 +1,12 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { SOCIAL_PROOF } from "@/constants/home";
 import { Text } from "../common/layout";
-import FallingText from "../reusable/FallingText";
+
+const FallingText = dynamic(() => import("../reusable/FallingText"), { ssr: false });
 
 const ICON_STYLES = [
   "right-[60%] bottom-8 -rotate-6 size-16 md:size-15 ",
@@ -18,6 +21,17 @@ function openLink(href?: string) {
 
 export default function StayConnected() {
   const { social } = SOCIAL_PROOF;
+  const [enablePhysics, setEnablePhysics] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(min-width: 1024px)");
+    const update = () => setEnablePhysics(mediaQuery.matches);
+
+    update();
+    mediaQuery.addEventListener("change", update);
+
+    return () => mediaQuery.removeEventListener("change", update);
+  }, []);
 
   return (
     <div className="relative flex h-full min-h-80 flex-col overflow-hidden rounded-[2rem] bg-[#f4f5f7] lg:min-h-80">
@@ -31,33 +45,35 @@ export default function StayConnected() {
       </Text>
 
       {/* Desktop View: Draggable/Falling Animation */}
-      <div className="relative hidden h-full w-full lg:block">
-        <FallingText
-          trigger="scroll"
-          gravity={0.8}
-          mouseConstraintStiffness={0.02}
-          backgroundColor="transparent"
-          startFromTop={true}
-        >
-          {social.icons.map((icon, index) => (
-            <div
-              key={icon.name}
-              onDoubleClick={() => openLink(icon.href)}
-              className={`absolute cursor-grabbing! drop-shadow-lg ${ICON_STYLES[index] || ""}`}
-              style={{ position: "absolute" }}
-            >
-              <Image
-                src={icon.src}
-                alt={icon.name}
-                fill
-                className="object-contain"
-                draggable={false}
-                onDragStart={(e) => e.preventDefault()}
-              />
-            </div>
-          ))}
-        </FallingText>
-      </div>
+      {enablePhysics && (
+        <div className="relative hidden h-full w-full lg:block">
+          <FallingText
+            trigger="scroll"
+            gravity={0.8}
+            mouseConstraintStiffness={0.02}
+            backgroundColor="transparent"
+            startFromTop={true}
+          >
+            {social.icons.map((icon, index) => (
+              <div
+                key={icon.name}
+                onDoubleClick={() => openLink(icon.href)}
+                className={`absolute cursor-grabbing! drop-shadow-lg ${ICON_STYLES[index] || ""}`}
+                style={{ position: "absolute" }}
+              >
+                <Image
+                  src={icon.src}
+                  alt={icon.name}
+                  fill
+                  className="object-contain"
+                  draggable={false}
+                  onDragStart={(e) => e.preventDefault()}
+                />
+              </div>
+            ))}
+          </FallingText>
+        </div>
+      )}
 
       {/* Mobile/Tablet View: Static Images */}
       <div className="relative h-full w-full flex-1 overflow-hidden lg:hidden">
