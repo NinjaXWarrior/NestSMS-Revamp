@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { Container, Text } from "@/components/common/layout";
-import "./Contact.css";
 
 // --- Constants ---
 const PROMO_CONTENT = {
@@ -17,11 +16,11 @@ const PROMO_CONTENT = {
 
 export default function PromoBannerSection() {
   return (
-    <Container as="section" className="">
-      <Container
-        as="section"
-        className="my-6 mb-12 rounded-[16px] bg-[linear-gradient(180deg,#ADE2FA_-34.01%,#F0F9FF_150.15%)] py-10 sm:rounded-3xl md:my-12 lg:py-18"
-      >
+    <Container
+      as="section"
+      className="[contain-intrinsic-size:auto_900px] [content-visibility:auto]"
+    >
+      <Container className="my-6 mb-12 rounded-[16px] bg-[linear-gradient(180deg,#ADE2FA_-34.01%,#F0F9FF_150.15%)] py-10 sm:rounded-3xl md:my-12 lg:py-18">
         <div className="relative mx-auto grid items-center gap-16 sm:gap-10 lg:max-w-4xl lg:grid-cols-2 lg:gap-8">
           {/* Floating Decorative Elements */}
           <div className="pointer-events-none absolute inset-0 hidden sm:block">
@@ -29,7 +28,7 @@ export default function PromoBannerSection() {
             <div className="animate-float absolute flex lg:top-[-5%] lg:left-[-7%]">
               <Image
                 src="/images/contact-us/hello.svg"
-                alt="Decorative Yellow Bubble"
+                alt=""
                 width={50}
                 height={50}
                 className="h-12 w-12 sm:h-16 sm:w-16"
@@ -43,7 +42,7 @@ export default function PromoBannerSection() {
             >
               <Image
                 src="/images/contact-us/arrow.svg"
-                alt="Decorative Arrow"
+                alt=""
                 width={50}
                 height={50}
                 className="size-11"
@@ -103,6 +102,8 @@ export default function PromoBannerSection() {
                 width={600}
                 height={300}
                 className="w-80"
+                sizes="320px"
+                quality={60}
               />
             </div>
           </div>
@@ -116,7 +117,8 @@ export default function PromoBannerSection() {
                 width={220}
                 height={800}
                 className="object-contain object-bottom drop-shadow-2xl"
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                sizes="220px"
+                quality={60}
               />
             </div>
           </div>

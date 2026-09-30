@@ -19,20 +19,6 @@ const SECTION_IDS = featuresData.sidebar
   .map((item) => item.href.replace(/^#/, ""))
   .filter(Boolean);
 
-/** Returns the deepest section whose top edge has scrolled past SCROLL_OFFSET */
-function getActiveSection(): string {
-  let current = "";
-  for (const id of SECTION_IDS) {
-    const el = document.getElementById(id);
-    if (!el) continue;
-    // strict less-than: top must be *below* the threshold line
-    if (el.getBoundingClientRect().top < SCROLL_OFFSET) {
-      current = id;
-    }
-  }
-  return current;
-}
-
 export default function FeatureSidebar() {
   const [searchQuery, setSearchQuery] = useState("");
   const [sidebarState, setSidebarState] = useState<SidebarGroup[]>(
@@ -45,18 +31,36 @@ export default function FeatureSidebar() {
   const lockTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Cleanup fn for the `scrollend` listener, if one is registered
   const scrollEndCleanupRef = useRef<(() => void) | null>(null);
+  const visibleSectionsRef = useRef(new Set<string>());
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (lockedRef.current) return;
-      setActiveId(getActiveSection());
-    };
+    const visibleSections = visibleSectionsRef.current;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const id = (entry.target as HTMLElement).id;
+          if (entry.isIntersecting) visibleSections.add(id);
+          else visibleSections.delete(id);
+        }
 
-    handleScroll(); // evaluate on mount
-    window.addEventListener("scroll", handleScroll, { passive: true });
+        if (lockedRef.current) return;
+        const current = SECTION_IDS.filter((id) => visibleSections.has(id)).at(-1);
+        if (current) setActiveId(current);
+      },
+      {
+        rootMargin: `-${SCROLL_OFFSET}px 0px -75% 0px`,
+        threshold: 0,
+      },
+    );
+
+    for (const id of SECTION_IDS) {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    }
 
     return () => {
-      window.removeEventListener("scroll", handleScroll);
+      observer.disconnect();
+      visibleSections.clear();
       if (lockTimerRef.current) clearTimeout(lockTimerRef.current);
       scrollEndCleanupRef.current?.();
     };

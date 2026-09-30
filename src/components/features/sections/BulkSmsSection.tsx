@@ -13,7 +13,7 @@ export function BulkSmsSection({ data }: BulkSmsSectionProps) {
       {/* Header */}
       <div className="flex flex-col gap-3 md:items-start md:justify-between lg:flex-row lg:gap-6">
         <Text
-          as="h3"
+          as="h2"
           variant="heading3"
           weight="semibold"
           className="whitespace-pre-line text-slate-900 md:w-1/2 lg:max-w-xs"
@@ -33,6 +33,8 @@ export function BulkSmsSection({ data }: BulkSmsSectionProps) {
           width={1200}
           height={1200}
           className="w-full object-contain"
+          sizes="(min-width: 1280px) 828px, (min-width: 1024px) 66vw, 100vw"
+          quality={60}
         />
       </div>
 

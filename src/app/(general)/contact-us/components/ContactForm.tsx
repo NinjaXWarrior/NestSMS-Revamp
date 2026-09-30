@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { CircleX } from "lucide-react";
 import { GoogleReCaptchaProvider, useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { useForm, useWatch } from "react-hook-form";
-import Icon from "@/components/common/icon";
 import { PRICING_PLANS } from "@/constants/home";
 import { contactFormSchema, type ContactFormSchema } from "@/lib/validations/contact-us";
 import { PricingPlan } from "@/types/home";
@@ -116,7 +116,7 @@ function ContactFormInner() {
           role="alert"
           className="flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 px-5 py-4"
         >
-          <Icon name="lucide:circle-x" className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />
+          <CircleX className="mt-0.5 size-5 shrink-0 text-red-600" aria-hidden="true" />
           <p className="text-sm leading-relaxed text-red-700">{serverError}</p>
         </div>
       )}

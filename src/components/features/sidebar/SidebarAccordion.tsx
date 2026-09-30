@@ -15,7 +15,7 @@ export function SidebarAccordion({
   onNavigate,
 }: SidebarAccordionProps) {
   return (
-    <nav className="flex flex-col gap-4">
+    <nav aria-label="Feature sections" className="flex flex-col gap-4">
       {groups.map((group) => (
         <SidebarAccordionGroup
           key={group.id}

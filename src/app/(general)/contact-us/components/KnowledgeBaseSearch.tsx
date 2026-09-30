@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Icon } from "@iconify/react";
+import { LoaderCircle, PackageOpen, Search, X } from "lucide-react";
 import { useDebounce } from "@/hooks/use-debounce";
 import type { SearchHit } from "@/lib/knowledge-search-index";
 
@@ -45,13 +45,6 @@ export function KnowledgeBaseSearch() {
 
     void fetchResults();
   }, [debouncedQuery]);
-
-  // Prefetch the total article count once on mount so the hint is immediately accurate
-  useEffect(() => {
-    fetch("/api/knowledge-search?q=")
-      .then((r) => r.json())
-      .catch(() => {});
-  }, []);
 
   // ── Close dropdown on outside click ─────────────────────────────────────────
   useEffect(() => {
@@ -110,12 +103,9 @@ export function KnowledgeBaseSearch() {
       {/* Search icon */}
       <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-5">
         {isLoading ? (
-          <Icon
-            icon="lucide:loader-circle"
-            className="text-primary size-5 animate-spin lg:size-6"
-          />
+          <LoaderCircle className="text-primary size-5 animate-spin lg:size-6" aria-hidden="true" />
         ) : (
-          <Icon icon="lucide:search" className="size-5 text-slate-400 lg:size-6" />
+          <Search className="size-5 text-slate-500 lg:size-6" aria-hidden="true" />
         )}
       </div>
 
@@ -146,7 +136,7 @@ export function KnowledgeBaseSearch() {
           className="absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400 hover:text-slate-700"
           aria-label="Clear search"
         >
-          <Icon icon="lucide:x" className="size-4" />
+          <X className="size-4" aria-hidden="true" />
         </button>
       )}
 
@@ -203,10 +193,7 @@ export function KnowledgeBaseSearch() {
             </>
           ) : hasSearched && !isLoading ? (
             <div className="px-4 py-8 text-center">
-              <Icon
-                icon="mingcute:empty-box-line"
-                className="mx-auto mb-3 size-8 stroke-2 text-zinc-600"
-              />
+              <PackageOpen className="mx-auto mb-3 size-8 text-zinc-600" aria-hidden="true" />
               <p className="font-medium text-slate-700">
                 No results for &ldquo;{debouncedQuery}&rdquo;
               </p>
