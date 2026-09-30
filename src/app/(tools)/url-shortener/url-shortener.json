@@ -10,7 +10,7 @@
     "destinationLabel": "Edit your destination URL",
     "destinationPlaceholder": "free-url-shortener.nsms.co/",
     "domainLabel": "Domain",
-    "domainOptions": ["nsms.co", "nest.li", "nestsms.com"],
+    "domainOptions": ["nestsms.co"],
     "aliasLabel": "Alias (Optional)",
     "aliasPlaceholder": "/Add alias here",
     "termsText": "By clicking Shorten for free, you agree to Nest SMS's ",
