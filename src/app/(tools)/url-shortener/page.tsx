@@ -46,9 +46,9 @@ export default function UrlShortenerPage() {
   const MdxContent = doc.body;
   return (
     <section className="relative pt-24 lg:pt-35!">
-      <Container className="relative z-10 flex flex-col items-center pb-6 sm:pb-12">
+      <Container className="relative z-10 flex flex-col items-center pb-6 sm:pb-12 lg:mb-12">
         {/* Header */}
-        <div className="mx-auto mb-6 max-w-[650px] text-center sm:mb-8 lg:mb-10">
+        <div className="mx-auto mb-6 max-w-162.5 text-center sm:mb-8 lg:mb-10">
           <Text
             as="h1"
             variant="heading1"

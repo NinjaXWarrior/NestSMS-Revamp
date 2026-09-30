@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { createShortenedUrl, generateRandomAlias } from "../_lib/url-utils";
+import { shortenUrl } from "@/services/url-shortener-service";
+import { generateRandomAlias } from "../_lib/url-utils";
 import shortenerData from "../url-shortener.json";
 import ExpandedOptions from "./form/ExpandedOptions";
 import LegalFooter from "./form/LegalFooter";
@@ -23,15 +24,15 @@ export default function UrlShortenerForm({ onUrlShortened }: UrlShortenerFormPro
     setDestinationUrl(`${domain}/${randomAlias}`);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Extract random alias from destination URL if exists
-    const randomAlias = destinationUrl.split("/").pop() || generateRandomAlias();
-
-    // Generate shortened URL using utility function
-    const generatedUrl = createShortenedUrl(domain, alias, randomAlias);
-    onUrlShortened(generatedUrl);
+    try {
+      const shortenedUrl = await shortenUrl(mainUrl, alias || undefined);
+      onUrlShortened(shortenedUrl);
+    } catch (error) {
+      window.alert(error instanceof Error ? error.message : "Unable to shorten this URL");
+    }
   };
 
   return (
