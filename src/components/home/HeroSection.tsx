@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Flex, FlexColumn, Text } from "../common/layout";
 import { Button } from "../ui/button";
-import FloatingPathIcons from "./floating-path-icons";
+import DesktopHeroEffects from "./DesktopHeroEffects";
 
 export default function HeroSection() {
   return (
@@ -67,16 +67,28 @@ export default function HeroSection() {
       <div className="absolute inset-0 top-[20%] z-55 h-full w-full rounded-lg bg-linear-to-b from-[#d8e8ff] via-transparent object-cover object-top lg:top-[15%]!"></div>
 
       <div className="w-full border min-[1900px]:min-h-[40vh] sm:min-h-[55vh] lg:min-h-[50vh]">
+        <div className="absolute inset-x-0 top-[20%] h-full md:hidden">
+          <Image
+            src="/images/home/video_placeholder.avif"
+            alt="Nest SMS dashboard preview"
+            fill
+            preload
+            sizes="100vw"
+            className="rounded-lg object-cover object-top"
+          />
+        </div>
+
         <video
-          src="/video/vdo.mp4"
           autoPlay
           loop
           muted
           playsInline
-          preload="none"
+          preload="metadata"
           poster="/images/home/video_placeholder.avif"
-          className="absolute inset-0 top-[20%] h-full w-full rounded-lg object-cover object-top lg:top-[15%]!"
-        />
+          className="absolute inset-0 top-[15%] hidden h-full w-full rounded-lg object-cover object-top md:block"
+        >
+          <source src="/video/vdo.mp4" type="video/mp4" media="(min-width: 768px)" />
+        </video>
 
         <div className="relative mt-auto flex items-end justify-center pt-6 min-[1900px]:pt-20 md:min-h-[55vh]">
           <div className="absolute top-0 right-0 bottom-0 left-0">
@@ -122,7 +134,7 @@ export default function HeroSection() {
             </svg>
           </div>
 
-          <FloatingPathIcons />
+          <DesktopHeroEffects />
 
           <Image
             src="/images/home/nn_alert.avif"
@@ -131,6 +143,8 @@ export default function HeroSection() {
             fetchPriority="high"
             width={800}
             height={800}
+            quality={60}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 600px, 718px"
             className="min-w-[1900px]:max-w-600! min-w-[1900px]:min-w-300! relative z-66 mt-auto! h-auto w-full max-w-120 lg:min-w-150"
           />
         </div>

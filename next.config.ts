@@ -1,10 +1,67 @@
 import type { NextConfig } from "next";
 import { createMDX } from "fumadocs-mdx/next";
 
+const isDevelopment = process.env.NODE_ENV === "development";
+
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""} https://chat.nestnepal.com`,
+  "style-src 'self' 'unsafe-inline' https://chat.nestnepal.com",
+  "img-src 'self' data: blob: https://flagcdn.com https://chat.nestnepal.com https://www.google.com https://drive.google.com",
+  "font-src 'self' data: https://chat.nestnepal.com",
+  "connect-src 'self' https://chat.nestnepal.com wss://chat.nestnepal.com https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com",
+  "frame-src 'self' https://drive.google.com https://www.google.com https://chat.nestnepal.com",
+  "media-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  ...(isDevelopment
+    ? []
+    : [
+        "upgrade-insecure-requests",
+        "trusted-types nextjs nextjs#bundler 'allow-duplicates'",
+        "require-trusted-types-for 'script'",
+      ]),
+].join("; ");
+
+const securityHeaders = [
+  {
+    key: "Content-Security-Policy",
+    value: contentSecurityPolicy,
+  },
+  {
+    key: "Strict-Transport-Security",
+    value: "max-age=31536000; includeSubDomains",
+  },
+  {
+    key: "Cross-Origin-Opener-Policy",
+    value: "same-origin",
+  },
+  {
+    key: "X-Frame-Options",
+    value: "DENY",
+  },
+  {
+    key: "X-Content-Type-Options",
+    value: "nosniff",
+  },
+  {
+    key: "Referrer-Policy",
+    value: "strict-origin-when-cross-origin",
+  },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=()",
+  },
+];
+
 const nextConfig: NextConfig = {
   output: "standalone",
+  poweredByHeader: false,
 
   images: {
+    qualities: [50, 60, 75],
     remotePatterns: [
       {
         protocol: "https",
@@ -24,6 +81,7 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: [
+          ...securityHeaders,
           {
             key: "X-Robots-Tag",
             value: "noindex, nofollow",

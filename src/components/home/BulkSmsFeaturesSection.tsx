@@ -2,16 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Icon from "@/components/common/icon";
 import { BULK_SMS_FEATURES } from "@/constants/home";
 import { Container, FlexColumn, FlexRow, Text } from "../common/layout";
 import HowItWorksWorkflow from "./how-it-works/HowItWorksWorkflow";
-
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 export default function BulkSmsFeaturesSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -25,40 +19,67 @@ export default function BulkSmsFeaturesSection() {
     if (!section || !track) return;
     const viewport = track.parentElement;
     if (!viewport) return;
+    if (!window.matchMedia("(min-width: 1024px)").matches) return;
 
-    const mm = gsap.matchMedia();
+    const sectionElement = section;
+    const trackElement = track;
+    const viewportElement = viewport;
 
-    // For screens 2xl and above (1536px+)
-    mm.add("(min-width: 1024px)", () => {
-      const getScrollAmount = () => track.scrollWidth - viewport.clientWidth;
+    let cancelled = false;
+    let cleanup: (() => void) | undefined;
 
-      const holdDistance = 100;
-      gsap.set(track, { x: 0 });
+    async function initializeDesktopAnimation() {
+      const [gsapModule, scrollTriggerModule] = await Promise.all([
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ]);
 
-      const st = ScrollTrigger.create({
-        trigger: section,
-        pin: true,
-        start: "top 1%",
-        end: "+=900px",
-        scrub: 1,
-        anticipatePin: 1,
+      if (cancelled) return;
 
-        onUpdate: (self) => {
-          const scrollAmount = getScrollAmount();
-          const total = scrollAmount + holdDistance;
-          const moveProgress = Math.min((self.progress * total) / scrollAmount, 1);
-          gsap.set(track, { x: -scrollAmount * moveProgress });
-        },
+      const gsap = gsapModule.default;
+      const { ScrollTrigger } = scrollTriggerModule;
+      gsap.registerPlugin(ScrollTrigger);
+
+      const mm = gsap.matchMedia();
+
+      mm.add("(min-width: 1024px)", () => {
+        const getScrollAmount = () => trackElement.scrollWidth - viewportElement.clientWidth;
+
+        const holdDistance = 100;
+        gsap.set(trackElement, { x: 0 });
+
+        const st = ScrollTrigger.create({
+          trigger: sectionElement,
+          pin: true,
+          start: "top 1%",
+          end: "+=900px",
+          scrub: 1,
+          anticipatePin: 1,
+
+          onUpdate: (self) => {
+            const scrollAmount = getScrollAmount();
+            const total = scrollAmount + holdDistance;
+            const moveProgress = Math.min((self.progress * total) / scrollAmount, 1);
+            gsap.set(trackElement, { x: -scrollAmount * moveProgress });
+          },
+        });
+
+        return () => {
+          st.kill();
+          gsap.set(trackElement, { x: 0, clearProps: "transform" });
+        };
       });
 
-      return () => {
-        st.kill();
-        gsap.set(track, { x: 0, clearProps: "transform" });
+      cleanup = () => {
+        mm.revert();
       };
-    });
+    }
+
+    void initializeDesktopAnimation();
 
     return () => {
-      mm.revert();
+      cancelled = true;
+      cleanup?.();
     };
   }, []);
 
