@@ -1,6 +1,4 @@
-import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import TopGradient from "@/app/(marketing)/faq/_components/TopGradient";
 import { Container, Text } from "@/components/common/layout";
 import { mdxComponentsTools } from "@/components/docs/MdxComponentsTools";
 import TableOfContents from "@/components/docs/TableOfContents";
@@ -48,8 +46,6 @@ export default function UrlShortenerPage() {
   const MdxContent = doc.body;
   return (
     <section className="relative pt-24 lg:pt-35!">
-      {/* <TopGradient /> */}
-
       <Container className="relative z-10 flex flex-col items-center pb-6 sm:pb-12">
         {/* Header */}
         <div className="mx-auto mb-6 max-w-[650px] text-center sm:mb-8 lg:mb-10">
@@ -70,7 +66,6 @@ export default function UrlShortenerPage() {
           </Text>
         </div>
 
-        {/* Client Component for Interactive Parts */}
         <UrlShortenerClient />
       </Container>
 
