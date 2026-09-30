@@ -1,4 +1,5 @@
-import Icon from "@/components/common/icon";
+import Image from "next/image";
+import { ArrowRight, LoaderCircle } from "lucide-react";
 import { Text } from "@/components/common/layout";
 import { Button } from "@/components/ui/button";
 
@@ -17,7 +18,7 @@ export default function SubmitButton({ isLoading = false, onWhatsAppClick }: Sub
       >
         {isLoading ? (
           <>
-            <Icon name="lucide:loader-circle" className="h-4 w-4 animate-spin text-white" />
+            <LoaderCircle className="size-4 animate-spin text-white" aria-hidden="true" />
             <Text variant="labelMedium" weight="semibold" className="text-base text-white">
               Sending…
             </Text>
@@ -27,9 +28,9 @@ export default function SubmitButton({ isLoading = false, onWhatsAppClick }: Sub
             <Text variant="labelMedium" weight="semibold" className="text-base text-white">
               Get a Quote
             </Text>
-            <Icon
-              name="lucide:arrow-right"
+            <ArrowRight
               className="size-5 text-white transition-transform duration-200 group-hover:translate-x-1"
+              aria-hidden="true"
             />
           </>
         )}
@@ -44,9 +45,13 @@ export default function SubmitButton({ isLoading = false, onWhatsAppClick }: Sub
         <Text variant="labelMedium" weight="semibold" className="text-base text-white">
           WhatsApp Now
         </Text>
-        <Icon
-          name="logos:whatsapp-icon"
+        <Image
+          src="/images/shared/social/whatsapp.svg"
+          alt=""
+          width={20}
+          height={20}
           className="size-5 text-white transition-transform duration-200 group-hover:translate-x-1"
+          aria-hidden="true"
         />
       </Button>
     </div>

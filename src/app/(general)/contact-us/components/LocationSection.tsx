@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ExternalLink, MapPin } from "lucide-react";
 import { Container, Text } from "@/components/common/layout";
 import { CONTACTS } from "@/constants/contact-us";
 
@@ -8,6 +9,7 @@ export default function LocationSection() {
 
   return (
     <Container as="section" className="relative z-50 w-full py-6 sm:py-12">
+      <h2 className="sr-only">Contact details and location</h2>
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
         {/* Left Column: Contact Details */}
         <div className="flex flex-col gap-10 md:gap-12 lg:pr-10">
@@ -28,18 +30,22 @@ export default function LocationSection() {
             </Text>
             <div className="flex flex-col gap-1.5">
               <Text variant="paragraphLarge" className="text-slate-600">
-                {contact.phoneLabel}
-                {""}
-                <Text as="span" weight="bold" className="text-slate-700">
+                {contact.phoneLabel}{" "}
+                <Link
+                  href="tel:+9779815111199"
+                  className="font-bold text-slate-700 underline-offset-2 hover:underline"
+                >
                   {contact.phone}
-                </Text>
+                </Link>
               </Text>
               <Text variant="paragraphLarge" className="text-slate-600">
-                {contact.emailLabel}
-                {""}
-                <Text as="span" weight="bold" className="text-slate-700">
+                {contact.emailLabel}{" "}
+                <Link
+                  href={`mailto:${contact.email}`}
+                  className="font-bold text-slate-700 underline-offset-2 hover:underline"
+                >
                   {contact.email}
-                </Text>
+                </Link>
               </Text>
             </div>
           </div>
@@ -73,23 +79,29 @@ export default function LocationSection() {
           </div>
         </div>
 
-        {/* Right Column: Interactive Map Mockup */}
+        {/* Right Column: lightweight map link; no third-party scripts before interaction. */}
         <div className="relative z-50 w-full">
           <Link
             href={map.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative block aspect-video w-full overflow-hidden rounded-xl border border-slate-100 shadow-sm transition-shadow hover:shadow-md md:aspect-[4/3] lg:aspect-[1.2/1]"
+            className="group relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-100 shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 md:aspect-[4/3] lg:aspect-[1.2/1]"
             aria-label="Open location in Google Maps"
           >
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.9671561450104!2d85.30901357628942!3d27.68740997619395!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb1b665586d5cb%3A0x33fd4202091e0911!2sNest%20Nepal%20-%20Domain%2C%20Hosting%20%26%20Cloud%20Services!5e0!3m2!1sen!2snp!4v1787041253099!5m2!1sen!2snp"
-              width="600"
-              height="450"
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              className="relative z-50 h-full w-full"
-            ></iframe>
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 [background-image:linear-gradient(#94a3b8_1px,transparent_1px),linear-gradient(90deg,#94a3b8_1px,transparent_1px)] [background-size:32px_32px] opacity-35"
+            />
+            <div className="relative flex max-w-xs flex-col items-center gap-3 rounded-xl bg-white/95 px-6 py-5 text-center shadow-lg backdrop-blur-sm">
+              <span className="bg-primary flex size-12 items-center justify-center rounded-full text-white shadow-sm">
+                <MapPin className="size-6" aria-hidden="true" />
+              </span>
+              <span className="font-semibold text-slate-900">Nest SMS, Lalitpur</span>
+              <span className="flex items-center gap-1.5 text-sm font-medium text-sky-700">
+                Open in Google Maps
+                <ExternalLink className="size-4" aria-hidden="true" />
+              </span>
+            </div>
           </Link>
         </div>
       </div>

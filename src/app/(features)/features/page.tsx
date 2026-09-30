@@ -106,7 +106,7 @@ export default function FeaturesPage() {
         <div
           key={id}
           id={id}
-          className="scroll-mt-24 space-y-4 pt-8 sm:space-y-6 lg:space-y-8 lg:pt-16"
+          className="scroll-mt-24 space-y-4 pt-8 [contain-intrinsic-size:auto_1200px] [content-visibility:auto] sm:space-y-6 lg:space-y-8 lg:pt-16"
         >
           <BulkSmsSection data={sectionData} />
           <GettingStartedSection data={gettingStartedData} />

@@ -1,12 +1,11 @@
 import * as React from "react";
-import Icon from "@/components/common/icon";
 import { cn, TEXTAREA_SCROLL_CLASSES } from "@/lib/utils";
 
 interface UnderlineInputProps extends React.InputHTMLAttributes<
   HTMLInputElement | HTMLTextAreaElement
 > {
   as?: "input" | "textarea";
-  rightIcon?: string;
+  label: string;
   error?: string;
   /** React 19 passes ref as a plain prop, so no forwardRef wrapper is needed. */
   ref?: React.Ref<HTMLInputElement & HTMLTextAreaElement>;
@@ -14,8 +13,8 @@ interface UnderlineInputProps extends React.InputHTMLAttributes<
 
 export default function UnderlineInput({
   as: Component = "input",
+  label,
   className,
-  rightIcon,
   error,
   id,
   ...props
@@ -25,6 +24,9 @@ export default function UnderlineInput({
 
   return (
     <div className="relative w-full">
+      <label htmlFor={fieldId} className="sr-only">
+        {label}
+      </label>
       <Component
         id={fieldId}
         aria-invalid={error ? true : undefined}
@@ -39,11 +41,6 @@ export default function UnderlineInput({
         )}
         {...props}
       />
-      {rightIcon && (
-        <div className="pointer-events-none absolute top-1/2 right-0 -translate-y-1/2">
-          <Icon name={rightIcon} className="h-4 w-4 text-slate-500" />
-        </div>
-      )}
       {error && (
         <p id={errorId} role="alert" className="mt-1 text-sm text-red-600">
           {error}

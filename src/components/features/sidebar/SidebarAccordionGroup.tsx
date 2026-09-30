@@ -1,4 +1,4 @@
-import Icon from "@/components/common/icon";
+import { ChevronUp } from "lucide-react";
 import { Text } from "@/components/common/layout";
 import { cn } from "@/lib/utils";
 import type { SidebarGroup } from "../types";
@@ -21,19 +21,21 @@ export function SidebarAccordionGroup({
     <div className="flex flex-col gap-1">
       {/* Group Header */}
       <button
+        type="button"
         onClick={() => onToggle(group.id)}
+        aria-expanded={group.isOpen}
         className="flex w-full items-center justify-between py-0 pr-2 text-left focus:outline-none"
       >
         <div className="flex items-center gap-3">
           <Text variant="paragraphSmall" className="font-medium text-[#6B7280] capitalize">
             {group.title}
           </Text>
-          <Icon
-            name="lucide:chevron-up"
+          <ChevronUp
             className={cn(
               "size-4 text-slate-500 transition-transform",
               !group.isOpen && "rotate-180",
             )}
+            aria-hidden="true"
           />
         </div>
         {group.badge && (

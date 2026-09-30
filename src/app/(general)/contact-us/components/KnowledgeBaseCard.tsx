@@ -2,7 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Icon } from "@iconify/react";
+import {
+  CircleDollarSign,
+  CircleHelp,
+  Landmark,
+  Library,
+  MessageSquare,
+  Phone,
+  type LucideIcon,
+} from "lucide-react";
 import { Text } from "@/components/common/layout";
 
 export interface BaseCard {
@@ -38,14 +46,24 @@ interface KnowledgeBaseCardProps {
   onAction?: () => void;
 }
 
+const CARD_ICONS: Record<string, LucideIcon> = {
+  "lucide:library": Library,
+  "lucide:landmark": Landmark,
+  "lucide:help-circle": CircleHelp,
+  "lucide:circle-dollar-sign": CircleDollarSign,
+  "lucide:message-square": MessageSquare,
+  "lucide:phone": Phone,
+};
+
 export function KnowledgeBaseCard({ card, onAction }: KnowledgeBaseCardProps) {
   const destination = card.link || (card.type === "action" ? card.href : "#") || "#";
+  const CardIcon = CARD_ICONS[card.icon] ?? CircleHelp;
 
   const inner = (
     <div className="border-border hover:border-primary flex h-full min-h-55 cursor-pointer flex-col rounded-[8px] border bg-white p-6 md:p-8">
       {/* Card Icon */}
       <div className="text-primary mb-5 flex h-10 w-10 items-center justify-center rounded-sm bg-blue-50">
-        <Icon icon={card.icon} className="h-5 w-5" />
+        <CardIcon className="size-5" aria-hidden="true" />
       </div>
 
       {/* Content Area */}
@@ -69,12 +87,7 @@ export function KnowledgeBaseCard({ card, onAction }: KnowledgeBaseCardProps) {
                   key={idx}
                   className="relative h-7 w-7 overflow-hidden rounded-full border-2 border-white bg-slate-200"
                 >
-                  <Image
-                    src={"/temporary/review.jpeg"}
-                    alt="Author avatar"
-                    fill
-                    className="size-20 object-cover"
-                  />
+                  <Image src={avatar} alt="" fill sizes="28px" className="object-cover" />
                 </div>
               ))}
               <div className="text-primary relative z-10 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-blue-50">

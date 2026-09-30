@@ -8,7 +8,7 @@ export const CONTACTS = {
     phoneLabel: "Call us:",
     phone: "+977 9815111199",
     emailLabel: "Mail us:",
-    email: "nestsms.com.np",
+    email: "support@nestsms.com.np",
   },
   socials: {
     title: "Follow Us",

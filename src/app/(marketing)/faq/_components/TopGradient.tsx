@@ -18,11 +18,15 @@ export default function TopGradient({ className }: { className?: string }) {
       >
         <Image
           src={"/images/shared/backgrounds/sms_background.avif"}
-          alt="Clouds background"
+          alt=""
           width={1920}
           height={1080}
           className="w-full!"
+          loading="eager"
           fetchPriority="high"
+          sizes="100vw"
+          quality={60}
+          aria-hidden="true"
         />
       </div>
 

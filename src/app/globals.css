@@ -456,6 +456,60 @@ th {
   visibility: hidden !important;
 }
 
+/* Contact promotion decorations live in the global bundle to avoid a separate
+   render-blocking stylesheet request for a below-the-fold section. */
+@keyframes contact-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes contact-float-soft {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+@keyframes contact-float-dot {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+    opacity: 0.5;
+  }
+}
+
+.animate-float {
+  animation: contact-float 4s ease-in-out infinite;
+}
+
+.animate-float-soft {
+  animation: contact-float-soft 5s ease-in-out infinite;
+}
+
+.animate-float-dot {
+  animation: contact-float-dot 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-float-soft,
+  .animate-float-dot,
+  .animate-float-phone {
+    animation: none;
+  }
+}
+
 /* Shiki Syntax Highlighting Variables Mapping */
 code.shiki span,
 pre.shiki code span,

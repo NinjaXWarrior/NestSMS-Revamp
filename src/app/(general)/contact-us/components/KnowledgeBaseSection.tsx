@@ -11,7 +11,10 @@ export default function KnowledgeBaseSection() {
   const { openChatwoot, isChatwootOpen } = useChatwoot();
 
   return (
-    <Container className="mx-auto bg-white px-4 py-6 lg:max-w-7xl! lg:py-12">
+    <Container
+      as="section"
+      className="mx-auto bg-white px-4 py-6 [contain-intrinsic-size:auto_800px] [content-visibility:auto] lg:max-w-7xl! lg:py-12"
+    >
       {/* Header & Search */}
       <div className="mx-auto mb-6 flex max-w-3xl flex-col items-center text-center lg:mb-8">
         <Text as="h2" variant="displaySmall" weight="bold" className="mb-10 text-slate-900">

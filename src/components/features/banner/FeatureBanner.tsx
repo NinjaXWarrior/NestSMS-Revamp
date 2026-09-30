@@ -22,7 +22,7 @@ export function FeatureBanner({ data }: FeatureBannerProps) {
           </span>
         </FlexColumn>
         <Text
-          as="h4"
+          as="h2"
           variant="heading4"
           weight="bold"
           className="mt-2 text-[28px]! leading-tight font-medium text-white sm:font-semibold"
@@ -41,6 +41,8 @@ export function FeatureBanner({ data }: FeatureBannerProps) {
           alt="Dashboard Preview"
           fill
           className="hidden object-contain object-right lg:block"
+          sizes="(min-width: 1280px) 382px, 42vw"
+          quality={60}
         />
         <Image
           src={data.sm_image}
@@ -48,6 +50,8 @@ export function FeatureBanner({ data }: FeatureBannerProps) {
           width={900}
           height={500}
           className="mx-auto h-auto w-[90%]! object-center lg:hidden"
+          sizes="90vw"
+          quality={60}
         />
       </div>
     </div>
