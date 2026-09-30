@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Icon from "@/components/common/icon";
 import { Text } from "@/components/common/layout";
 import { cn } from "@/lib/utils";
@@ -30,6 +31,12 @@ const WORKFLOW_VIDEOS: Record<TabId, string> = {
   upload: "1y8bO8_fD912mIrvDU88lhy3Hslc2F5ZZ",
   compose: "1bf9DV0LPgbpb8UhDtoFlFbm66s3vZePD",
   sent: "1BPwNKtBzCMxZSHgQrlhLzVz2guL54lGK",
+};
+
+const WORKFLOW_THUMBNAILS: Record<TabId, string> = {
+  upload: "/images/home/workflow/upload.jpg",
+  compose: "/images/home/workflow/compose.jpg",
+  sent: "/images/home/workflow/sent.jpg",
 };
 
 export default function WorkflowInteractive({ data }: WorkflowInteractiveProps) {
@@ -185,12 +192,16 @@ export default function WorkflowInteractive({ data }: WorkflowInteractiveProps) 
                     <button
                       type="button"
                       onClick={() => handlePlayClick(index)}
-                      className="absolute inset-0 h-full w-full cursor-pointer border-0 bg-cover bg-center p-0"
-                      style={{
-                        backgroundImage: `url(https://drive.google.com/thumbnail?id=${WORKFLOW_VIDEOS[tab.id]}&sz=w1200)`,
-                      }}
+                      className="absolute inset-0 h-full w-full cursor-pointer border-0 p-0"
                       aria-label={`Play ${tab.title} demonstration video`}
                     >
+                      <Image
+                        src={WORKFLOW_THUMBNAILS[tab.id]}
+                        alt=""
+                        fill
+                        sizes="(max-width: 1023px) 100vw, 50vw"
+                        className="object-cover object-center"
+                      />
                       <span className="absolute inset-0 bg-black/10 transition-colors group-hover:bg-black/20" />
                       <span className="absolute top-1/2 left-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 shadow-lg backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
                         <Icon

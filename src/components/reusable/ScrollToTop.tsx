@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Icon } from "@iconify/react";
+import { ArrowUp } from "lucide-react";
 
 /**
  * Floating scroll-to-top button.
@@ -34,7 +34,7 @@ export default function ScrollToTop() {
           : "pointer-events-none translate-y-4 opacity-0",
       ].join(" ")}
     >
-      <Icon icon="bi:arrow-up" className="size-5 lg:size-6" />
+      <ArrowUp className="size-5 lg:size-6" aria-hidden="true" />
     </button>
   );
 }

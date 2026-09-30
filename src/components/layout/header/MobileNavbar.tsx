@@ -70,6 +70,7 @@ export function MobileNavbar() {
         the portal only attaches to the body on the client side.
       */}
       {mounted &&
+        isMenuOpen &&
         createPortal(
           <MenuPanel
             isMenuOpen={isMenuOpen}

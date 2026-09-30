@@ -3,7 +3,6 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { FaqItem } from "@/types/FAQ";
 import { Container, Text } from "../common/layout";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../ui/accordion";
 
 export interface FaqSectionProps extends React.HTMLAttributes<HTMLDivElement> {
   faqs: FaqItem[];
@@ -37,32 +36,33 @@ export default function FaqSection({
           </Text>
         </div>
 
-        {/* Accordion */}
-        <Accordion className="w-full divide-y divide-white/25 border-none sm:divide-white/50">
+        <div className="w-full divide-y divide-white/25 border-none sm:divide-white/50">
           {faqs.map((faq) => (
-            <AccordionItem key={faq.id} value={faq.id} className="">
-              {/*
-                Note: By default, shadcn's AccordionTrigger uses a ChevronDown icon.
-                If you strictly want the '+' and '-' from the design, update your
-                `src/components/ui/accordion.tsx` file directly (shadcn vendored code).
-              */}
-              <AccordionTrigger className="py-4 text-left hover:no-underline lg:py-5">
+            <details key={faq.id} className="group">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-left marker:content-none lg:py-5">
                 <Text
                   variant="paragraphLarge"
                   className="text-base text-white transition-colors duration-200 hover:text-blue-100 sm:text-lg"
                 >
                   {faq.question}
                 </Text>
-              </AccordionTrigger>
-              <AccordionContent className="pr-12 pb-6">
+                <span
+                  aria-hidden="true"
+                  className="relative size-5 shrink-0 transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"
+                >
+                  <span className="absolute top-1/2 left-0 h-0.5 w-full -translate-y-1/2 rounded bg-white" />
+                  <span className="absolute top-0 left-1/2 h-full w-0.5 -translate-x-1/2 rounded bg-white" />
+                </span>
+              </summary>
+              <div className="pr-12 pb-6">
                 <div
                   dangerouslySetInnerHTML={{ __html: faq.answer }}
                   className="text-base text-white/90"
                 />
-              </AccordionContent>
-            </AccordionItem>
+              </div>
+            </details>
           ))}
-        </Accordion>
+        </div>
       </Container>
     </section>
   );

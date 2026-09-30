@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Container, FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import { Button } from "@/components/ui/button";
 import { ABOUT_HERO } from "@/constants/about-us";
@@ -23,16 +22,12 @@ export default function HeroSection() {
             {description}
           </Text>
           <FlexRow className="mt-4 flex-wrap justify-center gap-3">
-            <Link href={primaryCta.href} passHref>
-              <Button size="lg" href={primaryCta.href}>
-                {primaryCta.label}
-              </Button>
-            </Link>
-            <Link href={secondaryCta.href} passHref>
-              <Button variant="outline" size="lg" href={secondaryCta.href} className="">
-                {secondaryCta.label}
-              </Button>
-            </Link>
+            <Button size="lg" href={primaryCta.href}>
+              {primaryCta.label}
+            </Button>
+            <Button variant="outline" size="lg" href={secondaryCta.href}>
+              {secondaryCta.label}
+            </Button>
           </FlexRow>
         </FlexColumn>
 
