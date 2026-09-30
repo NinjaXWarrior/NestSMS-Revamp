@@ -7,7 +7,7 @@ const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""} https://chat.nestnepal.com`,
   "style-src 'self' 'unsafe-inline' https://chat.nestnepal.com",
-  "img-src 'self' data: blob: https://flagcdn.com https://chat.nestnepal.com https://www.google.com https://drive.google.com",
+  "img-src 'self' data: blob: https://flagcdn.com https://chat.nestnepal.com https://www.google.com https://drive.google.com https://*.googleusercontent.com",
   "font-src 'self' data: https://chat.nestnepal.com",
   "connect-src 'self' https://chat.nestnepal.com wss://chat.nestnepal.com https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com",
   "frame-src 'self' https://drive.google.com https://www.google.com https://chat.nestnepal.com",
@@ -16,13 +16,7 @@ const contentSecurityPolicy = [
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
-  ...(isDevelopment
-    ? []
-    : [
-        "upgrade-insecure-requests",
-        "trusted-types nextjs nextjs#bundler 'allow-duplicates'",
-        "require-trusted-types-for 'script'",
-      ]),
+  ...(isDevelopment ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
 
 const securityHeaders = [
