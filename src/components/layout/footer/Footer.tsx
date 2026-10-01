@@ -147,7 +147,10 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                             alt=""
                             width={32}
                             height={32}
-                            className="size-8 cursor-pointer object-contain"
+                            className={cn(
+                              "size-8 cursor-pointer object-contain",
+                              invertColors && "invert",
+                            )}
                           />
                         </Link>
                       ) : null,

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Icon from "@/components/common/icon";
 import { FlexColumn, Text } from "@/components/common/layout";
 
-const PROFILES = [
+export const PROFILES = [
   {
     name: "Sneha",
     image: "/images/home/sneha.png",

@@ -12,21 +12,24 @@ const GETTING_STARTED_CARDS = [
     title: "Quick Start",
     description:
       "Dive into detailed API documentation designed to streamline your development process and get your first SMS sent in minutes.",
-    href: "/docs/quick-start",
+    href: "/docs",
+    img: "/images/docs/quick-start.png",
   },
   {
     id: "api-reference",
     title: "API Reference",
     description:
       "Step into a library of guides dedicated to developers looking to integrate deeply with the Nest SMS platform.",
-    href: "/docs/api-reference",
+    href: "/docs/api-keys",
+    img: "/images/docs/api-reference.png",
   },
   {
     id: "xyz-endpoint",
     title: "Core Endpoints",
     description:
       "Explore detailed endpoint specifications, authentication methods, and response schemas for reliable integrations.",
-    href: "/docs/endpoints",
+    href: "/docs/frameworks/nextjs",
+    img: "/images/docs/core.png",
   },
 ];
 
@@ -56,7 +59,7 @@ const SELF_HOST_FEATURES = [
 
 export default function DocumentationSection() {
   return (
-    <div className="py-">
+    <div className="">
       {/* Header Area */}
       <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
         <div className="flex max-w-2xl flex-col gap-0">
@@ -99,7 +102,7 @@ export default function DocumentationSection() {
           as="h2"
           variant="heading3"
           weight="semibold"
-          className="mt-6 mb-2 border-none text-slate-900 md:text-2xl! lg:mb-8!"
+          className="mt-6 mb-2 border-none text-slate-900 md:text-2xl! lg:mb-4!"
         >
           Getting started
         </Text>
@@ -107,23 +110,31 @@ export default function DocumentationSection() {
           {GETTING_STARTED_CARDS.map((card) => (
             <div key={card.id} className="flex flex-col">
               {/* Blue Placeholder Graphic */}
-              <div className="mb-1 aspect-4/2.5 w-full rounded-xl bg-[#129eea] shadow-sm dark:bg-slate-900" />
+              <div className="relative mb-1 aspect-4/2.5 w-full rounded-[4px] bg-[#129eea] dark:bg-slate-900">
+                <Image
+                  src={card.img}
+                  alt={card.title}
+                  fill
+                  className="object- rounded-[4px] object-left"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                />
+              </div>
 
               <Text
                 as="h3"
                 variant="heading4"
                 weight="semibold"
-                className="my-2 text-slate-900 lg:text-xl"
+                className="my-2! text-slate-900 lg:text-xl"
               >
                 {card.title}
               </Text>
-              <Text variant="paragraphSmall" className="flex-1 text-[#525B5A] sm:mb-1.5">
+              <Text variant="paragraphSmall" className="flex-1 text-[#525B5A] sm:mb-1.5!">
                 {card.description}
               </Text>
 
               <Link
                 href={card.href}
-                className="group hover:text-primary my-1 flex w-fit items-center gap-2 rounded transition-colors"
+                className="group hover:text-primary my-0! flex w-fit items-center gap-2 rounded transition-colors"
               >
                 <Text
                   as="p"

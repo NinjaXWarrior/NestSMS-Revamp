@@ -32,7 +32,7 @@ export default function TopGradient({ className }: { className?: string }) {
 
       <div
         className={cn(
-          "absolute top-0 right-0 left-0 h-screen bg-linear-to-b from-[#AACEFF] sm:hidden",
+          "absolute top-0 right-0 left-0 h-screen bg-linear-to-b from-[#AACEFF] sm:hidden!",
           className,
         )}
       ></div>
