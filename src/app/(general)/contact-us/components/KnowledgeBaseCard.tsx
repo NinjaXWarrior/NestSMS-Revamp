@@ -11,6 +11,7 @@ import {
   Phone,
   type LucideIcon,
 } from "lucide-react";
+import { PROFILES } from "@/app/(marketing)/faq/_components/FaqHeader";
 import { Text } from "@/components/common/layout";
 
 export interface BaseCard {
@@ -82,12 +83,12 @@ export function KnowledgeBaseCard({ card, onAction }: KnowledgeBaseCardProps) {
           <div className="flex items-center gap-4">
             {/* Avatar stack */}
             <div className="flex -space-x-2">
-              {card.avatars.map((avatar, idx) => (
+              {PROFILES.map((avatar, idx) => (
                 <div
                   key={idx}
                   className="relative h-7 w-7 overflow-hidden rounded-full border-2 border-white bg-slate-200"
                 >
-                  <Image src={avatar} alt="" fill sizes="28px" className="object-cover" />
+                  <Image src={avatar.image} alt="" fill sizes="28px" className="object-cover" />
                 </div>
               ))}
               <div className="text-primary relative z-10 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-blue-50">

@@ -88,20 +88,12 @@ export default function LocationSection() {
             className="group relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-100 shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 md:aspect-[4/3] lg:aspect-[1.2/1]"
             aria-label="Open location in Google Maps"
           >
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 [background-image:linear-gradient(#94a3b8_1px,transparent_1px),linear-gradient(90deg,#94a3b8_1px,transparent_1px)] [background-size:32px_32px] opacity-35"
+            <Image
+              src={"/images/contact-us/map.avif"}
+              alt="Map showing the location of NestSMS"
+              fill
+              className="object-cover"
             />
-            <div className="relative flex max-w-xs flex-col items-center gap-3 rounded-xl bg-white/95 px-6 py-5 text-center shadow-lg backdrop-blur-sm">
-              <span className="bg-primary flex size-12 items-center justify-center rounded-full text-white shadow-sm">
-                <MapPin className="size-6" aria-hidden="true" />
-              </span>
-              <span className="font-semibold text-slate-900">Nest SMS, Lalitpur</span>
-              <span className="flex items-center gap-1.5 text-sm font-medium text-sky-700">
-                Open in Google Maps
-                <ExternalLink className="size-4" aria-hidden="true" />
-              </span>
-            </div>
           </Link>
         </div>
       </div>
