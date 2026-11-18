@@ -37,7 +37,7 @@ const Chatwoot = () => {
     return () => window.removeEventListener("chatwoot:widget-toggle", handler);
   }, []);
 
-  const loadChatwoot = () => {
+  const loadChatwoot = (openWhenReady = true) => {
     if (isChatLoaded || isLoading) return;
 
     setIsLoading(true);
@@ -55,26 +55,54 @@ const Chatwoot = () => {
       g.src = BASE_URL + "/packs/js/sdk.js";
       g.defer = true;
       g.async = true;
-      if (s && s.parentNode) {
-        s.parentNode.insertBefore(g, s);
-      }
+      (s?.parentNode ?? d.body).insertBefore(g, s?.parentNode ? s : null);
+
+      let checkChatwoot: ReturnType<typeof setInterval> | undefined;
+      const timeout = window.setTimeout(() => {
+        if (checkChatwoot) clearInterval(checkChatwoot);
+        setIsLoading(false);
+      }, 15000);
+
+      g.onerror = () => {
+        window.clearTimeout(timeout);
+        if (checkChatwoot) clearInterval(checkChatwoot);
+        setIsLoading(false);
+      };
 
       g.onload = function () {
+        if (!window.chatwootSDK) {
+          window.clearTimeout(timeout);
+          setIsLoading(false);
+          return;
+        }
         window.chatwootSDK.run({
           websiteToken: "KcsWP5aqEcGq3FQtrFvAwpJn",
           baseUrl: BASE_URL,
         });
-        const checkChatwoot = setInterval(() => {
+        checkChatwoot = setInterval(() => {
           if (window.$chatwoot && window.$chatwoot.hasLoaded) {
             clearInterval(checkChatwoot);
+            window.clearTimeout(timeout);
             setIsChatLoaded(true);
             setIsLoading(false);
-            window.$chatwoot.toggle();
+            if (openWhenReady) window.$chatwoot.toggle();
           }
         }, 500);
       };
     })(document, "script");
   };
+
+  // Load on page mount so the native Chatwoot launcher appears on localhost
+  // without requiring the fallback button to be clicked first.
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      loadChatwoot(false);
+    }, 0);
+
+    return () => window.clearTimeout(timer);
+    // The loader intentionally runs once for the lifetime of the root layout.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   //kjdhedhe
 
@@ -100,7 +128,7 @@ const Chatwoot = () => {
             </div>
           ) : (
             <button
-              onClick={loadChatwoot}
+              onClick={() => loadChatwoot()}
               className="flex cursor-pointer items-center gap-2 rounded-full bg-black px-4 py-2.5 text-white transition-all hover:shadow-[0_8px_24px_rgba(0,0,0,0.16)_!important] sm:px-5 sm:py-3"
               style={{
                 fontFamily:

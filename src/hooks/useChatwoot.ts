@@ -27,7 +27,9 @@ export function useChatwoot() {
 
   const openChatwoot = useCallback(() => {
     // Already loaded → just toggle open
-    if (loadedRef.current && window.$chatwoot?.hasLoaded) {
+    if (window.$chatwoot?.hasLoaded) {
+      loadedRef.current = true;
+      loadingRef.current = false;
       window.$chatwoot.toggle();
       return;
     }
