@@ -1,7 +1,7 @@
 export const CONTACTS = {
   location: {
     title: "Our Location",
-    address: "Lalitpur, Kathmandu 44600",
+    address: "Bagdol, Lalitpur, Nepal",
   },
   contact: {
     title: "Reach Us Directly",
