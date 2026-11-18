@@ -54,6 +54,8 @@ export function useChatwoot() {
       s.parentNode.insertBefore(g, s);
     }
 
+    //restart ho ja
+
     g.onload = () => {
       window.chatwootSDK.run({
         websiteToken: "KcsWP5aqEcGq3FQtrFvAwpJn",
