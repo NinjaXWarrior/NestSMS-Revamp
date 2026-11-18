@@ -24,7 +24,7 @@ export const FOOTER_NAVIGATION: FooterNavigationGroups = {
 export const CONTACT_INFO: FooterLink[] = [
   { label: "Call us : +977-9715-1111-99", href: "tel:+9779815111199" },
   {
-    label: "Kupondole, Lalitpur, Nepal",
+    label: "Bagdol, Lalitpur, Nepal",
     href: "https://maps.app.goo.gl/UgZPuiogk4TA9qPaA",
   },
   { label: "support@nestsms.com.np", href: "mailto:support@nestsms.com.np" },
