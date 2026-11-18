@@ -76,6 +76,8 @@ const Chatwoot = () => {
     })(document, "script");
   };
 
+  //kjdhedhe
+
   // Hide our button when the widget is open — Chatwoot has its own close button
   const showButton = !isChatLoaded && !isWidgetOpen;
 
