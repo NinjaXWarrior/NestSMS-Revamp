@@ -43,9 +43,9 @@ const Chatwoot = () => {
     setIsLoading(true);
 
     window.chatwootSettings = {
-      position: "left",
-      type: "expanded_bubble",
-      launcherTitle: "Chat with us",
+      position: "right",
+      type: "standard",
+      launcherTitle: "",
     };
 
     (function (d, t) {
@@ -61,7 +61,7 @@ const Chatwoot = () => {
 
       g.onload = function () {
         window.chatwootSDK.run({
-          websiteToken: "9aFiH2yWo1Cc3SLaAj1VZEE4",
+          websiteToken: "KcsWP5aqEcGq3FQtrFvAwpJn",
           baseUrl: BASE_URL,
         });
         const checkChatwoot = setInterval(() => {

@@ -38,9 +38,9 @@ export function useChatwoot() {
     loadingRef.current = true;
 
     window.chatwootSettings = {
-      position: "left",
-      type: "expanded_bubble",
-      launcherTitle: "Chat with us",
+      position: "right",
+      type: "standard",
+      launcherTitle: "",
     };
 
     const BASE_URL = "https://chat.nestnepal.com";
@@ -56,7 +56,7 @@ export function useChatwoot() {
 
     g.onload = () => {
       window.chatwootSDK.run({
-        websiteToken: "9aFiH2yWo1Cc3SLaAj1VZEE4",
+        websiteToken: "KcsWP5aqEcGq3FQtrFvAwpJn",
         baseUrl: BASE_URL,
       });
 
