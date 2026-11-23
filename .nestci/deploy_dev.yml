@@ -31,7 +31,7 @@ concurrency: deploy-landing-dev
 jobs:
   build:
     runs-on: linux
-    image: node:24
+    image: oven/bun:1
     timeout: 15m
     steps:
       - run: bun install --frozen-lockfile
