@@ -86,7 +86,7 @@ jobs:
           IMAGE_DEV: ${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
           IMAGE_PREVIOUS: ${{ env.IMAGE_NAME }}:${{ env.PREVIOUS_TAG }}
           DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
-          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_PULL_TOKEN }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_PULL_TOKEN || secrets.DOCKERHUB_TOKEN }}
         with:
           host: ${{ secrets.NESTSMS_HOST }}
           port: 2222
