@@ -40,7 +40,7 @@ jobs:
   deploy:
     needs: [build]
     runs-on: linux
-    environment: dev
+    environment: development
     steps:
       - uses: nestci/ssh@v1
         timeout: 15m
