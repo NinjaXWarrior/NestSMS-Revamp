@@ -98,6 +98,8 @@ jobs:
             set -e
 
             cd /home/adminuser/nestsms
+            # NestSMS v2 stack only (bots/blog/urlshortener have their own compose files)
+            export COMPOSE_FILE=docker-compose.v2.yml
 
             # Shared with the backend workflow — serializes concurrent deploys
             # across both repos so two compose-ups never race each other.
@@ -163,6 +165,8 @@ jobs:
             set -e
 
             cd /home/adminuser/nestsms
+            # NestSMS v2 stack only (bots/blog/urlshortener have their own compose files)
+            export COMPOSE_FILE=docker-compose.v2.yml
 
             exec 9>/tmp/nestsms-deploy.lock
             flock -w 600 9
