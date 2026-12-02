@@ -40,7 +40,7 @@ export function NavMenu({ onOpenChange }: NavMenuProps) {
                             <li key={label} className="flex h-full! flex-1">
                               <NavigationMenuLink
                                 href={href ?? "#"}
-                                className="hover:bg-muted flex flex-col items-center gap-2 rounded-md p-2 py-8 text-center"
+                                className="hover:bg-muted flex flex-col items-center gap-2 rounded-md py-8 text-center"
                               >
                                 <FlexRow className="text-foreground bg-primary/10 size-10 shrink-0 items-center justify-center rounded-md">
                                   {Icon ? (

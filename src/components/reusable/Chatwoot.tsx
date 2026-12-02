@@ -76,7 +76,7 @@ const Chatwoot = () => {
           return;
         }
         window.chatwootSDK.run({
-          websiteToken: "KcsWP5aqEcGq3FQtrFvAwpJn",
+          websiteToken: "MxjoWRLMujJJyNEZFxXCGNGs",
           baseUrl: BASE_URL,
         });
         checkChatwoot = setInterval(() => {
