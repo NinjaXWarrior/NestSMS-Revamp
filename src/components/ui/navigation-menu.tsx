@@ -237,7 +237,6 @@ function NavigationMenuLink({
           <Link
             {...linkProps}
             href={href}
-            prefetch={href !== "/blogs/"}
             onClick={(e) => {
               handleClick(e);
               linkProps.onClick?.(e);

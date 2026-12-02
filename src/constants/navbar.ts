@@ -111,7 +111,6 @@ export const NAV_ITEMS: NavItem[] = [
       },
     ],
   },
-  { id: 3, label: "Blogs", link: "/blogs/" },
   { id: 4, label: "Contact Us", link: "/contact-us/" },
   { id: 5, label: "About Us", link: "/about-us/" },
 ];
@@ -145,7 +144,6 @@ export const MOBILE_NAV_ITEMS: MobileNavItem[] = [
       },
     ],
   },
-  { id: 3, label: "Blogs", link: "/blogs/" },
   { id: 4, label: "Contact Us", link: "/contact-us/" },
   { id: 5, label: "About Us", link: "/about-us/" },
 ];

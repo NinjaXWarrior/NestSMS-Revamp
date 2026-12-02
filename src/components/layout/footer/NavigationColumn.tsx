@@ -26,7 +26,6 @@ export default function NavigationColumn({
           <li key={link.label}>
             <Link
               href={link.href}
-              prefetch={link.href !== "/blogs/"}
               className={
                 invertColors
                   ? "group inline-block rounded transition-colors duration-200 hover:text-white"
