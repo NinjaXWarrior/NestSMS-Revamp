@@ -9,8 +9,6 @@ interface FallingTextProps {
   text?: string;
   highlightWords?: string[];
   trigger?: "auto" | "scroll" | "click" | "hover";
-  backgroundColor?: string;
-  wireframes?: boolean;
   gravity?: number;
   mouseConstraintStiffness?: number;
   fontSize?: string;
@@ -23,8 +21,6 @@ export default function FallingText({
   text = "",
   highlightWords = [],
   trigger = "auto",
-  backgroundColor = "transparent",
-  wireframes = false,
   gravity = 1,
   mouseConstraintStiffness = 0.08,
   fontSize = "1rem",
@@ -57,8 +53,6 @@ export default function FallingText({
     enabled: shouldRun,
     gravity,
     mouseConstraintStiffness,
-    backgroundColor,
-    wireframes,
     hasChildren: Boolean(children),
     startFromTop, // Pass through
   });

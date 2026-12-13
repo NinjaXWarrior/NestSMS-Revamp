@@ -7,8 +7,6 @@ interface FallingPhysicsOptions {
   enabled: boolean;
   gravity: number;
   mouseConstraintStiffness: number;
-  backgroundColor: string;
-  wireframes: boolean;
   hasChildren: boolean;
   /** If true, children start at the top of the canvas and fall down. Default: false */
   startFromTop?: boolean;
@@ -22,8 +20,6 @@ export function useFallingPhysics(
     enabled,
     gravity,
     mouseConstraintStiffness,
-    backgroundColor,
-    wireframes,
     hasChildren,
     startFromTop = false,
   }: FallingPhysicsOptions,
@@ -52,21 +48,11 @@ export function useFallingPhysics(
     canvasContainer.style.width = `${width}px`;
     canvasContainer.style.height = `${height}px`;
 
-    const { Engine, Render, World, Bodies, Runner, Mouse, MouseConstraint } = Matter;
+    const { Engine, World, Bodies, Runner, Mouse, MouseConstraint } = Matter;
 
-    const engine = Engine.create();
+    // Sleeping lets settled bodies stop simulating; grabbing or collisions wake them.
+    const engine = Engine.create({ enableSleeping: true });
     engine.world.gravity.y = gravity;
-
-    const render = Render.create({
-      element: canvasContainer,
-      engine,
-      options: {
-        width,
-        height,
-        background: backgroundColor,
-        wireframes,
-      },
-    });
 
     const boundaryOptions = {
       isStatic: true,
@@ -106,11 +92,12 @@ export function useFallingPhysics(
       });
       Matter.Body.setAngularVelocity(body, (Math.random() - 0.5) * 0.04);
 
+      // Position via transform only, so per-frame updates skip layout.
       node.style.position = "absolute";
-      node.style.left = `${x}px`;
-      node.style.top = `${y}px`;
-      node.style.transform = "translate(-50%, -50%)";
-      node.style.willChange = "transform, left, top";
+      node.style.left = "0px";
+      node.style.top = "0px";
+      node.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+      node.style.willChange = "transform";
 
       return { elem: node, body };
     });
@@ -124,7 +111,6 @@ export function useFallingPhysics(
         render: { visible: false },
       },
     });
-    render.mouse = mouse;
 
     World.add(engine.world, [
       floor,
@@ -136,8 +122,6 @@ export function useFallingPhysics(
     ]);
 
     const runner = Runner.create();
-    Runner.run(runner, engine);
-    Render.run(render);
 
     // Prevent the browser from creating a native drag ghost image when the
     // user clicks and moves on any child element (images are draggable by default).
@@ -171,24 +155,39 @@ export function useFallingPhysics(
     let animationFrameId = 0;
     const updateLoop = () => {
       bodies.forEach(({ body, elem }) => {
+        if (body.isSleeping) return;
         const { x, y } = body.position;
-        elem.style.left = `${x}px`;
-        elem.style.top = `${y}px`;
-        elem.style.transform = `translate(-50%, -50%) rotate(${body.angle}rad)`;
+        elem.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) rotate(${body.angle}rad)`;
       });
       animationFrameId = requestAnimationFrame(updateLoop);
     };
-    updateLoop();
+
+    // Run the simulation only while the container is on screen.
+    let running = false;
+    const start = () => {
+      if (running) return;
+      running = true;
+      Runner.run(runner, engine);
+      updateLoop();
+    };
+    const stop = () => {
+      if (!running) return;
+      running = false;
+      Runner.stop(runner);
+      cancelAnimationFrame(animationFrameId);
+    };
+    const visibilityObserver = new IntersectionObserver(([entry]) =>
+      entry.isIntersecting ? start() : stop(),
+    );
+    visibilityObserver.observe(container);
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      visibilityObserver.disconnect();
+      stop();
       window.removeEventListener("mouseup", handleWindowMouseUp);
       container.removeEventListener("dragstart", handleDragStart);
       container.removeEventListener("mousedown", handleMouseDown);
-      Render.stop(render);
-      Runner.stop(runner);
       Mouse.clearSourceEvents(mouse);
-      render.canvas?.remove();
       World.clear(engine.world, false);
       Engine.clear(engine);
     };
@@ -196,8 +195,6 @@ export function useFallingPhysics(
     enabled,
     gravity,
     mouseConstraintStiffness,
-    backgroundColor,
-    wireframes,
     hasChildren,
     startFromTop,
     containerRef,

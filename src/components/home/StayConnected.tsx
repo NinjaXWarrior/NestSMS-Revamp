@@ -51,7 +51,6 @@ export default function StayConnected() {
             trigger="scroll"
             gravity={0.8}
             mouseConstraintStiffness={0.02}
-            backgroundColor="transparent"
             startFromTop={true}
           >
             {social.icons.map((icon, index) => (
