@@ -22,7 +22,7 @@ export function ScrollProgress() {
   return (
     <div className="sticky top-16 z-10 h-1 w-full bg-gray-100 dark:bg-gray-900">
       <div
-        className="to-primary from-primary h-full bg-linear-to-r transition-all duration-150 ease-out"
+        className="bg-primary-gradient h-full transition-all duration-150 ease-out"
         style={{ width: `${progress}%` }}
       />
     </div>

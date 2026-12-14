@@ -88,7 +88,7 @@ export function MobileFeatureAccordion() {
 
         <Link
           href="#"
-          className="bg-primary mt-6 block w-full rounded-md px-7 py-3.5 text-center text-sm font-semibold text-white no-underline hover:bg-[#0269b3]"
+          className="bg-primary-gradient hover:bg-primary-gradient-hover mt-6 block w-full rounded-md px-7 py-3.5 text-center text-sm font-semibold text-white no-underline"
         >
           Get started
         </Link>

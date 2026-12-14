@@ -56,7 +56,7 @@ export default function SocialProofSection() {
         {/* Card 3 & 4 Stack: Messages & Brands */}
         <div className="flex flex-col gap-4">
           {/* Top: Messages Delivered */}
-          <div className="flex flex-1 flex-col justify-between rounded-[1.5rem] bg-linear-to-b from-[#ADE2FA] to-[#F0F9FF] p-8">
+          <div className="flex flex-1 flex-col justify-between rounded-[1.5rem] bg-linear-to-b from-[#DCE8FB] to-[#F7F9FD] p-8">
             <div className="flex flex-col gap-2">
               <Text variant="labelLarge" weight="bold" className="text-slate-900">
                 {messages.title}
@@ -80,7 +80,7 @@ export default function SocialProofSection() {
           </div>
 
           {/* Bottom: Brands Associated */}
-          <div className="bg-primary flex items-center justify-between rounded-[1.5rem] px-8 py-6 shadow-sm">
+          <div className="bg-primary-gradient flex items-center justify-between rounded-[1.5rem] px-8 py-6 shadow-sm">
             <Text variant="paragraphLarge" weight="semibold" className="text-blue-100">
               {brands.title}
             </Text>

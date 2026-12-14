@@ -111,7 +111,7 @@ export default function HeroInteractiveStage() {
             aria-pressed={portalMode === "admin"}
             onClick={() => handlePortalSwitch("admin")}
             className={cn(
-              "relative z-10 inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-sky-600 sm:text-[13px]",
+              "focus-visible:outline-primary relative z-10 inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 sm:text-[13px]",
               portalMode === "admin" ? "text-white" : "text-slate-600 hover:text-slate-900",
             )}
           >
@@ -132,7 +132,7 @@ export default function HeroInteractiveStage() {
             aria-pressed={portalMode === "client"}
             onClick={() => handlePortalSwitch("client")}
             className={cn(
-              "relative z-10 inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-sky-600 sm:text-[13px]",
+              "focus-visible:outline-primary relative z-10 inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 sm:text-[13px]",
               portalMode === "client" ? "text-white" : "text-slate-600 hover:text-slate-900",
             )}
           >
@@ -141,7 +141,7 @@ export default function HeroInteractiveStage() {
                 layoutId="hero-portal-switch-pill"
                 aria-hidden="true"
                 transition={{ type: "spring", bounce: 0, duration: 0.38 }}
-                className="absolute inset-0 -z-10 rounded-full bg-sky-600 shadow-xs"
+                className="bg-primary-gradient absolute inset-0 -z-10 rounded-full shadow-xs"
               />
             ) : null}
             <UserRound className="size-3.5 shrink-0" aria-hidden="true" />
@@ -180,9 +180,9 @@ export default function HeroInteractiveStage() {
                 }}
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
                 className={cn(
-                  "relative z-10 inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-sky-600 sm:px-4 sm:text-[13px]",
+                  "focus-visible:outline-primary relative z-10 inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 sm:px-4 sm:text-[13px]",
                   isSelected
-                    ? "border-sky-600 text-sky-950"
+                    ? "border-primary text-primary"
                     : "border-transparent text-slate-600 hover:text-slate-900",
                 )}
               >
@@ -191,13 +191,13 @@ export default function HeroInteractiveStage() {
                     layoutId="hero-perspective-pill"
                     aria-hidden="true"
                     transition={{ type: "spring", bounce: 0, duration: 0.4 }}
-                    className="absolute inset-0 -z-10 rounded-full bg-sky-50"
+                    className="bg-primary/10 absolute inset-0 -z-10 rounded-full"
                   />
                 ) : null}
                 <IconComponent
                   className={cn(
                     "size-3.5 shrink-0",
-                    isSelected ? "text-sky-600" : "text-slate-500",
+                    isSelected ? "text-primary" : "text-slate-500",
                   )}
                   aria-hidden="true"
                 />
@@ -216,7 +216,7 @@ export default function HeroInteractiveStage() {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-x-6 -top-8 bottom-6 -z-10 rounded-[2.5rem] bg-linear-to-b from-sky-300/30 via-indigo-200/20 to-transparent blur-3xl"
+          className="from-primary/20 pointer-events-none absolute -inset-x-6 -top-8 bottom-6 -z-10 rounded-[2.5rem] bg-linear-to-b via-indigo-200/20 to-transparent blur-3xl"
         />
 
         <div
@@ -240,7 +240,7 @@ export default function HeroInteractiveStage() {
               </span>
             </div>
 
-            <span className="hidden items-center gap-1.5 rounded-full bg-sky-50 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700 ring-1 ring-sky-200/80 sm:inline-flex">
+            <span className="bg-primary/10 text-primary ring-primary/20 hidden items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 sm:inline-flex">
               <span
                 aria-hidden="true"
                 className="size-1.5 rounded-full bg-emerald-500 motion-safe:animate-pulse"

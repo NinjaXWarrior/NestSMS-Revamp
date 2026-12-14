@@ -87,7 +87,7 @@ export function DocsNavbar({ tree }: { tree: Root }) {
             {/* Login Button */}
             <Link
               href="/login"
-              className="bg-primary rounded-sm px-4 py-[6px] text-nowrap text-white dark:text-white"
+              className="bg-primary-gradient hover:bg-primary-gradient-hover rounded-sm px-4 py-[6px] text-nowrap text-white dark:text-white"
             >
               Get Started
             </Link>

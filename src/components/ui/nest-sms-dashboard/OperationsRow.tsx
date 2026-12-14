@@ -165,7 +165,7 @@ export function OperationsRow({
               <span
                 className={cn(
                   "flex size-7 shrink-0 items-center justify-center rounded-full",
-                  isDark ? "bg-sky-500/15 text-sky-400" : "bg-sky-50 text-sky-600",
+                  isDark ? "bg-[#4a94ec]/15 text-[#4a94ec]" : "bg-primary/10 text-primary",
                 )}
               >
                 <IconComponent className="size-3.5" aria-hidden="true" />
@@ -176,7 +176,10 @@ export function OperationsRow({
             <button
               type="button"
               onClick={() => card.targetView && onNavigate(card.targetView)}
-              className="mt-2.5 text-left text-xl leading-tight font-bold tracking-tight transition-colors hover:text-sky-600 focus-visible:outline-2 focus-visible:outline-sky-500"
+              className={cn(
+                "focus-visible:outline-primary mt-2.5 text-left text-xl leading-tight font-bold tracking-tight transition-colors focus-visible:outline-2",
+                isDark ? "hover:text-[#4a94ec]" : "hover:text-primary",
+              )}
             >
               <AnimatedCompactValue
                 value={card.value}

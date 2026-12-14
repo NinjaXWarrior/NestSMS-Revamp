@@ -17,7 +17,9 @@ export function FeatureCardContent({ data, index }: FeatureCardContentProps) {
   return (
     <div
       className={`relative mx-auto grid w-full grid-cols-1 items-center gap-8 rounded-[5px] md:grid-cols-[1.05fr_0.95fr] ${
-        alt ? "bg-[linear-gradient(180deg,#ADE2FA_-34.5%,#F0F9FF_99.95%)]" : "bg-primary text-white"
+        alt
+          ? "bg-[linear-gradient(180deg,#DCE8FB_-34.5%,#F7F9FD_99.95%)]"
+          : "bg-primary-gradient text-white"
       } min-h-100 overflow-hidden text-left lg:min-h-115! 2xl:min-h-[55vh]!`}
     >
       {/* Left Content */}
@@ -55,7 +57,7 @@ export function FeatureCardContent({ data, index }: FeatureCardContentProps) {
           className={`mt-auto hidden w-full rounded-[10px] px-7 py-2.5 text-center text-sm font-medium no-underline lg:inline-block ${
             index % 2 === 0
               ? "text-primary bg-white hover:bg-[#f0f0f0]"
-              : "bg-primary text-white hover:bg-[#0269b3]"
+              : "bg-primary-gradient hover:bg-primary-gradient-hover text-white"
           }`}
         >
           {data.cta}

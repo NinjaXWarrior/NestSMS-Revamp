@@ -41,8 +41,8 @@ export default function AdvancedFeaturesSection() {
               className={cn(
                 "relative min-h-115 w-full overflow-hidden rounded-[2rem]",
                 isBlue
-                  ? "bg-primary"
-                  : "bg-linear-to-b from-[#ADE2FA] to-[#F0F9FF] ring-1 ring-gray-100",
+                  ? "bg-primary-gradient"
+                  : "bg-linear-to-b from-[#DCE8FB] to-[#F7F9FD] ring-1 ring-gray-100",
               )}
             >
               {feature.bottomGradient && (

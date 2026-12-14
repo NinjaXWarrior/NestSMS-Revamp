@@ -31,7 +31,7 @@ export const CONTACT_INFO: FooterLink[] = [
   },
 ];
 
-export const SUPPORT_HOURS = "Sun–Fri, 10 AM – 6 PM";
+export const SUPPORT_HOURS = "Sunday to Friday, 10 AM to 6 PM";
 
 export const PAYMENT_GATEWAYS = [
   { src: "/images/shared/payments/esewa.svg", alt: "eSewa" },

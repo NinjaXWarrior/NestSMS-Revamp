@@ -133,7 +133,7 @@ export function SlidingSegmentGroup<T extends string>({
             aria-pressed={isSelected}
             onClick={() => onChange(option.value)}
             className={cn(
-              "relative z-10 rounded px-2 py-1 text-[10px] font-medium whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-sky-500 disabled:cursor-not-allowed disabled:opacity-40",
+              "focus-visible:outline-primary relative z-10 rounded px-2 py-1 text-[10px] font-medium whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-40",
               isSelected ? activeTextClassName : idleTextClassName,
               buttonClassName,
             )}
@@ -220,7 +220,7 @@ export function HighlightMatch({
       <mark
         className={cn(
           "rounded px-0.5",
-          isDark ? "bg-sky-500/35 text-sky-100" : "bg-sky-200/80 text-slate-950",
+          isDark ? "bg-[#4a94ec]/30 text-blue-100" : "bg-primary/15 text-slate-950",
         )}
       >
         {text.slice(matchIndex, matchIndex + normalized.length)}

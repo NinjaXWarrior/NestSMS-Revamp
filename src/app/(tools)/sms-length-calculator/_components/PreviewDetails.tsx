@@ -12,7 +12,7 @@ export default function PreviewDetails({ message }: { message: string }) {
         Preview Details
       </Text>
 
-      <FlexRow className="flex-wrap items-start justify-center gap-10 rounded-3xl bg-linear-to-b from-[#ADE2FA] to-[#F0F9FF] px-6 py-10">
+      <FlexRow className="flex-wrap items-start justify-center gap-10 rounded-3xl bg-linear-to-b from-[#DCE8FB] to-[#F7F9FD] px-6 py-10">
         <FlexColumn className="items-center gap-3">
           <PhoneMockup message={message} iphoneFrame />
           <Text variant="labelMedium" className="text-slate-600">

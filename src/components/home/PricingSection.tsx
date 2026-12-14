@@ -112,8 +112,8 @@ function PricingCard({ plan }: { plan: (typeof PRICING_PLANS)[number] }) {
       className={cn(
         "relative h-full justify-between rounded-[2rem] p-6 lg:p-8",
         highlighted
-          ? "bg-primary text-white"
-          : "bg-linear-to-b from-[#ADE2FA] to-[#F0F9FF] text-slate-900",
+          ? "bg-primary-gradient text-white"
+          : "bg-linear-to-b from-[#DCE8FB] to-[#F7F9FD] text-slate-900",
       )}
     >
       <div>

@@ -338,7 +338,7 @@ export default function NestSmsDashboard({
               onClick={() => setIsSidebarCollapsed((prev) => !prev)}
               aria-label={isSidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
               className={cn(
-                "rounded-md p-1 transition-colors focus-visible:outline-2 focus-visible:outline-sky-500",
+                "focus-visible:outline-primary rounded-md p-1 transition-colors focus-visible:outline-2",
                 isDark
                   ? "text-slate-400 hover:bg-slate-800 hover:text-slate-200"
                   : "text-slate-400 hover:bg-slate-100 hover:text-slate-700",
@@ -356,7 +356,7 @@ export default function NestSmsDashboard({
                 onClick={() => setIsSidebarCollapsed(false)}
                 aria-label="Expand sidebar"
                 className={cn(
-                  "rounded-md p-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-sky-500",
+                  "focus-visible:outline-primary rounded-md p-1.5 transition-colors focus-visible:outline-2",
                   isDark
                     ? "text-slate-400 hover:bg-slate-800 hover:text-slate-200"
                     : "text-slate-400 hover:bg-slate-100 hover:text-slate-700",
@@ -380,12 +380,12 @@ export default function NestSmsDashboard({
                       aria-current={isActive ? "page" : undefined}
                       title={isSidebarCollapsed ? item.label : undefined}
                       className={cn(
-                        "relative flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[12px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-sky-500",
+                        "focus-visible:outline-primary relative flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[12px] font-medium transition-colors focus-visible:outline-2",
                         isSidebarCollapsed && "justify-center px-1.5",
                         isActive
                           ? isDark
-                            ? "text-sky-300"
-                            : "text-sky-600"
+                            ? "text-[#4a94ec]"
+                            : "text-primary"
                           : isDark
                             ? "text-slate-400 hover:bg-slate-800/70 hover:text-slate-200"
                             : "text-slate-600 hover:bg-slate-100/80 hover:text-slate-900",
@@ -398,7 +398,7 @@ export default function NestSmsDashboard({
                           transition={{ type: "spring", bounce: 0, duration: 0.38 }}
                           className={cn(
                             "absolute inset-0 rounded-lg",
-                            isDark ? "bg-sky-500/15" : "bg-sky-50",
+                            isDark ? "bg-[#4a94ec]/15" : "bg-primary/10",
                           )}
                         />
                       ) : null}
@@ -433,12 +433,12 @@ export default function NestSmsDashboard({
                       aria-current={isActive ? "page" : undefined}
                       title={isSidebarCollapsed ? item.label : undefined}
                       className={cn(
-                        "relative flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[12px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-sky-500",
+                        "focus-visible:outline-primary relative flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[12px] font-medium transition-colors focus-visible:outline-2",
                         isSidebarCollapsed && "justify-center px-1.5",
                         isActive
                           ? isDark
-                            ? "text-sky-300"
-                            : "text-sky-600"
+                            ? "text-[#4a94ec]"
+                            : "text-primary"
                           : isDark
                             ? "text-slate-400 hover:bg-slate-800/70 hover:text-slate-200"
                             : "text-slate-600 hover:bg-slate-100/80 hover:text-slate-900",
@@ -451,7 +451,7 @@ export default function NestSmsDashboard({
                           transition={{ type: "spring", bounce: 0, duration: 0.38 }}
                           className={cn(
                             "absolute inset-0 rounded-lg",
-                            isDark ? "bg-sky-500/15" : "bg-sky-50",
+                            isDark ? "bg-[#4a94ec]/15" : "bg-primary/10",
                           )}
                         />
                       ) : null}
@@ -487,11 +487,14 @@ export default function NestSmsDashboard({
                   className={cn(
                     "flex w-full flex-col items-center justify-center gap-0.5 rounded-xl border py-2 transition-colors",
                     isDark
-                      ? "border-slate-800 bg-slate-950 text-slate-200 hover:border-sky-500/40"
-                      : "border-slate-200 bg-slate-50 text-slate-800 hover:border-sky-300",
+                      ? "border-slate-800 bg-slate-950 text-slate-200 hover:border-[#4a94ec]/50"
+                      : "hover:border-primary/40 border-slate-200 bg-slate-50 text-slate-800",
                   )}
                 >
-                  <Wallet className="size-4 text-sky-500" aria-hidden="true" />
+                  <Wallet
+                    className={cn("size-4", isDark ? "text-[#4a94ec]" : "text-primary")}
+                    aria-hidden="true"
+                  />
                   <span className="text-[9px] font-bold tabular-nums">708K</span>
                 </button>
               ) : (
@@ -501,15 +504,15 @@ export default function NestSmsDashboard({
                   className={cn(
                     "w-full rounded-xl border p-2.5 text-left transition-colors",
                     isDark
-                      ? "border-slate-800 bg-slate-950/90 hover:border-sky-500/40"
-                      : "border-slate-200 bg-white shadow-2xs hover:border-sky-300",
+                      ? "border-slate-800 bg-slate-950/90 hover:border-[#4a94ec]/50"
+                      : "hover:border-primary/40 border-slate-200 bg-white shadow-2xs",
                   )}
                 >
                   <div className="flex items-center gap-2">
                     <span
                       className={cn(
                         "grid size-7 shrink-0 place-items-center rounded-lg",
-                        isDark ? "bg-sky-500/15 text-sky-400" : "bg-sky-50 text-sky-600",
+                        isDark ? "bg-[#4a94ec]/15 text-[#4a94ec]" : "bg-primary/10 text-primary",
                       )}
                     >
                       <Wallet className="size-3.5" aria-hidden="true" />
@@ -623,7 +626,7 @@ export default function NestSmsDashboard({
                 }}
                 placeholder="Search or jump to..."
                 className={cn(
-                  "h-8 w-full rounded-lg border pr-14 pl-8 text-xs transition-colors outline-none focus-visible:border-sky-500",
+                  "focus-visible:border-primary h-8 w-full rounded-lg border pr-14 pl-8 text-xs transition-colors outline-none",
                   isDark
                     ? "border-slate-800 bg-slate-950 text-slate-100 placeholder:text-slate-500"
                     : "border-slate-200 bg-slate-50 text-slate-900 placeholder:text-slate-400",
@@ -650,7 +653,7 @@ export default function NestSmsDashboard({
                   aria-label="Send SMS"
                   title="Send SMS"
                   className={cn(
-                    "grid size-7.5 place-items-center rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-sky-500",
+                    "focus-visible:outline-primary grid size-7.5 place-items-center rounded-lg transition-colors focus-visible:outline-2",
                     isDark
                       ? "text-slate-300 hover:bg-slate-800"
                       : "text-slate-600 hover:bg-slate-100",
@@ -674,14 +677,14 @@ export default function NestSmsDashboard({
                     onClick={handleRefreshSnapshot}
                     aria-label="Refresh dashboard data"
                     className={cn(
-                      "grid size-7.5 place-items-center rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-sky-500",
+                      "focus-visible:outline-primary grid size-7.5 place-items-center rounded-lg transition-colors focus-visible:outline-2",
                       isDark
                         ? "text-slate-300 hover:bg-slate-800"
                         : "text-slate-600 hover:bg-slate-100",
                     )}
                   >
                     <RefreshCw
-                      className={cn("size-3.5", isRefreshing && "animate-spin text-sky-500")}
+                      className={cn("size-3.5", isRefreshing && "text-primary animate-spin")}
                       aria-hidden="true"
                     />
                   </button>
@@ -703,9 +706,9 @@ export default function NestSmsDashboard({
                       aria-labelledby={scopeLabelId}
                       onClick={handleToggleScope}
                       className={cn(
-                        "relative h-5 w-9 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-sky-500",
+                        "focus-visible:outline-primary relative h-5 w-9 rounded-full transition-colors focus-visible:outline-2",
                         clientScope === "all"
-                          ? "bg-sky-500"
+                          ? "bg-primary"
                           : isDark
                             ? "bg-slate-700"
                             : "bg-slate-300",
@@ -728,7 +731,7 @@ export default function NestSmsDashboard({
                 onClick={() => setIsDark((prev) => !prev)}
                 aria-label={isDark ? "Switch preview to light mode" : "Switch preview to dark mode"}
                 className={cn(
-                  "grid size-7.5 place-items-center overflow-hidden rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-sky-500",
+                  "focus-visible:outline-primary grid size-7.5 place-items-center overflow-hidden rounded-lg transition-colors focus-visible:outline-2",
                   isDark
                     ? "text-amber-300 hover:bg-slate-800"
                     : "text-slate-600 hover:bg-slate-100",
@@ -761,7 +764,7 @@ export default function NestSmsDashboard({
                     unreadCount > 0 ? `Notifications, ${unreadCount} unread` : "Notifications"
                   }
                   className={cn(
-                    "relative grid size-7.5 place-items-center rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-sky-500",
+                    "focus-visible:outline-primary relative grid size-7.5 place-items-center rounded-lg transition-colors focus-visible:outline-2",
                     isDark
                       ? "text-slate-300 hover:bg-slate-800"
                       : "text-slate-600 hover:bg-slate-100",
@@ -798,7 +801,10 @@ export default function NestSmsDashboard({
                         <button
                           type="button"
                           onClick={handleMarkAllRead}
-                          className="text-[11px] font-medium text-sky-600 hover:underline"
+                          className={cn(
+                            "text-[11px] font-medium hover:underline",
+                            isDark ? "text-[#4a94ec]" : "text-primary",
+                          )}
                         >
                           Mark all read
                         </button>
@@ -823,8 +829,8 @@ export default function NestSmsDashboard({
                                     "w-full rounded-lg p-2 text-left text-[11px] transition-colors",
                                     item.isUnread
                                       ? isDark
-                                        ? "bg-sky-500/10 hover:bg-sky-500/15"
-                                        : "bg-sky-50 hover:bg-sky-100/70"
+                                        ? "bg-[#4a94ec]/10 hover:bg-[#4a94ec]/15"
+                                        : "bg-primary/5 hover:bg-primary/10"
                                       : isDark
                                         ? "hover:bg-slate-800"
                                         : "hover:bg-slate-50",
@@ -870,8 +876,8 @@ export default function NestSmsDashboard({
                                     "w-full rounded-lg p-2 text-left text-[11px] transition-colors",
                                     item.isUnread
                                       ? isDark
-                                        ? "bg-sky-500/10 hover:bg-sky-500/15"
-                                        : "bg-sky-50 hover:bg-sky-100/70"
+                                        ? "bg-[#4a94ec]/10 hover:bg-[#4a94ec]/15"
+                                        : "bg-primary/5 hover:bg-primary/10"
                                       : isDark
                                         ? "hover:bg-slate-800"
                                         : "hover:bg-slate-50",
@@ -912,7 +918,7 @@ export default function NestSmsDashboard({
                 }
                 aria-label="Workspace settings"
                 className={cn(
-                  "hidden size-7.5 place-items-center rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-sky-500 sm:grid",
+                  "focus-visible:outline-primary hidden size-7.5 place-items-center rounded-lg transition-colors focus-visible:outline-2 sm:grid",
                   isDark
                     ? "text-slate-300 hover:bg-slate-800"
                     : "text-slate-600 hover:bg-slate-100",
@@ -937,10 +943,10 @@ export default function NestSmsDashboard({
                 className={cn(
                   "inline-flex size-7 items-center justify-center rounded-full text-xs font-semibold transition-transform hover:scale-105",
                   isClientPortal
-                    ? "bg-sky-500 text-white"
+                    ? "bg-primary-gradient text-white"
                     : isDark
-                      ? "bg-sky-500/20 text-sky-300"
-                      : "bg-sky-100 text-sky-700",
+                      ? "bg-[#4a94ec]/20 text-[#4a94ec]"
+                      : "bg-primary/10 text-primary",
                 )}
               >
                 {isClientPortal ? "A" : "N"}
@@ -966,7 +972,7 @@ export default function NestSmsDashboard({
                       className={cn(
                         "shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors",
                         isSelected
-                          ? "bg-sky-500 text-white"
+                          ? "bg-primary-gradient text-white"
                           : isDark
                             ? "bg-slate-800 text-slate-300"
                             : "bg-slate-100 text-slate-600",
@@ -986,7 +992,7 @@ export default function NestSmsDashboard({
                       className={cn(
                         "shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors",
                         isSelected
-                          ? "bg-sky-500 text-white"
+                          ? "bg-primary-gradient text-white"
                           : isDark
                             ? "bg-slate-800 text-slate-300"
                             : "bg-slate-100 text-slate-600",
@@ -1110,7 +1116,7 @@ export default function NestSmsDashboard({
                 transition={{ duration: 0.22, ease: EASE_OUT }}
                 className={cn(
                   "rounded-full px-4 py-1.5 text-xs font-medium shadow-lg",
-                  isDark ? "bg-sky-500 text-white" : "bg-slate-900 text-white",
+                  isDark ? "bg-primary-gradient text-white" : "bg-slate-900 text-white",
                 )}
               >
                 {toast.message}

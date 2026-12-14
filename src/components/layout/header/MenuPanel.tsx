@@ -5,7 +5,6 @@ import { FlexColumn, FlexRow, Text } from "@/components/common/layout";
 import {
   EMAIL_DISPLAY,
   EMAIL_HREF,
-  LOGIN_URL,
   MenuPanelProps,
   MOBILE_NAV_ITEMS,
   PHONE_DISPLAY,
@@ -102,14 +101,6 @@ export default function MenuPanel({ isMenuOpen, openItemId, toggleItem, onClose 
             </Link>
           );
         })}
-
-        <Link
-          href={LOGIN_URL}
-          onClick={onClose}
-          className="border-primary text-primary block rounded-sm border bg-white px-4 py-4 text-center font-medium"
-        >
-          Login to your account
-        </Link>
 
         {/* Get in touch */}
         <FlexColumn className="gap-2 pt-4">

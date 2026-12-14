@@ -1,21 +1,28 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Headset, Phone } from "lucide-react";
-import Icon from "@/components/common/icon";
-import {
-  PHONE_DISPLAY,
-  PHONE_TEL,
-  SOCIAL_LINKS,
-  SUPPORT_LINKS,
-  TOPBAR_PROMO,
-} from "@/constants/navbar";
+import { CheckCheck, ChevronDown, Headset } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { SOCIAL_LINKS, SUPPORT_LINKS, TOPBAR_PROMO } from "@/constants/navbar";
 
 export function TopBar() {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const handleScroll = () => setOpen(false);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [open]);
+
   return (
-    <div className="hidden bg-slate-900 text-white lg:block">
-      <div className="container mx-auto flex h-10 items-center justify-between gap-6 px-4 text-sm">
+    <div className="bg-primary-gradient pointer-events-auto relative z-20 hidden text-white lg:block">
+      <div className="container flex h-10 items-center justify-between gap-6 text-sm">
         {/* Socials */}
-        <ul className="flex items-center gap-4">
+        <ul className="flex items-center gap-1">
           {SOCIAL_LINKS.map((social) => (
             <li key={social.label}>
               <Link
@@ -23,65 +30,61 @@ export function TopBar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Nest SMS on ${social.label}`}
-                className="block opacity-80 transition-opacity hover:opacity-100"
+                className="flex size-7 items-center justify-center rounded-full transition-colors hover:bg-white/15"
               >
-                <Image src={social.src} alt="" width={16} height={16} className="size-4" />
+                <Image src={social.src} alt="" width={14} height={14} className="size-3.5" />
               </Link>
             </li>
           ))}
         </ul>
 
-        {/* Promo */}
+        {/* Promo, styled as a delivered SMS */}
         <p className="hidden items-center gap-3 xl:flex">
-          <span className="text-white/90">{TOPBAR_PROMO.text}</span>
-          <Link
-            href={TOPBAR_PROMO.href}
-            className="bg-primary rounded-full px-3 py-0.5 text-xs font-semibold text-white transition-opacity hover:opacity-90"
-          >
-            {TOPBAR_PROMO.cta}
-          </Link>
+          <span className="flex items-center gap-2 rounded-full rounded-bl-sm bg-white/15 px-3 py-1 ring-1 ring-white/30">
+            {TOPBAR_PROMO.text}
+            <CheckCheck className="size-4" aria-label="Delivered" />
+          </span>
         </p>
 
-        {/* Phone + Support */}
-        <div className="flex items-center gap-5">
-          <Link
-            href={PHONE_TEL}
-            className="flex items-center gap-1.5 text-white/90 hover:text-white"
-          >
-            <Phone className="size-3.5" aria-hidden="true" />
-            {PHONE_DISPLAY}
-          </Link>
-
-          {/* Opens on hover and keyboard focus; stays inside the header's stacking context. */}
-          <div className="group relative">
-            <button
-              type="button"
-              aria-haspopup="true"
-              className="flex items-center gap-1.5 rounded-full border border-white/30 px-3 py-0.5 hover:border-white/60"
+        {/* Support */}
+        <div className="flex items-center gap-4">
+          <Popover open={open} onOpenChange={setOpen}>
+            <PopoverTrigger
+              openOnHover
+              delay={100}
+              closeDelay={150}
+              className="group hover:text-primary data-popup-open:text-primary flex cursor-pointer items-center gap-2 rounded-full bg-white/15 py-0.5 pr-3 pl-0.5 font-medium text-white ring-1 ring-white/40 backdrop-blur-sm transition-colors duration-200 ease-in-out hover:bg-white data-popup-open:bg-white"
             >
-              <Headset className="size-3.5" aria-hidden="true" />
+              <span className="text-primary group-hover:bg-primary group-data-popup-open:bg-primary flex size-6 items-center justify-center rounded-full bg-white shadow-sm transition-colors duration-200 ease-in-out group-hover:text-white group-data-popup-open:text-white">
+                <Headset className="size-3.5" aria-hidden="true" />
+              </span>
               Support
-              <Icon
-                name="lucide:chevron-down"
-                className="size-3.5 transition-transform group-focus-within:rotate-180 group-hover:rotate-180"
+              <ChevronDown
+                className="size-3.5 transition-transform duration-200 ease-in-out group-data-popup-open:rotate-180"
                 aria-hidden="true"
               />
-            </button>
-            <div className="invisible absolute top-full right-0 z-10 min-w-44 pt-2 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-              <ul className="rounded-md bg-white p-1.5 text-slate-800 shadow-lg ring-1 ring-black/5">
+            </PopoverTrigger>
+            <PopoverContent
+              side="bottom"
+              align="end"
+              sideOffset={8}
+              className="min-w-48 bg-white p-1.5 text-sm text-slate-700 shadow-none ring-1 ring-slate-200"
+            >
+              <ul className="w-full">
                 {SUPPORT_LINKS.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="hover:bg-muted block rounded-sm px-3 py-2 whitespace-nowrap"
+                      onClick={() => setOpen(false)}
+                      className="hover:text-primary hover:bg-primary/10 block rounded-md px-3 py-2 whitespace-nowrap transition-colors duration-150 ease-in-out"
                     >
                       {link.label}
                     </Link>
                   </li>
                 ))}
               </ul>
-            </div>
-          </div>
+            </PopoverContent>
+          </Popover>
         </div>
       </div>
     </div>

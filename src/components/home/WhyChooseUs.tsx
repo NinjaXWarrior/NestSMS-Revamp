@@ -58,7 +58,7 @@ export default function WhyChooseUsSection() {
           {/* CTA Button */}
           <div className="pt-3">
             <Link href={cta.href}>
-              <Button className="bg-primary hover:bg-primary/80 h-11 rounded-md px-6 font-medium text-white transition-colors">
+              <Button className="bg-primary-gradient hover:bg-primary-gradient-hover h-11 rounded-md px-6 font-medium text-white transition-colors">
                 {cta.label}
               </Button>
             </Link>

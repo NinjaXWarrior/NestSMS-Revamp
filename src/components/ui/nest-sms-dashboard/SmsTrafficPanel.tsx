@@ -101,7 +101,7 @@ export function SmsTrafficPanel({ scope, isDark }: { scope: ClientScope; isDark:
           <span
             className={cn(
               "flex size-7 items-center justify-center rounded-full",
-              isDark ? "bg-sky-500/15 text-sky-400" : "bg-sky-50 text-sky-600",
+              isDark ? "bg-[#4a94ec]/15 text-[#4a94ec]" : "bg-primary/10 text-primary",
             )}
           >
             <BarChart3 className="size-3.5" aria-hidden="true" />
@@ -115,8 +115,8 @@ export function SmsTrafficPanel({ scope, isDark }: { scope: ClientScope; isDark:
           value={isRevenueMode ? "all" : carrier}
           onChange={setCarrier}
           trackClassName={isDark ? "bg-slate-800" : "bg-slate-100"}
-          activePillClassName={isDark ? "bg-sky-500/25 shadow-xs" : "bg-white shadow-xs"}
-          activeTextClassName={isDark ? "text-sky-300" : "text-sky-600"}
+          activePillClassName={isDark ? "bg-[#4a94ec]/25 shadow-xs" : "bg-white shadow-xs"}
+          activeTextClassName={isDark ? "text-[#4a94ec]" : "text-primary"}
           idleTextClassName={
             isDark ? "text-slate-400 hover:text-slate-200" : "text-slate-600 hover:text-slate-900"
           }
@@ -140,9 +140,9 @@ export function SmsTrafficPanel({ scope, isDark }: { scope: ClientScope; isDark:
           }}
           trackClassName={isDark ? "bg-slate-800" : "bg-slate-100"}
           activePillClassName={
-            isDark ? "bg-sky-500/25 shadow-xs" : "bg-sky-50 ring-1 ring-sky-200/80"
+            isDark ? "bg-[#4a94ec]/25 shadow-xs" : "bg-primary/10 ring-1 ring-primary/20"
           }
-          activeTextClassName={isDark ? "text-sky-300" : "text-sky-600"}
+          activeTextClassName={isDark ? "text-[#4a94ec]" : "text-primary"}
           idleTextClassName={
             isDark ? "text-slate-400 hover:text-slate-200" : "text-slate-600 hover:text-slate-900"
           }
@@ -160,9 +160,9 @@ export function SmsTrafficPanel({ scope, isDark }: { scope: ClientScope; isDark:
           onChange={setPeriod}
           trackClassName={isDark ? "bg-slate-800" : "bg-slate-100"}
           activePillClassName={
-            isDark ? "bg-sky-500/25 shadow-xs" : "bg-sky-50 ring-1 ring-sky-200/80"
+            isDark ? "bg-[#4a94ec]/25 shadow-xs" : "bg-primary/10 ring-1 ring-primary/20"
           }
-          activeTextClassName={isDark ? "text-sky-300" : "text-sky-600"}
+          activeTextClassName={isDark ? "text-[#4a94ec]" : "text-primary"}
           idleTextClassName={
             isDark ? "text-slate-400 hover:text-slate-200" : "text-slate-600 hover:text-slate-900"
           }
@@ -223,8 +223,8 @@ export function SmsTrafficPanel({ scope, isDark }: { scope: ClientScope; isDark:
                   onFocus={() => setActiveBucketIndex(index)}
                   onBlur={() => setActiveBucketIndex(null)}
                   className={cn(
-                    "group relative z-10 flex h-full flex-1 flex-col justify-end rounded-t-md px-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-sky-500",
-                    isSelected ? (isDark ? "bg-slate-800/60" : "bg-sky-50/80") : "bg-transparent",
+                    "focus-visible:outline-primary group relative z-10 flex h-full flex-1 flex-col justify-end rounded-t-md px-0.5 transition-colors focus-visible:outline-2",
+                    isSelected ? (isDark ? "bg-slate-800/60" : "bg-primary/10") : "bg-transparent",
                   )}
                 >
                   <motion.div
@@ -273,8 +273,8 @@ export function SmsTrafficPanel({ scope, isDark }: { scope: ClientScope; isDark:
                   "flex-1 truncate text-center text-[9.5px] tabular-nums",
                   activeBucketIndex === index
                     ? isDark
-                      ? "font-semibold text-sky-300"
-                      : "font-semibold text-sky-700"
+                      ? "font-semibold text-[#4a94ec]"
+                      : "text-primary font-semibold"
                     : isDark
                       ? "text-slate-500"
                       : "text-slate-500",

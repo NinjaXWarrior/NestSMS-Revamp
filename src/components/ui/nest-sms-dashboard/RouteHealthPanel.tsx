@@ -40,7 +40,7 @@ export function RouteHealthPanel({
           <span
             className={cn(
               "flex size-7 items-center justify-center rounded-full",
-              isDark ? "bg-sky-500/15 text-sky-400" : "bg-sky-50 text-sky-600",
+              isDark ? "bg-[#4a94ec]/15 text-[#4a94ec]" : "bg-primary/10 text-primary",
             )}
           >
             <Activity className="size-3.5" aria-hidden="true" />
@@ -51,8 +51,8 @@ export function RouteHealthPanel({
           type="button"
           onClick={() => onNavigate("routes")}
           className={cn(
-            "text-[11px] font-medium hover:underline focus-visible:outline-2 focus-visible:outline-sky-500",
-            isDark ? "text-sky-400" : "text-sky-600",
+            "focus-visible:outline-primary text-[11px] font-medium hover:underline focus-visible:outline-2",
+            isDark ? "text-[#4a94ec]" : "text-primary",
           )}
         >
           View all

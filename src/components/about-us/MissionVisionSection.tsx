@@ -114,7 +114,7 @@ export default function MissionVisionSection() {
                   >
                     {card.ctaLabel}
                   </Button>
-                  <div className="bg-primary flex size-10 items-center justify-center rounded-full text-white">
+                  <div className="bg-primary-gradient flex size-10 items-center justify-center rounded-full text-white">
                     <Icon icon={"ci:arrow-up-right-lg"} className="size-5" />
                   </div>
                 </Flex>

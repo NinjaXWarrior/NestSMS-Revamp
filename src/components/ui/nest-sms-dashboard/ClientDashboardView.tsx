@@ -79,7 +79,7 @@ function MiniSparkBars({
             onMouseEnter={() => setHoveredIndex(index)}
             onFocus={() => setHoveredIndex(index)}
             onBlur={() => setHoveredIndex(null)}
-            className="flex h-full flex-1 items-end rounded-t-xs focus-visible:outline-1 focus-visible:outline-sky-400"
+            className="focus-visible:outline-primary flex h-full flex-1 items-end rounded-t-xs focus-visible:outline-1"
           >
             <motion.span
               initial={shouldReduceMotion ? false : { scaleY: 0 }}
@@ -198,7 +198,7 @@ export function ClientDashboardView({
               : { y: -3, transition: { duration: 0.25, ease: EASE_OUT } }
           }
           aria-label="Available Credits"
-          className="flex min-w-0 flex-col rounded-xl border border-[#2469dd] bg-linear-to-br from-[#2371f2] via-[#2b7bf6] to-[#589bf9] p-3.5 text-white shadow-sm"
+          className="border-primary/30 bg-primary-gradient flex min-w-0 flex-col rounded-xl border p-3.5 text-white shadow-sm"
         >
           <div className="flex items-center gap-2.5">
             <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-white/20 ring-1 ring-white/25">
@@ -613,7 +613,14 @@ export function ClientDashboardView({
               <p className="text-xl font-bold tabular-nums">
                 {CLIENT_ACCOUNT_STATS.individualsCount}
               </p>
-              <p className="text-[11px] font-medium text-sky-600">Individuals</p>
+              <p
+                className={cn(
+                  "text-[11px] font-medium",
+                  isDark ? "text-[#4a94ec]" : "text-primary",
+                )}
+              >
+                Individuals
+              </p>
             </button>
             <button
               type="button"
@@ -621,7 +628,14 @@ export function ClientDashboardView({
               className="pl-2 transition-opacity hover:opacity-80"
             >
               <p className="text-xl font-bold tabular-nums">{CLIENT_ACCOUNT_STATS.groupsCount}</p>
-              <p className="text-[11px] font-medium text-sky-600">Groups</p>
+              <p
+                className={cn(
+                  "text-[11px] font-medium",
+                  isDark ? "text-[#4a94ec]" : "text-primary",
+                )}
+              >
+                Groups
+              </p>
             </button>
           </div>
         </motion.section>
@@ -738,7 +752,7 @@ export function ClientDashboardView({
               onClick={() => onNavigate("routes")}
               className={cn(
                 "text-[11px] font-medium hover:underline",
-                isDark ? "text-sky-400" : "text-sky-600",
+                isDark ? "text-[#4a94ec]" : "text-primary",
               )}
             >
               View All
@@ -803,8 +817,8 @@ export function ClientDashboardView({
               className={cn(
                 "mt-auto flex h-8 w-full items-center justify-center gap-1 rounded-md border text-[11px] font-medium transition-colors",
                 isDark
-                  ? "border-slate-700 text-sky-400 hover:bg-slate-800"
-                  : "border-slate-200 text-sky-600 hover:bg-sky-50/70",
+                  ? "border-slate-700 text-[#4a94ec] hover:bg-slate-800"
+                  : "text-primary hover:bg-primary/5 border-slate-200",
               )}
             >
               <Plus className="size-3.5" aria-hidden="true" />
@@ -891,15 +905,15 @@ export function ClientDashboardView({
               className={cn(
                 "mt-auto flex items-center justify-between gap-2 rounded-lg border p-2.5 pt-2.5",
                 isDark
-                  ? "border-sky-500/25 bg-sky-500/10 text-slate-200"
-                  : "border-sky-200/80 bg-sky-50/70 text-slate-700",
+                  ? "border-[#4a94ec]/30 bg-[#4a94ec]/10 text-slate-200"
+                  : "border-primary/25 bg-primary/5 text-slate-700",
               )}
             >
               <p className="text-[11px] leading-snug">Need help? Get help from our experts</p>
               <button
                 type="button"
                 onClick={() => onShowToast(`Assigned manager: ${CLIENT_ACCOUNT_MANAGER.email}`)}
-                className="shrink-0 rounded-full bg-sky-500 px-2.5 py-1 text-[10.5px] font-medium text-white transition-colors hover:bg-sky-600"
+                className="bg-primary-gradient hover:bg-primary-gradient-hover shrink-0 rounded-full px-2.5 py-1 text-[10.5px] font-medium text-white transition-colors"
               >
                 Get Help
               </button>
@@ -928,8 +942,8 @@ export function ClientDashboardView({
                 value={weeklyMetric}
                 onChange={setWeeklyMetric}
                 trackClassName={isDark ? "bg-slate-800" : "bg-slate-100"}
-                activePillClassName={isDark ? "bg-sky-500/25 shadow-xs" : "bg-white shadow-xs"}
-                activeTextClassName={isDark ? "text-sky-300" : "text-sky-600"}
+                activePillClassName={isDark ? "bg-[#4a94ec]/25 shadow-xs" : "bg-white shadow-xs"}
+                activeTextClassName={isDark ? "text-[#4a94ec]" : "text-primary"}
                 idleTextClassName={
                   isDark
                     ? "text-slate-400 hover:text-slate-200"
@@ -994,7 +1008,7 @@ export function ClientDashboardView({
                     onMouseEnter={() => setHoveredWeeklyIndex(index)}
                     onFocus={() => setHoveredWeeklyIndex(index)}
                     onBlur={() => setHoveredWeeklyIndex(null)}
-                    className="flex h-full flex-1 flex-col items-center justify-end gap-1 focus-visible:outline-2 focus-visible:outline-sky-500"
+                    className="focus-visible:outline-primary flex h-full flex-1 flex-col items-center justify-end gap-1 focus-visible:outline-2"
                   >
                     <motion.div
                       initial={shouldReduceMotion ? false : { scaleY: 0 }}
@@ -1084,8 +1098,8 @@ export function ClientDashboardView({
                   value={quickStatsCarrier}
                   onChange={setQuickStatsCarrier}
                   trackClassName={isDark ? "bg-slate-800" : "bg-slate-100"}
-                  activePillClassName={isDark ? "bg-sky-500/25 shadow-xs" : "bg-white shadow-xs"}
-                  activeTextClassName={isDark ? "text-sky-300" : "text-sky-600"}
+                  activePillClassName={isDark ? "bg-[#4a94ec]/25 shadow-xs" : "bg-white shadow-xs"}
+                  activeTextClassName={isDark ? "text-[#4a94ec]" : "text-primary"}
                   idleTextClassName={isDark ? "text-slate-400" : "text-slate-600"}
                   options={[
                     { value: "all", label: "All" },

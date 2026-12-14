@@ -10,28 +10,28 @@ export default function HeroSection() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden bg-linear-to-b from-[#eaf4ff] via-[#f6faff] to-white pt-28 pb-12 sm:pt-32 sm:pb-16 lg:pt-38"
+      className="relative overflow-hidden bg-linear-to-b from-[#DCE8FB]/65 via-[#EEF3FB]/70 to-white pt-28 pb-12 sm:pt-32 sm:pb-16 lg:pt-38"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(14,165,233,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(14,165,233,0.06)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_75%_60%_at_50%_15%,#000_55%,transparent_100%)] bg-[size:44px_44px]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(35,117,224,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(35,117,224,0.06)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_75%_60%_at_50%_15%,#000_55%,transparent_100%)] bg-[size:44px_44px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-16 left-1/2 h-72 w-[min(90vw,54rem)] -translate-x-1/2 rounded-full bg-sky-300/20 blur-3xl"
+        className="bg-primary/15 pointer-events-none absolute top-16 left-1/2 h-72 w-[min(90vw,54rem)] -translate-x-1/2 rounded-full blur-3xl"
       />
 
       <FlexColumn className="relative z-10 mx-auto max-w-4xl items-center justify-center gap-5 px-4 text-center">
         <Link
           href="/features"
-          className="inline-flex items-center gap-2 rounded-full border border-sky-200/90 bg-white/90 px-3.5 py-1.5 text-xs font-medium text-slate-700 shadow-2xs backdrop-blur-sm transition-colors hover:border-sky-300 hover:bg-white sm:text-[13px]"
+          className="border-primary/25 hover:border-primary/45 inline-flex items-center gap-2 rounded-full border bg-white/90 px-3.5 py-1.5 text-xs font-medium text-slate-700 shadow-2xs backdrop-blur-sm transition-colors hover:bg-white sm:text-[13px]"
         >
           <span
             aria-hidden="true"
             className="size-2 rounded-full bg-emerald-500 motion-safe:animate-pulse"
           />
           <span>Nepal&apos;s #1 Bulk SMS &amp; OTP Infrastructure</span>
-          <ArrowRight className="size-3.5 text-sky-600" aria-hidden="true" />
+          <ArrowRight className="text-primary size-3.5" aria-hidden="true" />
         </Link>
 
         <Text
@@ -44,11 +44,10 @@ export default function HeroSection() {
           Best{" "}
           <GradientText
             colors={[
-              "rgba(14, 165, 233, 0.95)",
-              "rgba(59, 130, 246, 0.95)",
+              "rgba(35, 117, 224, 0.98)",
+              "rgba(74, 148, 236, 0.95)",
               "rgba(99, 102, 241, 0.92)",
-              "rgba(16, 185, 129, 0.9)",
-              "rgba(14, 165, 233, 0.95)",
+              "rgba(35, 117, 224, 0.98)",
             ]}
             animationSpeed={7}
             angle={105}
@@ -116,7 +115,7 @@ export default function HeroSection() {
           <span aria-hidden="true" className="hidden h-3.5 w-px bg-slate-300 sm:inline-block" />
 
           <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
-            <Zap className="size-3.5 text-sky-600" aria-hidden="true" />
+            <Zap className="text-primary size-3.5" aria-hidden="true" />
             Direct NTC &amp; Ncell Routes
           </span>
 

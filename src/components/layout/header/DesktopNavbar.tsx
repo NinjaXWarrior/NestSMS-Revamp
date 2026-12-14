@@ -4,36 +4,43 @@ import Image from "next/image";
 import Link from "next/link";
 import { FlexRow, Text } from "@/components/common/layout";
 import { Button } from "@/components/ui/button";
-import { GET_STARTED_URL } from "@/constants/common-content";
-import { LOGIN_URL, PHONE_DISPLAY, PHONE_HREF, WHATSAPP_LOGO_SRC } from "@/constants/navbar";
+import { PHONE_DISPLAY, PHONE_HREF, WHATSAPP_LOGO_SRC } from "@/constants/navbar";
 import { NavMenu } from "./NavMenu";
 
-export function DesktopNavbar() {
+interface DesktopNavbarProps {
+  onSubmenuOpenChange?: (open: boolean) => void;
+}
+
+export function DesktopNavbar({ onSubmenuOpenChange }: DesktopNavbarProps) {
   return (
     <>
-      {/* Nav links — hidden below lg: */}
-      <div className="hidden lg:block">
-        <NavMenu />
+      {/* Nav links: hidden below lg */}
+      <div className="pointer-events-auto relative hidden lg:block">
+        <NavMenu onOpenChange={onSubmenuOpenChange} />
       </div>
 
-      {/* Right-side actions — hidden below lg: */}
-      <FlexRow className="hidden items-center gap-5 py-3 lg:flex">
-        <Link
-          href={PHONE_HREF}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hidden items-center gap-1.5 xl:flex"
-        >
-          <Image src={WHATSAPP_LOGO_SRC} alt="" width={24} height={24} className="h-6 w-6" />
-          <Text variant="labelLarge" weight="medium" as="span" className="whitespace-nowrap">
+      {/* Right-side actions: hidden below lg */}
+      <FlexRow className="pointer-events-auto hidden items-center gap-6 py-3 lg:flex lg:px-4">
+        <Link href={PHONE_HREF} className="flex items-center gap-1">
+          <Image
+            src={WHATSAPP_LOGO_SRC}
+            alt="whatsapp Logo"
+            width={24}
+            height={24}
+            priority
+            className="h-6 w-6"
+          />
+          <Text
+            variant="labelLarge"
+            weight="medium"
+            as="span"
+            className="truncate whitespace-nowrap"
+          >
             {PHONE_DISPLAY}
           </Text>
         </Link>
-        <Link href={LOGIN_URL} className="hover:text-primary font-medium whitespace-nowrap">
-          Login
-        </Link>
-        <Link href={GET_STARTED_URL}>
-          <Button size="lg" className="lg:shadow-none!">
+        <Link href={"https://myaccount.nestsms.com/login"}>
+          <Button variant="default" size="lg" className="lg:shadow-none!">
             Get Started
           </Button>
         </Link>

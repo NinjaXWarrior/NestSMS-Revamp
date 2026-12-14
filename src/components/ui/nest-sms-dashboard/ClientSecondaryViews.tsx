@@ -55,7 +55,7 @@ export function ClientSendSmsView({
           <span
             className={cn(
               "flex size-8 items-center justify-center rounded-full",
-              isDark ? "bg-sky-500/15 text-sky-400" : "bg-sky-50 text-sky-600",
+              isDark ? "bg-[#4a94ec]/15 text-[#4a94ec]" : "bg-primary/10 text-primary",
             )}
           >
             <Send className="size-4" aria-hidden="true" />
@@ -103,7 +103,7 @@ export function ClientSendSmsView({
             value={selectedSender}
             onChange={(event) => setSelectedSender(event.target.value)}
             className={cn(
-              "h-9 w-full rounded-lg border px-2.5 text-xs outline-none focus-visible:border-sky-500",
+              "focus-visible:border-primary h-9 w-full rounded-lg border px-2.5 text-xs outline-none",
               isDark
                 ? "border-slate-700 bg-slate-950 text-slate-100"
                 : "border-slate-200 bg-slate-50 text-slate-900",
@@ -133,7 +133,7 @@ export function ClientSendSmsView({
             value={recipientInput}
             onChange={(event) => setRecipientInput(event.target.value)}
             className={cn(
-              "h-9 w-full rounded-lg border px-2.5 text-xs outline-none focus-visible:border-sky-500",
+              "focus-visible:border-primary h-9 w-full rounded-lg border px-2.5 text-xs outline-none",
               isDark
                 ? "border-slate-700 bg-slate-950 text-slate-100"
                 : "border-slate-200 bg-slate-50 text-slate-900",
@@ -157,7 +157,7 @@ export function ClientSendSmsView({
             value={messageText}
             onChange={(event) => setMessageText(event.target.value)}
             className={cn(
-              "w-full rounded-lg border p-2.5 text-xs leading-relaxed outline-none focus-visible:border-sky-500",
+              "focus-visible:border-primary w-full rounded-lg border p-2.5 text-xs leading-relaxed outline-none",
               isDark
                 ? "border-slate-700 bg-slate-950 text-slate-100"
                 : "border-slate-200 bg-slate-50 text-slate-900",
@@ -190,7 +190,7 @@ export function ClientSendSmsView({
 
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-sky-600"
+              className="bg-primary-gradient hover:bg-primary-gradient-hover inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold text-white transition-colors"
             >
               <Send className="size-3.5" aria-hidden="true" />
               Send Preview SMS
@@ -295,7 +295,10 @@ export function ClientTemplatesView({
               <button
                 type="button"
                 onClick={() => onUseTemplate(template.content)}
-                className="font-semibold text-sky-600 hover:underline"
+                className={cn(
+                  "font-semibold hover:underline",
+                  isDark ? "text-[#4a94ec]" : "text-primary",
+                )}
               >
                 Use in Composer
               </button>
@@ -340,7 +343,7 @@ export function ClientRoutesView({
           <span
             className={cn(
               "flex size-8 items-center justify-center rounded-full",
-              isDark ? "bg-sky-500/15 text-sky-400" : "bg-sky-50 text-sky-600",
+              isDark ? "bg-[#4a94ec]/15 text-[#4a94ec]" : "bg-primary/10 text-primary",
             )}
           >
             <IdCard className="size-4" aria-hidden="true" />
@@ -355,7 +358,7 @@ export function ClientRoutesView({
         <button
           type="button"
           onClick={() => onShowToast("Sender ID request form opens in the live portal")}
-          className="inline-flex items-center gap-1 rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-sky-600"
+          className="bg-primary-gradient hover:bg-primary-gradient-hover inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium text-white"
         >
           <Plus className="size-3.5" aria-hidden="true" />
           Request Sender ID
@@ -461,7 +464,7 @@ export function ClientContactsView({
           <span
             className={cn(
               "flex size-8 items-center justify-center rounded-full",
-              isDark ? "bg-sky-500/15 text-sky-400" : "bg-sky-50 text-sky-600",
+              isDark ? "bg-[#4a94ec]/15 text-[#4a94ec]" : "bg-primary/10 text-primary",
             )}
           >
             <Contact className="size-4" aria-hidden="true" />
@@ -476,7 +479,7 @@ export function ClientContactsView({
         <button
           type="button"
           onClick={() => onNavigate("send-sms")}
-          className="rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-sky-600"
+          className="bg-primary-gradient hover:bg-primary-gradient-hover rounded-lg px-3 py-1.5 text-xs font-medium text-white"
         >
           Send to Group
         </button>

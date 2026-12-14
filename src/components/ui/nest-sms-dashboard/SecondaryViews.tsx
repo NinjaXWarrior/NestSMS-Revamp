@@ -75,8 +75,8 @@ export function LiveMessagesView({
           value={categoryFilter}
           onChange={setCategoryFilter}
           trackClassName={isDark ? "bg-slate-800" : "bg-slate-100"}
-          activePillClassName={isDark ? "bg-sky-500/25 shadow-xs" : "bg-white shadow-xs"}
-          activeTextClassName={isDark ? "text-sky-300" : "text-sky-600"}
+          activePillClassName={isDark ? "bg-[#4a94ec]/25 shadow-xs" : "bg-white shadow-xs"}
+          activeTextClassName={isDark ? "text-[#4a94ec]" : "text-primary"}
           idleTextClassName={
             isDark ? "text-slate-400 hover:text-slate-200" : "text-slate-600 hover:text-slate-900"
           }
@@ -101,7 +101,12 @@ export function LiveMessagesView({
           >
             <div className="min-w-0 space-y-1">
               <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                <span className="rounded bg-sky-500/15 px-1.5 py-0.5 font-semibold text-sky-600">
+                <span
+                  className={cn(
+                    "rounded px-1.5 py-0.5 font-semibold",
+                    isDark ? "bg-[#4a94ec]/15 text-[#4a94ec]" : "bg-primary/10 text-primary",
+                  )}
+                >
                   <HighlightMatch text={message.senderId} query={searchQuery} isDark={isDark} />
                 </span>
                 <span className="font-medium tabular-nums">
@@ -112,8 +117,8 @@ export function LiveMessagesView({
                     "rounded-full px-2 py-0.5 text-[10px] font-medium",
                     message.carrier === "NTC"
                       ? isDark
-                        ? "bg-sky-500/15 text-sky-300"
-                        : "bg-sky-50 text-sky-700"
+                        ? "bg-[#4a94ec]/15 text-[#4a94ec]"
+                        : "bg-primary/10 text-primary"
                       : isDark
                         ? "bg-violet-500/15 text-violet-300"
                         : "bg-violet-50 text-violet-700",
@@ -197,7 +202,7 @@ export function RoutesDetailView({
           <span
             className={cn(
               "flex size-8 items-center justify-center rounded-full",
-              isDark ? "bg-sky-500/15 text-sky-400" : "bg-sky-50 text-sky-600",
+              isDark ? "bg-[#4a94ec]/15 text-[#4a94ec]" : "bg-primary/10 text-primary",
             )}
           >
             <Activity className="size-4" aria-hidden="true" />
@@ -317,7 +322,7 @@ export function ClientsDirectoryView({
           <span
             className={cn(
               "flex size-8 items-center justify-center rounded-full",
-              isDark ? "bg-sky-500/15 text-sky-400" : "bg-sky-50 text-sky-600",
+              isDark ? "bg-[#4a94ec]/15 text-[#4a94ec]" : "bg-primary/10 text-primary",
             )}
           >
             <Users className="size-4" aria-hidden="true" />

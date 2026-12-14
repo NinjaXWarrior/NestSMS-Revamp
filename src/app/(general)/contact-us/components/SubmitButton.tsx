@@ -14,7 +14,7 @@ export default function SubmitButton({ isLoading = false, onWhatsAppClick }: Sub
       <Button
         type="submit"
         disabled={isLoading}
-        className="group bg-primary hover:bg-primary flex h-12 w-full items-center gap-2 rounded-full px-8 transition-colors disabled:cursor-not-allowed disabled:opacity-70 sm:w-fit"
+        className="group bg-primary-gradient hover:bg-primary-gradient-hover flex h-12 w-full items-center gap-2 rounded-full px-8 transition-colors disabled:cursor-not-allowed disabled:opacity-70 sm:w-fit"
       >
         {isLoading ? (
           <>

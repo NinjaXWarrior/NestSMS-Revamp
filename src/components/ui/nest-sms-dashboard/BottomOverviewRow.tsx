@@ -45,7 +45,7 @@ export function BottomOverviewRow({
             <span
               className={cn(
                 "flex size-6.5 items-center justify-center rounded-full",
-                isDark ? "bg-sky-500/15 text-sky-400" : "bg-sky-50 text-sky-600",
+                isDark ? "bg-[#4a94ec]/15 text-[#4a94ec]" : "bg-primary/10 text-primary",
               )}
             >
               <BarChart3 className="size-3.5" aria-hidden="true" />
@@ -57,7 +57,7 @@ export function BottomOverviewRow({
             onClick={() => onNavigate("clients")}
             className={cn(
               "text-[11px] font-medium hover:underline",
-              isDark ? "text-sky-400" : "text-sky-600",
+              isDark ? "text-[#4a94ec]" : "text-primary",
             )}
           >
             View details
@@ -101,7 +101,7 @@ export function BottomOverviewRow({
             <span
               className={cn(
                 "flex size-6.5 items-center justify-center rounded-full",
-                isDark ? "bg-sky-500/15 text-sky-400" : "bg-sky-50 text-sky-600",
+                isDark ? "bg-[#4a94ec]/15 text-[#4a94ec]" : "bg-primary/10 text-primary",
               )}
             >
               <Wallet className="size-3.5" aria-hidden="true" />
@@ -113,7 +113,7 @@ export function BottomOverviewRow({
             onClick={() => onNavigate("clients")}
             className={cn(
               "text-[11px] font-medium hover:underline",
-              isDark ? "text-sky-400" : "text-sky-600",
+              isDark ? "text-[#4a94ec]" : "text-primary",
             )}
           >
             View all
@@ -154,7 +154,7 @@ export function BottomOverviewRow({
           <span
             className={cn(
               "flex size-6.5 items-center justify-center rounded-full",
-              isDark ? "bg-sky-500/15 text-sky-400" : "bg-sky-50 text-sky-600",
+              isDark ? "bg-[#4a94ec]/15 text-[#4a94ec]" : "bg-primary/10 text-primary",
             )}
           >
             <CircleAlert className="size-3.5" aria-hidden="true" />

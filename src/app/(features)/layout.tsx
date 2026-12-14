@@ -33,7 +33,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <FlexColumn className="relative lg:col-span-9">{children}</FlexColumn>
         </div>
       </Container>
-      <Footer invertColors />
+      <Footer />
     </>
   );
 }

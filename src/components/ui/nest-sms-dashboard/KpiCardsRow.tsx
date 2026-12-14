@@ -52,8 +52,7 @@ interface CardAppearance {
 function getCardAppearance(key: KpiCardKey, isDark: boolean): CardAppearance {
   if (key === "credits") {
     return {
-      surface:
-        "border-[#2469dd] bg-linear-to-br from-[#2371f2] via-[#2b7bf6] to-[#589bf9] text-white shadow-sm",
+      surface: "border-primary/30 bg-primary-gradient text-white shadow-sm",
       iconBubble: "bg-white/20 text-white ring-1 ring-white/25",
       actionButton: "bg-white/18 text-white hover:bg-white/30",
       sparkBar: "bg-white/55",
@@ -63,7 +62,7 @@ function getCardAppearance(key: KpiCardKey, isDark: boolean): CardAppearance {
       activeText: "text-white",
       idleText: "text-white/85 hover:text-white",
       subText: "text-white/90",
-      deltaText: "text-sky-100",
+      deltaText: "text-blue-100",
     };
   }
 
@@ -223,7 +222,7 @@ function MetricCardItem({
           onClick={() => onNavigate(card.targetView)}
           aria-label={`Open details for ${card.title}`}
           className={cn(
-            "grid size-7 shrink-0 place-items-center rounded-full transition-transform duration-200 hover:rotate-45 focus-visible:outline-2 focus-visible:outline-sky-500",
+            "focus-visible:outline-primary grid size-7 shrink-0 place-items-center rounded-full transition-transform duration-200 hover:rotate-45 focus-visible:outline-2",
             appearance.actionButton,
           )}
         >
@@ -254,7 +253,7 @@ function MetricCardItem({
                 onMouseEnter={() => setHoveredSparkIndex(index)}
                 onFocus={() => setHoveredSparkIndex(index)}
                 onBlur={() => setHoveredSparkIndex(null)}
-                className="flex h-full flex-1 items-end rounded-t-xs focus-visible:outline-1 focus-visible:outline-sky-400"
+                className="focus-visible:outline-primary flex h-full flex-1 items-end rounded-t-xs focus-visible:outline-1"
               >
                 <motion.span
                   initial={shouldReduceMotion ? false : { scaleY: 0 }}
