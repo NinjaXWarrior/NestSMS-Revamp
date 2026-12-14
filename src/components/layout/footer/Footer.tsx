@@ -7,8 +7,10 @@ import {
   FOOTER_NAVIGATION,
   LEGAL_LINKS,
   PAYMENT_GATEWAYS,
+  SUPPORT_HOURS,
 } from "@/constants/footer-links";
 import { SOCIAL_PROOF } from "@/constants/home";
+import { PHONE_HREF } from "@/constants/navbar";
 import { cn } from "@/lib/utils";
 import NavigationColumn from "./NavigationColumn";
 
@@ -44,7 +46,7 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
               />
             </Link>
 
-            <div className="hidden items-center gap-2 sm:flex">
+            <div className="flex items-center gap-2">
               <Text
                 className={cn("text-sm font-medium", invertColors ? "text-white" : "text-gray-600")}
               >
@@ -92,8 +94,28 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                 with your audience and drive engagement like never before.
               </Text>
 
+              <FlexRow className="flex-wrap items-center gap-3">
+                <Link
+                  href={PHONE_HREF}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(
+                    "rounded-full px-4 py-2 text-sm font-semibold transition-opacity hover:opacity-90",
+                    invertColors ? "text-primary bg-white" : "bg-primary text-white",
+                  )}
+                >
+                  Talk to an expert
+                </Link>
+                <Text
+                  variant="paragraphSmall"
+                  className={invertColors ? "text-white/70" : "text-gray-500"}
+                >
+                  Support: {SUPPORT_HOURS}
+                </Text>
+              </FlexRow>
+
               {/* Desktop Payment + AI */}
-              <div className="hidden flex-wrap justify-between gap-2 sm:flex lg:flex-col">
+              <div className="flex flex-wrap justify-between gap-2 lg:flex-col">
                 {/* Payment Gateways */}
                 <FlexColumn className="mt-4 gap-3">
                   <Text
@@ -129,7 +151,13 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                     weight="semibold"
                     className={invertColors ? "text-white" : "text-gray-900"}
                   >
-                    Ask AI about NestSMS
+                    Ask AI to summarise NestSMS
+                  </Text>
+                  <Text
+                    variant="paragraphSmall"
+                    className={invertColors ? "text-white/70" : "text-gray-500"}
+                  >
+                    Opens your favourite assistant with a ready-made question about us.
                   </Text>
 
                   <FlexRow className="mt-2 items-center gap-4">
@@ -181,105 +209,6 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
                 />
               </div>
             </div>
-
-            {/* Mobile Payment + AI */}
-            <FlexColumn className="col-span-1 gap-8 sm:hidden">
-              <div className="flex items-center gap-2">
-                <Text
-                  className={cn(
-                    "text-sm font-medium",
-                    invertColors ? "text-white" : "text-gray-600",
-                  )}
-                >
-                  Our Socials :
-                </Text>
-                <div className="flex items-center gap-1">
-                  {SOCIAL_PROOF.social.icons.map((icon) => (
-                    <Link
-                      key={icon.name}
-                      href={icon.href || "#"}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Visit our ${icon.name} page`}
-                      className="mx-1 inline-block"
-                    >
-                      <Image
-                        src={icon.src}
-                        className={cn(
-                          "hover:text-primary size-7 cursor-pointer transition-colors",
-                          invertColors && "text-white",
-                          icon.name == "Facebook" && "size-8!",
-                        )}
-                        height={50}
-                        width={50}
-                        alt={icon.name}
-                      />
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              {/* Payment Gateways */}
-              <FlexColumn className="gap-3">
-                <Text
-                  variant="labelLarge"
-                  weight="semibold"
-                  className={invertColors ? "text-white" : "text-gray-900"}
-                >
-                  Payment Gateways
-                </Text>
-
-                <div className="mt-1 flex items-center gap-3">
-                  {PAYMENT_GATEWAYS.map((gateway) => (
-                    <div
-                      key={gateway.alt}
-                      className="flex items-center justify-center rounded-full bg-white px-2 py-2 shadow-sm sm:px-4"
-                    >
-                      <Image
-                        src={gateway.src}
-                        alt={gateway.alt}
-                        width={60}
-                        height={40}
-                        className="w-auto object-contain sm:h-6"
-                      />
-                    </div>
-                  ))}
-                </div>
-              </FlexColumn>
-
-              {/* Ask AI */}
-              <FlexColumn className="gap-3">
-                <Text
-                  variant="labelLarge"
-                  weight="semibold"
-                  className={invertColors ? "text-white" : "text-gray-900"}
-                >
-                  Ask AI about NestSMS
-                </Text>
-
-                <div className="mt-1 flex items-center gap-4">
-                  {AI_Model_ICONS.map(({ name, link, src }) =>
-                    link ? (
-                      <Link
-                        href={link}
-                        key={name}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Ask ${name} about Nest SMS`}
-                      >
-                        <Image
-                          src={src}
-                          alt=""
-                          width={32}
-                          height={32}
-                          className="size-8 cursor-pointer object-contain"
-                        />
-                      </Link>
-                    ) : null,
-                  )}
-                </div>
-              </FlexColumn>
-            </FlexColumn>
           </div>
 
           {/* Decorative Background Graphic - Desktop */}
@@ -325,7 +254,19 @@ export default async function Footer({ invertColors = false }: { invertColors?: 
               variant="paragraphSmall"
               className={invertColors ? "text-white/70" : "text-gray-500"}
             >
-              Copyright © {currentYear}, Nest SMS Pvt. Ltd. All rights reserved.
+              Copyright © {currentYear}, Nest SMS Pvt. Ltd. All rights reserved. Prices exclude 13%
+              VAT. Powered by{" "}
+              <Link
+                href="https://nestnepal.com"
+                target="_blank"
+                rel="noopener"
+                className={cn(
+                  "font-semibold underline-offset-2 hover:underline",
+                  invertColors ? "text-white" : "text-gray-900",
+                )}
+              >
+                Nest Nepal
+              </Link>
             </Text>
 
             {/* Legal Navigation */}

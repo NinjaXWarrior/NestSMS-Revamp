@@ -20,6 +20,11 @@ html.lenis body {
   overscroll-behavior: contain;
 }
 
+/* From Lenis's own stylesheet: native smooth scroll fights Lenis and makes fixed elements flicker. */
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
 .lenis.lenis-smooth iframe {
   pointer-events: none;
 }

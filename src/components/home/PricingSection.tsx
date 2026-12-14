@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import Autoplay from "embla-carousel-autoplay";
 import useEmblaCarousel from "embla-carousel-react";
@@ -231,8 +232,15 @@ export default function PricingSection() {
     [Autoplay({ delay: 5000, stopOnInteraction: false })],
   );
 
+  // Coming from another page, the router's scroll to /#pricing gets overridden; redo it once settled.
+  useEffect(() => {
+    if (window.location.hash !== "#pricing") return;
+    const id = setTimeout(() => document.getElementById("pricing")?.scrollIntoView(), 300);
+    return () => clearTimeout(id);
+  }, []);
+
   return (
-    <Container className="mt-4 py-6 sm:py-12 2xl:pt-6!">
+    <Container id="pricing" className="mt-4 scroll-mt-28 py-6 sm:py-12 2xl:pt-6!">
       {/* Section Header */}
       <FlexColumn className="mb-12 items-center text-center">
         <Text as="h2" variant="heading2" weight="bold" className="mb-4 text-slate-900">

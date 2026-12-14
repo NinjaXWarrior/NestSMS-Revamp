@@ -3,31 +3,35 @@ import { FooterLink, FooterNavigationGroups } from "@/types/Footer";
 // --- export Constants ---
 export const FOOTER_NAVIGATION: FooterNavigationGroups = {
   Product: [
-    { label: "Home", href: "/" },
     { label: "Features", href: "/features/" },
+    { label: "Pricing", href: "/#pricing" },
+    { label: "Developer Docs", href: "/docs/" },
+  ],
+  Tools: [
+    { label: "SMS length calculator", href: "/sms-length-calculator/" },
+    { label: "Unicode checker", href: "/sms-unicode-checker/" },
+    { label: "URL Shortener", href: "/url-shortener/" },
+    { label: "VCF to CSV", href: "/vcf-to-csv/" },
+    { label: "Language translator", href: "/language-translator/" },
   ],
   Company: [
     { label: "About", href: "/about-us/" },
     { label: "Contact us", href: "/contact-us/" },
     { label: "FAQ", href: "/faq/" },
   ],
-  Tools: [
-    { label: "VCF to CSV", href: "/vcf-to-csv/" },
-    { label: "URL Shortener", href: "/url-shortener/" },
-    { label: "Language translator", href: "/language-translator/" },
-    { label: "SMS length calculator", href: "/sms-length-calculator/" },
-    { label: "UniCode length calculator", href: "/sms-unicode-checker/" },
-  ],
 };
 
 export const CONTACT_INFO: FooterLink[] = [
-  { label: "Call us : +977-9715-1111-99", href: "tel:+9779815111199" },
+  { label: "Call: +977-9715111199", href: "tel:+9779715111199" },
+  { label: "WhatsApp us", href: "https://wa.link/9i7c8w" },
+  { label: "support@nestsms.com.np", href: "mailto:support@nestsms.com.np" },
   {
     label: "Bagdol, Lalitpur, Nepal",
     href: "https://maps.app.goo.gl/UgZPuiogk4TA9qPaA",
   },
-  { label: "support@nestsms.com.np", href: "mailto:support@nestsms.com.np" },
 ];
+
+export const SUPPORT_HOURS = "Sun–Fri, 10 AM – 6 PM";
 
 export const PAYMENT_GATEWAYS = [
   { src: "/images/shared/payments/esewa.svg", alt: "eSewa" },
@@ -46,7 +50,6 @@ export const AI_ICONS = [
 export const LEGAL_LINKS = [
   { label: "Terms and Conditions", href: "/terms-and-conditions/" },
   { label: "Privacy Policy", href: "/privacy-policy/" },
-  {label:"Docs", href:"/docs/"},
 ];
 
 export const AI_Model_ICONS = [
