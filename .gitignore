@@ -45,3 +45,6 @@ next-env.d.ts
 # fumadocs-mdx build output
 .source
 .aider*
+$HOME
+.serena
+
