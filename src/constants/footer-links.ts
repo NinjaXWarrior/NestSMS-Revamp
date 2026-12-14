@@ -13,8 +13,8 @@ export const FOOTER_NAVIGATION: FooterNavigationGroups = {
   ],
   Tools: [
     { label: "VCF to CSV", href: "/vcf-to-csv/" },
-    { label: "URL Shortener", href: "/url-shortener/" },
-    { label: "Language translator", href: "/language-translator/" },
+    // { label: "URL Shortener", href: "/url-shortener/" },
+    // { label: "Language translator", href: "/language-translator/" },
     { label: "SMS length calculator", href: "/sms-length-calculator/" },
     { label: "UniCode length calculator", href: "/sms-unicode-checker/" },
   ],
