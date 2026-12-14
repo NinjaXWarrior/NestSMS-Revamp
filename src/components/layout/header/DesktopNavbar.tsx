@@ -4,9 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Menu } from "lucide-react";
 import { FlexRow, Text } from "@/components/common/layout";
-import { Button } from "@/components/ui/button";
 import { PHONE_DISPLAY, PHONE_HREF, WHATSAPP_LOGO_SRC } from "@/constants/navbar";
 import { cn } from "@/lib/utils";
+import { AccountButton } from "./AccountButton";
 import { NavMenu } from "./NavMenu";
 
 interface DesktopNavbarProps {
@@ -54,15 +54,11 @@ export function DesktopNavbar({ onSubmenuOpenChange, isCollapsed, onExpand }: De
             {PHONE_DISPLAY}
           </Text>
         </Link>
-        <Link href={"https://myaccount.nestsms.com/login"}>
-          <Button
-            variant={isCollapsed ? "rounded" : "default"}
-            size="lg"
-            className="lg:shadow-none!"
-          >
-            Get Started
-          </Button>
-        </Link>
+        <AccountButton
+          variant={isCollapsed ? "rounded" : "default"}
+          size="lg"
+          className="lg:shadow-none!"
+        />
 
         {/* Hamburger — only shown while collapsed, brings the full navbar back */}
         <button

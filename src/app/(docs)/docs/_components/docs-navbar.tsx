@@ -86,7 +86,7 @@ export function DocsNavbar({ tree }: { tree: Root }) {
 
             {/* Login Button */}
             <Link
-              href="/login"
+              href="https://myaccount.nestsms.com/login"
               className="bg-primary rounded-sm px-4 py-[6px] text-nowrap text-white dark:text-white"
             >
               Get Started
