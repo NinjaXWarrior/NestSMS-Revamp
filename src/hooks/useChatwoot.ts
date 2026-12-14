@@ -15,14 +15,16 @@ export function useChatwoot() {
   const loadedRef = useRef(false);
   const [isChatwootOpen, setIsChatwootOpen] = useState(false);
 
-  // Mirror the widget's open/close state from Chatwoot's custom event
+  // Mirror the widget's open/close state from Chatwoot's SDK events
   useEffect(() => {
-    const handler = (e: Event) => {
-      const detail = (e as CustomEvent<{ isOpen: boolean }>).detail;
-      setIsChatwootOpen(detail?.isOpen ?? false);
+    const onOpen = () => setIsChatwootOpen(true);
+    const onClose = () => setIsChatwootOpen(false);
+    window.addEventListener("chatwoot:opened", onOpen);
+    window.addEventListener("chatwoot:closed", onClose);
+    return () => {
+      window.removeEventListener("chatwoot:opened", onOpen);
+      window.removeEventListener("chatwoot:closed", onClose);
     };
-    window.addEventListener("chatwoot:widget-toggle", handler);
-    return () => window.removeEventListener("chatwoot:widget-toggle", handler);
   }, []);
 
   const openChatwoot = useCallback(() => {
@@ -38,6 +40,20 @@ export function useChatwoot() {
     if (loadingRef.current) return;
 
     loadingRef.current = true;
+
+    // The root layout's <Chatwoot /> injects the SDK on mount; wait for it instead of loading a second widget
+    if (document.querySelector('script[src$="/packs/js/sdk.js"]')) {
+      window.addEventListener(
+        "chatwoot:ready",
+        () => {
+          loadedRef.current = true;
+          loadingRef.current = false;
+          window.$chatwoot.toggle();
+        },
+        { once: true },
+      );
+      return;
+    }
 
     window.chatwootSettings = {
       position: "right",
@@ -56,11 +72,9 @@ export function useChatwoot() {
       s.parentNode.insertBefore(g, s);
     }
 
-    //restart ho ja
-
     g.onload = () => {
       window.chatwootSDK.run({
-        websiteToken: "KcsWP5aqEcGq3FQtrFvAwpJn",
+        websiteToken: "9aFiH2yWo1Cc3SLaAj1VZEE4",
         baseUrl: BASE_URL,
       });
 
