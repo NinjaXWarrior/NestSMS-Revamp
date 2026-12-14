@@ -45,3 +45,13 @@ next-env.d.ts
 # fumadocs-mdx build output
 .source
 .aider*
+
+# editor / local tooling
+.claude/
+.vscode/
+.idea/
+
+# lockfiles from other package managers (project uses bun)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
