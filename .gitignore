@@ -54,4 +54,3 @@ next-env.d.ts
 # lockfiles from other package managers (project uses bun)
 package-lock.json
 yarn.lock
-pnpm-lock.yaml
