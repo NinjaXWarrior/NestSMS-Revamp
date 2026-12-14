@@ -1,0 +1,194 @@
+"use client";
+
+import {
+  Fingerprint,
+  MessageSquare,
+  ShieldCheck,
+  Users,
+  Wallet,
+  type LucideIcon,
+} from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { cn } from "@/lib/utils";
+import { OPERATIONS_BY_SCOPE, type ClientScope, type DashboardView } from "./data";
+import { AnimatedCompactValue, CARD_VARIANTS, EASE_OUT, StatusDot } from "./MotionPrimitives";
+
+interface OperationCardDescriptor {
+  id: string;
+  title: string;
+  icon: LucideIcon;
+  value: number;
+  isCurrency?: boolean;
+  targetView?: DashboardView;
+  details: React.ReactNode;
+}
+
+export function OperationsRow({
+  scope,
+  isDark,
+  onNavigate,
+}: {
+  scope: ClientScope;
+  isDark: boolean;
+  onNavigate: (view: DashboardView) => void;
+}) {
+  const shouldReduceMotion = useReducedMotion();
+  const metrics = OPERATIONS_BY_SCOPE[scope];
+
+  const cards: OperationCardDescriptor[] = [
+    {
+      id: "wallet-balance",
+      title: "Customer Wallet Balance",
+      icon: Wallet,
+      value: metrics.walletBalance,
+      isCurrency: true,
+      targetView: "clients",
+      details: (
+        <>
+          <p
+            className={cn(
+              "mt-1.5 text-[10.5px] leading-snug",
+              isDark ? "text-slate-400" : "text-slate-500",
+            )}
+          >
+            Current balance · blocked excluded
+          </p>
+          <p
+            className={cn(
+              "mt-0.5 text-[10.5px] leading-snug",
+              isDark ? "text-slate-400" : "text-slate-500",
+            )}
+          >
+            Shared billing wallets counted once
+          </p>
+        </>
+      ),
+    },
+    {
+      id: "clients-count",
+      title: scope === "direct" ? "Direct Clients" : "Total Clients",
+      icon: Users,
+      value: metrics.clientsTotal,
+      targetView: "clients",
+      details: (
+        <>
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10.5px]">
+            <StatusDot tone="good" colorLabel isDark={isDark}>
+              {metrics.clientsActive} active
+            </StatusDot>
+            <StatusDot tone="warning" colorLabel isDark={isDark}>
+              {metrics.clientsInactive} inactive
+            </StatusDot>
+            <StatusDot tone="bad" colorLabel isDark={isDark}>
+              {metrics.clientsBlocked} blocked
+            </StatusDot>
+          </div>
+          <p className={cn("mt-0.5 text-[10.5px]", isDark ? "text-slate-400" : "text-slate-500")}>
+            {metrics.clientsAddedLast30Days} added in last 30 days
+          </p>
+        </>
+      ),
+    },
+    {
+      id: "pending-kyc",
+      title: "Pending KYC",
+      icon: ShieldCheck,
+      value: metrics.pendingKycTotal,
+      targetView: "clients",
+      details: (
+        <div className="mt-1.5 space-y-0.5 text-[10.5px]">
+          <p className={isDark ? "text-slate-300" : "text-slate-600"}>
+            <StatusDot tone="warning" isDark={isDark}>
+              {metrics.kycAwaitingReview} awaiting review
+            </StatusDot>
+          </p>
+          <p className={isDark ? "text-slate-400" : "text-slate-500"}>
+            <StatusDot tone="warning" isDark={isDark}>
+              {metrics.kycAwaitingCustomer} awaiting customer action
+            </StatusDot>
+          </p>
+        </div>
+      ),
+    },
+    {
+      id: "pending-sender-ids",
+      title: "Pending Sender IDs",
+      icon: Fingerprint,
+      value: metrics.pendingSenderIds,
+      targetView: "routes",
+      details: (
+        <p className={cn("mt-1.5 text-[10.5px]", isDark ? "text-slate-400" : "text-slate-500")}>
+          <StatusDot tone="warning" isDark={isDark}>
+            Awaiting approval
+          </StatusDot>
+        </p>
+      ),
+    },
+    {
+      id: "message-requests",
+      title: "Message Requests",
+      icon: MessageSquare,
+      value: metrics.messageRequests,
+      targetView: "live-messages",
+      details: (
+        <p className={cn("mt-1.5 text-[10.5px]", isDark ? "text-slate-400" : "text-slate-500")}>
+          <StatusDot tone="warning" isDark={isDark}>
+            Awaiting review
+          </StatusDot>
+        </p>
+      ),
+    },
+  ];
+
+  return (
+    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
+      {cards.map((card) => {
+        const IconComponent = card.icon;
+        return (
+          <motion.section
+            key={card.id}
+            variants={CARD_VARIANTS}
+            whileHover={
+              shouldReduceMotion
+                ? undefined
+                : { y: -2, transition: { duration: 0.2, ease: EASE_OUT } }
+            }
+            aria-label={card.title}
+            className={cn(
+              "flex min-w-0 flex-col rounded-xl border p-3 transition-colors",
+              isDark
+                ? "border-slate-800 bg-slate-900/90 text-slate-100"
+                : "border-slate-200/90 bg-white text-slate-900",
+            )}
+          >
+            <div className="flex items-center gap-2.5">
+              <span
+                className={cn(
+                  "flex size-7 shrink-0 items-center justify-center rounded-full",
+                  isDark ? "bg-sky-500/15 text-sky-400" : "bg-sky-50 text-sky-600",
+                )}
+              >
+                <IconComponent className="size-3.5" aria-hidden="true" />
+              </span>
+              <h3 className="truncate text-[12px] font-medium">{card.title}</h3>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => card.targetView && onNavigate(card.targetView)}
+              className="mt-2.5 text-left text-xl leading-tight font-bold tracking-tight transition-colors hover:text-sky-600 focus-visible:outline-2 focus-visible:outline-sky-500"
+            >
+              <AnimatedCompactValue
+                value={card.value}
+                isCurrency={card.isCurrency}
+                duration={0.75}
+              />
+            </button>
+
+            {card.details}
+          </motion.section>
+        );
+      })}
+    </div>
+  );
+}

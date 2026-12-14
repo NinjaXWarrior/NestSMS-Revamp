@@ -1,154 +1,143 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, CheckCircle2, ShieldCheck, Zap } from "lucide-react";
 import { Flex, FlexColumn, Text } from "../common/layout";
 import { Button } from "../ui/button";
-import DesktopHeroEffects from "./DesktopHeroEffects";
+import GradientText from "../ui/gradient-text";
+import HeroInteractiveStage from "./HeroInteractiveStage";
 
 export default function HeroSection() {
   return (
-    <FlexColumn className="relative items-center justify-center overflow-hidden sm:min-h-[95vh] lg:m-2 lg:min-h-[115vh] 2xl:min-h-screen!">
-      <div className="absolute right-0 bottom-0 left-0 z-99 h-40 bg-linear-to-t from-white via-white md:h-[10%] lg:p-2" />
+    <section
+      aria-labelledby="hero-heading"
+      className="relative overflow-hidden bg-linear-to-b from-[#eaf4ff] via-[#f6faff] to-white pt-28 pb-12 sm:pt-32 sm:pb-16 lg:pt-38"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(14,165,233,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(14,165,233,0.06)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_75%_60%_at_50%_15%,#000_55%,transparent_100%)] bg-[size:44px_44px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-16 left-1/2 h-72 w-[min(90vw,54rem)] -translate-x-1/2 rounded-full bg-sky-300/20 blur-3xl"
+      />
 
-      <div className="absolute inset-0 bg-[#d8e8ff] lg:rounded-t-lg" />
+      <FlexColumn className="relative z-10 mx-auto max-w-4xl items-center justify-center gap-5 px-4 text-center">
+        <Link
+          href="/features"
+          className="inline-flex items-center gap-2 rounded-full border border-sky-200/90 bg-white/90 px-3.5 py-1.5 text-xs font-medium text-slate-700 shadow-2xs backdrop-blur-sm transition-colors hover:border-sky-300 hover:bg-white sm:text-[13px]"
+        >
+          <span
+            aria-hidden="true"
+            className="size-2 rounded-full bg-emerald-500 motion-safe:animate-pulse"
+          />
+          <span>Nepal&apos;s #1 Bulk SMS &amp; OTP Infrastructure</span>
+          <ArrowRight className="size-3.5 text-sky-600" aria-hidden="true" />
+        </Link>
 
-      <FlexColumn className="relative z-66 items-center justify-center gap-4 px-4 pt-24 lg:pt-34!">
         <Text
+          id="hero-heading"
           as="h1"
           variant="heading1"
-          weight={"bold"}
-          className="max-w-3xl text-center lg:text-[52px]!"
+          weight="bold"
+          className="max-w-3xl text-center text-[34px] leading-[1.1] tracking-[-0.03em] text-slate-950 sm:text-[44px] lg:text-[54px]!"
         >
-          Best Bulk SMS Service in Nepal
+          Best{" "}
+          <GradientText
+            colors={[
+              "rgba(14, 165, 233, 0.95)",
+              "rgba(59, 130, 246, 0.95)",
+              "rgba(99, 102, 241, 0.92)",
+              "rgba(16, 185, 129, 0.9)",
+              "rgba(14, 165, 233, 0.95)",
+            ]}
+            animationSpeed={7}
+            angle={105}
+          >
+            Bulk SMS
+          </GradientText>{" "}
+          Service in Nepal, Built for Real-Time Scale
         </Text>
 
-        <Text variant="subHeading" className="max-w-2xl text-center font-medium">
-          Reach thousands of customers instantly across all local networks with bulk SMS in Nepal
-          using Nepal’s leading bulk SMS marketing platform.
+        <Text
+          variant="subHeading"
+          className="max-w-2xl text-center font-normal text-slate-600 sm:text-[18px] sm:leading-7"
+        >
+          Deliver OTPs, transactional alerts, and marketing campaigns across NTC and Ncell with live
+          route telemetry, instant eSewa &amp; Khalti top-ups, and one unified dashboard.
         </Text>
 
-        <Flex className="mt-2 flex-row! gap-4" md={"true"}>
-          <Link
-            referrerPolicy="no-referrer"
-            rel="noopener noreferrer"
+        <Flex className="mt-1 flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <Button
             href="https://myaccount.nestsms.com/login/"
+            size="lg"
+            icon="lucide:arrow-right"
+            iconPosition="end"
           >
-            <Button size={"lg"}>Get Started</Button>
-          </Link>
-          <a href="#features">
-            <Button variant="outline" size={"lg"} className="border-black!">
-              Learn More
-            </Button>
-          </a>
+            Get Started Free
+          </Button>
+          <Button
+            href="#features"
+            variant="outline"
+            size="lg"
+            className="border-slate-300 bg-white/85 text-slate-800 hover:bg-white"
+          >
+            Explore Features
+          </Button>
         </Flex>
 
-        <Flex md="1" className="items-center gap-1 text-sm sm:text-base md:gap-2">
-          Excellent
-          <div className="ml-1 flex items-center gap-0.5">
-            <Image src={"/images/shared/icons/ratings.png"} alt="ratings" width={112} height={20} />
+        <div className="mt-1 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-slate-600 sm:text-sm">
+          <div className="flex items-center gap-1.5">
+            <span>Excellent</span>
+            <Image
+              src="/images/shared/icons/ratings.png"
+              alt="5 star rating"
+              width={96}
+              height={17}
+              className="h-4 w-auto"
+            />
+            <span className="font-semibold text-slate-900">300+</span>
+            <Link
+              href="https://share.google/US5tJJKR1yitb6DF8"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-slate-400 underline-offset-2 hover:text-slate-900"
+            >
+              Reviews on
+            </Link>
+            <Image
+              src="/images/icons/google.svg"
+              alt="Google"
+              width={18}
+              height={18}
+              className="size-4"
+            />
           </div>
-          <span className="font-semibold">300+</span>
-          <Link
-            href={"https://share.google/US5tJJKR1yitb6DF8"}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span className="underline"> Reviews on</span>
-          </Link>
-          <Image
-            src="/images/icons/google.svg"
-            alt="Logo"
-            width={100}
-            height={100}
-            className="size-4.5"
-          />
-        </Flex>
+
+          <span aria-hidden="true" className="hidden h-3.5 w-px bg-slate-300 sm:inline-block" />
+
+          <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
+            <Zap className="size-3.5 text-sky-600" aria-hidden="true" />
+            Direct NTC &amp; Ncell Routes
+          </span>
+
+          <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
+            <ShieldCheck className="size-3.5 text-emerald-600" aria-hidden="true" />
+            99.9% OTP Delivery
+          </span>
+
+          <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
+            <CheckCircle2 className="size-3.5 text-indigo-600" aria-hidden="true" />
+            eSewa &amp; Khalti Instant Top-Up
+          </span>
+        </div>
       </FlexColumn>
 
-      <div className="absolute inset-0 top-[20%] z-55 h-full w-full rounded-lg bg-linear-to-b from-[#d8e8ff] via-transparent object-cover object-top lg:top-[15%]!"></div>
+      <HeroInteractiveStage />
 
-      <div className="w-full border min-[1900px]:min-h-[40vh] sm:min-h-[55vh] lg:min-h-[50vh]">
-        <div className="absolute inset-x-0 top-[20%] h-full md:hidden">
-          <Image
-            src="/images/home/video_placeholder.avif"
-            alt="Nest SMS dashboard preview"
-            fill
-            preload
-            sizes="100vw"
-            className="rounded-lg object-cover object-top"
-          />
-        </div>
-
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          poster="/images/home/video_placeholder.avif"
-          className="absolute inset-0 top-[15%] hidden h-full w-full rounded-lg object-cover object-top md:block"
-        >
-          <source src="/video/vdo.mp4" type="video/mp4" media="(min-width: 768px)" />
-        </video>
-
-        <div className="relative mt-auto flex items-end justify-center pt-6 min-[1900px]:pt-20 md:min-h-[55vh]">
-          <div className="absolute top-0 right-0 bottom-0 left-0">
-            <svg
-              width="2000"
-              height="300"
-              viewBox="0 0 8101 946"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                id="hero-path-1"
-                d="M0.261719 0.425781C1116.43 692.926 4299.06 1680.53 8100.26 90.9258"
-                stroke="transparent"
-              />
-            </svg>
-          </div>
-          <div className="absolute top-1/2 right-0 left-0">
-            <svg
-              width="8101"
-              height="102"
-              viewBox="0 0 8101 102"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path id="hero-path-2" d="M0.0078125 0.5L8100.01 101.5" stroke="transparent" />
-            </svg>
-          </div>
-
-          <div className="absolute right-0 -bottom-10 left-0">
-            <svg
-              width="2000"
-              height="300"
-              viewBox="0 0 8111 1041"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                id="hero-path-3"
-                d="M0.296875 1040.27C985.63 307.433 3987.2 -762.833 8110.8 818.767"
-                stroke="transparent"
-              />
-            </svg>
-          </div>
-
-          <DesktopHeroEffects />
-
-          <Image
-            src="/images/home/nn_alert.avif"
-            alt="Hero Image"
-            loading="eager"
-            fetchPriority="high"
-            width={800}
-            height={800}
-            quality={60}
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 600px, 718px"
-            className="min-w-[1900px]:max-w-600! min-w-[1900px]:min-w-300! relative z-66 mt-auto! h-auto w-full max-w-120 lg:min-w-150"
-          />
-        </div>
-      </div>
-    </FlexColumn>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-white to-transparent"
+      />
+    </section>
   );
 }
