@@ -156,19 +156,19 @@ export function ClientSendSmsView({
   const cardSurface = cn(
     "rounded-xl border p-3.5 transition-colors",
     isDark
-      ? "border-slate-800 bg-slate-900/90 text-slate-100"
+      ? "border-white/10 bg-[#191919] text-[#efefef]"
       : "border-slate-200/90 bg-white text-slate-900",
   );
 
   const subtleBtn = cn(
     "inline-flex h-7 items-center gap-1.5 rounded-md border px-2 text-[11px] font-medium transition-colors",
     isDark
-      ? "border-slate-700 bg-slate-950 text-slate-300 hover:bg-slate-800"
+      ? "border-[#3c3c3c] bg-[#0a0a0a] text-[#cccccc] hover:bg-[#2d2d30]"
       : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50",
   );
 
   return (
-    <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-3 @[1024px]:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
       {/* Left Column: Composer */}
       <div className="space-y-3">
         {/* 1. Sender ID */}
@@ -196,7 +196,7 @@ export function ClientSendSmsView({
               className={cn(
                 "focus-visible:border-primary h-9 w-full appearance-none rounded-lg border pr-8 pl-9 text-xs font-medium outline-none",
                 isDark
-                  ? "border-slate-700 bg-slate-950 text-slate-100"
+                  ? "border-[#3c3c3c] bg-[#0a0a0a] text-[#efefef]"
                   : "border-slate-200 bg-white text-slate-900",
               )}
             >
@@ -209,7 +209,7 @@ export function ClientSendSmsView({
             <ChevronDown
               className={cn(
                 "pointer-events-none absolute right-2.5 size-3.5",
-                isDark ? "text-slate-400" : "text-slate-500",
+                isDark ? "text-[#a1a1aa]" : "text-slate-500",
               )}
               aria-hidden="true"
             />
@@ -222,13 +222,13 @@ export function ClientSendSmsView({
           <div
             className={cn(
               "overflow-hidden rounded-lg border",
-              isDark ? "border-slate-800 bg-slate-950/60" : "border-slate-200/90 bg-white",
+              isDark ? "border-[#3c3c3c] bg-[#121212]" : "border-slate-200/90 bg-white",
             )}
           >
             <div
               className={cn(
                 "flex flex-wrap items-center justify-between gap-2 border-b px-2.5 py-2",
-                isDark ? "border-slate-800" : "border-slate-100",
+                isDark ? "border-[#2d2d30]" : "border-slate-100",
               )}
             >
               <div className="flex flex-wrap items-center gap-1.5">
@@ -264,7 +264,7 @@ export function ClientSendSmsView({
             <div className="min-h-22 p-2.5">
               {recipients.length === 0 ? (
                 <div className="flex h-17 items-center justify-center">
-                  <p className={cn("text-xs", isDark ? "text-slate-500" : "text-slate-400")}>
+                  <p className={cn("text-xs", isDark ? "text-[#a1a1aa]" : "text-slate-400")}>
                     No recipients added yet.
                   </p>
                 </div>
@@ -300,7 +300,7 @@ export function ClientSendSmsView({
             <div
               className={cn(
                 "flex items-center border-t px-2.5",
-                isDark ? "border-slate-800" : "border-slate-100",
+                isDark ? "border-[#2d2d30]" : "border-slate-100",
               )}
             >
               <label htmlFor={phoneFieldId} className="sr-only">
@@ -321,7 +321,7 @@ export function ClientSendSmsView({
                 className={cn(
                   "h-8.5 w-full bg-transparent text-xs outline-none",
                   isDark
-                    ? "text-slate-100 placeholder:text-slate-500"
+                    ? "text-[#efefef] placeholder:text-[#a1a1aa]"
                     : "text-slate-900 placeholder:text-slate-400",
                 )}
               />
@@ -331,7 +331,7 @@ export function ClientSendSmsView({
                   onClick={handleAddPhone}
                   className={cn(
                     "shrink-0 rounded px-2 py-0.5 text-[11px] font-semibold",
-                    isDark ? "text-[#4a94ec] hover:bg-slate-800" : "text-primary hover:bg-sky-50",
+                    isDark ? "text-[#4a94ec] hover:bg-[#2d2d30]" : "text-primary hover:bg-sky-50",
                   )}
                 >
                   Add
@@ -352,13 +352,13 @@ export function ClientSendSmsView({
           <div
             className={cn(
               "overflow-hidden rounded-lg border",
-              isDark ? "border-slate-800 bg-slate-950/60" : "border-slate-200/90 bg-white",
+              isDark ? "border-[#3c3c3c] bg-[#121212]" : "border-slate-200/90 bg-white",
             )}
           >
             <div
               className={cn(
                 "flex flex-wrap items-center justify-between gap-2 border-b px-2.5 py-2",
-                isDark ? "border-slate-800" : "border-slate-100",
+                isDark ? "border-[#2d2d30]" : "border-slate-100",
               )}
             >
               <div className="flex flex-wrap items-center gap-1.5">
@@ -385,7 +385,7 @@ export function ClientSendSmsView({
                     subtleBtn,
                     isPersonalized &&
                       (isDark
-                        ? "border-slate-600 bg-slate-800 text-slate-100"
+                        ? "border-[#3c3c3c] bg-[#2d2d30] text-[#efefef]"
                         : "border-slate-300 bg-slate-50 text-slate-900"),
                   )}
                 >
@@ -399,7 +399,7 @@ export function ClientSendSmsView({
                 onClick={handleToggleNepali}
                 className={cn(
                   "inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-medium transition-colors",
-                  isDark ? "text-[#4a94ec] hover:bg-slate-800" : "text-primary hover:bg-primary/10",
+                  isDark ? "text-[#4a94ec] hover:bg-[#2d2d30]" : "text-primary hover:bg-primary/10",
                 )}
               >
                 <Languages className="size-3" aria-hidden="true" />
@@ -416,7 +416,7 @@ export function ClientSendSmsView({
               className={cn(
                 "w-full resize-none bg-transparent p-3 text-xs leading-relaxed outline-none",
                 isDark
-                  ? "text-slate-100 placeholder:text-slate-500"
+                  ? "text-[#efefef] placeholder:text-[#a1a1aa]"
                   : "text-slate-900 placeholder:text-slate-400",
               )}
             />
@@ -434,7 +434,7 @@ export function ClientSendSmsView({
                 className={cn(
                   "inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-medium transition-colors",
                   isDark
-                    ? "text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+                    ? "text-[#a1a1aa] hover:bg-[#2d2d30] hover:text-[#efefef]"
                     : "text-slate-500 hover:bg-slate-100 hover:text-slate-800",
                 )}
               >
@@ -452,7 +452,7 @@ export function ClientSendSmsView({
           className={cardSurface}
         >
           <p className="mb-2.5 text-xs font-semibold tracking-tight">Sending Options</p>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2 @[640px]:grid-cols-3">
             {[
               { id: "now" as const, title: "Send Now", subtitle: "Send immediately", icon: Send },
               {
@@ -479,10 +479,10 @@ export function ClientSendSmsView({
                     "flex items-start gap-2 rounded-lg border p-2.5 text-left transition-colors",
                     isSelected
                       ? isDark
-                        ? "border-[#4a94ec] bg-[#4a94ec]/12 text-slate-100"
+                        ? "border-[#4a94ec] bg-[#4a94ec]/12 text-[#efefef]"
                         : "border-primary bg-primary/8 text-slate-900"
                       : isDark
-                        ? "border-slate-800 bg-slate-950/60 text-slate-300 hover:border-slate-700"
+                        ? "border-[#3c3c3c] bg-[#121212] text-[#cccccc] hover:border-[#52525b]"
                         : "border-slate-200 bg-white text-slate-700 hover:border-slate-300",
                   )}
                 >
@@ -498,7 +498,7 @@ export function ClientSendSmsView({
                     <p
                       className={cn(
                         "truncate text-[10px]",
-                        isDark ? "text-slate-400" : "text-slate-500",
+                        isDark ? "text-[#a1a1aa]" : "text-slate-500",
                       )}
                     >
                       {opt.subtitle}
@@ -514,7 +514,7 @@ export function ClientSendSmsView({
               <label htmlFor={campaignFieldId} className="font-semibold">
                 Campaign
               </label>
-              <span className={isDark ? "text-slate-400" : "text-slate-500"}>Optional</span>
+              <span className={isDark ? "text-[#a1a1aa]" : "text-slate-500"}>Optional</span>
             </div>
             <input
               id={campaignFieldId}
@@ -525,11 +525,11 @@ export function ClientSendSmsView({
               className={cn(
                 "focus-visible:border-primary h-8.5 w-full rounded-lg border px-2.5 text-xs outline-none",
                 isDark
-                  ? "border-slate-800 bg-slate-950 text-slate-100 placeholder:text-slate-500"
+                  ? "border-[#3c3c3c] bg-[#0a0a0a] text-[#efefef] placeholder:text-[#a1a1aa]"
                   : "border-slate-200 bg-white text-slate-900 placeholder:text-slate-400",
               )}
             />
-            <p className={cn("mt-1 text-[10px]", isDark ? "text-slate-500" : "text-slate-400")}>
+            <p className={cn("mt-1 text-[10px]", isDark ? "text-[#a1a1aa]" : "text-slate-400")}>
               Find this send under SMS Reports → Campaigns. If left blank, a name is generated
               automatically.
             </p>
@@ -570,11 +570,11 @@ export function ClientSendSmsView({
             ariaLabel="Switch preview or calculation"
             value={rightTab}
             onChange={setRightTab}
-            trackClassName={isDark ? "bg-slate-800" : "bg-slate-100"}
+            trackClassName={isDark ? "bg-[#2d2d30]" : "bg-slate-100"}
             activePillClassName={isDark ? "bg-[#4a94ec]/25 shadow-xs" : "bg-white shadow-xs"}
             activeTextClassName={isDark ? "text-[#4a94ec]" : "text-primary"}
             idleTextClassName={
-              isDark ? "text-slate-400 hover:text-slate-200" : "text-slate-600 hover:text-slate-900"
+              isDark ? "text-[#a1a1aa] hover:text-[#efefef]" : "text-slate-600 hover:text-slate-900"
             }
             options={[
               { value: "preview", label: "Preview" },
@@ -583,19 +583,19 @@ export function ClientSendSmsView({
           />
 
           {rightTab === "preview" ? (
-            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-[148px_minmax(0,1fr)]">
+            <div className="mt-3 grid grid-cols-1 gap-3 @[640px]:grid-cols-[148px_minmax(0,1fr)]">
               {/* Phone Mockup */}
               <div
                 className={cn(
                   "mx-auto flex h-60 w-37 flex-col overflow-hidden rounded-[22px] border-[3px] p-2",
-                  isDark ? "border-slate-700 bg-slate-950" : "border-slate-900 bg-white",
+                  isDark ? "border-[#3c3c3c] bg-[#0a0a0a]" : "border-slate-900 bg-white",
                 )}
               >
                 <div className="flex items-center justify-between px-1 text-[8.5px] font-semibold">
                   <span>10:08</span>
                   <span
                     aria-hidden="true"
-                    className={cn("h-2 w-8 rounded-full", isDark ? "bg-slate-800" : "bg-slate-900")}
+                    className={cn("h-2 w-8 rounded-full", isDark ? "bg-[#2d2d30]" : "bg-slate-900")}
                   />
                   <span aria-hidden="true" className="text-[8px]">
                     5G
@@ -609,7 +609,7 @@ export function ClientSendSmsView({
                       aria-hidden="true"
                       className={cn(
                         "mx-auto grid size-7 place-items-center rounded-full",
-                        isDark ? "bg-slate-800 text-slate-300" : "bg-slate-200 text-slate-600",
+                        isDark ? "bg-[#2d2d30] text-[#cccccc]" : "bg-slate-200 text-slate-600",
                       )}
                     >
                       <UserRound className="size-4" />
@@ -622,7 +622,7 @@ export function ClientSendSmsView({
                 <p
                   className={cn(
                     "mt-3 text-center text-[8px]",
-                    isDark ? "text-slate-500" : "text-slate-400",
+                    isDark ? "text-[#a1a1aa]" : "text-slate-400",
                   )}
                 >
                   Today at 10:08
@@ -631,7 +631,7 @@ export function ClientSendSmsView({
                 <div
                   className={cn(
                     "mt-1.5 max-h-24 overflow-y-auto rounded-xl rounded-tl-xs px-2.5 py-2 text-[9px] leading-snug break-words",
-                    isDark ? "bg-slate-800 text-slate-200" : "bg-slate-200/80 text-slate-800",
+                    isDark ? "bg-[#2d2d30] text-[#efefef]" : "bg-slate-200/80 text-slate-800",
                   )}
                 >
                   {messageText.trim() || "Your message will appear here..."}
@@ -651,7 +651,7 @@ export function ClientSendSmsView({
                   { label: "Rate (per credit)", value: `Rs ${RATE_PER_CREDIT.toFixed(2)}` },
                 ].map((row) => (
                   <div key={row.label} className="flex items-center justify-between gap-2">
-                    <span className={isDark ? "text-slate-400" : "text-slate-500"}>
+                    <span className={isDark ? "text-[#a1a1aa]" : "text-slate-500"}>
                       {row.label}
                     </span>
                     <span className="font-medium tabular-nums">{row.value}</span>
@@ -673,13 +673,13 @@ export function ClientSendSmsView({
             <div
               className={cn(
                 "mt-3 space-y-2 rounded-lg border p-3 text-xs",
-                isDark ? "border-slate-800 bg-slate-950/60" : "border-slate-200/80 bg-slate-50/70",
+                isDark ? "border-[#3c3c3c] bg-[#121212]" : "border-slate-200/80 bg-slate-50/70",
               )}
             >
               <p className="font-semibold">Live Cost Formula</p>
               <div className="space-y-1 text-[11px] tabular-nums">
                 <p className="flex justify-between">
-                  <span className={isDark ? "text-slate-400" : "text-slate-500"}>
+                  <span className={isDark ? "text-[#a1a1aa]" : "text-slate-500"}>
                     Recipients × SMS Parts
                   </span>
                   <span>
@@ -687,7 +687,7 @@ export function ClientSendSmsView({
                   </span>
                 </p>
                 <p className="flex justify-between">
-                  <span className={isDark ? "text-slate-400" : "text-slate-500"}>
+                  <span className={isDark ? "text-[#a1a1aa]" : "text-slate-500"}>
                     Total Credits × Rate
                   </span>
                   <span>
@@ -708,7 +708,7 @@ export function ClientSendSmsView({
             <div
               className={cn(
                 "overflow-hidden rounded-lg border",
-                isDark ? "border-slate-800" : "border-slate-200/80",
+                isDark ? "border-[#3c3c3c]" : "border-slate-200/80",
               )}
             >
               <table className="w-full border-collapse text-left text-[10.5px]">
@@ -717,7 +717,7 @@ export function ClientSendSmsView({
                     className={cn(
                       "border-b",
                       isDark
-                        ? "border-slate-800 bg-slate-800/60 text-slate-400"
+                        ? "border-[#3c3c3c] bg-[#2d2d30]/70 text-[#a1a1aa]"
                         : "border-slate-200 bg-slate-50 text-slate-500",
                     )}
                   >
@@ -735,7 +735,7 @@ export function ClientSendSmsView({
                     </th>
                   </tr>
                 </thead>
-                <tbody className={cn("divide-y", isDark ? "divide-slate-800" : "divide-slate-100")}>
+                <tbody className={cn("divide-y", isDark ? "divide-[#2d2d30]" : "divide-slate-100")}>
                   {CREDIT_USAGE_EXAMPLES.map((row) => (
                     <tr key={`${row.encoding}-${row.range}`}>
                       <td className="px-2.5 py-1.5 tabular-nums">{row.range}</td>
@@ -762,7 +762,7 @@ export function ClientSendSmsView({
 
           <div className="space-y-1.5 text-[11px]">
             <div className="flex items-center justify-between gap-2">
-              <span className={isDark ? "text-slate-400" : "text-slate-600"}>
+              <span className={isDark ? "text-[#a1a1aa]" : "text-slate-600"}>
                 Current Wallet Balance
               </span>
               <span
@@ -776,7 +776,7 @@ export function ClientSendSmsView({
             </div>
 
             <div className="flex items-center justify-between gap-2">
-              <span className={isDark ? "text-slate-400" : "text-slate-600"}>Estimated Cost</span>
+              <span className={isDark ? "text-[#a1a1aa]" : "text-slate-600"}>Estimated Cost</span>
               <span className="font-medium tabular-nums">-Rs {estimatedCost.toFixed(2)}</span>
             </div>
 
@@ -791,11 +791,11 @@ export function ClientSendSmsView({
             </div>
 
             <div
-              className={cn("my-2 border-t", isDark ? "border-slate-800" : "border-slate-100")}
+              className={cn("my-2 border-t", isDark ? "border-[#2d2d30]" : "border-slate-100")}
             />
 
             <div className="flex items-center justify-between gap-2">
-              <span className={isDark ? "text-slate-400" : "text-slate-600"}>
+              <span className={isDark ? "text-[#a1a1aa]" : "text-slate-600"}>
                 Current SMS Credits
               </span>
               <span className="font-semibold tabular-nums">
@@ -804,7 +804,7 @@ export function ClientSendSmsView({
             </div>
 
             <div className="flex items-center justify-between gap-2">
-              <span className={isDark ? "text-slate-400" : "text-slate-600"}>Credits Used</span>
+              <span className={isDark ? "text-[#a1a1aa]" : "text-slate-600"}>Credits Used</span>
               <span className="font-medium tabular-nums">-{totalSmsCredits}</span>
             </div>
 
@@ -923,7 +923,7 @@ export function ClientRoutesView({
   return (
     <div className="space-y-3">
       {/* Row 1: 4 Pastel Stat Cards */}
-      <div className="grid grid-cols-2 gap-2.5 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 @[1280px]:grid-cols-4">
         {statCards.map((card) => {
           const CardIcon = card.icon;
           return (
@@ -967,14 +967,14 @@ export function ClientRoutesView({
         className={cn(
           "rounded-xl border p-3.5",
           isDark
-            ? "border-slate-800 bg-slate-900/90 text-slate-100"
+            ? "border-white/10 bg-[#191919] text-[#efefef]"
             : "border-slate-200/90 bg-white text-slate-900",
         )}
       >
         <div
           className={cn(
             "flex flex-wrap items-center justify-between gap-2 border-b pb-2",
-            isDark ? "border-slate-800" : "border-slate-200/80",
+            isDark ? "border-[#3c3c3c]" : "border-slate-200/80",
           )}
         >
           <div className="flex flex-wrap items-center gap-4">
@@ -992,7 +992,7 @@ export function ClientRoutesView({
                         ? "text-[#4a94ec]"
                         : "text-primary"
                       : isDark
-                        ? "text-slate-400 hover:text-slate-200"
+                        ? "text-[#a1a1aa] hover:text-[#efefef]"
                         : "text-slate-500 hover:text-slate-900",
                   )}
                 >
@@ -1029,7 +1029,7 @@ export function ClientRoutesView({
                 className={cn(
                   "border-b",
                   isDark
-                    ? "border-slate-800 bg-slate-800/50 text-slate-400"
+                    ? "border-[#3c3c3c] bg-[#2d2d30]/70 text-[#a1a1aa]"
                     : "border-slate-200 bg-slate-50 text-slate-500",
                 )}
               >
@@ -1058,11 +1058,11 @@ export function ClientRoutesView({
                 </th>
               </tr>
             </thead>
-            <tbody className={cn("divide-y", isDark ? "divide-slate-800" : "divide-slate-100")}>
+            <tbody className={cn("divide-y", isDark ? "divide-[#2d2d30]" : "divide-slate-100")}>
               {filteredRoutes.map((sender) => (
                 <tr
                   key={sender.id}
-                  className={isDark ? "hover:bg-slate-800/40" : "hover:bg-slate-50/80"}
+                  className={isDark ? "hover:bg-[#2d2d30]/50" : "hover:bg-slate-50/80"}
                 >
                   <td className="px-3 py-2.5 whitespace-nowrap">
                     <span className="inline-flex items-center gap-1.5 font-mono text-[11px] opacity-75">
@@ -1084,7 +1084,7 @@ export function ClientRoutesView({
                   <td
                     className={cn(
                       "px-3 py-2.5 whitespace-nowrap",
-                      isDark ? "text-slate-400" : "text-slate-600",
+                      isDark ? "text-[#a1a1aa]" : "text-slate-600",
                     )}
                   >
                     {sender.provider}
@@ -1112,7 +1112,7 @@ export function ClientRoutesView({
                   <td
                     className={cn(
                       "px-3 py-2.5 whitespace-nowrap tabular-nums",
-                      isDark ? "text-slate-300" : "text-slate-700",
+                      isDark ? "text-[#cccccc]" : "text-slate-700",
                     )}
                   >
                     {sender.createdAt}
@@ -1120,7 +1120,7 @@ export function ClientRoutesView({
                   <td
                     className={cn(
                       "px-3 py-2.5 whitespace-nowrap tabular-nums",
-                      isDark ? "text-slate-300" : "text-slate-700",
+                      isDark ? "text-[#cccccc]" : "text-slate-700",
                     )}
                   >
                     {sender.lastUpdated}
@@ -1133,10 +1133,10 @@ export function ClientRoutesView({
           {filteredRoutes.length === 0 ? (
             <div className="flex flex-col items-center justify-center gap-2 py-10 text-center">
               <IdCard
-                className={cn("size-7", isDark ? "text-slate-600" : "text-slate-300")}
+                className={cn("size-7", isDark ? "text-[#a1a1aa]/50" : "text-slate-300")}
                 aria-hidden="true"
               />
-              <p className={cn("text-xs", isDark ? "text-slate-400" : "text-slate-500")}>
+              <p className={cn("text-xs", isDark ? "text-[#a1a1aa]" : "text-slate-500")}>
                 No sender IDs match this filter.
               </p>
             </div>
@@ -1286,7 +1286,7 @@ export function ClientTemplatesView({
   return (
     <div className="space-y-3">
       {/* Row 1: 4 Pastel Stat Cards */}
-      <div className="grid grid-cols-2 gap-2.5 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 @[1280px]:grid-cols-4">
         {statCards.map((card) => {
           const CardIcon = card.icon;
           return (
@@ -1330,14 +1330,14 @@ export function ClientTemplatesView({
         className={cn(
           "rounded-xl border p-3.5",
           isDark
-            ? "border-slate-800 bg-slate-900/90 text-slate-100"
+            ? "border-white/10 bg-[#191919] text-[#efefef]"
             : "border-slate-200/90 bg-white text-slate-900",
         )}
       >
         <div
           className={cn(
             "flex flex-wrap items-center justify-between gap-2 border-b pb-2",
-            isDark ? "border-slate-800" : "border-slate-200/80",
+            isDark ? "border-[#3c3c3c]" : "border-slate-200/80",
           )}
         >
           <div className="flex flex-wrap items-center gap-4">
@@ -1355,7 +1355,7 @@ export function ClientTemplatesView({
                         ? "text-[#4a94ec]"
                         : "text-primary"
                       : isDark
-                        ? "text-slate-400 hover:text-slate-200"
+                        ? "text-[#a1a1aa] hover:text-[#efefef]"
                         : "text-slate-500 hover:text-slate-900",
                   )}
                 >
@@ -1381,7 +1381,7 @@ export function ClientTemplatesView({
               className={cn(
                 "inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors",
                 isDark
-                  ? "border-slate-700 bg-slate-950 text-slate-300 hover:bg-slate-800"
+                  ? "border-[#3c3c3c] bg-[#0a0a0a] text-[#cccccc] hover:bg-[#2d2d30]"
                   : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50",
               )}
             >
@@ -1399,7 +1399,7 @@ export function ClientTemplatesView({
                     ? "border-[#4a94ec]/40 bg-[#4a94ec]/15 text-[#4a94ec]"
                     : "border-primary/40 bg-primary/10 text-primary"
                   : isDark
-                    ? "border-slate-700 bg-slate-950 text-slate-300 hover:bg-slate-800"
+                    ? "border-[#3c3c3c] bg-[#0a0a0a] text-[#cccccc] hover:bg-[#2d2d30]"
                     : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50",
               )}
             >
@@ -1425,7 +1425,7 @@ export function ClientTemplatesView({
                 className={cn(
                   "border-b",
                   isDark
-                    ? "border-slate-800 bg-slate-800/50 text-slate-400"
+                    ? "border-[#3c3c3c] bg-[#2d2d30]/70 text-[#a1a1aa]"
                     : "border-slate-200 bg-slate-50 text-slate-500",
                 )}
               >
@@ -1441,7 +1441,7 @@ export function ClientTemplatesView({
                       allVisibleSelected
                         ? "border-primary bg-primary text-white"
                         : isDark
-                          ? "border-slate-600 bg-slate-900"
+                          ? "border-[#3c3c3c] bg-[#0a0a0a]"
                           : "border-slate-300 bg-white",
                     )}
                   >
@@ -1472,13 +1472,13 @@ export function ClientTemplatesView({
                 </th>
               </tr>
             </thead>
-            <tbody className={cn("divide-y", isDark ? "divide-slate-800" : "divide-slate-100")}>
+            <tbody className={cn("divide-y", isDark ? "divide-[#2d2d30]" : "divide-slate-100")}>
               {filteredTemplates.map((template) => {
                 const isChecked = selectedIds.includes(template.id);
                 return (
                   <tr
                     key={template.id}
-                    className={isDark ? "hover:bg-slate-800/40" : "hover:bg-slate-50/80"}
+                    className={isDark ? "hover:bg-[#2d2d30]/50" : "hover:bg-slate-50/80"}
                   >
                     <td className="px-3 py-2.5">
                       <button
@@ -1492,7 +1492,7 @@ export function ClientTemplatesView({
                           isChecked
                             ? "border-primary bg-primary text-white"
                             : isDark
-                              ? "border-slate-600 bg-slate-900"
+                              ? "border-[#3c3c3c] bg-[#0a0a0a]"
                               : "border-slate-300 bg-white",
                         )}
                       >
@@ -1514,7 +1514,7 @@ export function ClientTemplatesView({
                     <td
                       className={cn(
                         "max-w-[300px] truncate px-3 py-2.5",
-                        isDark ? "text-slate-300" : "text-slate-600",
+                        isDark ? "text-[#cccccc]" : "text-slate-600",
                       )}
                     >
                       <button
@@ -1563,7 +1563,7 @@ export function ClientTemplatesView({
                     <td
                       className={cn(
                         "px-3 py-2.5 whitespace-nowrap tabular-nums",
-                        isDark ? "text-slate-300" : "text-slate-700",
+                        isDark ? "text-[#cccccc]" : "text-slate-700",
                       )}
                     >
                       {template.updatedAt}
@@ -1578,7 +1578,7 @@ export function ClientTemplatesView({
             <p
               className={cn(
                 "py-10 text-center text-xs",
-                isDark ? "text-slate-400" : "text-slate-500",
+                isDark ? "text-[#a1a1aa]" : "text-slate-500",
               )}
             >
               No templates match this filter.
@@ -1615,7 +1615,7 @@ export function ClientContactsView({
       className={cn(
         "rounded-xl border p-4",
         isDark
-          ? "border-slate-800 bg-slate-900/90 text-slate-100"
+          ? "border-white/10 bg-[#191919] text-[#efefef]"
           : "border-slate-200/90 bg-white text-slate-900",
       )}
     >
@@ -1631,7 +1631,7 @@ export function ClientContactsView({
           </span>
           <div>
             <h3 className="text-sm font-semibold">Contacts &amp; Groups</h3>
-            <p className={cn("text-[11px]", isDark ? "text-slate-400" : "text-slate-500")}>
+            <p className={cn("text-[11px]", isDark ? "text-[#a1a1aa]" : "text-slate-500")}>
               9 verified individuals organized across 3 campaign groups
             </p>
           </div>
@@ -1645,7 +1645,7 @@ export function ClientContactsView({
         </button>
       </div>
 
-      <div className="mb-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
+      <div className="mb-4 grid grid-cols-1 gap-2 @[640px]:grid-cols-3">
         {[
           { id: "grp-vip", name: "VIP Customers", membersCount: 4, lastCampaign: "2d ago" },
           { id: "grp-ktm", name: "Kathmandu Valley", membersCount: 3, lastCampaign: "5d ago" },
@@ -1655,11 +1655,11 @@ export function ClientContactsView({
             key={group.id}
             className={cn(
               "rounded-lg border p-2.5",
-              isDark ? "border-slate-800 bg-slate-950/60" : "border-slate-200/80 bg-slate-50/70",
+              isDark ? "border-[#3c3c3c] bg-[#121212]" : "border-slate-200/80 bg-slate-50/70",
             )}
           >
             <p className="text-xs font-semibold">{group.name}</p>
-            <p className={cn("mt-1 text-[11px]", isDark ? "text-slate-400" : "text-slate-500")}>
+            <p className={cn("mt-1 text-[11px]", isDark ? "text-[#a1a1aa]" : "text-slate-500")}>
               {group.membersCount} contacts · Last sent {group.lastCampaign}
             </p>
           </div>
@@ -1674,7 +1674,7 @@ export function ClientContactsView({
               className={cn(
                 "border-b",
                 isDark
-                  ? "border-slate-800 bg-slate-800/50 text-slate-400"
+                  ? "border-[#3c3c3c] bg-[#2d2d30]/70 text-[#a1a1aa]"
                   : "border-slate-200 bg-slate-50 text-slate-500",
               )}
             >
@@ -1692,11 +1692,11 @@ export function ClientContactsView({
               </th>
             </tr>
           </thead>
-          <tbody className={cn("divide-y", isDark ? "divide-slate-800" : "divide-slate-100")}>
+          <tbody className={cn("divide-y", isDark ? "divide-[#2d2d30]" : "divide-slate-100")}>
             {contacts.map((contact) => (
               <tr
                 key={contact.id}
-                className={isDark ? "hover:bg-slate-800/40" : "hover:bg-slate-50"}
+                className={isDark ? "hover:bg-[#2d2d30]/50" : "hover:bg-slate-50"}
               >
                 <td className="px-3 py-2 font-medium">
                   <HighlightMatch text={contact.name} query={searchQuery} isDark={isDark} />

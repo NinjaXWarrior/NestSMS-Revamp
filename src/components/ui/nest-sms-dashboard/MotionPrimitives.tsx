@@ -176,7 +176,7 @@ const DARK_STATUS_LABEL_COLOR: Record<StatusTone, string> = {
   good: "text-emerald-400",
   warning: "text-amber-400",
   bad: "text-rose-400",
-  muted: "text-slate-400",
+  muted: "text-[#a1a1aa]",
 };
 
 export function StatusDot({

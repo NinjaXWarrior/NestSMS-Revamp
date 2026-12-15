@@ -109,7 +109,7 @@ function MiniSparkBars({
             className={cn(
               "pointer-events-none absolute -top-8 right-0 z-20 rounded-md border px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap shadow-md",
               isDark
-                ? "border-slate-700 bg-slate-900 text-slate-100"
+                ? "border-[#3c3c3c] bg-[#1c1c1c] text-[#efefef]"
                 : "border-slate-200 bg-white text-slate-900",
             )}
           >
@@ -181,14 +181,14 @@ export function ClientDashboardView({
   const neutralCardClass = cn(
     "rounded-xl border transition-colors",
     isDark
-      ? "border-slate-800 bg-slate-900/90 text-slate-100"
+      ? "border-white/10 bg-[#191919] text-[#efefef]"
       : "border-slate-200/90 bg-white text-slate-900",
   );
 
   return (
     <div className="space-y-2.5">
       {/* Row 1: 4 Colored Client KPI Cards */}
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-2.5 @[640px]:grid-cols-2 @[1280px]:grid-cols-4">
         {/* 1. Available Credits (Inverted Blue Card) */}
         <motion.section
           variants={CARD_VARIANTS}
@@ -198,7 +198,12 @@ export function ClientDashboardView({
               : { y: -3, transition: { duration: 0.25, ease: EASE_OUT } }
           }
           aria-label="Available Credits"
-          className="border-primary/30 bg-primary-gradient flex min-w-0 flex-col rounded-xl border p-3.5 text-white shadow-sm"
+          className={cn(
+            "flex min-w-0 flex-col rounded-xl border p-3.5 text-white shadow-sm",
+            isDark
+              ? "border-[#4a94ec]/30 bg-linear-to-br from-[#4a94ec] via-[#4a94ec]/90 to-[#4a94ec]/70"
+              : "border-primary/30 bg-primary-gradient",
+          )}
         >
           <div className="flex items-center gap-2.5">
             <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-white/20 ring-1 ring-white/25">
@@ -207,7 +212,7 @@ export function ClientDashboardView({
             <h3 className="truncate text-[13px] font-medium">Available Credits</h3>
           </div>
 
-          <p className="mt-3 text-2xl leading-none font-bold tracking-tight sm:text-[26px]">
+          <p className="mt-3 text-2xl leading-none font-bold tracking-tight @[640px]:text-[26px]">
             <AnimatedCompactValue value={CLIENT_WALLET_SUMMARY.availableCredits} />
           </p>
           <p className="mt-1.5 text-[11px] text-white/85">Credits available to send</p>
@@ -218,7 +223,7 @@ export function ClientDashboardView({
             className="mt-auto pt-3 text-left"
           >
             <span className="flex items-baseline justify-center gap-1.5 rounded-md bg-white/15 px-2.5 py-1.5 transition-colors hover:bg-white/22">
-              <span className="text-xs font-semibold tabular-nums sm:text-[13px]">
+              <span className="text-xs font-semibold tabular-nums @[640px]:text-[13px]">
                 {CLIENT_WALLET_SUMMARY.formattedBalance}
               </span>
               <span className="text-[10.5px] text-white/85">wallet balance</span>
@@ -238,7 +243,7 @@ export function ClientDashboardView({
           className={cn(
             "flex min-w-0 flex-col rounded-xl border p-3.5",
             isDark
-              ? "border-violet-400/20 bg-linear-to-br from-violet-950/65 via-violet-950/35 to-fuchsia-950/25 text-violet-50"
+              ? "border-violet-400/20 bg-linear-to-br from-violet-950/50 via-violet-950/25 to-fuchsia-950/15 text-violet-50"
               : "border-violet-200/80 bg-linear-to-br from-violet-50 via-violet-50/65 to-fuchsia-50/50 text-violet-950",
           )}
         >
@@ -333,7 +338,7 @@ export function ClientDashboardView({
           className={cn(
             "flex min-w-0 flex-col rounded-xl border p-3.5",
             isDark
-              ? "border-emerald-400/20 bg-linear-to-br from-emerald-950/65 via-emerald-950/35 to-teal-950/25 text-emerald-50"
+              ? "border-emerald-400/20 bg-linear-to-br from-emerald-950/50 via-emerald-950/25 to-teal-950/15 text-emerald-50"
               : "border-emerald-200/80 bg-linear-to-br from-emerald-50 via-emerald-50/65 to-teal-50/50 text-emerald-950",
           )}
         >
@@ -436,7 +441,7 @@ export function ClientDashboardView({
           className={cn(
             "flex min-w-0 flex-col rounded-xl border p-3.5",
             isDark
-              ? "border-amber-400/20 bg-linear-to-br from-amber-950/65 via-amber-950/35 to-orange-950/25 text-amber-50"
+              ? "border-amber-400/20 bg-linear-to-br from-amber-950/50 via-amber-950/25 to-orange-950/15 text-amber-50"
               : "border-amber-200/80 bg-linear-to-br from-amber-50 via-amber-50/65 to-orange-50/45 text-amber-950",
           )}
         >
@@ -528,7 +533,7 @@ export function ClientDashboardView({
       </div>
 
       {/* Row 2: 4 Account Summary Tiles (SMS Rate, Contacts, Invoices, Total Users) */}
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-2.5 @[640px]:grid-cols-2 @[1280px]:grid-cols-4">
         <motion.section
           variants={CARD_VARIANTS}
           aria-label="SMS Rate"
@@ -539,7 +544,7 @@ export function ClientDashboardView({
               <span
                 className={cn(
                   "grid size-6.5 place-items-center rounded-full",
-                  isDark ? "bg-slate-800 text-slate-300" : "bg-slate-100 text-slate-700",
+                  isDark ? "bg-[#2d2d30] text-[#cccccc]" : "bg-slate-100 text-slate-700",
                 )}
               >
                 <Percent className="size-3.5" aria-hidden="true" />
@@ -552,7 +557,7 @@ export function ClientDashboardView({
               aria-label="SMS rate details"
               className={cn(
                 "grid size-6.5 place-items-center rounded-full transition-transform duration-200 hover:rotate-45",
-                isDark ? "bg-slate-800 text-slate-300" : "bg-slate-100 text-slate-600",
+                isDark ? "bg-[#2d2d30] text-[#cccccc]" : "bg-slate-100 text-slate-600",
               )}
             >
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -562,7 +567,7 @@ export function ClientDashboardView({
           <span
             className={cn(
               "mt-2 inline-block rounded-full px-2 py-0.5 text-[10px] font-medium",
-              isDark ? "bg-slate-800 text-slate-300" : "bg-slate-100 text-slate-600",
+              isDark ? "bg-[#2d2d30] text-[#cccccc]" : "bg-slate-100 text-slate-600",
             )}
           >
             Per SMS - exc VAT
@@ -579,7 +584,7 @@ export function ClientDashboardView({
               <span
                 className={cn(
                   "grid size-6.5 place-items-center rounded-full",
-                  isDark ? "bg-slate-800 text-slate-300" : "bg-slate-100 text-slate-700",
+                  isDark ? "bg-[#2d2d30] text-[#cccccc]" : "bg-slate-100 text-slate-700",
                 )}
               >
                 <Contact className="size-3.5" aria-hidden="true" />
@@ -592,7 +597,7 @@ export function ClientDashboardView({
               aria-label="Open Contacts directory"
               className={cn(
                 "grid size-6.5 place-items-center rounded-full transition-transform duration-200 hover:rotate-45",
-                isDark ? "bg-slate-800 text-slate-300" : "bg-slate-100 text-slate-600",
+                isDark ? "bg-[#2d2d30] text-[#cccccc]" : "bg-slate-100 text-slate-600",
               )}
             >
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -602,7 +607,7 @@ export function ClientDashboardView({
           <div
             className={cn(
               "mt-2.5 grid grid-cols-2 divide-x text-center",
-              isDark ? "divide-slate-800" : "divide-slate-200",
+              isDark ? "divide-[#2d2d30]" : "divide-slate-200",
             )}
           >
             <button
@@ -650,7 +655,7 @@ export function ClientDashboardView({
               <span
                 className={cn(
                   "grid size-6.5 place-items-center rounded-full",
-                  isDark ? "bg-slate-800 text-slate-300" : "bg-slate-100 text-slate-700",
+                  isDark ? "bg-[#2d2d30] text-[#cccccc]" : "bg-slate-100 text-slate-700",
                 )}
               >
                 <FileText className="size-3.5" aria-hidden="true" />
@@ -663,7 +668,7 @@ export function ClientDashboardView({
               aria-label="View unpaid invoices"
               className={cn(
                 "grid size-6.5 place-items-center rounded-full transition-transform duration-200 hover:rotate-45",
-                isDark ? "bg-slate-800 text-slate-300" : "bg-slate-100 text-slate-600",
+                isDark ? "bg-[#2d2d30] text-[#cccccc]" : "bg-slate-100 text-slate-600",
               )}
             >
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -692,7 +697,7 @@ export function ClientDashboardView({
               <span
                 className={cn(
                   "grid size-6.5 place-items-center rounded-full",
-                  isDark ? "bg-slate-800 text-slate-300" : "bg-slate-100 text-slate-700",
+                  isDark ? "bg-[#2d2d30] text-[#cccccc]" : "bg-slate-100 text-slate-700",
                 )}
               >
                 <Users className="size-3.5" aria-hidden="true" />
@@ -705,14 +710,14 @@ export function ClientDashboardView({
               aria-label="Manage team users"
               className={cn(
                 "grid size-6.5 place-items-center rounded-full transition-transform duration-200 hover:rotate-45",
-                isDark ? "bg-slate-800 text-slate-300" : "bg-slate-100 text-slate-600",
+                isDark ? "bg-[#2d2d30] text-[#cccccc]" : "bg-slate-100 text-slate-600",
               )}
             >
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </button>
           </div>
           <p className="mt-2.5 text-xl font-bold tabular-nums">{CLIENT_ACCOUNT_STATS.totalUsers}</p>
-          <p className={cn("mt-1.5 text-[11px]", isDark ? "text-slate-400" : "text-slate-600")}>
+          <p className={cn("mt-1.5 text-[11px]", isDark ? "text-[#a1a1aa]" : "text-slate-600")}>
             Owner: <strong className="font-semibold">{CLIENT_ACCOUNT_STATS.ownersCount}</strong>
             <span className="ml-3">
               Members:{" "}
@@ -723,7 +728,7 @@ export function ClientDashboardView({
       </div>
 
       {/* Row 3: Sender IDs, KYC Registered Under, Account Manager */}
-      <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-2.5 @[1024px]:grid-cols-3">
         {/* Sender IDs */}
         <motion.section
           variants={CARD_VARIANTS}
@@ -733,14 +738,14 @@ export function ClientDashboardView({
           <div
             className={cn(
               "flex items-center justify-between border-b px-3.5 py-2.5",
-              isDark ? "border-slate-800" : "border-slate-200/80",
+              isDark ? "border-[#2d2d30]" : "border-slate-200/80",
             )}
           >
             <div className="flex items-center gap-2">
               <span
                 className={cn(
                   "grid size-6.5 place-items-center rounded-full",
-                  isDark ? "bg-slate-800 text-slate-300" : "bg-slate-100 text-slate-700",
+                  isDark ? "bg-[#2d2d30] text-[#cccccc]" : "bg-slate-100 text-slate-700",
                 )}
               >
                 <IdCard className="size-3.5" aria-hidden="true" />
@@ -760,7 +765,7 @@ export function ClientDashboardView({
           </div>
 
           <div className="flex flex-1 flex-col p-3.5">
-            <ul className={cn("divide-y", isDark ? "divide-slate-800" : "divide-slate-100")}>
+            <ul className={cn("divide-y", isDark ? "divide-[#2d2d30]" : "divide-slate-100")}>
               {filteredSenderIds.map((sender) => (
                 <li key={sender.id} className="flex items-center gap-2.5 py-2 first:pt-0">
                   <span
@@ -777,7 +782,7 @@ export function ClientDashboardView({
                       <HighlightMatch text={sender.senderId} query={searchQuery} isDark={isDark} />
                     </p>
                     <p
-                      className={cn("text-[10.5px]", isDark ? "text-slate-400" : "text-slate-500")}
+                      className={cn("text-[10.5px]", isDark ? "text-[#a1a1aa]" : "text-slate-500")}
                     >
                       {sender.type}
                     </p>
@@ -804,7 +809,7 @@ export function ClientDashboardView({
               <p
                 className={cn(
                   "py-4 text-center text-[11px]",
-                  isDark ? "text-slate-400" : "text-slate-500",
+                  isDark ? "text-[#a1a1aa]" : "text-slate-500",
                 )}
               >
                 No sender IDs match your search.
@@ -817,7 +822,7 @@ export function ClientDashboardView({
               className={cn(
                 "mt-auto flex h-8 w-full items-center justify-center gap-1 rounded-md border text-[11px] font-medium transition-colors",
                 isDark
-                  ? "border-slate-700 text-[#4a94ec] hover:bg-slate-800"
+                  ? "border-[#3c3c3c] text-[#4a94ec] hover:bg-[#2d2d30]"
                   : "text-primary hover:bg-primary/5 border-slate-200",
               )}
             >
@@ -836,13 +841,13 @@ export function ClientDashboardView({
           <div
             className={cn(
               "flex items-center gap-2 border-b px-3.5 py-2.5",
-              isDark ? "border-slate-800" : "border-slate-200/80",
+              isDark ? "border-[#2d2d30]" : "border-slate-200/80",
             )}
           >
             <span
               className={cn(
                 "grid size-6.5 place-items-center rounded-full",
-                isDark ? "bg-slate-800 text-slate-300" : "bg-slate-100 text-slate-700",
+                isDark ? "bg-[#2d2d30] text-[#cccccc]" : "bg-slate-100 text-slate-700",
               )}
             >
               <ShieldCheck className="size-3.5" aria-hidden="true" />
@@ -853,7 +858,7 @@ export function ClientDashboardView({
           <dl className="space-y-2 p-3.5 text-xs">
             {CLIENT_KYC_ROWS.map((row) => (
               <div key={row.label} className="flex items-baseline justify-between gap-3">
-                <dt className={cn("shrink-0", isDark ? "text-slate-400" : "text-slate-600")}>
+                <dt className={cn("shrink-0", isDark ? "text-[#a1a1aa]" : "text-slate-600")}>
                   {row.label}
                 </dt>
                 <dd className="truncate font-medium tabular-nums">{row.value}</dd>
@@ -871,13 +876,13 @@ export function ClientDashboardView({
           <div
             className={cn(
               "flex items-center gap-2 border-b px-3.5 py-2.5",
-              isDark ? "border-slate-800" : "border-slate-200/80",
+              isDark ? "border-[#2d2d30]" : "border-slate-200/80",
             )}
           >
             <span
               className={cn(
                 "grid size-6.5 place-items-center rounded-full",
-                isDark ? "bg-slate-800 text-slate-300" : "bg-slate-100 text-slate-700",
+                isDark ? "bg-[#2d2d30] text-[#cccccc]" : "bg-slate-100 text-slate-700",
               )}
             >
               <UserCog className="size-3.5" aria-hidden="true" />
@@ -888,15 +893,15 @@ export function ClientDashboardView({
           <div className="flex flex-1 flex-col p-3.5">
             <dl className="space-y-2.5 text-xs">
               <div className="flex items-baseline justify-between gap-3">
-                <dt className={isDark ? "text-slate-400" : "text-slate-600"}>Name</dt>
+                <dt className={isDark ? "text-[#a1a1aa]" : "text-slate-600"}>Name</dt>
                 <dd className="font-medium">{CLIENT_ACCOUNT_MANAGER.name}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-3">
-                <dt className={isDark ? "text-slate-400" : "text-slate-600"}>Phone Number</dt>
+                <dt className={isDark ? "text-[#a1a1aa]" : "text-slate-600"}>Phone Number</dt>
                 <dd className="font-medium tabular-nums">{CLIENT_ACCOUNT_MANAGER.phone}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-3">
-                <dt className={isDark ? "text-slate-400" : "text-slate-600"}>Email</dt>
+                <dt className={isDark ? "text-[#a1a1aa]" : "text-slate-600"}>Email</dt>
                 <dd className="truncate font-medium">{CLIENT_ACCOUNT_MANAGER.email}</dd>
               </div>
             </dl>
@@ -905,7 +910,7 @@ export function ClientDashboardView({
               className={cn(
                 "mt-auto flex items-center justify-between gap-2 rounded-lg border p-2.5 pt-2.5",
                 isDark
-                  ? "border-[#4a94ec]/30 bg-[#4a94ec]/10 text-slate-200"
+                  ? "border-[#4a94ec]/30 bg-[#4a94ec]/10 text-[#cccccc]"
                   : "border-primary/25 bg-primary/5 text-slate-700",
               )}
             >
@@ -923,17 +928,20 @@ export function ClientDashboardView({
       </div>
 
       {/* Row 4: Weekly Analysis + Quick Stats (8 cols) & Usage Breakdown (4 cols) */}
-      <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-2.5 @[1024px]:grid-cols-12">
         <motion.div
           variants={CARD_VARIANTS}
           className={cn(
             neutralCardClass,
-            "grid lg:col-span-8 lg:grid-cols-5 lg:divide-x",
-            isDark ? "lg:divide-slate-800" : "lg:divide-slate-200/80",
+            "grid @[1024px]:col-span-8 @[1024px]:grid-cols-5 @[1024px]:divide-x",
+            isDark ? "@[1024px]:divide-[#2d2d30]" : "@[1024px]:divide-slate-200/80",
           )}
         >
           {/* Weekly Analysis */}
-          <section aria-label="Weekly Analysis" className="flex flex-col p-3.5 lg:col-span-3">
+          <section
+            aria-label="Weekly Analysis"
+            className="flex flex-col p-3.5 @[1024px]:col-span-3"
+          >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-[13px] font-semibold">Weekly Analysis</h3>
               <SlidingSegmentGroup<"messages" | "credits" | "amount">
@@ -941,12 +949,12 @@ export function ClientDashboardView({
                 ariaLabel="Weekly analysis metric"
                 value={weeklyMetric}
                 onChange={setWeeklyMetric}
-                trackClassName={isDark ? "bg-slate-800" : "bg-slate-100"}
+                trackClassName={isDark ? "bg-[#2d2d30]" : "bg-slate-100"}
                 activePillClassName={isDark ? "bg-[#4a94ec]/25 shadow-xs" : "bg-white shadow-xs"}
                 activeTextClassName={isDark ? "text-[#4a94ec]" : "text-primary"}
                 idleTextClassName={
                   isDark
-                    ? "text-slate-400 hover:text-slate-200"
+                    ? "text-[#a1a1aa] hover:text-[#efefef]"
                     : "text-slate-600 hover:text-slate-900"
                 }
                 options={[
@@ -962,7 +970,7 @@ export function ClientDashboardView({
                 <span
                   className={cn(
                     "inline-flex items-center gap-1",
-                    isDark ? "text-slate-400" : "text-slate-500",
+                    isDark ? "text-[#a1a1aa]" : "text-slate-500",
                   )}
                 >
                   <span aria-hidden="true" className="size-2 rounded-full bg-[#339cff]" /> NTC
@@ -970,7 +978,7 @@ export function ClientDashboardView({
                 <span
                   className={cn(
                     "inline-flex items-center gap-1",
-                    isDark ? "text-slate-400" : "text-slate-500",
+                    isDark ? "text-[#a1a1aa]" : "text-slate-500",
                   )}
                 >
                   <span aria-hidden="true" className="size-2 rounded-full bg-[#a78bfa]" /> Ncell
@@ -978,7 +986,7 @@ export function ClientDashboardView({
                 <span
                   className={cn(
                     "inline-flex items-center gap-1",
-                    isDark ? "text-slate-400" : "text-slate-500",
+                    isDark ? "text-[#a1a1aa]" : "text-slate-500",
                   )}
                 >
                   <span aria-hidden="true" className="size-2 rounded-full bg-[#fb923c]" /> Other
@@ -1049,7 +1057,7 @@ export function ClientDashboardView({
                       )}
                     </motion.div>
                     <span
-                      className={cn("text-[10px]", isDark ? "text-slate-400" : "text-slate-500")}
+                      className={cn("text-[10px]", isDark ? "text-[#a1a1aa]" : "text-slate-500")}
                     >
                       {bucket.day}
                     </span>
@@ -1067,7 +1075,7 @@ export function ClientDashboardView({
                     className={cn(
                       "pointer-events-none absolute top-0 right-1 z-20 rounded-lg border px-2.5 py-1.5 text-[10.5px] shadow-md",
                       isDark
-                        ? "border-slate-700 bg-slate-900 text-slate-100"
+                        ? "border-[#3c3c3c] bg-[#1c1c1c] text-[#efefef]"
                         : "border-slate-200 bg-white text-slate-900",
                     )}
                   >
@@ -1088,7 +1096,7 @@ export function ClientDashboardView({
           </section>
 
           {/* Quick Stats */}
-          <section aria-label="Quick Stats" className="flex flex-col p-3.5 lg:col-span-2">
+          <section aria-label="Quick Stats" className="flex flex-col p-3.5 @[1024px]:col-span-2">
             <div className="flex flex-wrap items-center justify-between gap-1.5">
               <h3 className="text-[13px] font-semibold">Quick Stats</h3>
               <div className="flex items-center gap-1">
@@ -1097,10 +1105,10 @@ export function ClientDashboardView({
                   ariaLabel="Quick stats carrier filter"
                   value={quickStatsCarrier}
                   onChange={setQuickStatsCarrier}
-                  trackClassName={isDark ? "bg-slate-800" : "bg-slate-100"}
+                  trackClassName={isDark ? "bg-[#2d2d30]" : "bg-slate-100"}
                   activePillClassName={isDark ? "bg-[#4a94ec]/25 shadow-xs" : "bg-white shadow-xs"}
                   activeTextClassName={isDark ? "text-[#4a94ec]" : "text-primary"}
-                  idleTextClassName={isDark ? "text-slate-400" : "text-slate-600"}
+                  idleTextClassName={isDark ? "text-[#a1a1aa]" : "text-slate-600"}
                   options={[
                     { value: "all", label: "All" },
                     { value: "ntc", label: "NTC" },
@@ -1115,7 +1123,7 @@ export function ClientDashboardView({
                   className={cn(
                     "rounded-md border px-2 py-1 text-[10px] font-medium transition-colors",
                     isDark
-                      ? "border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700"
+                      ? "border-[#3c3c3c] bg-[#2d2d30] text-[#cccccc] hover:bg-[#3c3c3c]"
                       : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50",
                   )}
                 >
@@ -1126,31 +1134,31 @@ export function ClientDashboardView({
 
             <dl className="mt-3 flex flex-1 flex-col justify-between gap-2 text-xs">
               <div className="flex items-center justify-between gap-2">
-                <dt className={isDark ? "text-slate-400" : "text-slate-600"}>Messages Sent</dt>
+                <dt className={isDark ? "text-[#a1a1aa]" : "text-slate-600"}>Messages Sent</dt>
                 <dd className="font-semibold tabular-nums">
                   {formatCompactNumber(quickStatsMessages)}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <dt className={isDark ? "text-slate-400" : "text-slate-600"}>SMS Credits Used</dt>
+                <dt className={isDark ? "text-[#a1a1aa]" : "text-slate-600"}>SMS Credits Used</dt>
                 <dd className="font-semibold tabular-nums">
                   {formatCompactNumber(quickStatsCredits)}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <dt className={isDark ? "text-slate-400" : "text-slate-600"}>Amount Spent</dt>
+                <dt className={isDark ? "text-[#a1a1aa]" : "text-slate-600"}>Amount Spent</dt>
                 <dd className="font-semibold tabular-nums">
                   {formatCompactNumber(quickStatsAmount, true)}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <dt className={isDark ? "text-slate-400" : "text-slate-600"}>
+                <dt className={isDark ? "text-[#a1a1aa]" : "text-slate-600"}>
                   Avg cost per Credit
                 </dt>
                 <dd className="font-semibold tabular-nums">{quickStatsRaw.avgCostPerCredit}</dd>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <dt className={isDark ? "text-slate-400" : "text-slate-600"}>Send Success</dt>
+                <dt className={isDark ? "text-[#a1a1aa]" : "text-slate-600"}>Send Success</dt>
                 <dd className="font-semibold text-emerald-600 tabular-nums">
                   {quickStatsRaw.sendSuccessRate}
                 </dd>
@@ -1163,20 +1171,20 @@ export function ClientDashboardView({
         <motion.section
           variants={CARD_VARIANTS}
           aria-label="Usage Breakdown"
-          className={cn(neutralCardClass, "flex flex-col p-3.5 lg:col-span-4")}
+          className={cn(neutralCardClass, "flex flex-col p-3.5 @[1024px]:col-span-4")}
         >
           <div className="flex items-center gap-2.5">
             <span
               className={cn(
                 "grid size-7 shrink-0 place-items-center rounded-full",
-                isDark ? "bg-slate-800 text-slate-300" : "bg-slate-100 text-slate-700",
+                isDark ? "bg-[#2d2d30] text-[#cccccc]" : "bg-slate-100 text-slate-700",
               )}
             >
               <Presentation className="size-3.5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
               <h3 className="truncate text-[13px] font-semibold">Usage Breakdown</h3>
-              <p className={cn("text-[10.5px]", isDark ? "text-slate-400" : "text-slate-500")}>
+              <p className={cn("text-[10.5px]", isDark ? "text-[#a1a1aa]" : "text-slate-500")}>
                 By message length
               </p>
             </div>
@@ -1185,7 +1193,7 @@ export function ClientDashboardView({
           <div
             className={cn(
               "mt-3.5 flex h-3.5 w-full gap-0.5 overflow-hidden rounded-full p-0.5",
-              isDark ? "bg-slate-800" : "bg-slate-100",
+              isDark ? "bg-[#2d2d30]" : "bg-slate-100",
             )}
             role="img"
             aria-label="Message segment distribution"
@@ -1215,7 +1223,7 @@ export function ClientDashboardView({
                 <dt
                   className={cn(
                     "flex min-w-0 items-center gap-2",
-                    isDark ? "text-slate-300" : "text-slate-600",
+                    isDark ? "text-[#cccccc]" : "text-slate-600",
                   )}
                 >
                   <span
@@ -1229,7 +1237,7 @@ export function ClientDashboardView({
                 <dd
                   className={cn(
                     "min-w-10 text-right text-[11px] tabular-nums",
-                    isDark ? "text-slate-400" : "text-slate-500",
+                    isDark ? "text-[#a1a1aa]" : "text-slate-500",
                   )}
                 >
                   {formatCompactNumber(segment.messages)}

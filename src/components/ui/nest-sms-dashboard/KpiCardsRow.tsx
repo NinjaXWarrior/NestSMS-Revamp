@@ -53,7 +53,9 @@ interface CardAppearance {
 function getCardAppearance(key: KpiCardKey, isDark: boolean): CardAppearance {
   if (key === "credits") {
     return {
-      surface: "border-primary/30 bg-primary-gradient text-white shadow-sm",
+      surface: isDark
+        ? "border-[#4a94ec]/30 bg-linear-to-br from-[#4a94ec] via-[#4a94ec]/90 to-[#4a94ec]/70 text-white shadow-sm"
+        : "border-primary/30 bg-primary-gradient text-white shadow-sm",
       iconBubble: "bg-white/20 text-white ring-1 ring-white/25",
       actionButton: "bg-white/18 text-white hover:bg-white/30",
       sparkBar: "bg-white/55",
@@ -71,7 +73,7 @@ function getCardAppearance(key: KpiCardKey, isDark: boolean): CardAppearance {
     return isDark
       ? {
           surface:
-            "border-violet-400/20 bg-linear-to-br from-violet-950/65 via-violet-950/35 to-fuchsia-950/25 text-violet-50",
+            "border-violet-400/20 bg-linear-to-br from-violet-950/50 via-violet-950/25 to-fuchsia-950/15 text-violet-50",
           iconBubble: "bg-violet-500/20 text-violet-300 ring-1 ring-violet-400/25",
           actionButton: "bg-violet-500/20 text-violet-200 hover:bg-violet-500/35",
           sparkBar: "bg-violet-400/55",
@@ -103,7 +105,7 @@ function getCardAppearance(key: KpiCardKey, isDark: boolean): CardAppearance {
     return isDark
       ? {
           surface:
-            "border-emerald-400/20 bg-linear-to-br from-emerald-950/65 via-emerald-950/35 to-teal-950/25 text-emerald-50",
+            "border-emerald-400/20 bg-linear-to-br from-emerald-950/50 via-emerald-950/25 to-teal-950/15 text-emerald-50",
           iconBubble: "bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/25",
           actionButton: "bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/35",
           sparkBar: "bg-emerald-400/55",
@@ -134,7 +136,7 @@ function getCardAppearance(key: KpiCardKey, isDark: boolean): CardAppearance {
   return isDark
     ? {
         surface:
-          "border-amber-400/20 bg-linear-to-br from-amber-950/65 via-amber-950/35 to-orange-950/25 text-amber-50",
+          "border-amber-400/20 bg-linear-to-br from-amber-950/50 via-amber-950/25 to-orange-950/15 text-amber-50",
         iconBubble: "bg-amber-500/20 text-amber-300 ring-1 ring-amber-400/25",
         actionButton: "bg-amber-500/20 text-amber-200 hover:bg-amber-500/35",
         sparkBar: "bg-amber-400/55",
@@ -237,7 +239,7 @@ function MetricCardItem({
             <p className="mb-1 text-[11px] font-medium text-white/85">Credits used</p>
           ) : null}
           {/* One line always; the bars give up width instead, so the card never jumps as values change. */}
-          <p className="text-[22px] leading-none font-bold tracking-tight whitespace-nowrap sm:text-2xl">
+          <p className="text-[22px] leading-none font-bold tracking-tight whitespace-nowrap @[640px]:text-2xl">
             <AnimatedCompactValue value={scaledValue} isCurrency={card.isCurrency} />
           </p>
         </div>
@@ -291,7 +293,7 @@ function MetricCardItem({
                 className={cn(
                   "pointer-events-none absolute -top-8 right-0 z-20 rounded-md border px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap shadow-md",
                   isDark
-                    ? "border-slate-700 bg-slate-900 text-slate-100"
+                    ? "border-[#3c3c3c] bg-[#1c1c1c] text-[#efefef]"
                     : "border-slate-200 bg-white text-slate-900",
                 )}
               >
@@ -377,7 +379,7 @@ export function KpiCardsRow({
   onShowToast: (message: string) => void;
 }) {
   return (
-    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid grid-cols-1 gap-2.5 @[640px]:grid-cols-2 @[1280px]:grid-cols-4">
       {KPI_CARDS.map((card) => (
         <MetricCardItem
           key={card.key}

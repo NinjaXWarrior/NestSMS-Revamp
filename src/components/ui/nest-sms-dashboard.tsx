@@ -391,7 +391,7 @@ export default function NestSmsDashboard({
         className={cn(
           "relative flex h-full min-h-0 w-full overflow-hidden rounded-2xl border text-left transition-colors duration-300",
           isDark
-            ? "border-slate-800 bg-slate-950 text-slate-100"
+            ? "border-[#3c3c3c] bg-[#0a0a0a] text-[#efefef]"
             : "border-slate-200/90 bg-[#f6f8fb] text-slate-900",
           className,
         )}
@@ -400,16 +400,16 @@ export default function NestSmsDashboard({
         <aside
           aria-label="Dashboard preview navigation"
           className={cn(
-            "hidden h-full min-h-0 shrink-0 flex-col border-r transition-[width,background-color,border-color] duration-250 lg:flex",
+            "hidden h-full min-h-0 shrink-0 flex-col border-r transition-[width,background-color,border-color] duration-250 @[1024px]:flex",
             isSidebarCollapsed ? "w-16" : "w-52",
-            isDark ? "border-slate-800 bg-slate-900/95" : "border-slate-200/80 bg-white",
+            isDark ? "border-[#3c3c3c] bg-[#181818]" : "border-slate-200/80 bg-white",
           )}
         >
           <div
             className={cn(
               "flex h-12 items-center border-b px-3",
               isSidebarCollapsed ? "justify-center" : "justify-between",
-              isDark ? "border-slate-800" : "border-slate-200/80",
+              isDark ? "border-[#3c3c3c]" : "border-slate-200/80",
             )}
           >
             {isSidebarCollapsed ? (
@@ -436,7 +436,7 @@ export default function NestSmsDashboard({
               className={cn(
                 "focus-visible:outline-primary rounded-md p-1 transition-colors focus-visible:outline-2",
                 isDark
-                  ? "text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+                  ? "text-[#a1a1aa] hover:bg-[#2d2d30] hover:text-[#efefef]"
                   : "text-slate-400 hover:bg-slate-100 hover:text-slate-700",
                 isSidebarCollapsed && "hidden",
               )}
@@ -454,7 +454,7 @@ export default function NestSmsDashboard({
                 className={cn(
                   "focus-visible:outline-primary rounded-md p-1.5 transition-colors focus-visible:outline-2",
                   isDark
-                    ? "text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+                    ? "text-[#a1a1aa] hover:bg-[#2d2d30] hover:text-[#efefef]"
                     : "text-slate-400 hover:bg-slate-100 hover:text-slate-700",
                 )}
               >
@@ -490,7 +490,7 @@ export default function NestSmsDashboard({
                               ? "text-[#4a94ec]"
                               : "text-primary"
                             : isDark
-                              ? "text-slate-400 hover:bg-slate-800/70 hover:text-slate-200"
+                              ? "text-[#cccccc] hover:bg-[#2d2d30] hover:text-[#efefef]"
                               : "text-slate-600 hover:bg-slate-100/80 hover:text-slate-900",
                         )}
                       >
@@ -553,7 +553,7 @@ export default function NestSmsDashboard({
                                   <TreeConnector
                                     isLast={isLast}
                                     borderClassName={
-                                      isDark ? "border-slate-700/80" : "border-slate-200"
+                                      isDark ? "border-[#3c3c3c]" : "border-slate-200"
                                     }
                                   />
                                   <button
@@ -568,7 +568,7 @@ export default function NestSmsDashboard({
                                           ? "text-[#4a94ec]"
                                           : "text-primary"
                                         : isDark
-                                          ? "text-slate-400 hover:bg-slate-800/60 hover:text-slate-200"
+                                          ? "text-[#cccccc] hover:bg-[#2d2d30] hover:text-[#efefef]"
                                           : "text-slate-600 hover:bg-slate-100/80 hover:text-slate-900",
                                     )}
                                   >
@@ -616,7 +616,7 @@ export default function NestSmsDashboard({
                               ? "text-[#4a94ec]"
                               : "text-primary"
                             : isDark
-                              ? "text-slate-400 hover:bg-slate-800/70 hover:text-slate-200"
+                              ? "text-[#cccccc] hover:bg-[#2d2d30] hover:text-[#efefef]"
                               : "text-slate-600 hover:bg-slate-100/80 hover:text-slate-900",
                         )}
                       >
@@ -684,7 +684,7 @@ export default function NestSmsDashboard({
                                   <TreeConnector
                                     isLast={isLast}
                                     borderClassName={
-                                      isDark ? "border-slate-700/80" : "border-slate-200"
+                                      isDark ? "border-[#3c3c3c]" : "border-slate-200"
                                     }
                                   />
                                   <button
@@ -699,7 +699,7 @@ export default function NestSmsDashboard({
                                           ? "text-[#4a94ec]"
                                           : "text-primary"
                                         : isDark
-                                          ? "text-slate-400 hover:bg-slate-800/60 hover:text-slate-200"
+                                          ? "text-[#cccccc] hover:bg-[#2d2d30] hover:text-[#efefef]"
                                           : "text-slate-600 hover:bg-slate-100/80 hover:text-slate-900",
                                     )}
                                   >
@@ -746,7 +746,7 @@ export default function NestSmsDashboard({
                   className={cn(
                     "flex w-full flex-col items-center justify-center gap-0.5 rounded-xl border py-2 transition-colors",
                     isDark
-                      ? "border-slate-800 bg-slate-950 text-slate-200 hover:border-[#4a94ec]/50"
+                      ? "border-[#3c3c3c] bg-[#191919] text-[#efefef] hover:border-[#4a94ec]/50"
                       : "hover:border-primary/40 border-slate-200 bg-slate-50 text-slate-800",
                   )}
                 >
@@ -763,7 +763,7 @@ export default function NestSmsDashboard({
                   className={cn(
                     "w-full rounded-xl border p-2.5 text-left transition-colors",
                     isDark
-                      ? "border-slate-800 bg-slate-950/90 hover:border-[#4a94ec]/50"
+                      ? "border-[#3c3c3c] bg-[#191919] hover:border-[#4a94ec]/50"
                       : "hover:border-primary/40 border-slate-200 bg-white shadow-2xs",
                   )}
                 >
@@ -780,7 +780,7 @@ export default function NestSmsDashboard({
                       <p
                         className={cn(
                           "text-[9px] font-semibold tracking-wider uppercase",
-                          isDark ? "text-slate-400" : "text-slate-500",
+                          isDark ? "text-[#a1a1aa]" : "text-slate-500",
                         )}
                       >
                         Balance
@@ -793,7 +793,7 @@ export default function NestSmsDashboard({
                   <div
                     className={cn(
                       "my-2 border-t",
-                      isDark ? "border-slate-800" : "border-slate-100",
+                      isDark ? "border-[#3c3c3c]" : "border-slate-100",
                     )}
                   />
                   <div className="flex items-center gap-2">
@@ -811,7 +811,7 @@ export default function NestSmsDashboard({
                       <p
                         className={cn(
                           "text-[9px] font-semibold tracking-wider uppercase",
-                          isDark ? "text-slate-400" : "text-slate-500",
+                          isDark ? "text-[#a1a1aa]" : "text-slate-500",
                         )}
                       >
                         SMS Credits
@@ -832,8 +832,8 @@ export default function NestSmsDashboard({
           {/* Header */}
           <div
             className={cn(
-              "relative z-20 flex h-12 shrink-0 items-center justify-between gap-2 border-b px-3 sm:px-4",
-              isDark ? "border-slate-800 bg-slate-900/90" : "border-slate-200/80 bg-white",
+              "relative z-20 flex h-12 shrink-0 items-center justify-between gap-2 border-b px-3 @[640px]:px-4",
+              isDark ? "border-[#3c3c3c] bg-[#181818]" : "border-slate-200/80 bg-white",
             )}
           >
             <div className="flex min-w-0 shrink-0 items-center gap-2">
@@ -842,25 +842,25 @@ export default function NestSmsDashboard({
                 alt="Nest SMS"
                 width={26}
                 height={16}
-                className="h-4.5 w-auto lg:hidden"
+                className="h-4.5 w-auto @[1024px]:hidden"
               />
-              <span className="truncate text-[13px] font-semibold tracking-tight sm:text-sm">
+              <span className="truncate text-[13px] font-semibold tracking-tight @[640px]:text-sm">
                 Nest SMS
               </span>
               <span
                 className={cn(
-                  "hidden items-center gap-1.5 text-[13px] sm:inline-flex",
-                  isDark ? "text-slate-400" : "text-slate-500",
+                  "hidden items-center gap-1.5 text-[13px] @[640px]:inline-flex",
+                  isDark ? "text-[#a1a1aa]" : "text-slate-500",
                 )}
               >
                 <span aria-hidden="true">/</span>
-                <span className={cn("font-medium", isDark ? "text-slate-200" : "text-slate-700")}>
+                <span className={cn("font-medium", isDark ? "text-[#efefef]" : "text-slate-700")}>
                   {isClientPortal ? "Admin Prasad" : RESELLER_DISCLOSURE.companyName}
                 </span>
               </span>
             </div>
 
-            <div className="relative hidden max-w-sm flex-1 sm:block">
+            <div className="relative hidden max-w-sm flex-1 @[640px]:block">
               <label htmlFor={searchInputId} className="sr-only">
                 {isClientPortal
                   ? "Search sender IDs, templates, or contacts"
@@ -869,7 +869,7 @@ export default function NestSmsDashboard({
               <Search
                 className={cn(
                   "pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2",
-                  isDark ? "text-slate-500" : "text-slate-400",
+                  isDark ? "text-[#a1a1aa]" : "text-slate-400",
                 )}
                 aria-hidden="true"
               />
@@ -895,7 +895,7 @@ export default function NestSmsDashboard({
                 className={cn(
                   "focus-visible:border-primary h-8 w-full rounded-lg border pr-14 pl-8 text-xs transition-colors outline-none",
                   isDark
-                    ? "border-slate-800 bg-slate-950 text-slate-100 placeholder:text-slate-500"
+                    ? "border-[#3c3c3c] bg-[#0a0a0a] text-[#efefef] placeholder:text-[#a1a1aa]"
                     : "border-slate-200 bg-slate-50 text-slate-900 placeholder:text-slate-400",
                 )}
               />
@@ -904,7 +904,7 @@ export default function NestSmsDashboard({
                 className={cn(
                   "pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded border px-1.5 py-0.5 text-[9.5px] font-medium",
                   isDark
-                    ? "border-slate-700 bg-slate-900 text-slate-400"
+                    ? "border-[#3c3c3c] bg-[#191919] text-[#a1a1aa]"
                     : "border-slate-200 bg-white text-slate-500",
                 )}
               >
@@ -912,7 +912,7 @@ export default function NestSmsDashboard({
               </span>
             </div>
 
-            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <div className="flex shrink-0 items-center gap-1.5 @[640px]:gap-2">
               {isClientPortal ? (
                 <button
                   type="button"
@@ -922,7 +922,7 @@ export default function NestSmsDashboard({
                   className={cn(
                     "focus-visible:outline-primary grid size-7.5 place-items-center rounded-lg transition-colors focus-visible:outline-2",
                     isDark
-                      ? "text-slate-300 hover:bg-slate-800"
+                      ? "text-[#cccccc] hover:bg-[#2d2d30]"
                       : "text-slate-600 hover:bg-slate-100",
                   )}
                 >
@@ -932,8 +932,8 @@ export default function NestSmsDashboard({
                 <>
                   <span
                     className={cn(
-                      "hidden text-[11px] xl:inline",
-                      isDark ? "text-slate-400" : "text-slate-500",
+                      "hidden text-[11px] @[1280px]:inline",
+                      isDark ? "text-[#a1a1aa]" : "text-slate-500",
                     )}
                   >
                     {lastUpdatedLabel}
@@ -946,7 +946,7 @@ export default function NestSmsDashboard({
                     className={cn(
                       "focus-visible:outline-primary grid size-7.5 place-items-center rounded-lg transition-colors focus-visible:outline-2",
                       isDark
-                        ? "text-slate-300 hover:bg-slate-800"
+                        ? "text-[#cccccc] hover:bg-[#2d2d30]"
                         : "text-slate-600 hover:bg-slate-100",
                     )}
                   >
@@ -965,7 +965,7 @@ export default function NestSmsDashboard({
                 className={cn(
                   "focus-visible:outline-primary grid size-7.5 place-items-center overflow-hidden rounded-lg transition-colors focus-visible:outline-2",
                   isDark
-                    ? "text-amber-300 hover:bg-slate-800"
+                    ? "text-amber-300 hover:bg-[#2d2d30]"
                     : "text-slate-600 hover:bg-slate-100",
                 )}
               >
@@ -998,7 +998,7 @@ export default function NestSmsDashboard({
                   className={cn(
                     "focus-visible:outline-primary relative grid size-7.5 place-items-center rounded-lg transition-colors focus-visible:outline-2",
                     isDark
-                      ? "text-slate-300 hover:bg-slate-800"
+                      ? "text-[#cccccc] hover:bg-[#2d2d30]"
                       : "text-slate-600 hover:bg-slate-100",
                   )}
                 >
@@ -1026,7 +1026,7 @@ export default function NestSmsDashboard({
                       className={cn(
                         "absolute top-10 right-0 z-40 w-72 rounded-xl border p-3 shadow-xl",
                         isDark
-                          ? "border-slate-800 bg-slate-900 text-slate-100"
+                          ? "border-[#3c3c3c] bg-[#1c1c1c] text-[#efefef]"
                           : "border-slate-200 bg-white text-slate-900",
                       )}
                     >
@@ -1066,12 +1066,12 @@ export default function NestSmsDashboard({
                                         ? "bg-[#4a94ec]/10 hover:bg-[#4a94ec]/15"
                                         : "bg-primary/5 hover:bg-primary/10"
                                       : isDark
-                                        ? "hover:bg-slate-800"
+                                        ? "hover:bg-[#2d2d30]"
                                         : "hover:bg-slate-50",
                                   )}
                                 >
                                   <span className="font-semibold">{item.actor}</span>{" "}
-                                  <span className={isDark ? "text-slate-300" : "text-slate-600"}>
+                                  <span className={isDark ? "text-[#cccccc]" : "text-slate-600"}>
                                     {item.action}
                                   </span>{" "}
                                   <span className="font-semibold">
@@ -1084,7 +1084,7 @@ export default function NestSmsDashboard({
                                   <span
                                     className={cn(
                                       "mt-0.5 block text-[10px]",
-                                      isDark ? "text-slate-500" : "text-slate-400",
+                                      isDark ? "text-[#a1a1aa]" : "text-slate-400",
                                     )}
                                   >
                                     {item.timeAgo} ago
@@ -1113,12 +1113,12 @@ export default function NestSmsDashboard({
                                         ? "bg-[#4a94ec]/10 hover:bg-[#4a94ec]/15"
                                         : "bg-primary/5 hover:bg-primary/10"
                                       : isDark
-                                        ? "hover:bg-slate-800"
+                                        ? "hover:bg-[#2d2d30]"
                                         : "hover:bg-slate-50",
                                   )}
                                 >
                                   <span className="font-semibold">{item.actor}</span>{" "}
-                                  <span className={isDark ? "text-slate-300" : "text-slate-600"}>
+                                  <span className={isDark ? "text-[#cccccc]" : "text-slate-600"}>
                                     {item.action}
                                   </span>{" "}
                                   <span className="font-semibold">
@@ -1131,7 +1131,7 @@ export default function NestSmsDashboard({
                                   <span
                                     className={cn(
                                       "mt-0.5 block text-[10px]",
-                                      isDark ? "text-slate-500" : "text-slate-400",
+                                      isDark ? "text-[#a1a1aa]" : "text-slate-400",
                                     )}
                                   >
                                     {item.timeAgo} ago
@@ -1152,9 +1152,9 @@ export default function NestSmsDashboard({
                 }
                 aria-label="Workspace settings"
                 className={cn(
-                  "focus-visible:outline-primary hidden size-7.5 place-items-center rounded-lg transition-colors focus-visible:outline-2 sm:grid",
+                  "focus-visible:outline-primary hidden size-7.5 place-items-center rounded-lg transition-colors focus-visible:outline-2 @[640px]:grid",
                   isDark
-                    ? "text-slate-300 hover:bg-slate-800"
+                    ? "text-[#cccccc] hover:bg-[#2d2d30]"
                     : "text-slate-600 hover:bg-slate-100",
                 )}
               >
@@ -1191,8 +1191,8 @@ export default function NestSmsDashboard({
           {/* Mobile Quick View Bar */}
           <div
             className={cn(
-              "flex shrink-0 items-center gap-1.5 overflow-x-auto border-b px-3 py-1.5 lg:hidden",
-              isDark ? "border-slate-800 bg-slate-900/60" : "border-slate-200/80 bg-white/80",
+              "flex shrink-0 items-center gap-1.5 overflow-x-auto border-b px-3 py-1.5 @[1024px]:hidden",
+              isDark ? "border-[#3c3c3c] bg-[#181818]" : "border-slate-200/80 bg-white/80",
             )}
           >
             {isClientPortal
@@ -1208,7 +1208,7 @@ export default function NestSmsDashboard({
                         isSelected
                           ? "bg-primary-gradient text-white"
                           : isDark
-                            ? "bg-slate-800 text-slate-300"
+                            ? "bg-[#2d2d30] text-[#cccccc]"
                             : "bg-slate-100 text-slate-600",
                       )}
                     >
@@ -1228,7 +1228,7 @@ export default function NestSmsDashboard({
                         isSelected
                           ? "bg-primary-gradient text-white"
                           : isDark
-                            ? "bg-slate-800 text-slate-300"
+                            ? "bg-[#2d2d30] text-[#cccccc]"
                             : "bg-slate-100 text-slate-600",
                       )}
                     >
@@ -1241,7 +1241,7 @@ export default function NestSmsDashboard({
           {/* Body Content */}
           <div
             data-lenis-prevent
-            className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2.5 sm:p-3.5"
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2.5 @[640px]:p-3.5"
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -1298,7 +1298,7 @@ export default function NestSmsDashboard({
                       onNavigate={navigateResellerView}
                       onShowToast={showToast}
                     />
-                    <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-[minmax(0,1fr)_225px] xl:grid-cols-[minmax(0,1fr)_250px]">
+                    <div className="grid grid-cols-1 gap-2.5 @[1024px]:grid-cols-[minmax(0,1fr)_225px] @[1280px]:grid-cols-[minmax(0,1fr)_250px]">
                       <div className="flex min-w-0 flex-col gap-2.5">
                         <OperationsRow
                           scope="direct"
@@ -1340,7 +1340,7 @@ export default function NestSmsDashboard({
               </motion.div>
             </AnimatePresence>
 
-            <p className={cn("mt-2.5 text-[10px]", isDark ? "text-slate-500" : "text-slate-400")}>
+            <p className={cn("mt-2.5 text-[10px]", isDark ? "text-[#a1a1aa]" : "text-slate-400")}>
               {isClientPortal
                 ? "Nepal time · live wallet & delivery sync · rates exclude VAT"
                 : "Nepal time · updates every 15 minutes · revenue excludes VAT"}

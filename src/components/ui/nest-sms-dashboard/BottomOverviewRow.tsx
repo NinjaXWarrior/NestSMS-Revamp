@@ -29,14 +29,14 @@ export function BottomOverviewRow({
   const netMovement = topupsAmount - smsChargesAmount;
 
   return (
-    <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-[1.45fr_1fr_0.9fr]">
+    <div className="grid grid-cols-1 gap-2.5 @[1024px]:grid-cols-[1.45fr_1fr_0.9fr]">
       <motion.section
         variants={CARD_VARIANTS}
         aria-label="Financial Overview"
         className={cn(
           "rounded-xl border p-3.5",
           isDark
-            ? "border-slate-800 bg-slate-900/90 text-slate-100"
+            ? "border-white/10 bg-[#191919] text-[#efefef]"
             : "border-slate-200/90 bg-white text-slate-900",
         )}
       >
@@ -64,17 +64,17 @@ export function BottomOverviewRow({
           </button>
         </div>
 
-        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-1.5 @[640px]:grid-cols-4">
           {FINANCIAL_OVERVIEW_TILES.map((tile) => (
             <div
               key={tile.label}
               className={cn(
                 "rounded-lg border p-2",
-                isDark ? "border-slate-800 bg-slate-950/60" : "border-slate-200/80 bg-slate-50/70",
+                isDark ? "border-[#3c3c3c] bg-[#121212]" : "border-slate-200/80 bg-slate-50/70",
               )}
             >
               <p
-                className={cn("truncate text-[10px]", isDark ? "text-slate-400" : "text-slate-500")}
+                className={cn("truncate text-[10px]", isDark ? "text-[#a1a1aa]" : "text-slate-500")}
               >
                 {tile.label}
               </p>
@@ -92,7 +92,7 @@ export function BottomOverviewRow({
         className={cn(
           "rounded-xl border p-3.5",
           isDark
-            ? "border-slate-800 bg-slate-900/90 text-slate-100"
+            ? "border-white/10 bg-[#191919] text-[#efefef]"
             : "border-slate-200/90 bg-white text-slate-900",
         )}
       >
@@ -121,18 +121,18 @@ export function BottomOverviewRow({
         </div>
 
         <div
-          className={cn("divide-y text-[11px]", isDark ? "divide-slate-800" : "divide-slate-100")}
+          className={cn("divide-y text-[11px]", isDark ? "divide-[#2d2d30]" : "divide-slate-100")}
         >
           {WALLET_ACTIVITY_ROWS.map((row) => (
             <div key={row.key} className="flex items-center justify-between gap-2 py-1.5">
-              <span className={isDark ? "text-slate-400" : "text-slate-500"}>{row.label}</span>
+              <span className={isDark ? "text-[#a1a1aa]" : "text-slate-500"}>{row.label}</span>
               <span className="font-medium tabular-nums">
                 {formatCompactNumber(Math.round(row.amount * multiplier), true)}
               </span>
             </div>
           ))}
           <div className="flex items-center justify-between gap-2 pt-1.5 font-medium">
-            <span className={isDark ? "text-slate-400" : "text-slate-500"}>Net movement</span>
+            <span className={isDark ? "text-[#a1a1aa]" : "text-slate-500"}>Net movement</span>
             <span className="text-emerald-600 tabular-nums">
               +{formatCompactNumber(netMovement, true)}
             </span>
@@ -146,7 +146,7 @@ export function BottomOverviewRow({
         className={cn(
           "rounded-xl border p-3.5",
           isDark
-            ? "border-slate-800 bg-slate-900/90 text-slate-100"
+            ? "border-white/10 bg-[#191919] text-[#efefef]"
             : "border-slate-200/90 bg-white text-slate-900",
         )}
       >
@@ -170,7 +170,7 @@ export function BottomOverviewRow({
                 onClick={() => onNavigate(item.targetView)}
                 className={cn(
                   "flex w-full items-center justify-between gap-2 rounded-md px-1.5 py-1 text-left text-[11px] transition-colors",
-                  isDark ? "text-slate-300 hover:bg-slate-800" : "text-slate-600 hover:bg-slate-50",
+                  isDark ? "text-[#cccccc] hover:bg-[#2d2d30]" : "text-slate-600 hover:bg-slate-50",
                 )}
               >
                 <StatusDot tone={item.severity === "urgent" ? "bad" : "warning"} isDark={isDark}>

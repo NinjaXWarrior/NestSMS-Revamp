@@ -31,7 +31,7 @@ export function RouteHealthPanel({
       className={cn(
         "flex min-w-0 flex-col rounded-xl border p-3.5",
         isDark
-          ? "border-slate-800 bg-slate-900/90 text-slate-100"
+          ? "border-white/10 bg-[#191919] text-[#efefef]"
           : "border-slate-200/90 bg-white text-slate-900",
       )}
     >
@@ -67,7 +67,7 @@ export function RouteHealthPanel({
               className={cn(
                 "border-b",
                 isDark
-                  ? "border-slate-800 bg-slate-800/50 text-slate-400"
+                  ? "border-[#3c3c3c] bg-[#2d2d30]/60 text-[#a1a1aa]"
                   : "border-slate-200/80 bg-slate-50 text-slate-500",
               )}
             >
@@ -85,13 +85,13 @@ export function RouteHealthPanel({
               </th>
             </tr>
           </thead>
-          <tbody className={cn("divide-y", isDark ? "divide-slate-800/80" : "divide-slate-100")}>
+          <tbody className={cn("divide-y", isDark ? "divide-[#2d2d30]" : "divide-slate-100")}>
             {filteredRows.map((row) => (
               <tr
                 key={row.id}
                 className={cn(
                   "transition-colors",
-                  isDark ? "hover:bg-slate-800/40" : "hover:bg-slate-50/80",
+                  isDark ? "hover:bg-[#2d2d30]/50" : "hover:bg-slate-50/80",
                 )}
               >
                 <td className="px-2 py-1.5 font-medium whitespace-nowrap">
@@ -118,14 +118,14 @@ export function RouteHealthPanel({
         <p
           className={cn(
             "py-6 text-center text-[11px]",
-            isDark ? "text-slate-500" : "text-slate-400",
+            isDark ? "text-[#a1a1aa]" : "text-slate-400",
           )}
         >
           No routes match your search.
         </p>
       ) : null}
 
-      <p className={cn("mt-auto pt-3 text-[10px]", isDark ? "text-slate-500" : "text-slate-400")}>
+      <p className={cn("mt-auto pt-3 text-[10px]", isDark ? "text-[#a1a1aa]" : "text-slate-400")}>
         Success rate · last 15 minutes · blocked clients excluded
       </p>
     </motion.section>

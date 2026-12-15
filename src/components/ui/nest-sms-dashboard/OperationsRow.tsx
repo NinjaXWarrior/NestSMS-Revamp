@@ -48,7 +48,7 @@ export function OperationsRow({
           <p
             className={cn(
               "mt-1.5 text-[10.5px] leading-snug",
-              isDark ? "text-slate-400" : "text-slate-500",
+              isDark ? "text-[#a1a1aa]" : "text-slate-500",
             )}
           >
             Current balance · blocked excluded
@@ -56,7 +56,7 @@ export function OperationsRow({
           <p
             className={cn(
               "mt-0.5 text-[10.5px] leading-snug",
-              isDark ? "text-slate-400" : "text-slate-500",
+              isDark ? "text-[#a1a1aa]" : "text-slate-500",
             )}
           >
             Shared billing wallets counted once
@@ -83,7 +83,7 @@ export function OperationsRow({
               {metrics.clientsBlocked} blocked
             </StatusDot>
           </div>
-          <p className={cn("mt-0.5 text-[10.5px]", isDark ? "text-slate-400" : "text-slate-500")}>
+          <p className={cn("mt-0.5 text-[10.5px]", isDark ? "text-[#a1a1aa]" : "text-slate-500")}>
             {metrics.clientsAddedLast30Days} added in last 30 days
           </p>
         </>
@@ -97,12 +97,12 @@ export function OperationsRow({
       targetView: "clients",
       details: (
         <div className="mt-1.5 space-y-0.5 text-[10.5px]">
-          <p className={isDark ? "text-slate-300" : "text-slate-600"}>
+          <p className={isDark ? "text-[#cccccc]" : "text-slate-600"}>
             <StatusDot tone="warning" isDark={isDark}>
               {metrics.kycAwaitingReview} awaiting review
             </StatusDot>
           </p>
-          <p className={isDark ? "text-slate-400" : "text-slate-500"}>
+          <p className={isDark ? "text-[#a1a1aa]" : "text-slate-500"}>
             <StatusDot tone="warning" isDark={isDark}>
               {metrics.kycAwaitingCustomer} awaiting customer action
             </StatusDot>
@@ -117,7 +117,7 @@ export function OperationsRow({
       value: metrics.pendingSenderIds,
       targetView: "routes",
       details: (
-        <p className={cn("mt-1.5 text-[10.5px]", isDark ? "text-slate-400" : "text-slate-500")}>
+        <p className={cn("mt-1.5 text-[10.5px]", isDark ? "text-[#a1a1aa]" : "text-slate-500")}>
           <StatusDot tone="warning" isDark={isDark}>
             Awaiting approval
           </StatusDot>
@@ -131,7 +131,7 @@ export function OperationsRow({
       value: metrics.messageRequests,
       targetView: "live-messages",
       details: (
-        <p className={cn("mt-1.5 text-[10.5px]", isDark ? "text-slate-400" : "text-slate-500")}>
+        <p className={cn("mt-1.5 text-[10.5px]", isDark ? "text-[#a1a1aa]" : "text-slate-500")}>
           <StatusDot tone="warning" isDark={isDark}>
             Awaiting review
           </StatusDot>
@@ -141,7 +141,7 @@ export function OperationsRow({
   ];
 
   return (
-    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
+    <div className="grid grid-cols-1 gap-2 @[640px]:grid-cols-2 @[768px]:grid-cols-3 @[1280px]:grid-cols-5">
       {cards.map((card) => {
         const IconComponent = card.icon;
         return (
@@ -157,7 +157,7 @@ export function OperationsRow({
             className={cn(
               "flex min-w-0 flex-col rounded-xl border p-2.5 transition-colors",
               isDark
-                ? "border-slate-800 bg-slate-900/90 text-slate-100"
+                ? "border-white/10 bg-[#191919] text-[#efefef]"
                 : "border-slate-200/90 bg-white text-slate-900",
             )}
           >
@@ -177,7 +177,7 @@ export function OperationsRow({
               type="button"
               onClick={() => card.targetView && onNavigate(card.targetView)}
               className={cn(
-                "focus-visible:outline-primary mt-2 text-left text-lg leading-tight font-bold tracking-tight transition-colors focus-visible:outline-2 xl:text-[19px]",
+                "focus-visible:outline-primary mt-2 text-left text-lg leading-tight font-bold tracking-tight transition-colors focus-visible:outline-2 @[1280px]:text-[19px]",
                 isDark ? "hover:text-[#4a94ec]" : "hover:text-primary",
               )}
             >

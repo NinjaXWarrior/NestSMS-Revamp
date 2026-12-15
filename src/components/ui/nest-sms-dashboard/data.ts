@@ -683,27 +683,6 @@ export const LIVE_MESSAGES: LiveMessageItem[] = [
 
 export const RESELLER_SHARED_ROUTES: ResellerSharedRouteRow[] = [
   { id: "sr-1", senderId: "NS_ALERT", status: "Active", createdAt: "Nov 4, 2026", isDefault: true },
-  {
-    id: "sr-2",
-    senderId: "AT_ALERT",
-    status: "Active",
-    createdAt: "Feb 19, 2026",
-    isDefault: false,
-  },
-  {
-    id: "sr-3",
-    senderId: "AWT_SMS",
-    status: "Active",
-    createdAt: "Jan 12, 2026",
-    isDefault: false,
-  },
-  {
-    id: "sr-4",
-    senderId: "NN_ALERT",
-    status: "Active",
-    createdAt: "Oct 8, 2026",
-    isDefault: false,
-  },
 ];
 
 export const RESELLER_DEDICATED_ROUTES: ResellerDedicatedRouteRow[] = [

@@ -158,7 +158,7 @@ export function LiveMessagesView({
   return (
     <div className="space-y-2.5">
       {/* Row 1: 7 Live Message KPI Summary Cards */}
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-7">
+      <div className="grid grid-cols-2 gap-2 @[640px]:grid-cols-4 @[1280px]:grid-cols-7">
         {kpiStats.map((stat) => {
           const IconComponent = stat.icon;
           return (
@@ -168,7 +168,7 @@ export function LiveMessagesView({
               className={cn(
                 "flex min-w-0 flex-col justify-between rounded-xl border p-2.5",
                 isDark
-                  ? "border-slate-800 bg-slate-900/90 text-slate-100"
+                  ? "border-white/10 bg-[#191919] text-[#efefef]"
                   : "border-slate-200/90 bg-white text-slate-900",
               )}
             >
@@ -176,7 +176,7 @@ export function LiveMessagesView({
                 <span
                   className={cn(
                     "truncate text-[9.5px] font-semibold tracking-wide uppercase",
-                    isDark ? "text-slate-400" : "text-slate-500",
+                    isDark ? "text-[#a1a1aa]" : "text-slate-500",
                   )}
                 >
                   {stat.label}
@@ -192,7 +192,7 @@ export function LiveMessagesView({
               <p
                 className={cn(
                   "mt-1 truncate text-[10px]",
-                  isDark ? "text-slate-400" : "text-slate-500",
+                  isDark ? "text-[#a1a1aa]" : "text-slate-500",
                 )}
               >
                 {stat.sublabel}
@@ -209,7 +209,7 @@ export function LiveMessagesView({
         className={cn(
           "rounded-xl border p-3.5",
           isDark
-            ? "border-slate-800 bg-slate-900/90 text-slate-100"
+            ? "border-white/10 bg-[#191919] text-[#efefef]"
             : "border-slate-200/90 bg-white text-slate-900",
         )}
       >
@@ -226,7 +226,7 @@ export function LiveMessagesView({
                     ? "border-[#4a94ec]/40 bg-[#4a94ec]/15 text-[#4a94ec]"
                     : "border-primary/40 bg-primary/10 text-primary"
                   : isDark
-                    ? "border-slate-700 bg-slate-950 text-slate-300 hover:bg-slate-800"
+                    ? "border-[#3c3c3c] bg-[#0a0a0a] text-[#cccccc] hover:bg-[#2d2d30]"
                     : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50",
               )}
             >
@@ -238,7 +238,7 @@ export function LiveMessagesView({
               <Search
                 className={cn(
                   "pointer-events-none absolute top-1/2 right-2.5 size-3.5 -translate-y-1/2",
-                  isDark ? "text-slate-500" : "text-slate-400",
+                  isDark ? "text-[#a1a1aa]" : "text-slate-400",
                 )}
                 aria-hidden="true"
               />
@@ -249,9 +249,9 @@ export function LiveMessagesView({
                 placeholder="Organization"
                 aria-label="Filter by organization"
                 className={cn(
-                  "focus-visible:border-primary h-8 w-36 rounded-lg border pr-8 pl-2.5 text-xs transition-colors outline-none sm:w-44",
+                  "focus-visible:border-primary h-8 w-36 rounded-lg border pr-8 pl-2.5 text-xs transition-colors outline-none @[640px]:w-44",
                   isDark
-                    ? "border-slate-700 bg-slate-950 text-slate-100 placeholder:text-slate-500"
+                    ? "border-[#3c3c3c] bg-[#0a0a0a] text-[#efefef] placeholder:text-[#a1a1aa]"
                     : "border-slate-200 bg-white text-slate-900 placeholder:text-slate-400",
                 )}
               />
@@ -265,7 +265,7 @@ export function LiveMessagesView({
               className={cn(
                 "inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors",
                 isDark
-                  ? "border-slate-700 bg-slate-950 text-slate-300 hover:bg-slate-800"
+                  ? "border-[#3c3c3c] bg-[#0a0a0a] text-[#cccccc] hover:bg-[#2d2d30]"
                   : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50",
               )}
             >
@@ -285,7 +285,7 @@ export function LiveMessagesView({
                     ? "text-emerald-400 hover:bg-emerald-500/10"
                     : "text-emerald-700 hover:bg-emerald-50"
                   : isDark
-                    ? "text-slate-400 hover:bg-slate-800"
+                    ? "text-[#a1a1aa] hover:bg-[#2d2d30]"
                     : "text-slate-500 hover:bg-slate-100",
               )}
             >
@@ -306,7 +306,7 @@ export function LiveMessagesView({
               className={cn(
                 "grid size-6.5 place-items-center rounded-md transition-colors",
                 isDark
-                  ? "text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+                  ? "text-[#a1a1aa] hover:bg-[#2d2d30] hover:text-[#efefef]"
                   : "text-slate-500 hover:bg-slate-100 hover:text-slate-800",
               )}
             >
@@ -316,7 +316,9 @@ export function LiveMessagesView({
               />
             </button>
 
-            <span className={cn("hidden sm:inline", isDark ? "text-slate-400" : "text-slate-500")}>
+            <span
+              className={cn("hidden @[640px]:inline", isDark ? "text-[#a1a1aa]" : "text-slate-500")}
+            >
               Updated just now
             </span>
           </div>
@@ -329,12 +331,12 @@ export function LiveMessagesView({
               ariaLabel="Filter messages by status"
               value={statusFilter}
               onChange={setStatusFilter}
-              trackClassName={isDark ? "bg-slate-800" : "bg-slate-100"}
+              trackClassName={isDark ? "bg-[#2d2d30]" : "bg-slate-100"}
               activePillClassName={isDark ? "bg-[#4a94ec]/25 shadow-xs" : "bg-white shadow-xs"}
               activeTextClassName={isDark ? "text-[#4a94ec]" : "text-primary"}
               idleTextClassName={
                 isDark
-                  ? "text-slate-400 hover:text-slate-200"
+                  ? "text-[#a1a1aa] hover:text-[#efefef]"
                   : "text-slate-600 hover:text-slate-900"
               }
               options={[
@@ -351,7 +353,7 @@ export function LiveMessagesView({
         <div
           className={cn(
             "mt-3 overflow-x-auto rounded-lg border",
-            isDark ? "border-slate-800" : "border-slate-200/90",
+            isDark ? "border-[#3c3c3c]" : "border-slate-200/90",
           )}
         >
           <table className="w-full min-w-[780px] border-collapse text-left text-xs">
@@ -361,7 +363,7 @@ export function LiveMessagesView({
                 className={cn(
                   "border-b",
                   isDark
-                    ? "border-slate-800 bg-slate-800/60 text-slate-400"
+                    ? "border-[#3c3c3c] bg-[#2d2d30]/70 text-[#a1a1aa]"
                     : "border-slate-200 bg-slate-50 text-slate-500",
                 )}
               >
@@ -395,18 +397,18 @@ export function LiveMessagesView({
                 </th>
               </tr>
             </thead>
-            <tbody className={cn("divide-y", isDark ? "divide-slate-800" : "divide-slate-100")}>
+            <tbody className={cn("divide-y", isDark ? "divide-[#2d2d30]" : "divide-slate-100")}>
               {filteredMessages.map((message, index) => (
                 <motion.tr
                   key={message.id}
                   custom={index}
                   variants={ROW_VARIANTS}
-                  className={isDark ? "hover:bg-slate-800/40" : "hover:bg-slate-50/80"}
+                  className={isDark ? "hover:bg-[#2d2d30]/50" : "hover:bg-slate-50/80"}
                 >
                   <td
                     className={cn(
                       "px-3 py-2 whitespace-nowrap tabular-nums",
-                      isDark ? "text-slate-400" : "text-slate-500",
+                      isDark ? "text-[#a1a1aa]" : "text-slate-500",
                     )}
                   >
                     {message.date}
@@ -434,7 +436,7 @@ export function LiveMessagesView({
                   <td
                     className={cn(
                       "max-w-[240px] truncate px-3 py-2",
-                      isDark ? "text-slate-300" : "text-slate-600",
+                      isDark ? "text-[#cccccc]" : "text-slate-600",
                     )}
                   >
                     <HighlightMatch text={message.preview} query={searchQuery} isDark={isDark} />
@@ -477,10 +479,10 @@ export function LiveMessagesView({
           {filteredMessages.length === 0 ? (
             <div className="flex flex-col items-center justify-center gap-2 py-12 text-center">
               <MessageSquare
-                className={cn("size-7", isDark ? "text-slate-600" : "text-slate-300")}
+                className={cn("size-7", isDark ? "text-[#a1a1aa]/50" : "text-slate-300")}
                 aria-hidden="true"
               />
-              <p className={cn("text-xs", isDark ? "text-slate-400" : "text-slate-500")}>
+              <p className={cn("text-xs", isDark ? "text-[#a1a1aa]" : "text-slate-500")}>
                 No messages found.
               </p>
             </div>
@@ -530,7 +532,7 @@ export function RoutesDetailView({
       className={cn(
         "rounded-xl border p-3.5",
         isDark
-          ? "border-slate-800 bg-slate-900/90 text-slate-100"
+          ? "border-white/10 bg-[#191919] text-[#efefef]"
           : "border-slate-200/90 bg-white text-slate-900",
       )}
     >
@@ -540,11 +542,11 @@ export function RoutesDetailView({
           ariaLabel="Switch route type"
           value={activeTab}
           onChange={onTabChange}
-          trackClassName={isDark ? "bg-slate-800" : "bg-slate-100"}
+          trackClassName={isDark ? "bg-[#2d2d30]" : "bg-slate-100"}
           activePillClassName={isDark ? "bg-[#4a94ec]/25 shadow-xs" : "bg-white shadow-xs"}
           activeTextClassName={isDark ? "text-[#4a94ec]" : "text-primary"}
           idleTextClassName={
-            isDark ? "text-slate-400 hover:text-slate-200" : "text-slate-600 hover:text-slate-900"
+            isDark ? "text-[#a1a1aa] hover:text-[#efefef]" : "text-slate-600 hover:text-slate-900"
           }
           options={[
             { value: "shared", label: "Shared" },
@@ -564,7 +566,7 @@ export function RoutesDetailView({
                   ? "border-[#4a94ec]/50 bg-[#4a94ec]/15 text-[#4a94ec]"
                   : "border-primary/40 bg-primary/10 text-primary"
                 : isDark
-                  ? "border-slate-700 bg-slate-950 text-slate-300 hover:bg-slate-800"
+                  ? "border-[#3c3c3c] bg-[#0a0a0a] text-[#cccccc] hover:bg-[#2d2d30]"
                   : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50",
             )}
           >
@@ -592,7 +594,7 @@ export function RoutesDetailView({
         <div
           className={cn(
             "mt-3 overflow-x-auto rounded-lg border",
-            isDark ? "border-slate-800" : "border-slate-200/90",
+            isDark ? "border-[#3c3c3c]" : "border-slate-200/90",
           )}
         >
           <table className="w-full min-w-[520px] border-collapse text-left text-xs">
@@ -602,7 +604,7 @@ export function RoutesDetailView({
                 className={cn(
                   "border-b",
                   isDark
-                    ? "border-slate-800 bg-slate-800/60 text-slate-400"
+                    ? "border-[#3c3c3c] bg-[#2d2d30]/70 text-[#a1a1aa]"
                     : "border-slate-200 bg-slate-50 text-slate-500",
                 )}
               >
@@ -624,11 +626,11 @@ export function RoutesDetailView({
                 </th>
               </tr>
             </thead>
-            <tbody className={cn("divide-y", isDark ? "divide-slate-800" : "divide-slate-100")}>
+            <tbody className={cn("divide-y", isDark ? "divide-[#2d2d30]" : "divide-slate-100")}>
               {sharedRoutes.map((route) => (
                 <tr
                   key={route.id}
-                  className={isDark ? "hover:bg-slate-800/40" : "hover:bg-slate-50/80"}
+                  className={isDark ? "hover:bg-[#2d2d30]/50" : "hover:bg-slate-50/80"}
                 >
                   <td className="px-3 py-2.5 font-semibold whitespace-nowrap">
                     <HighlightMatch text={route.senderId} query={searchQuery} isDark={isDark} />
@@ -648,7 +650,7 @@ export function RoutesDetailView({
                   <td
                     className={cn(
                       "px-3 py-2.5 whitespace-nowrap",
-                      isDark ? "text-slate-300" : "text-slate-700",
+                      isDark ? "text-[#cccccc]" : "text-slate-700",
                     )}
                   >
                     {route.createdAt}
@@ -656,7 +658,7 @@ export function RoutesDetailView({
                   <td
                     className={cn(
                       "px-3 py-2.5 whitespace-nowrap",
-                      isDark ? "text-slate-300" : "text-slate-700",
+                      isDark ? "text-[#cccccc]" : "text-slate-700",
                     )}
                   >
                     {route.isDefault ? "Yes" : "No"}
@@ -670,7 +672,7 @@ export function RoutesDetailView({
         <div
           className={cn(
             "mt-3 overflow-x-auto rounded-lg border",
-            isDark ? "border-slate-800" : "border-slate-200/90",
+            isDark ? "border-[#3c3c3c]" : "border-slate-200/90",
           )}
         >
           <table className="w-full min-w-[600px] border-collapse text-left text-xs">
@@ -680,7 +682,7 @@ export function RoutesDetailView({
                 className={cn(
                   "border-b",
                   isDark
-                    ? "border-slate-800 bg-slate-800/60 text-slate-400"
+                    ? "border-[#3c3c3c] bg-[#2d2d30]/70 text-[#a1a1aa]"
                     : "border-slate-200 bg-slate-50 text-slate-500",
                 )}
               >
@@ -707,11 +709,11 @@ export function RoutesDetailView({
                 </th>
               </tr>
             </thead>
-            <tbody className={cn("divide-y", isDark ? "divide-slate-800" : "divide-slate-100")}>
+            <tbody className={cn("divide-y", isDark ? "divide-[#2d2d30]" : "divide-slate-100")}>
               {dedicatedRoutes.map((route) => (
                 <tr
                   key={route.id}
-                  className={isDark ? "hover:bg-slate-800/40" : "hover:bg-slate-50/80"}
+                  className={isDark ? "hover:bg-[#2d2d30]/50" : "hover:bg-slate-50/80"}
                 >
                   <td className="px-3 py-2.5 font-medium whitespace-nowrap">
                     <HighlightMatch
@@ -726,7 +728,7 @@ export function RoutesDetailView({
                   <td
                     className={cn(
                       "px-3 py-2.5 whitespace-nowrap",
-                      isDark ? "text-slate-300" : "text-slate-600",
+                      isDark ? "text-[#cccccc]" : "text-slate-600",
                     )}
                   >
                     {route.allocation}
@@ -750,7 +752,7 @@ export function RoutesDetailView({
                   <td
                     className={cn(
                       "px-3 py-2.5 whitespace-nowrap",
-                      isDark ? "text-slate-300" : "text-slate-700",
+                      isDark ? "text-[#cccccc]" : "text-slate-700",
                     )}
                   >
                     {route.createdAt}
@@ -763,10 +765,10 @@ export function RoutesDetailView({
           {dedicatedRoutes.length === 0 ? (
             <div className="flex flex-col items-center justify-center gap-2 py-12 text-center">
               <IdCard
-                className={cn("size-7", isDark ? "text-slate-600" : "text-slate-300")}
+                className={cn("size-7", isDark ? "text-[#a1a1aa]/50" : "text-slate-300")}
                 aria-hidden="true"
               />
-              <p className={cn("text-xs", isDark ? "text-slate-400" : "text-slate-500")}>
+              <p className={cn("text-xs", isDark ? "text-[#a1a1aa]" : "text-slate-500")}>
                 No dedicated sender ID requests found.
               </p>
             </div>
@@ -835,7 +837,7 @@ export function ClientsDirectoryView({
       className={cn(
         "rounded-xl border p-3.5",
         isDark
-          ? "border-slate-800 bg-slate-900/90 text-slate-100"
+          ? "border-white/10 bg-[#191919] text-[#efefef]"
           : "border-slate-200/90 bg-white text-slate-900",
       )}
     >
@@ -849,11 +851,11 @@ export function ClientsDirectoryView({
               onTabChange(nextTab);
               setSelectedIds([]);
             }}
-            trackClassName={isDark ? "bg-slate-800" : "bg-slate-100"}
+            trackClassName={isDark ? "bg-[#2d2d30]" : "bg-slate-100"}
             activePillClassName={isDark ? "bg-[#4a94ec]/25 shadow-xs" : "bg-white shadow-xs"}
             activeTextClassName={isDark ? "text-[#4a94ec]" : "text-primary"}
             idleTextClassName={
-              isDark ? "text-slate-400 hover:text-slate-200" : "text-slate-600 hover:text-slate-900"
+              isDark ? "text-[#a1a1aa] hover:text-[#efefef]" : "text-slate-600 hover:text-slate-900"
             }
             options={[
               { value: "business", label: "Business" },
@@ -871,7 +873,7 @@ export function ClientsDirectoryView({
                   ? "border-[#4a94ec]/40 bg-[#4a94ec]/15 text-[#4a94ec]"
                   : "border-primary/40 bg-primary/10 text-primary"
                 : isDark
-                  ? "border-slate-700 bg-slate-950 text-slate-300 hover:bg-slate-800"
+                  ? "border-[#3c3c3c] bg-[#0a0a0a] text-[#cccccc] hover:bg-[#2d2d30]"
                   : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50",
             )}
           >
@@ -885,7 +887,7 @@ export function ClientsDirectoryView({
             className={cn(
               "inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors",
               isDark
-                ? "border-slate-700 bg-slate-950 text-slate-300 hover:bg-slate-800"
+                ? "border-[#3c3c3c] bg-[#0a0a0a] text-[#cccccc] hover:bg-[#2d2d30]"
                 : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50",
             )}
           >
@@ -913,7 +915,7 @@ export function ClientsDirectoryView({
       <div
         className={cn(
           "mt-3 overflow-x-auto rounded-lg border",
-          isDark ? "border-slate-800" : "border-slate-200/90",
+          isDark ? "border-[#3c3c3c]" : "border-slate-200/90",
         )}
       >
         <table className="w-full min-w-[860px] border-collapse text-left text-xs">
@@ -925,7 +927,7 @@ export function ClientsDirectoryView({
               className={cn(
                 "border-b",
                 isDark
-                  ? "border-slate-800 bg-slate-800/60 text-slate-400"
+                  ? "border-[#3c3c3c] bg-[#2d2d30]/70 text-[#a1a1aa]"
                   : "border-slate-200 bg-slate-50 text-slate-500",
               )}
             >
@@ -941,7 +943,7 @@ export function ClientsDirectoryView({
                     allVisibleSelected
                       ? "border-primary bg-primary text-white"
                       : isDark
-                        ? "border-slate-600 bg-slate-900"
+                        ? "border-[#3c3c3c] bg-[#0a0a0a]"
                         : "border-slate-300 bg-white",
                   )}
                 >
@@ -984,13 +986,13 @@ export function ClientsDirectoryView({
               </th>
             </tr>
           </thead>
-          <tbody className={cn("divide-y", isDark ? "divide-slate-800" : "divide-slate-100")}>
+          <tbody className={cn("divide-y", isDark ? "divide-[#2d2d30]" : "divide-slate-100")}>
             {clients.map((client) => {
               const isChecked = selectedIds.includes(client.id);
               return (
                 <tr
                   key={client.id}
-                  className={isDark ? "hover:bg-slate-800/40" : "hover:bg-slate-50/80"}
+                  className={isDark ? "hover:bg-[#2d2d30]/50" : "hover:bg-slate-50/80"}
                 >
                   <td className="px-3 py-2.5">
                     <button
@@ -1004,7 +1006,7 @@ export function ClientsDirectoryView({
                         isChecked
                           ? "border-primary bg-primary text-white"
                           : isDark
-                            ? "border-slate-600 bg-slate-900"
+                            ? "border-[#3c3c3c] bg-[#0a0a0a]"
                             : "border-slate-300 bg-white",
                       )}
                     >
@@ -1024,7 +1026,7 @@ export function ClientsDirectoryView({
                   <td
                     className={cn(
                       "max-w-[165px] truncate px-2.5 py-2.5",
-                      isDark ? "text-slate-300" : "text-slate-600",
+                      isDark ? "text-[#cccccc]" : "text-slate-600",
                     )}
                   >
                     <HighlightMatch text={client.email} query={searchQuery} isDark={isDark} />
@@ -1035,7 +1037,7 @@ export function ClientsDirectoryView({
                   <td className="px-2.5 py-2.5 whitespace-nowrap tabular-nums">
                     <span className="font-medium">{client.creditsLabel}</span>
                     {client.balanceLabel ? (
-                      <span className={cn("ml-1.5", isDark ? "text-slate-400" : "text-slate-500")}>
+                      <span className={cn("ml-1.5", isDark ? "text-[#a1a1aa]" : "text-slate-500")}>
                         {client.balanceLabel}
                       </span>
                     ) : null}
@@ -1065,7 +1067,7 @@ export function ClientsDirectoryView({
                       className={cn(
                         "inline-flex size-6 items-center justify-center rounded-md transition-colors",
                         isDark
-                          ? "text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+                          ? "text-[#a1a1aa] hover:bg-[#2d2d30] hover:text-[#efefef]"
                           : "text-slate-500 hover:bg-slate-100 hover:text-slate-800",
                       )}
                     >
@@ -1082,7 +1084,7 @@ export function ClientsDirectoryView({
           <p
             className={cn(
               "py-10 text-center text-xs",
-              isDark ? "text-slate-400" : "text-slate-500",
+              isDark ? "text-[#a1a1aa]" : "text-slate-500",
             )}
           >
             No matching {activeTab === "business" ? "business clients" : "reseller accounts"} found.

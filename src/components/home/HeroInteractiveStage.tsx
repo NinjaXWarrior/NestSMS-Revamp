@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import {
   Building2,
   FileText,
@@ -24,6 +24,36 @@ import NestSmsDashboard, {
 } from "@/components/ui/nest-sms-dashboard";
 import { EASE_OUT } from "@/components/ui/nest-sms-dashboard/MotionPrimitives";
 import { cn } from "@/lib/utils";
+
+// The dashboard always renders at this desktop size and is scaled to fit, so every screen
+// sees the desktop layout. Its breakpoints are container queries against this width.
+const DESKTOP_W = 1280;
+const DESKTOP_H = 720;
+
+function DesktopScale({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setScale(el.clientWidth / DESKTOP_W));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div
+      ref={ref}
+      className="relative aspect-video w-full overflow-hidden rounded-xl sm:rounded-2xl"
+    >
+      <div
+        className="@container absolute top-0 left-0 origin-top-left"
+        style={{ width: DESKTOP_W, height: DESKTOP_H, transform: `scale(${scale})` }}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
 
 interface PerspectiveTab<T extends string> {
   id: T;
@@ -125,7 +155,7 @@ export default function HeroInteractiveStage() {
 
   return (
     <div className="relative mx-auto mt-10 w-full max-w-[1380px] px-3 sm:mt-12 sm:px-6 lg:px-8">
-      <div className="mb-4 flex flex-col items-center justify-center gap-3 lg:flex-row lg:justify-between">
+      <div className="mb-4 hidden flex-col items-center justify-center gap-3 sm:flex lg:flex-row lg:justify-between">
         {/* Prominent Reseller ↔ Client Portal Switch */}
         <div
           role="group"
@@ -183,7 +213,7 @@ export default function HeroInteractiveStage() {
               ? "Explore Nest SMS client portal views"
               : "Explore Nest SMS reseller portal views"
           }
-          className="inline-flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-full border border-slate-200/90 bg-white/90 p-1 shadow-sm backdrop-blur-md"
+          className="inline-flex max-w-full flex-wrap items-center justify-center gap-1 rounded-3xl border border-slate-200/90 bg-white/90 p-1 shadow-sm backdrop-blur-md sm:rounded-full"
         >
           {activeTabs.map((tab, index) => {
             const isSelected = activeTabId === tab.id;
@@ -248,42 +278,35 @@ export default function HeroInteractiveStage() {
         <div
           role="tabpanel"
           aria-labelledby={tabDomId(activeTabId)}
-          className="mx-auto w-full max-w-[393px] overflow-hidden rounded-[36px] border-[3px] border-slate-800/85 bg-white/95 p-2 shadow-[0_28px_70px_-24px_rgba(15,23,42,0.28)] backdrop-blur-sm md:mx-0 md:max-w-none md:rounded-[22px] md:border md:border-slate-200/90 md:bg-white/85 md:p-2 md:shadow-[0_28px_70px_-24px_rgba(15,23,42,0.22)]"
+          className="w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-white/85 p-1.5 shadow-[0_28px_70px_-24px_rgba(15,23,42,0.22)] backdrop-blur-sm sm:rounded-[22px] sm:p-2"
         >
-          {/* Mobile iPhone 17 Status Strip */}
-          <div className="mb-1.5 flex items-center justify-between px-3 pt-1 text-[11px] font-semibold text-slate-900 md:hidden">
-            <span>9:41</span>
-            <span
-              aria-hidden="true"
-              className="h-4.5 w-24 rounded-full bg-slate-950 shadow-inner"
-            />
-            <span className="text-[10px] tracking-tight text-slate-700">5G</span>
-          </div>
-
-          {/* Desktop Browser Chrome Bar */}
-          <div className="mb-1.5 hidden items-center justify-between gap-3 rounded-t-2xl border border-slate-200/70 bg-slate-50/90 px-4 py-2 md:flex">
-            <div aria-hidden="true" className="flex items-center gap-1.5">
+          {/* Browser Chrome Bar */}
+          <div className="mb-1.5 flex items-center justify-between gap-2 rounded-t-xl border border-slate-200/70 bg-slate-50/90 px-2.5 py-1.5 sm:gap-3 sm:rounded-t-2xl sm:px-4 sm:py-2">
+            <div aria-hidden="true" className="flex shrink-0 items-center gap-1.5">
               <span className="size-2.5 rounded-full bg-rose-400/80" />
               <span className="size-2.5 rounded-full bg-amber-400/80" />
               <span className="size-2.5 rounded-full bg-emerald-400/80" />
             </div>
 
-            <div className="flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-0.5 text-[11px] font-medium text-slate-500 shadow-2xs">
-              <Lock className="size-3 text-emerald-600" aria-hidden="true" />
+            <div className="flex min-w-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-[10.5px] font-medium text-slate-500 shadow-2xs sm:px-3 sm:text-[11px]">
+              <Lock className="size-3 shrink-0 text-emerald-600" aria-hidden="true" />
               <span className="truncate">{isClientPortal ? clientUrlPath : resellerUrlPath}</span>
             </div>
 
-            <span className="bg-primary/10 text-primary ring-primary/20 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1">
+            <span className="bg-primary/10 text-primary ring-primary/20 inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-0.5 text-[10.5px] font-semibold ring-1 sm:px-2.5 sm:text-[11px]">
               <span
                 aria-hidden="true"
                 className="size-1.5 rounded-full bg-emerald-500 motion-safe:animate-pulse"
               />
-              {isClientPortal ? "Client View" : "Reseller View"}
+              <span className="hidden sm:inline">
+                {isClientPortal ? "Client View" : "Reseller View"}
+              </span>
+              <span className="sm:hidden">{isClientPortal ? "Client" : "Reseller"}</span>
             </span>
           </div>
 
-          {/* Fixed 16:9 Desktop Viewport / iPhone 17 Portrait Viewport with Internal Scroll */}
-          <div className="aspect-[393/852] max-h-[80svh] w-full overflow-hidden rounded-[26px] md:aspect-video md:max-h-none md:rounded-2xl">
+          {/* Dashboard: desktop layout at every screen size, scaled to fit; scrolls inside */}
+          <DesktopScale>
             <NestSmsDashboard
               portalMode={portalMode}
               onPortalModeChange={handlePortalSwitch}
@@ -295,14 +318,9 @@ export default function HeroInteractiveStage() {
               onClientsTabChange={setClientsTab}
               clientView={clientView}
               onClientViewChange={setClientView}
-              className="h-full rounded-[26px] md:rounded-2xl"
+              className="h-full rounded-2xl"
             />
-          </div>
-
-          {/* Mobile iPhone Home Indicator */}
-          <div aria-hidden="true" className="mt-2 flex justify-center pb-0.5 md:hidden">
-            <span className="h-1 w-28 rounded-full bg-slate-900/80" />
-          </div>
+          </DesktopScale>
         </div>
       </motion.div>
     </div>

@@ -100,7 +100,7 @@ export function SmsTrafficPanel({
       className={cn(
         "flex min-w-0 flex-col rounded-xl border p-3.5",
         isDark
-          ? "border-slate-800 bg-slate-900/90 text-slate-100"
+          ? "border-white/10 bg-[#191919] text-[#efefef]"
           : "border-slate-200/90 bg-white text-slate-900",
       )}
     >
@@ -122,11 +122,11 @@ export function SmsTrafficPanel({
           ariaLabel="Filter traffic by carrier"
           value={isRevenueMode ? "all" : carrier}
           onChange={setCarrier}
-          trackClassName={isDark ? "bg-slate-800" : "bg-slate-100"}
+          trackClassName={isDark ? "bg-[#2d2d30]" : "bg-slate-100"}
           activePillClassName={isDark ? "bg-[#4a94ec]/25 shadow-xs" : "bg-white shadow-xs"}
           activeTextClassName={isDark ? "text-[#4a94ec]" : "text-primary"}
           idleTextClassName={
-            isDark ? "text-slate-400 hover:text-slate-200" : "text-slate-600 hover:text-slate-900"
+            isDark ? "text-[#a1a1aa] hover:text-[#efefef]" : "text-slate-600 hover:text-slate-900"
           }
           options={[
             { value: "all", label: "All" },
@@ -146,13 +146,13 @@ export function SmsTrafficPanel({
             setMetric(nextMetric);
             if (nextMetric === "revenue") setCarrier("all");
           }}
-          trackClassName={isDark ? "bg-slate-800" : "bg-slate-100"}
+          trackClassName={isDark ? "bg-[#2d2d30]" : "bg-slate-100"}
           activePillClassName={
             isDark ? "bg-[#4a94ec]/25 shadow-xs" : "bg-primary/10 ring-1 ring-primary/20"
           }
           activeTextClassName={isDark ? "text-[#4a94ec]" : "text-primary"}
           idleTextClassName={
-            isDark ? "text-slate-400 hover:text-slate-200" : "text-slate-600 hover:text-slate-900"
+            isDark ? "text-[#a1a1aa] hover:text-[#efefef]" : "text-slate-600 hover:text-slate-900"
           }
           options={[
             { value: "messages", label: "Messages" },
@@ -172,13 +172,13 @@ export function SmsTrafficPanel({
             }
             setPeriod(nextValue);
           }}
-          trackClassName={isDark ? "bg-slate-800" : "bg-slate-100"}
+          trackClassName={isDark ? "bg-[#2d2d30]" : "bg-slate-100"}
           activePillClassName={
             isDark ? "bg-[#4a94ec]/25 shadow-xs" : "bg-primary/10 ring-1 ring-primary/20"
           }
           activeTextClassName={isDark ? "text-[#4a94ec]" : "text-primary"}
           idleTextClassName={
-            isDark ? "text-slate-400 hover:text-slate-200" : "text-slate-600 hover:text-slate-900"
+            isDark ? "text-[#a1a1aa] hover:text-[#efefef]" : "text-slate-600 hover:text-slate-900"
           }
           options={[
             { value: "today", label: "Today" },
@@ -194,7 +194,7 @@ export function SmsTrafficPanel({
           aria-hidden="true"
           className={cn(
             "flex h-[calc(100%-22px)] w-9 shrink-0 flex-col justify-between text-right text-[10px] tabular-nums",
-            isDark ? "text-slate-500" : "text-slate-400",
+            isDark ? "text-[#a1a1aa]" : "text-slate-400",
           )}
         >
           {yAxisTicks.map((tick) => (
@@ -206,7 +206,7 @@ export function SmsTrafficPanel({
           className="relative flex flex-1 flex-col"
           onMouseLeave={() => setActiveBucketIndex(null)}
         >
-          <div className="relative flex flex-1 items-end gap-1.5 sm:gap-2.5">
+          <div className="relative flex flex-1 items-end gap-1.5 @[640px]:gap-2.5">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 flex flex-col justify-between"
@@ -216,7 +216,7 @@ export function SmsTrafficPanel({
                   key={tick}
                   className={cn(
                     "w-full border-b border-dashed",
-                    isDark ? "border-slate-800" : "border-slate-200/80",
+                    isDark ? "border-[#2d2d30]" : "border-slate-200/80",
                   )}
                 />
               ))}
@@ -239,7 +239,7 @@ export function SmsTrafficPanel({
                   onBlur={() => setActiveBucketIndex(null)}
                   className={cn(
                     "focus-visible:outline-primary group relative z-10 flex h-full flex-1 flex-col justify-end rounded-t-md px-0.5 transition-colors focus-visible:outline-2",
-                    isSelected ? (isDark ? "bg-slate-800/60" : "bg-primary/10") : "bg-transparent",
+                    isSelected ? (isDark ? "bg-[#2d2d30]/70" : "bg-primary/10") : "bg-transparent",
                   )}
                 >
                   <motion.div
@@ -280,7 +280,7 @@ export function SmsTrafficPanel({
             })}
           </div>
 
-          <div className="mt-1.5 flex gap-1.5 sm:gap-2.5">
+          <div className="mt-1.5 flex gap-1.5 @[640px]:gap-2.5">
             {buckets.map((bucket, index) => (
               <span
                 key={bucket.bucket}
@@ -291,7 +291,7 @@ export function SmsTrafficPanel({
                       ? "font-semibold text-[#4a94ec]"
                       : "text-primary font-semibold"
                     : isDark
-                      ? "text-slate-500"
+                      ? "text-[#a1a1aa]"
                       : "text-slate-500",
                 )}
               >
@@ -310,7 +310,7 @@ export function SmsTrafficPanel({
                 className={cn(
                   "pointer-events-none absolute top-0 right-2 z-30 rounded-lg border px-2.5 py-2 text-[10.5px] shadow-lg",
                   isDark
-                    ? "border-slate-700 bg-slate-900/95 text-slate-100"
+                    ? "border-[#3c3c3c] bg-[#1c1c1c] text-[#efefef]"
                     : "border-slate-200 bg-white/95 text-slate-900",
                 )}
               >
@@ -337,7 +337,7 @@ export function SmsTrafficPanel({
                     ) : null}
                     {activeBucket.other > 0 ? (
                       <p className="flex items-center justify-between gap-3">
-                        <span className="text-slate-400">Other</span>
+                        <span className="text-[#a1a1aa]">Other</span>
                         <span className="font-medium">
                           {formatCompactNumber(activeBucket.other)}
                         </span>
@@ -357,7 +357,7 @@ export function SmsTrafficPanel({
             key={item.key}
             className={cn(
               "inline-flex items-center gap-1.5",
-              isDark ? "text-slate-400" : "text-slate-500",
+              isDark ? "text-[#a1a1aa]" : "text-slate-500",
             )}
           >
             <span aria-hidden="true" className={cn("size-2 rounded-full", item.colorClass)} />

@@ -14,7 +14,7 @@ export function DisclosurePanel({ isDark }: { isDark: boolean }) {
       className={cn(
         "flex h-full min-w-0 flex-col justify-between rounded-xl border p-3.5 transition-colors",
         isDark
-          ? "border-slate-800 bg-slate-900/90 text-slate-100"
+          ? "border-white/10 bg-[#191919] text-[#efefef]"
           : "border-slate-200/90 bg-white text-slate-900",
       )}
     >
@@ -32,7 +32,7 @@ export function DisclosurePanel({ isDark }: { isDark: boolean }) {
         </div>
 
         <div className="space-y-0.5">
-          <p className={cn("text-[11px]", isDark ? "text-slate-400" : "text-slate-500")}>
+          <p className={cn("text-[11px]", isDark ? "text-[#a1a1aa]" : "text-slate-500")}>
             SMS Rate
           </p>
           <p className="text-[13px] font-semibold tabular-nums">{RESELLER_DISCLOSURE.smsRate}</p>
@@ -42,12 +42,12 @@ export function DisclosurePanel({ isDark }: { isDark: boolean }) {
           <h4 className="text-[13px] font-semibold tracking-tight">KYC Registered Under</h4>
 
           <div className="space-y-0.5">
-            <p className={cn("text-[11px]", isDark ? "text-slate-400" : "text-slate-500")}>Name</p>
+            <p className={cn("text-[11px]", isDark ? "text-[#a1a1aa]" : "text-slate-500")}>Name</p>
             <p className="text-[12.5px] font-medium">{RESELLER_DISCLOSURE.kycName}</p>
           </div>
 
           <div className="space-y-0.5">
-            <p className={cn("text-[11px]", isDark ? "text-slate-400" : "text-slate-500")}>Email</p>
+            <p className={cn("text-[11px]", isDark ? "text-[#a1a1aa]" : "text-slate-500")}>Email</p>
             <p className="text-[12.5px] font-medium break-all">{RESELLER_DISCLOSURE.kycEmail}</p>
           </div>
         </div>
@@ -60,14 +60,14 @@ export function DisclosurePanel({ isDark }: { isDark: boolean }) {
         )}
       >
         <div className="space-y-0.5">
-          <p className={cn("text-[11px]", isDark ? "text-slate-400" : "text-slate-600")}>
+          <p className={cn("text-[11px]", isDark ? "text-[#a1a1aa]" : "text-slate-600")}>
             Account Manager
           </p>
           <p className="text-[12.5px] font-semibold">{RESELLER_DISCLOSURE.accountManagerName}</p>
         </div>
 
         <div className="mt-2 space-y-0.5">
-          <p className={cn("text-[11px]", isDark ? "text-slate-400" : "text-slate-600")}>
+          <p className={cn("text-[11px]", isDark ? "text-[#a1a1aa]" : "text-slate-600")}>
             Manager&apos;s Number
           </p>
           <p className="text-[12.5px] font-semibold tabular-nums">
