@@ -141,7 +141,7 @@ export function OperationsRow({
   ];
 
   return (
-    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
+    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
       {cards.map((card) => {
         const IconComponent = card.icon;
         return (
@@ -155,29 +155,29 @@ export function OperationsRow({
             }
             aria-label={card.title}
             className={cn(
-              "flex min-w-0 flex-col rounded-xl border p-3 transition-colors",
+              "flex min-w-0 flex-col rounded-xl border p-2.5 transition-colors",
               isDark
                 ? "border-slate-800 bg-slate-900/90 text-slate-100"
                 : "border-slate-200/90 bg-white text-slate-900",
             )}
           >
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2">
               <span
                 className={cn(
-                  "flex size-7 shrink-0 items-center justify-center rounded-full",
+                  "flex size-6.5 shrink-0 items-center justify-center rounded-full",
                   isDark ? "bg-[#4a94ec]/15 text-[#4a94ec]" : "bg-primary/10 text-primary",
                 )}
               >
                 <IconComponent className="size-3.5" aria-hidden="true" />
               </span>
-              <h3 className="truncate text-[12px] font-medium">{card.title}</h3>
+              <h3 className="truncate text-[11.5px] font-medium">{card.title}</h3>
             </div>
 
             <button
               type="button"
               onClick={() => card.targetView && onNavigate(card.targetView)}
               className={cn(
-                "focus-visible:outline-primary mt-2.5 text-left text-xl leading-tight font-bold tracking-tight transition-colors focus-visible:outline-2",
+                "focus-visible:outline-primary mt-2 text-left text-lg leading-tight font-bold tracking-tight transition-colors focus-visible:outline-2 xl:text-[19px]",
                 isDark ? "hover:text-[#4a94ec]" : "hover:text-primary",
               )}
             >

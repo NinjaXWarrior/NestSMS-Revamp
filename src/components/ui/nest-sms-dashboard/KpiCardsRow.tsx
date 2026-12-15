@@ -15,6 +15,7 @@ import {
   ALL_CLIENTS_MULTIPLIER,
   formatCompactNumber,
   KPI_CARDS,
+  RESELLER_WALLET_BALANCE,
   type ClientScope,
   type DashboardPeriod,
   type DashboardView,
@@ -174,7 +175,7 @@ function MetricCardItem({
   onNavigate: (view: DashboardView) => void;
   onShowToast: (message: string) => void;
 }) {
-  const [period, setPeriod] = useState<DashboardPeriod>("year");
+  const [period, setPeriod] = useState<DashboardPeriod>("month");
   const [hoveredSparkIndex, setHoveredSparkIndex] = useState<number | null>(null);
   const shouldReduceMotion = useReducedMotion();
 
@@ -231,9 +232,14 @@ function MetricCardItem({
       </div>
 
       <div className="mt-3 flex items-end justify-between gap-2">
-        <p className="text-[22px] leading-none font-bold tracking-tight sm:text-2xl">
-          <AnimatedCompactValue value={scaledValue} isCurrency={card.isCurrency} />
-        </p>
+        <div>
+          {card.key === "credits" ? (
+            <p className="mb-1 text-[11px] font-medium text-white/85">Credits used</p>
+          ) : null}
+          <p className="text-[22px] leading-none font-bold tracking-tight sm:text-2xl">
+            <AnimatedCompactValue value={scaledValue} isCurrency={card.isCurrency} />
+          </p>
+        </div>
 
         <div
           className="relative flex h-8 w-22 shrink-0 items-end gap-[3px]"
@@ -302,20 +308,37 @@ function MetricCardItem({
         </div>
       </div>
 
-      <p className={cn("mt-2.5 truncate text-[11px] font-medium", appearance.subText)}>
-        {card.detailText(scaledValue, scope)}
-      </p>
-      <p className={cn("mt-0.5 flex items-center gap-1 text-[10.5px]", appearance.deltaText)}>
-        <span
-          className={cn(
-            "font-semibold",
-            card.isInverted ? "text-emerald-200" : isDark ? "text-emerald-400" : "text-emerald-600",
-          )}
-        >
-          +{snapshot.changePercent.toFixed(1)}%
-        </span>
-        <span>vs previous period</span>
-      </p>
+      {card.key === "credits" ? (
+        <>
+          <p className="mt-2 truncate text-[11px] font-medium text-white/95 tabular-nums">
+            Wallet balance: {RESELLER_WALLET_BALANCE.walletBalance}
+          </p>
+          <p className="mt-0.5 truncate text-[10.5px] text-white/85 tabular-nums">
+            Credits balance: {RESELLER_WALLET_BALANCE.creditsBalance}
+          </p>
+        </>
+      ) : (
+        <>
+          <p className={cn("mt-2.5 truncate text-[11px] font-medium", appearance.subText)}>
+            {card.detailText(scaledValue, scope)}
+          </p>
+          <p className={cn("mt-0.5 flex items-center gap-1 text-[10.5px]", appearance.deltaText)}>
+            <span
+              className={cn(
+                "font-semibold",
+                card.isInverted
+                  ? "text-emerald-200"
+                  : isDark
+                    ? "text-emerald-400"
+                    : "text-emerald-600",
+              )}
+            >
+              +{snapshot.changePercent.toFixed(1)}%
+            </span>
+            <span>vs previous period</span>
+          </p>
+        </>
+      )}
 
       <div className="mt-auto pt-3">
         <SlidingSegmentGroup<DashboardPeriod | "custom">

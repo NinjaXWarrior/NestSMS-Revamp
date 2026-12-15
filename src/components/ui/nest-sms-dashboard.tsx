@@ -3,7 +3,11 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import {
+  Archive,
+  BarChart3,
   Bell,
+  BookOpen,
+  Calendar,
   ChevronDown,
   Code2,
   Contact,
@@ -11,6 +15,8 @@ import {
   FileCheck2,
   FileText,
   GitBranch,
+  KeyRound,
+  Layers,
   LayoutGrid,
   Link2,
   MessageSquare,
@@ -24,13 +30,14 @@ import {
   ScrollText,
   Search,
   Send,
-  Server,
   Settings,
+  Share2,
   ShieldUser,
   Sun,
   Trophy,
   Users,
   Wallet,
+  Webhook,
   type LucideIcon,
 } from "lucide-react";
 import { AnimatePresence, motion, MotionConfig, useReducedMotion } from "motion/react";
@@ -49,16 +56,22 @@ import {
   CLIENT_SIDEBAR_NAV_ITEMS,
   CLIENT_WALLET_SUMMARY,
   INITIAL_NOTIFICATIONS,
+  RESELLER_DISCLOSURE,
   SIDEBAR_NAV_ITEMS,
   type ClientDashboardView,
   type ClientNotificationItem,
-  type ClientScope,
   type ClientSidebarNavItem,
+  type ClientSidebarSubNavItem,
   type DashboardPortal,
   type DashboardView,
   type NotificationItem,
+  type ResellerClientsTab,
+  type ResellerRoutesTab,
   type SidebarNavItem,
+  type SidebarSubIconName,
+  type SidebarSubNavItem,
 } from "./nest-sms-dashboard/data";
+import { DisclosurePanel } from "./nest-sms-dashboard/DisclosurePanel";
 import { KpiCardsRow } from "./nest-sms-dashboard/KpiCardsRow";
 import {
   DASHBOARD_STAGGER_VARIANTS,
@@ -66,18 +79,20 @@ import {
   HighlightMatch,
 } from "./nest-sms-dashboard/MotionPrimitives";
 import { OperationsRow } from "./nest-sms-dashboard/OperationsRow";
-import { RouteHealthPanel } from "./nest-sms-dashboard/RouteHealthPanel";
 import {
   ClientsDirectoryView,
   LiveMessagesView,
   RoutesDetailView,
 } from "./nest-sms-dashboard/SecondaryViews";
 import { SmsTrafficPanel } from "./nest-sms-dashboard/SmsTrafficPanel";
+import { TreeConnector } from "./nest-sms-dashboard/TreeConnector";
 
 export type {
   ClientDashboardView,
   DashboardPortal,
   DashboardView,
+  ResellerClientsTab,
+  ResellerRoutesTab,
 } from "./nest-sms-dashboard/data";
 
 export interface NestSmsDashboardProps {
@@ -86,21 +101,45 @@ export interface NestSmsDashboardProps {
   onPortalModeChange?: (portal: DashboardPortal) => void;
   activeView?: DashboardView;
   onViewChange?: (view: DashboardView) => void;
+  routesTab?: ResellerRoutesTab;
+  onRoutesTabChange?: (tab: ResellerRoutesTab) => void;
+  clientsTab?: ResellerClientsTab;
+  onClientsTabChange?: (tab: ResellerClientsTab) => void;
   clientView?: ClientDashboardView;
   onClientViewChange?: (view: ClientDashboardView) => void;
   defaultDark?: boolean;
   className?: string;
 }
 
-const ADMIN_SIDEBAR_ICONS: Record<SidebarNavItem["iconName"], LucideIcon> = {
+const SIDEBAR_SUB_ICONS: Record<SidebarSubIconName, LucideIcon> = {
+  shared: Share2,
+  dedicated: ShieldUser,
+  file: FileText,
+  key: KeyRound,
+  book: BookOpen,
+  webhook: Webhook,
+  wallet: Wallet,
+  send: Send,
+  layers: Layers,
+  calendar: Calendar,
+  users: Users,
+  link: Link2,
+  chart: BarChart3,
+  shield: ShieldUser,
+  message: MessageSquare,
+  archive: Archive,
+};
+
+const RESELLER_SIDEBAR_ICONS: Record<SidebarNavItem["iconName"], LucideIcon> = {
   dashboard: LayoutGrid,
   clients: Users,
+  admins: ShieldUser,
   verification: FileCheck2,
   routes: GitBranch,
   tiers: Trophy,
-  admins: ShieldUser,
-  server: Server,
+  developers: Code2,
   billing: ReceiptText,
+  "sms-report": FileBarChart2,
   "live-messages": Radio,
   requests: MessageSquare,
   logs: ScrollText,
@@ -119,11 +158,11 @@ const CLIENT_SIDEBAR_ICONS: Record<ClientSidebarNavItem["iconName"], LucideIcon>
   billings: ReceiptText,
 };
 
-const ADMIN_QUICK_VIEWS: { id: DashboardView; label: string }[] = [
+const RESELLER_QUICK_VIEWS: { id: DashboardView; label: string }[] = [
   { id: "dashboard", label: "Dashboard" },
   { id: "live-messages", label: "Live Messages" },
   { id: "routes", label: "Routes" },
-  { id: "clients", label: "Clients" },
+  { id: "clients", label: "Direct Clients" },
 ];
 
 const CLIENT_QUICK_VIEWS: { id: ClientDashboardView; label: string }[] = [
@@ -135,10 +174,14 @@ const CLIENT_QUICK_VIEWS: { id: ClientDashboardView; label: string }[] = [
 
 export default function NestSmsDashboard({
   portalMode: controlledPortal,
-  defaultPortal = "admin",
+  defaultPortal = "reseller",
   onPortalModeChange,
-  activeView: controlledAdminView,
+  activeView: controlledResellerView,
   onViewChange,
+  routesTab: controlledRoutesTab,
+  onRoutesTabChange,
+  clientsTab: controlledClientsTab,
+  onClientsTabChange,
   clientView: controlledClientView,
   onClientViewChange,
   defaultDark = false,
@@ -147,8 +190,16 @@ export default function NestSmsDashboard({
   const [internalPortal, setInternalPortal] = useState<DashboardPortal>(defaultPortal);
   const currentPortal = controlledPortal ?? internalPortal;
 
-  const [internalAdminView, setInternalAdminView] = useState<DashboardView>("dashboard");
-  const currentAdminView = controlledAdminView ?? internalAdminView;
+  const [internalResellerView, setInternalResellerView] = useState<DashboardView>("dashboard");
+  const currentResellerView = controlledResellerView ?? internalResellerView;
+
+  const [internalRoutesTab, setInternalRoutesTab] = useState<ResellerRoutesTab>("shared");
+  const currentRoutesTab = controlledRoutesTab ?? internalRoutesTab;
+
+  const [internalClientsTab, setInternalClientsTab] = useState<ResellerClientsTab>("business");
+  const currentClientsTab = controlledClientsTab ?? internalClientsTab;
+
+  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
 
   const [internalClientView, setInternalClientView] = useState<ClientDashboardView>("dashboard");
   const currentClientView = controlledClientView ?? internalClientView;
@@ -156,11 +207,10 @@ export default function NestSmsDashboard({
   const [composerSeedMessage, setComposerSeedMessage] = useState<string | undefined>(undefined);
   const [isDark, setIsDark] = useState(defaultDark);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
-  const [clientScope, setClientScope] = useState<ClientScope>("direct");
   const [searchQuery, setSearchQuery] = useState("");
   const [lastUpdatedLabel, setLastUpdatedLabel] = useState("Last updated 4m ago");
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const [adminNotifications, setAdminNotifications] =
+  const [resellerNotifications, setResellerNotifications] =
     useState<NotificationItem[]>(INITIAL_NOTIFICATIONS);
   const [clientNotifications, setClientNotifications] =
     useState<ClientNotificationItem[]>(CLIENT_NOTIFICATIONS);
@@ -168,14 +218,13 @@ export default function NestSmsDashboard({
   const [toast, setToast] = useState<{ id: number; message: string } | null>(null);
 
   const searchInputId = useId();
-  const scopeLabelId = useId();
   const bellButtonRef = useRef<HTMLButtonElement | null>(null);
   const notificationPanelRef = useRef<HTMLDivElement | null>(null);
   const toastCounterRef = useRef(0);
   const shouldReduceMotion = useReducedMotion();
 
   const isClientPortal = currentPortal === "client";
-  const activeNotifications = isClientPortal ? clientNotifications : adminNotifications;
+  const activeNotifications = isClientPortal ? clientNotifications : resellerNotifications;
   const unreadCount = activeNotifications.filter((item) => item.isUnread).length;
 
   const showToast = useCallback((message: string) => {
@@ -217,12 +266,29 @@ export default function NestSmsDashboard({
     };
   }, [isNotificationOpen]);
 
-  const navigateAdminView = (nextView: DashboardView) => {
+  const navigateResellerView = (nextView: DashboardView) => {
     setIsNotificationOpen(false);
-    if (controlledAdminView === undefined) {
-      setInternalAdminView(nextView);
+    if (controlledResellerView === undefined) {
+      setInternalResellerView(nextView);
+    }
+    if (nextView === "clients" || nextView === "routes") {
+      setExpandedGroups((prev) => ({ ...prev, [nextView]: true }));
     }
     onViewChange?.(nextView);
+  };
+
+  const navigateRoutesTab = (nextTab: ResellerRoutesTab) => {
+    if (controlledRoutesTab === undefined) {
+      setInternalRoutesTab(nextTab);
+    }
+    onRoutesTabChange?.(nextTab);
+  };
+
+  const navigateClientsTab = (nextTab: ResellerClientsTab) => {
+    if (controlledClientsTab === undefined) {
+      setInternalClientsTab(nextTab);
+    }
+    onClientsTabChange?.(nextTab);
   };
 
   const navigateClientView = (nextView: ClientDashboardView) => {
@@ -247,29 +313,50 @@ export default function NestSmsDashboard({
     window.setTimeout(() => {
       setIsRefreshing(false);
       setLastUpdatedLabel("Updated just now");
-      showToast("Telemetry snapshot refreshed");
+      showToast("Reseller snapshot refreshed");
     }, 650);
   };
 
-  const handleToggleScope = () => {
-    const nextScope: ClientScope = clientScope === "direct" ? "all" : "direct";
-    setClientScope(nextScope);
-    showToast(
-      nextScope === "all"
-        ? "Showing all clients including reseller sub-accounts"
-        : "Showing direct clients only",
-    );
-  };
-
-  const handleAdminSidebarClick = (item: SidebarNavItem) => {
-    if (item.targetView) {
-      navigateAdminView(item.targetView);
+  const handleResellerSidebarClick = (item: SidebarNavItem) => {
+    if (item.subItems) {
+      const isCurrentlyExpanded =
+        expandedGroups[item.id] ??
+        Boolean(item.targetView && currentResellerView === item.targetView);
+      if (!item.targetView || currentResellerView === item.targetView) {
+        setExpandedGroups((prev) => ({ ...prev, [item.id]: !isCurrentlyExpanded }));
+      } else {
+        setExpandedGroups((prev) => ({ ...prev, [item.id]: true }));
+        navigateResellerView(item.targetView);
+      }
       return;
     }
-    showToast(`${item.label} workspace is available in the live portal`);
+    if (item.targetView) {
+      navigateResellerView(item.targetView);
+      return;
+    }
+    showToast(`${item.label} workspace is available in the live reseller portal`);
+  };
+
+  const handleResellerSubItemClick = (subItem: SidebarSubNavItem) => {
+    if (subItem.targetView) {
+      setExpandedGroups((prev) => ({ ...prev, [subItem.targetView!]: true }));
+      if (subItem.targetView === "routes" && subItem.subTab) {
+        navigateRoutesTab(subItem.subTab as ResellerRoutesTab);
+      } else if (subItem.targetView === "clients" && subItem.subTab) {
+        navigateClientsTab(subItem.subTab as ResellerClientsTab);
+      }
+      navigateResellerView(subItem.targetView);
+      return;
+    }
+    showToast(`${subItem.label} is available in the live reseller portal`);
   };
 
   const handleClientSidebarClick = (item: ClientSidebarNavItem) => {
+    if (item.subItems) {
+      const isCurrentlyExpanded = expandedGroups[item.id] ?? false;
+      setExpandedGroups((prev) => ({ ...prev, [item.id]: !isCurrentlyExpanded }));
+      return;
+    }
     if (item.targetView) {
       navigateClientView(item.targetView);
       return;
@@ -277,23 +364,32 @@ export default function NestSmsDashboard({
     showToast(`${item.label} section is available in the live client portal`);
   };
 
+  const handleClientSubItemClick = (subItem: ClientSidebarSubNavItem) => {
+    if (subItem.targetView) {
+      navigateClientView(subItem.targetView);
+      return;
+    }
+    showToast(`${subItem.label} is available in the live client portal`);
+  };
+
   const handleMarkAllRead = () => {
     if (isClientPortal) {
       setClientNotifications((items) => items.map((item) => ({ ...item, isUnread: false })));
     } else {
-      setAdminNotifications((items) => items.map((item) => ({ ...item, isUnread: false })));
+      setResellerNotifications((items) => items.map((item) => ({ ...item, isUnread: false })));
     }
   };
 
   const activeContentKey = isClientPortal
     ? `client-${currentClientView}`
-    : `admin-${currentAdminView}`;
+    : `reseller-${currentResellerView}`;
 
   return (
     <MotionConfig reducedMotion="user">
       <div
+        data-lenis-prevent
         className={cn(
-          "relative flex w-full overflow-hidden rounded-2xl border text-left transition-colors duration-300",
+          "relative flex h-full min-h-0 w-full overflow-hidden rounded-2xl border text-left transition-colors duration-300",
           isDark
             ? "border-slate-800 bg-slate-950 text-slate-100"
             : "border-slate-200/90 bg-[#f6f8fb] text-slate-900",
@@ -304,7 +400,7 @@ export default function NestSmsDashboard({
         <aside
           aria-label="Dashboard preview navigation"
           className={cn(
-            "hidden shrink-0 flex-col border-r transition-[width,background-color,border-color] duration-250 lg:flex",
+            "hidden h-full min-h-0 shrink-0 flex-col border-r transition-[width,background-color,border-color] duration-250 lg:flex",
             isSidebarCollapsed ? "w-16" : "w-52",
             isDark ? "border-slate-800 bg-slate-900/95" : "border-slate-200/80 bg-white",
           )}
@@ -367,107 +463,270 @@ export default function NestSmsDashboard({
             </div>
           ) : null}
 
-          <nav aria-label="Dashboard sections" className="flex-1 space-y-0.5 overflow-y-auto p-2">
+          <nav
+            aria-label="Dashboard sections"
+            data-lenis-prevent
+            className="min-h-0 flex-1 space-y-0.5 overflow-y-auto overscroll-contain p-2"
+          >
             {isClientPortal
               ? CLIENT_SIDEBAR_NAV_ITEMS.map((item) => {
                   const IconComponent = CLIENT_SIDEBAR_ICONS[item.iconName];
                   const isActive = item.targetView === currentClientView;
+                  const isGroupExpanded = Boolean(item.subItems && expandedGroups[item.id]);
+
                   return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => handleClientSidebarClick(item)}
-                      aria-current={isActive ? "page" : undefined}
-                      title={isSidebarCollapsed ? item.label : undefined}
-                      className={cn(
-                        "focus-visible:outline-primary relative flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[12px] font-medium transition-colors focus-visible:outline-2",
-                        isSidebarCollapsed && "justify-center px-1.5",
-                        isActive
-                          ? isDark
-                            ? "text-[#4a94ec]"
-                            : "text-primary"
-                          : isDark
-                            ? "text-slate-400 hover:bg-slate-800/70 hover:text-slate-200"
-                            : "text-slate-600 hover:bg-slate-100/80 hover:text-slate-900",
-                      )}
-                    >
-                      {isActive ? (
-                        <motion.span
-                          layoutId="nest-sidebar-active"
+                    <div key={item.id} className="space-y-0.5">
+                      <button
+                        type="button"
+                        onClick={() => handleClientSidebarClick(item)}
+                        aria-current={isActive ? "page" : undefined}
+                        aria-expanded={item.subItems ? isGroupExpanded : undefined}
+                        title={isSidebarCollapsed ? item.label : undefined}
+                        className={cn(
+                          "focus-visible:outline-primary relative flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[12px] font-medium transition-colors focus-visible:outline-2",
+                          isSidebarCollapsed && "justify-center px-1.5",
+                          isActive
+                            ? isDark
+                              ? "text-[#4a94ec]"
+                              : "text-primary"
+                            : isDark
+                              ? "text-slate-400 hover:bg-slate-800/70 hover:text-slate-200"
+                              : "text-slate-600 hover:bg-slate-100/80 hover:text-slate-900",
+                        )}
+                      >
+                        {isActive ? (
+                          <motion.span
+                            layoutId="nest-sidebar-active"
+                            aria-hidden="true"
+                            transition={{ type: "spring", bounce: 0, duration: 0.38 }}
+                            className={cn(
+                              "absolute inset-0 rounded-lg",
+                              isDark ? "bg-[#4a94ec]/15" : "bg-primary/10",
+                            )}
+                          />
+                        ) : null}
+                        <IconComponent
+                          className="relative z-10 size-4 shrink-0"
                           aria-hidden="true"
-                          transition={{ type: "spring", bounce: 0, duration: 0.38 }}
-                          className={cn(
-                            "absolute inset-0 rounded-lg",
-                            isDark ? "bg-[#4a94ec]/15" : "bg-primary/10",
-                          )}
                         />
+                        {!isSidebarCollapsed ? (
+                          <>
+                            <span className="relative z-10 truncate">{item.label}</span>
+                            {item.hasDropdown ? (
+                              <ChevronDown
+                                className={cn(
+                                  "relative z-10 ml-auto size-3.5 shrink-0 opacity-60 transition-transform duration-200",
+                                  isGroupExpanded && "rotate-180",
+                                )}
+                                aria-hidden="true"
+                              />
+                            ) : null}
+                          </>
+                        ) : null}
+                      </button>
+
+                      {!isSidebarCollapsed && item.subItems ? (
+                        <div
+                          aria-hidden={!isGroupExpanded}
+                          className={cn(
+                            "ml-4 grid transition-[grid-template-rows,opacity,margin] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
+                            isGroupExpanded
+                              ? "mt-0.5 grid-rows-[1fr] opacity-100"
+                              : "grid-rows-[0fr] opacity-0",
+                          )}
+                        >
+                          <div
+                            className={cn(
+                              "min-h-0 overflow-hidden transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
+                              isGroupExpanded ? "translate-y-0" : "-translate-y-1.5",
+                            )}
+                          >
+                            {item.subItems.map((subItem, idx) => {
+                              const SubIcon = SIDEBAR_SUB_ICONS[subItem.iconName];
+                              const isLast = idx === item.subItems!.length - 1;
+                              const isSubActive = Boolean(
+                                subItem.targetView && currentClientView === subItem.targetView,
+                              );
+
+                              return (
+                                <div key={subItem.id} className="relative flex items-center">
+                                  <TreeConnector
+                                    isLast={isLast}
+                                    borderClassName={
+                                      isDark ? "border-slate-700/80" : "border-slate-200"
+                                    }
+                                  />
+                                  <button
+                                    type="button"
+                                    tabIndex={isGroupExpanded ? 0 : -1}
+                                    onClick={() => handleClientSubItemClick(subItem)}
+                                    aria-current={isSubActive ? "page" : undefined}
+                                    className={cn(
+                                      "focus-visible:outline-primary relative ml-3.5 flex flex-1 items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-[11.5px] font-medium transition-colors focus-visible:outline-2",
+                                      isSubActive
+                                        ? isDark
+                                          ? "text-[#4a94ec]"
+                                          : "text-primary"
+                                        : isDark
+                                          ? "text-slate-400 hover:bg-slate-800/60 hover:text-slate-200"
+                                          : "text-slate-600 hover:bg-slate-100/80 hover:text-slate-900",
+                                    )}
+                                  >
+                                    <SubIcon
+                                      className="relative z-10 size-3.5 shrink-0"
+                                      aria-hidden="true"
+                                    />
+                                    <span className="relative z-10 truncate">{subItem.label}</span>
+                                  </button>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
                       ) : null}
-                      <IconComponent className="relative z-10 size-4 shrink-0" aria-hidden="true" />
-                      {!isSidebarCollapsed ? (
-                        <>
-                          <span className="relative z-10 truncate">{item.label}</span>
-                          {item.hasDropdown ? (
-                            <ChevronDown
-                              className="relative z-10 ml-auto size-3.5 shrink-0 opacity-60"
-                              aria-hidden="true"
-                            />
-                          ) : null}
-                        </>
-                      ) : null}
-                    </button>
+                    </div>
                   );
                 })
               : SIDEBAR_NAV_ITEMS.map((item) => {
-                  const IconComponent = ADMIN_SIDEBAR_ICONS[item.iconName];
+                  const IconComponent = RESELLER_SIDEBAR_ICONS[item.iconName];
                   const isActive =
-                    (item.id === "dashboard" && currentAdminView === "dashboard") ||
-                    (item.id === "live-messages" && currentAdminView === "live-messages") ||
-                    (item.id === "routes" && currentAdminView === "routes") ||
-                    (item.id === "clients" && currentAdminView === "clients");
+                    (item.id === "dashboard" && currentResellerView === "dashboard") ||
+                    (item.id === "live-messages" && currentResellerView === "live-messages") ||
+                    (item.id === "routes" && currentResellerView === "routes") ||
+                    (item.id === "clients" && currentResellerView === "clients");
+                  const isGroupExpanded = Boolean(
+                    item.subItems &&
+                    (expandedGroups[item.id] ??
+                      Boolean(item.targetView && currentResellerView === item.targetView)),
+                  );
 
                   return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => handleAdminSidebarClick(item)}
-                      aria-current={isActive ? "page" : undefined}
-                      title={isSidebarCollapsed ? item.label : undefined}
-                      className={cn(
-                        "focus-visible:outline-primary relative flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[12px] font-medium transition-colors focus-visible:outline-2",
-                        isSidebarCollapsed && "justify-center px-1.5",
-                        isActive
-                          ? isDark
-                            ? "text-[#4a94ec]"
-                            : "text-primary"
-                          : isDark
-                            ? "text-slate-400 hover:bg-slate-800/70 hover:text-slate-200"
-                            : "text-slate-600 hover:bg-slate-100/80 hover:text-slate-900",
-                      )}
-                    >
-                      {isActive ? (
-                        <motion.span
-                          layoutId="nest-sidebar-active"
+                    <div key={item.id} className="space-y-0.5">
+                      <button
+                        type="button"
+                        onClick={() => handleResellerSidebarClick(item)}
+                        aria-current={isActive && !item.subItems ? "page" : undefined}
+                        aria-expanded={item.subItems ? isGroupExpanded : undefined}
+                        title={isSidebarCollapsed ? item.label : undefined}
+                        className={cn(
+                          "focus-visible:outline-primary relative flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[12px] font-medium transition-colors focus-visible:outline-2",
+                          isSidebarCollapsed && "justify-center px-1.5",
+                          isActive
+                            ? isDark
+                              ? "text-[#4a94ec]"
+                              : "text-primary"
+                            : isDark
+                              ? "text-slate-400 hover:bg-slate-800/70 hover:text-slate-200"
+                              : "text-slate-600 hover:bg-slate-100/80 hover:text-slate-900",
+                        )}
+                      >
+                        {isActive && !item.subItems ? (
+                          <motion.span
+                            layoutId="nest-sidebar-active"
+                            aria-hidden="true"
+                            transition={{ type: "spring", bounce: 0, duration: 0.38 }}
+                            className={cn(
+                              "absolute inset-0 rounded-lg",
+                              isDark ? "bg-[#4a94ec]/15" : "bg-primary/10",
+                            )}
+                          />
+                        ) : null}
+                        <IconComponent
+                          className="relative z-10 size-4 shrink-0"
                           aria-hidden="true"
-                          transition={{ type: "spring", bounce: 0, duration: 0.38 }}
-                          className={cn(
-                            "absolute inset-0 rounded-lg",
-                            isDark ? "bg-[#4a94ec]/15" : "bg-primary/10",
-                          )}
                         />
+                        {!isSidebarCollapsed ? (
+                          <>
+                            <span className="relative z-10 truncate">{item.label}</span>
+                            {item.hasDropdown ? (
+                              <ChevronDown
+                                className={cn(
+                                  "relative z-10 ml-auto size-3.5 shrink-0 opacity-60 transition-transform duration-200",
+                                  isGroupExpanded && "rotate-180",
+                                )}
+                                aria-hidden="true"
+                              />
+                            ) : null}
+                          </>
+                        ) : null}
+                      </button>
+
+                      {!isSidebarCollapsed && item.subItems ? (
+                        <div
+                          aria-hidden={!isGroupExpanded}
+                          className={cn(
+                            "ml-4 grid transition-[grid-template-rows,opacity,margin] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
+                            isGroupExpanded
+                              ? "mt-0.5 grid-rows-[1fr] opacity-100"
+                              : "grid-rows-[0fr] opacity-0",
+                          )}
+                        >
+                          <div
+                            className={cn(
+                              "min-h-0 overflow-hidden transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
+                              isGroupExpanded ? "translate-y-0" : "-translate-y-1.5",
+                            )}
+                          >
+                            {item.subItems.map((subItem, idx) => {
+                              const SubIcon = SIDEBAR_SUB_ICONS[subItem.iconName];
+                              const isLast = idx === item.subItems!.length - 1;
+                              const isSubActive = Boolean(
+                                subItem.targetView &&
+                                currentResellerView === subItem.targetView &&
+                                ((subItem.targetView === "routes" &&
+                                  currentRoutesTab === subItem.subTab) ||
+                                  (subItem.targetView === "clients" &&
+                                    currentClientsTab === subItem.subTab)),
+                              );
+
+                              return (
+                                <div key={subItem.id} className="relative flex items-center">
+                                  <TreeConnector
+                                    isLast={isLast}
+                                    borderClassName={
+                                      isDark ? "border-slate-700/80" : "border-slate-200"
+                                    }
+                                  />
+                                  <button
+                                    type="button"
+                                    tabIndex={isGroupExpanded ? 0 : -1}
+                                    onClick={() => handleResellerSubItemClick(subItem)}
+                                    aria-current={isSubActive ? "page" : undefined}
+                                    className={cn(
+                                      "focus-visible:outline-primary relative ml-3.5 flex flex-1 items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-[11.5px] font-medium transition-colors focus-visible:outline-2",
+                                      isSubActive
+                                        ? isDark
+                                          ? "text-[#4a94ec]"
+                                          : "text-primary"
+                                        : isDark
+                                          ? "text-slate-400 hover:bg-slate-800/60 hover:text-slate-200"
+                                          : "text-slate-600 hover:bg-slate-100/80 hover:text-slate-900",
+                                    )}
+                                  >
+                                    {isSubActive ? (
+                                      <motion.span
+                                        layoutId="nest-sidebar-active"
+                                        aria-hidden="true"
+                                        transition={{ type: "spring", bounce: 0, duration: 0.38 }}
+                                        className={cn(
+                                          "absolute inset-0 rounded-lg",
+                                          isDark ? "bg-[#4a94ec]/15" : "bg-primary/10",
+                                        )}
+                                      />
+                                    ) : null}
+                                    <SubIcon
+                                      className="relative z-10 size-3.5 shrink-0"
+                                      aria-hidden="true"
+                                    />
+                                    <span className="relative z-10 truncate">{subItem.label}</span>
+                                  </button>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
                       ) : null}
-                      <IconComponent className="relative z-10 size-4 shrink-0" aria-hidden="true" />
-                      {!isSidebarCollapsed ? (
-                        <>
-                          <span className="relative z-10 truncate">{item.label}</span>
-                          {item.hasDropdown ? (
-                            <ChevronDown
-                              className="relative z-10 ml-auto size-3.5 shrink-0 opacity-60"
-                              aria-hidden="true"
-                            />
-                          ) : null}
-                        </>
-                      ) : null}
-                    </button>
+                    </div>
                   );
                 })}
           </nav>
@@ -569,11 +828,11 @@ export default function NestSmsDashboard({
         </aside>
 
         {/* Main Panel */}
-        <div className="flex min-w-0 flex-1 flex-col">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
           {/* Header */}
           <div
             className={cn(
-              "relative z-20 flex h-12 items-center justify-between gap-2 border-b px-3 sm:px-4",
+              "relative z-20 flex h-12 shrink-0 items-center justify-between gap-2 border-b px-3 sm:px-4",
               isDark ? "border-slate-800 bg-slate-900/90" : "border-slate-200/80 bg-white",
             )}
           >
@@ -588,19 +847,17 @@ export default function NestSmsDashboard({
               <span className="truncate text-[13px] font-semibold tracking-tight sm:text-sm">
                 Nest SMS
               </span>
-              {isClientPortal ? (
-                <span
-                  className={cn(
-                    "hidden items-center gap-1.5 text-[13px] sm:inline-flex",
-                    isDark ? "text-slate-400" : "text-slate-500",
-                  )}
-                >
-                  <span aria-hidden="true">/</span>
-                  <span className={cn("font-medium", isDark ? "text-slate-200" : "text-slate-700")}>
-                    Admin Prasad
-                  </span>
+              <span
+                className={cn(
+                  "hidden items-center gap-1.5 text-[13px] sm:inline-flex",
+                  isDark ? "text-slate-400" : "text-slate-500",
+                )}
+              >
+                <span aria-hidden="true">/</span>
+                <span className={cn("font-medium", isDark ? "text-slate-200" : "text-slate-700")}>
+                  {isClientPortal ? "Admin Prasad" : RESELLER_DISCLOSURE.companyName}
                 </span>
-              ) : null}
+              </span>
             </div>
 
             <div className="relative hidden max-w-sm flex-1 sm:block">
@@ -624,7 +881,17 @@ export default function NestSmsDashboard({
                 onKeyDown={(event) => {
                   if (event.key === "Escape") setSearchQuery("");
                 }}
-                placeholder="Search or jump to..."
+                placeholder={
+                  isClientPortal
+                    ? currentClientView === "routes"
+                      ? "Search by sender ID, organization, or status..."
+                      : currentClientView === "templates"
+                        ? "Search templates by name or status..."
+                        : "Search or jump to..."
+                    : currentResellerView === "clients"
+                      ? "Search by name, email, phone, NID or citizenship no."
+                      : "Search or jump to..."
+                }
                 className={cn(
                   "focus-visible:border-primary h-8 w-full rounded-lg border pr-14 pl-8 text-xs transition-colors outline-none",
                   isDark
@@ -688,41 +955,6 @@ export default function NestSmsDashboard({
                       aria-hidden="true"
                     />
                   </button>
-
-                  <div className="hidden items-center gap-1.5 md:flex">
-                    <span
-                      id={scopeLabelId}
-                      className={cn(
-                        "text-[11px] font-medium",
-                        isDark ? "text-slate-300" : "text-slate-700",
-                      )}
-                    >
-                      All clients
-                    </span>
-                    <button
-                      type="button"
-                      role="switch"
-                      aria-checked={clientScope === "all"}
-                      aria-labelledby={scopeLabelId}
-                      onClick={handleToggleScope}
-                      className={cn(
-                        "focus-visible:outline-primary relative h-5 w-9 rounded-full transition-colors focus-visible:outline-2",
-                        clientScope === "all"
-                          ? "bg-primary"
-                          : isDark
-                            ? "bg-slate-700"
-                            : "bg-slate-300",
-                      )}
-                    >
-                      <motion.span
-                        aria-hidden="true"
-                        initial={false}
-                        animate={{ x: clientScope === "all" ? 16 : 2 }}
-                        transition={{ type: "spring", stiffness: 500, damping: 32 }}
-                        className="absolute top-0.5 left-0 size-4 rounded-full bg-white shadow-xs"
-                      />
-                    </button>
-                  </div>
                 </>
               )}
 
@@ -774,8 +1006,10 @@ export default function NestSmsDashboard({
                   {unreadCount > 0 ? (
                     <span
                       aria-hidden="true"
-                      className="absolute top-1.5 right-1.5 size-1.5 rounded-full bg-rose-500"
-                    />
+                      className="absolute -top-0.5 -right-0.5 grid min-w-3.5 place-items-center rounded-full bg-rose-500 px-1 text-[9px] leading-3.5 font-bold text-white"
+                    >
+                      {unreadCount}
+                    </span>
                   ) : null}
                 </button>
 
@@ -858,19 +1092,19 @@ export default function NestSmsDashboard({
                                 </button>
                               </li>
                             ))
-                          : adminNotifications.map((item) => (
+                          : resellerNotifications.map((item) => (
                               <li key={item.id}>
                                 <button
                                   type="button"
                                   onClick={() => {
-                                    setAdminNotifications((items) =>
+                                    setResellerNotifications((items) =>
                                       items.map((entry) =>
                                         entry.id === item.id
                                           ? { ...entry, isUnread: false }
                                           : entry,
                                       ),
                                     );
-                                    navigateAdminView(item.targetView);
+                                    navigateResellerView(item.targetView);
                                   }}
                                   className={cn(
                                     "w-full rounded-lg p-2 text-left text-[11px] transition-colors",
@@ -929,16 +1163,16 @@ export default function NestSmsDashboard({
 
               <button
                 type="button"
-                onClick={() => handlePortalSwitch(isClientPortal ? "admin" : "client")}
+                onClick={() => handlePortalSwitch(isClientPortal ? "reseller" : "client")}
                 title={
                   isClientPortal
-                    ? "Switch to Admin Portal preview"
+                    ? "Switch to Reseller Portal preview"
                     : "Switch to Client Portal preview"
                 }
                 aria-label={
                   isClientPortal
-                    ? "Client profile Admin Prasad, click to switch to Admin preview"
-                    : "Admin profile, click to switch to Client preview"
+                    ? "Client profile Admin Prasad, click to switch to Reseller preview"
+                    : "Reseller profile Nest Partner Nepal, click to switch to Client preview"
                 }
                 className={cn(
                   "inline-flex size-7 items-center justify-center rounded-full text-xs font-semibold transition-transform hover:scale-105",
@@ -949,7 +1183,7 @@ export default function NestSmsDashboard({
                       : "bg-primary/10 text-primary",
                 )}
               >
-                {isClientPortal ? "A" : "N"}
+                {isClientPortal ? "A" : "R"}
               </button>
             </div>
           </div>
@@ -957,7 +1191,7 @@ export default function NestSmsDashboard({
           {/* Mobile Quick View Bar */}
           <div
             className={cn(
-              "flex items-center gap-1.5 overflow-x-auto border-b px-3 py-1.5 lg:hidden",
+              "flex shrink-0 items-center gap-1.5 overflow-x-auto border-b px-3 py-1.5 lg:hidden",
               isDark ? "border-slate-800 bg-slate-900/60" : "border-slate-200/80 bg-white/80",
             )}
           >
@@ -982,13 +1216,13 @@ export default function NestSmsDashboard({
                     </button>
                   );
                 })
-              : ADMIN_QUICK_VIEWS.map((viewItem) => {
-                  const isSelected = currentAdminView === viewItem.id;
+              : RESELLER_QUICK_VIEWS.map((viewItem) => {
+                  const isSelected = currentResellerView === viewItem.id;
                   return (
                     <button
                       key={viewItem.id}
                       type="button"
-                      onClick={() => navigateAdminView(viewItem.id)}
+                      onClick={() => navigateResellerView(viewItem.id)}
                       className={cn(
                         "shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors",
                         isSelected
@@ -1005,7 +1239,10 @@ export default function NestSmsDashboard({
           </div>
 
           {/* Body Content */}
-          <div className="flex-1 p-2.5 sm:p-3.5">
+          <div
+            data-lenis-prevent
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2.5 sm:p-3.5"
+          >
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeContentKey}
@@ -1038,6 +1275,7 @@ export default function NestSmsDashboard({
                         navigateClientView("send-sms");
                         showToast("Template loaded into SMS composer");
                       }}
+                      onShowToast={showToast}
                     />
                   ) : currentClientView === "routes" ? (
                     <ClientRoutesView
@@ -1052,42 +1290,51 @@ export default function NestSmsDashboard({
                       onNavigate={navigateClientView}
                     />
                   )
-                ) : currentAdminView === "dashboard" ? (
+                ) : currentResellerView === "dashboard" ? (
                   <>
                     <KpiCardsRow
-                      scope={clientScope}
+                      scope="direct"
                       isDark={isDark}
-                      onNavigate={navigateAdminView}
+                      onNavigate={navigateResellerView}
                       onShowToast={showToast}
                     />
-                    <OperationsRow
-                      scope={clientScope}
-                      isDark={isDark}
-                      onNavigate={navigateAdminView}
-                    />
-                    <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-2">
-                      <SmsTrafficPanel scope={clientScope} isDark={isDark} />
-                      <RouteHealthPanel
-                        searchQuery={searchQuery}
-                        isDark={isDark}
-                        onNavigate={navigateAdminView}
-                      />
+                    <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-[minmax(0,1fr)_225px] xl:grid-cols-[minmax(0,1fr)_250px]">
+                      <div className="flex min-w-0 flex-col gap-2.5">
+                        <OperationsRow
+                          scope="direct"
+                          isDark={isDark}
+                          onNavigate={navigateResellerView}
+                        />
+                        <SmsTrafficPanel scope="direct" isDark={isDark} onShowToast={showToast} />
+                      </div>
+                      <DisclosurePanel isDark={isDark} />
                     </div>
                     <BottomOverviewRow
-                      scope={clientScope}
+                      scope="direct"
                       isDark={isDark}
-                      onNavigate={navigateAdminView}
+                      onNavigate={navigateResellerView}
                     />
                   </>
-                ) : currentAdminView === "live-messages" ? (
-                  <LiveMessagesView searchQuery={searchQuery} isDark={isDark} />
-                ) : currentAdminView === "routes" ? (
-                  <RoutesDetailView searchQuery={searchQuery} isDark={isDark} />
-                ) : (
-                  <ClientsDirectoryView
-                    scope={clientScope}
+                ) : currentResellerView === "live-messages" ? (
+                  <LiveMessagesView
                     searchQuery={searchQuery}
                     isDark={isDark}
+                    onShowToast={showToast}
+                  />
+                ) : currentResellerView === "routes" ? (
+                  <RoutesDetailView
+                    activeTab={currentRoutesTab}
+                    onTabChange={navigateRoutesTab}
+                    searchQuery={searchQuery}
+                    isDark={isDark}
+                  />
+                ) : (
+                  <ClientsDirectoryView
+                    activeTab={currentClientsTab}
+                    onTabChange={navigateClientsTab}
+                    searchQuery={searchQuery}
+                    isDark={isDark}
+                    onShowToast={showToast}
                   />
                 )}
               </motion.div>

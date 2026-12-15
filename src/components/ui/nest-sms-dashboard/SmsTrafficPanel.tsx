@@ -16,10 +16,18 @@ import {
 } from "./data";
 import { CARD_VARIANTS, EASE_OUT, SlidingSegmentGroup } from "./MotionPrimitives";
 
-export function SmsTrafficPanel({ scope, isDark }: { scope: ClientScope; isDark: boolean }) {
+export function SmsTrafficPanel({
+  scope,
+  isDark,
+  onShowToast,
+}: {
+  scope: ClientScope;
+  isDark: boolean;
+  onShowToast?: (message: string) => void;
+}) {
   const [metric, setMetric] = useState<TrafficMetric>("credits");
   const [carrier, setCarrier] = useState<TrafficCarrier>("all");
-  const [period, setPeriod] = useState<DashboardPeriod>("year");
+  const [period, setPeriod] = useState<DashboardPeriod>("month");
   const [activeBucketIndex, setActiveBucketIndex] = useState<number | null>(null);
   const shouldReduceMotion = useReducedMotion();
 
@@ -153,11 +161,17 @@ export function SmsTrafficPanel({ scope, isDark }: { scope: ClientScope; isDark:
           ]}
         />
 
-        <SlidingSegmentGroup<DashboardPeriod>
+        <SlidingSegmentGroup<DashboardPeriod | "custom">
           groupId="traffic-period"
           ariaLabel="Traffic period"
           value={period}
-          onChange={setPeriod}
+          onChange={(nextValue) => {
+            if (nextValue === "custom") {
+              onShowToast?.("Custom date ranges up to 366 days are available in the live portal.");
+              return;
+            }
+            setPeriod(nextValue);
+          }}
           trackClassName={isDark ? "bg-slate-800" : "bg-slate-100"}
           activePillClassName={
             isDark ? "bg-[#4a94ec]/25 shadow-xs" : "bg-primary/10 ring-1 ring-primary/20"
@@ -170,6 +184,7 @@ export function SmsTrafficPanel({ scope, isDark }: { scope: ClientScope; isDark:
             { value: "today", label: "Today" },
             { value: "month", label: "This Month" },
             { value: "year", label: "This Year" },
+            { value: "custom", label: "Custom" },
           ]}
         />
       </div>

@@ -1,6 +1,8 @@
-export type DashboardPortal = "admin" | "client";
+export type DashboardPortal = "reseller" | "client";
 export type DashboardPeriod = "today" | "month" | "year";
 export type DashboardView = "dashboard" | "live-messages" | "routes" | "clients";
+export type ResellerRoutesTab = "shared" | "dedicated";
+export type ResellerClientsTab = "business" | "reseller";
 export type ClientDashboardView = "dashboard" | "send-sms" | "templates" | "routes" | "contacts";
 export type ClientSmsPeriod = "today" | "month" | "year" | "overall";
 export type TrafficMetric = "messages" | "credits" | "revenue";
@@ -84,25 +86,72 @@ export interface AttentionItem {
 
 export interface LiveMessageItem {
   id: string;
-  senderId: string;
+  date: string;
+  organization: string;
   recipient: string;
+  senderId: string;
   carrier: "NTC" | "Ncell";
   category: "OTP" | "Transactional" | "Promotional";
   preview: string;
-  status: "delivered" | "queued" | "pending";
+  status: "sent" | "pending" | "scheduled" | "failed";
   credits: number;
-  timestamp: string;
+  cost: number;
 }
 
-export interface ClientAccountRow {
+export interface ResellerSharedRouteRow {
   id: string;
-  organizationName: string;
-  tier: "Enterprise" | "Reseller" | "Platinum" | "Gold";
-  messagesSent: number;
-  creditsUsed: number;
-  revenue: number;
-  walletBalance: number;
-  status: "active" | "inactive" | "blocked";
+  senderId: string;
+  status: "Active" | "Inactive";
+  createdAt: string;
+  isDefault: boolean;
+}
+
+export interface ResellerDedicatedRouteRow {
+  id: string;
+  clientOrganization: string;
+  senderId: string;
+  allocation: string;
+  status: "Active" | "Pending";
+  createdAt: string;
+}
+
+export interface ResellerClientRow {
+  id: number;
+  companyName: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  rate: number;
+  creditsLabel: string;
+  balanceLabel?: string;
+  createdAt: string;
+  status: "Verified" | "Unverified";
+}
+
+export type SidebarSubIconName =
+  | "shared"
+  | "dedicated"
+  | "file"
+  | "key"
+  | "book"
+  | "webhook"
+  | "wallet"
+  | "send"
+  | "layers"
+  | "calendar"
+  | "users"
+  | "link"
+  | "chart"
+  | "shield"
+  | "message"
+  | "archive";
+
+export interface SidebarSubNavItem {
+  id: string;
+  label: string;
+  iconName: SidebarSubIconName;
+  targetView?: DashboardView;
+  subTab?: ResellerRoutesTab | ResellerClientsTab;
 }
 
 export interface NotificationItem {
@@ -125,13 +174,29 @@ export interface SidebarNavItem {
     | "routes"
     | "tiers"
     | "admins"
-    | "server"
+    | "developers"
     | "billing"
+    | "sms-report"
     | "live-messages"
     | "requests"
     | "logs";
   hasDropdown?: boolean;
   targetView?: DashboardView;
+  subItems?: SidebarSubNavItem[];
+}
+
+export interface ResellerWalletBalance {
+  walletBalance: string;
+  creditsBalance: string;
+}
+
+export interface ResellerDisclosureInfo {
+  companyName: string;
+  smsRate: string;
+  kycName: string;
+  kycEmail: string;
+  accountManagerName: string;
+  accountManagerPhone: string;
 }
 
 export const ALL_CLIENTS_MULTIPLIER = 1.24;
@@ -151,55 +216,69 @@ export function formatFullNumber(value: number): string {
   return new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(Math.round(value));
 }
 
+export const RESELLER_WALLET_BALANCE: ResellerWalletBalance = {
+  walletBalance: "Rs. 144,667.56",
+  creditsBalance: "144,667",
+};
+
+export const RESELLER_DISCLOSURE: ResellerDisclosureInfo = {
+  companyName: "Nest Partner Nepal",
+  smsRate: "Rs. 0.75 Per SMS",
+  kycName: "Nest Partner Nepal Pvt. Ltd.",
+  kycEmail: "reseller@nestpartner.com.np",
+  accountManagerName: "Aarav Shrestha",
+  accountManagerPhone: "+977 9851-234-567",
+};
+
 export const KPI_CARDS: KpiCardConfig[] = [
   {
     key: "credits",
-    title: "SMS Credits Used",
+    title: "SMS Credits",
     isCurrency: false,
     isInverted: true,
     targetView: "live-messages",
     detailText: (value) => `${formatFullNumber(value)} credits`,
     periods: {
       today: {
-        value: 18420,
+        value: 4820,
         changePercent: 9.4,
         sparkline: [
-          { bucket: "08:00", value: 1250 },
-          { bucket: "09:00", value: 1890 },
-          { bucket: "10:00", value: 2420 },
-          { bucket: "11:00", value: 2150 },
-          { bucket: "12:00", value: 2680 },
-          { bucket: "13:00", value: 2340 },
-          { bucket: "14:00", value: 2790 },
-          { bucket: "15:00", value: 2900 },
+          { bucket: "08:00", value: 320 },
+          { bucket: "09:00", value: 490 },
+          { bucket: "10:00", value: 640 },
+          { bucket: "11:00", value: 560 },
+          { bucket: "12:00", value: 710 },
+          { bucket: "13:00", value: 620 },
+          { bucket: "14:00", value: 730 },
+          { bucket: "15:00", value: 750 },
         ],
       },
       month: {
-        value: 248650,
+        value: 62450,
         changePercent: 12.1,
         sparkline: [
-          { bucket: "Week 1", value: 38200 },
-          { bucket: "Week 2", value: 44100 },
-          { bucket: "Week 3", value: 52800 },
-          { bucket: "Week 4", value: 49300 },
-          { bucket: "Week 5", value: 64250 },
-          { bucket: "Week 6", value: 58900 },
-          { bucket: "Week 7", value: 71400 },
-          { bucket: "Week 8", value: 82300 },
+          { bucket: "Week 1", value: 9400 },
+          { bucket: "Week 2", value: 11200 },
+          { bucket: "Week 3", value: 13600 },
+          { bucket: "Week 4", value: 12450 },
+          { bucket: "Week 5", value: 15800 },
+          { bucket: "Week 6", value: 14900 },
+          { bucket: "Week 7", value: 17800 },
+          { bucket: "Week 8", value: 20400 },
         ],
       },
       year: {
-        value: 1352235,
+        value: 384920,
         changePercent: 18.4,
         sparkline: [
-          { bucket: "May 2026", value: 78400 },
-          { bucket: "Jun 2026", value: 112600 },
-          { bucket: "Jul 2026", value: 94200 },
-          { bucket: "Aug 2026", value: 138900 },
-          { bucket: "Sep 2026", value: 185400 },
-          { bucket: "Oct 2026", value: 412500 },
-          { bucket: "Nov 2026", value: 215600 },
-          { bucket: "Dec 2026", value: 289400 },
+          { bucket: "May 2026", value: 22400 },
+          { bucket: "Jun 2026", value: 31800 },
+          { bucket: "Jul 2026", value: 27900 },
+          { bucket: "Aug 2026", value: 39400 },
+          { bucket: "Sep 2026", value: 52600 },
+          { bucket: "Oct 2026", value: 76800 },
+          { bucket: "Nov 2026", value: 61200 },
+          { bucket: "Dec 2026", value: 72820 },
         ],
       },
     },
@@ -212,45 +291,45 @@ export const KPI_CARDS: KpiCardConfig[] = [
     detailText: (value) => `${formatFullNumber(value)} messages`,
     periods: {
       today: {
-        value: 12180,
+        value: 3410,
         changePercent: 7.8,
         sparkline: [
-          { bucket: "08:00", value: 840 },
-          { bucket: "09:00", value: 1210 },
-          { bucket: "10:00", value: 1580 },
-          { bucket: "11:00", value: 1490 },
-          { bucket: "12:00", value: 1720 },
-          { bucket: "13:00", value: 1610 },
-          { bucket: "14:00", value: 1830 },
-          { bucket: "15:00", value: 1900 },
+          { bucket: "08:00", value: 230 },
+          { bucket: "09:00", value: 340 },
+          { bucket: "10:00", value: 450 },
+          { bucket: "11:00", value: 410 },
+          { bucket: "12:00", value: 490 },
+          { bucket: "13:00", value: 440 },
+          { bucket: "14:00", value: 510 },
+          { bucket: "15:00", value: 540 },
         ],
       },
       month: {
-        value: 154320,
+        value: 44280,
         changePercent: 11.6,
         sparkline: [
-          { bucket: "Week 1", value: 24100 },
-          { bucket: "Week 2", value: 28400 },
-          { bucket: "Week 3", value: 33200 },
-          { bucket: "Week 4", value: 31500 },
-          { bucket: "Week 5", value: 39800 },
-          { bucket: "Week 6", value: 36400 },
-          { bucket: "Week 7", value: 44100 },
-          { bucket: "Week 8", value: 49200 },
+          { bucket: "Week 1", value: 6800 },
+          { bucket: "Week 2", value: 7900 },
+          { bucket: "Week 3", value: 9400 },
+          { bucket: "Week 4", value: 8900 },
+          { bucket: "Week 5", value: 11280 },
+          { bucket: "Week 6", value: 10400 },
+          { bucket: "Week 7", value: 12600 },
+          { bucket: "Week 8", value: 14100 },
         ],
       },
       year: {
-        value: 796910,
+        value: 268450,
         changePercent: 14.2,
         sparkline: [
-          { bucket: "May 2026", value: 46200 },
-          { bucket: "Jun 2026", value: 68100 },
-          { bucket: "Jul 2026", value: 57900 },
-          { bucket: "Aug 2026", value: 82400 },
-          { bucket: "Sep 2026", value: 109800 },
-          { bucket: "Oct 2026", value: 245200 },
-          { bucket: "Nov 2026", value: 128400 },
-          { bucket: "Dec 2026", value: 164900 },
+          { bucket: "May 2026", value: 16200 },
+          { bucket: "Jun 2026", value: 22400 },
+          { bucket: "Jul 2026", value: 19800 },
+          { bucket: "Aug 2026", value: 27900 },
+          { bucket: "Sep 2026", value: 36400 },
+          { bucket: "Oct 2026", value: 53800 },
+          { bucket: "Nov 2026", value: 42900 },
+          { bucket: "Dec 2026", value: 49050 },
         ],
       },
     },
@@ -260,49 +339,48 @@ export const KPI_CARDS: KpiCardConfig[] = [
     title: "Revenue",
     isCurrency: true,
     targetView: "clients",
-    detailText: (_value, scope) =>
-      `${scope === "all" ? "Paid all-client invoices" : "Paid direct-client invoices"} · excluding VAT`,
+    detailText: () => "Paid client invoices · excluding VAT",
     periods: {
       today: {
-        value: 24500,
+        value: 18400,
         changePercent: 15.2,
         sparkline: [
-          { bucket: "08:00", value: 1800 },
-          { bucket: "09:00", value: 2400 },
-          { bucket: "10:00", value: 3100 },
-          { bucket: "11:00", value: 2700 },
-          { bucket: "12:00", value: 3500 },
-          { bucket: "13:00", value: 3200 },
-          { bucket: "14:00", value: 3800 },
-          { bucket: "15:00", value: 4000 },
+          { bucket: "08:00", value: 1400 },
+          { bucket: "09:00", value: 1900 },
+          { bucket: "10:00", value: 2400 },
+          { bucket: "11:00", value: 2100 },
+          { bucket: "12:00", value: 2650 },
+          { bucket: "13:00", value: 2350 },
+          { bucket: "14:00", value: 2750 },
+          { bucket: "15:00", value: 2850 },
         ],
       },
       month: {
-        value: 286000,
+        value: 315960,
         changePercent: 19.4,
         sparkline: [
-          { bucket: "Week 1", value: 42000 },
-          { bucket: "Week 2", value: 49000 },
-          { bucket: "Week 3", value: 58000 },
-          { bucket: "Week 4", value: 53000 },
-          { bucket: "Week 5", value: 64000 },
-          { bucket: "Week 6", value: 61000 },
-          { bucket: "Week 7", value: 75000 },
-          { bucket: "Week 8", value: 86000 },
+          { bucket: "Week 1", value: 28400 },
+          { bucket: "Week 2", value: 33200 },
+          { bucket: "Week 3", value: 38600 },
+          { bucket: "Week 4", value: 35900 },
+          { bucket: "Week 5", value: 42800 },
+          { bucket: "Week 6", value: 41200 },
+          { bucket: "Week 7", value: 46500 },
+          { bucket: "Week 8", value: 49360 },
         ],
       },
       year: {
-        value: 1490000,
+        value: 1842000,
         changePercent: 22.6,
         sparkline: [
-          { bucket: "May 2026", value: 88000 },
-          { bucket: "Jun 2026", value: 118000 },
-          { bucket: "Jul 2026", value: 105000 },
-          { bucket: "Aug 2026", value: 146000 },
-          { bucket: "Sep 2026", value: 192000 },
-          { bucket: "Oct 2026", value: 348000 },
-          { bucket: "Nov 2026", value: 224000 },
-          { bucket: "Dec 2026", value: 269000 },
+          { bucket: "May 2026", value: 118000 },
+          { bucket: "Jun 2026", value: 148000 },
+          { bucket: "Jul 2026", value: 132000 },
+          { bucket: "Aug 2026", value: 184000 },
+          { bucket: "Sep 2026", value: 238000 },
+          { bucket: "Oct 2026", value: 382000 },
+          { bucket: "Nov 2026", value: 298000 },
+          { bucket: "Dec 2026", value: 342000 },
         ],
       },
     },
@@ -315,45 +393,45 @@ export const KPI_CARDS: KpiCardConfig[] = [
     detailText: () => "Per paying client · excluding VAT",
     periods: {
       today: {
-        value: 1850,
+        value: 4600,
         changePercent: 4.5,
         sparkline: [
-          { bucket: "08:00", value: 1100 },
-          { bucket: "09:00", value: 1250 },
-          { bucket: "10:00", value: 1480 },
-          { bucket: "11:00", value: 1390 },
-          { bucket: "12:00", value: 1620 },
-          { bucket: "13:00", value: 1540 },
-          { bucket: "14:00", value: 1710 },
-          { bucket: "15:00", value: 1850 },
+          { bucket: "08:00", value: 2800 },
+          { bucket: "09:00", value: 3100 },
+          { bucket: "10:00", value: 3650 },
+          { bucket: "11:00", value: 3400 },
+          { bucket: "12:00", value: 3950 },
+          { bucket: "13:00", value: 3820 },
+          { bucket: "14:00", value: 4250 },
+          { bucket: "15:00", value: 4600 },
         ],
       },
       month: {
-        value: 4120,
+        value: 15798,
         changePercent: 6.3,
         sparkline: [
-          { bucket: "Week 1", value: 2900 },
-          { bucket: "Week 2", value: 3150 },
-          { bucket: "Week 3", value: 3420 },
-          { bucket: "Week 4", value: 3380 },
-          { bucket: "Week 5", value: 3690 },
-          { bucket: "Week 6", value: 3740 },
-          { bucket: "Week 7", value: 3980 },
-          { bucket: "Week 8", value: 4120 },
+          { bucket: "Week 1", value: 11200 },
+          { bucket: "Week 2", value: 12100 },
+          { bucket: "Week 3", value: 13200 },
+          { bucket: "Week 4", value: 12900 },
+          { bucket: "Week 5", value: 14100 },
+          { bucket: "Week 6", value: 14500 },
+          { bucket: "Week 7", value: 15200 },
+          { bucket: "Week 8", value: 15798 },
         ],
       },
       year: {
-        value: 6220,
+        value: 28450,
         changePercent: 8.1,
         sparkline: [
-          { bucket: "May 2026", value: 3200 },
-          { bucket: "Jun 2026", value: 3650 },
-          { bucket: "Jul 2026", value: 3490 },
-          { bucket: "Aug 2026", value: 4180 },
-          { bucket: "Sep 2026", value: 4720 },
-          { bucket: "Oct 2026", value: 6410 },
-          { bucket: "Nov 2026", value: 5380 },
-          { bucket: "Dec 2026", value: 6220 },
+          { bucket: "May 2026", value: 16400 },
+          { bucket: "Jun 2026", value: 18200 },
+          { bucket: "Jul 2026", value: 17600 },
+          { bucket: "Aug 2026", value: 20500 },
+          { bucket: "Sep 2026", value: 22900 },
+          { bucket: "Oct 2026", value: 27400 },
+          { bucket: "Nov 2026", value: 25800 },
+          { bucket: "Dec 2026", value: 28450 },
         ],
       },
     },
@@ -362,15 +440,15 @@ export const KPI_CARDS: KpiCardConfig[] = [
 
 export const OPERATIONS_BY_SCOPE: Record<ClientScope, OperationMetrics> = {
   direct: {
-    walletBalance: 1900000,
-    clientsTotal: 585,
-    clientsActive: 209,
-    clientsInactive: 317,
-    clientsBlocked: 59,
-    clientsAddedLast30Days: 205,
-    pendingKycTotal: 199,
-    kycAwaitingReview: 69,
-    kycAwaitingCustomer: 130,
+    walletBalance: 315960,
+    clientsTotal: 42,
+    clientsActive: 34,
+    clientsInactive: 6,
+    clientsBlocked: 2,
+    clientsAddedLast30Days: 9,
+    pendingKycTotal: 4,
+    kycAwaitingReview: 2,
+    kycAwaitingCustomer: 2,
     pendingSenderIds: 2,
     messageRequests: 3,
   },
@@ -489,28 +567,28 @@ export const ROUTE_HEALTH_ROWS: RouteHealthRow[] = [
 ];
 
 export const FINANCIAL_OVERVIEW_TILES: FinancialTile[] = [
-  { label: "Today's Paid Invoices", value: 24500 },
-  { label: "This Month", value: 286000 },
-  { label: "This Year", value: 1490000 },
-  { label: "Outstanding Invoices", value: 48200 },
+  { label: "Today's Paid Invoices", value: 18400 },
+  { label: "This Month", value: 315960 },
+  { label: "This Year", value: 1842000 },
+  { label: "Outstanding Invoices", value: 24500 },
 ];
 
 export const WALLET_ACTIVITY_ROWS: WalletActivityRow[] = [
-  { key: "topups", label: "Top-ups", amount: 52400, changePercent: 14.2 },
-  { key: "sms-charges", label: "SMS charges", amount: 18420, changePercent: 8.6 },
+  { key: "topups", label: "Client top-ups", amount: 38400, changePercent: 14.2 },
+  { key: "sms-charges", label: "SMS charges", amount: 12650, changePercent: 8.6 },
   { key: "withdrawals", label: "Client withdrawals", amount: 0, changePercent: 0 },
 ];
 
 export const ATTENTION_ITEMS: AttentionItem[] = [
   {
     key: "disabled-clients",
-    label: "317 clients disabled",
+    label: "6 direct clients inactive",
     severity: "warning",
     targetView: "clients",
   },
   {
     key: "kyc-review",
-    label: "69 KYC applications awaiting review",
+    label: "2 KYC applications awaiting review",
     severity: "urgent",
     targetView: "clients",
   },
@@ -525,140 +603,259 @@ export const ATTENTION_ITEMS: AttentionItem[] = [
 export const LIVE_MESSAGES: LiveMessageItem[] = [
   {
     id: "msg-1",
-    senderId: "NN_ALERT",
+    date: "Dec 15, 09:51 AM",
+    organization: "Himalayan FinTech Pvt. Ltd.",
     recipient: "+977 9841•••821",
+    senderId: "HIMALAYA",
     carrier: "NTC",
     category: "OTP",
     preview: "Your NestPay verification code is 482913. Valid for 5 minutes.",
-    status: "delivered",
+    status: "sent",
     credits: 1,
-    timestamp: "Just now",
+    cost: 0.75,
   },
   {
     id: "msg-2",
-    senderId: "AT_ALERT",
+    date: "Dec 15, 09:49 AM",
+    organization: "Kathmandu Mart Commerce",
     recipient: "+977 9801•••419",
+    senderId: "KTM_MART",
     carrier: "Ncell",
     category: "Transactional",
     preview: "Order #4821 confirmed. Rs. 2,450 paid via eSewa. Arriving Thu.",
-    status: "delivered",
+    status: "sent",
     credits: 1,
-    timestamp: "12s ago",
+    cost: 0.75,
   },
   {
     id: "msg-3",
-    senderId: "AWT SMS",
+    date: "Dec 15, 09:46 AM",
+    organization: "Pokhara Travels & Tours",
     recipient: "+977 9851•••104",
+    senderId: "NS_ALERT",
     carrier: "NTC",
     category: "Promotional",
-    preview: "Dashain flash sale starts now — 25% off nationwide delivery till 11 PM.",
-    status: "delivered",
+    preview: "Winter Pokhara package starts at Rs. 8,999 — book before Dec 25.",
+    status: "sent",
     credits: 2,
-    timestamp: "38s ago",
+    cost: 1.5,
   },
   {
     id: "msg-4",
-    senderId: "NS_ALERT",
+    date: "Dec 15, 09:43 AM",
+    organization: "Everest Digital Reseller",
     recipient: "+977 9818•••952",
+    senderId: "AT_ALERT",
     carrier: "Ncell",
     category: "OTP",
-    preview: "Use OTP 910442 to authorize your wallet top-up of Rs. 5,000.",
-    status: "queued",
+    preview: "Use OTP 910442 to authorize your reseller wallet top-up.",
+    status: "pending",
     credits: 1,
-    timestamp: "1m ago",
+    cost: 0.75,
   },
   {
     id: "msg-5",
-    senderId: "NN_ALERT",
+    date: "Dec 15, 10:30 AM",
+    organization: "Lumbini MedCare Clinic",
     recipient: "+977 9849•••630",
+    senderId: "NS_ALERT",
     carrier: "NTC",
     category: "Transactional",
-    preview: "Appointment reminder: Dental Care Clinic Kathmandu tomorrow at 10:30 AM.",
-    status: "delivered",
+    preview: "Appointment reminder: Dr. Sharma consultation tomorrow at 10:30 AM.",
+    status: "scheduled",
     credits: 1,
-    timestamp: "2m ago",
+    cost: 0.75,
+  },
+  {
+    id: "msg-6",
+    date: "Dec 15, 09:38 AM",
+    organization: "Kathmandu Mart Commerce",
+    recipient: "+977 9808•••112",
+    senderId: "AT_ALERT",
+    carrier: "Ncell",
+    category: "OTP",
+    preview: "Invalid subscriber number format reported by carrier gateway.",
+    status: "failed",
+    credits: 0,
+    cost: 0,
   },
 ];
 
-export const CLIENT_ACCOUNTS: ClientAccountRow[] = [
+export const RESELLER_SHARED_ROUTES: ResellerSharedRouteRow[] = [
+  { id: "sr-1", senderId: "NS_ALERT", status: "Active", createdAt: "Nov 4, 2026", isDefault: true },
   {
-    id: "cli-1",
-    organizationName: "Himalayan FinTech Pvt. Ltd.",
-    tier: "Enterprise",
-    messagesSent: 248400,
-    creditsUsed: 312900,
-    revenue: 384000,
-    walletBalance: 425000,
-    status: "active",
+    id: "sr-2",
+    senderId: "AT_ALERT",
+    status: "Active",
+    createdAt: "Feb 19, 2026",
+    isDefault: false,
   },
   {
-    id: "cli-2",
-    organizationName: "Kathmandu Mart Commerce",
-    tier: "Platinum",
-    messagesSent: 182100,
-    creditsUsed: 245000,
-    revenue: 294000,
-    walletBalance: 196500,
-    status: "active",
+    id: "sr-3",
+    senderId: "AWT_SMS",
+    status: "Active",
+    createdAt: "Jan 12, 2026",
+    isDefault: false,
   },
   {
-    id: "cli-3",
-    organizationName: "Pokhara Travels & Tours",
-    tier: "Gold",
-    messagesSent: 96400,
-    creditsUsed: 128400,
-    revenue: 142000,
-    walletBalance: 88200,
-    status: "active",
+    id: "sr-4",
+    senderId: "NN_ALERT",
+    status: "Active",
+    createdAt: "Oct 8, 2026",
+    isDefault: false,
+  },
+];
+
+export const RESELLER_DEDICATED_ROUTES: ResellerDedicatedRouteRow[] = [
+  {
+    id: "dr-1",
+    clientOrganization: "Himalayan FinTech Pvt. Ltd.",
+    senderId: "HIMALAYA",
+    allocation: "NTC + Ncell",
+    status: "Active",
+    createdAt: "Nov 18, 2026",
   },
   {
-    id: "cli-4",
-    organizationName: "Everest Digital Reseller",
-    tier: "Reseller",
-    messagesSent: 164800,
-    creditsUsed: 214500,
-    revenue: 248000,
-    walletBalance: 312000,
-    status: "active",
+    id: "dr-2",
+    clientOrganization: "Kathmandu Mart Commerce",
+    senderId: "KTM_MART",
+    allocation: "NTC + Ncell",
+    status: "Active",
+    createdAt: "Oct 29, 2026",
   },
   {
-    id: "cli-5",
-    organizationName: "Lumbini MedCare Clinic",
-    tier: "Gold",
-    messagesSent: 42150,
-    creditsUsed: 51900,
-    revenue: 64500,
-    walletBalance: 19400,
-    status: "inactive",
+    id: "dr-3",
+    clientOrganization: "Pokhara Travels & Tours",
+    senderId: "PKR_TRIP",
+    allocation: "NTC Dedicated",
+    status: "Pending",
+    createdAt: "Dec 12, 2026",
+  },
+  {
+    id: "dr-4",
+    clientOrganization: "Lumbini MedCare Clinic",
+    senderId: "LUMBINI",
+    allocation: "Ncell Dedicated",
+    status: "Pending",
+    createdAt: "Dec 14, 2026",
+  },
+];
+
+export const RESELLER_BUSINESS_CLIENTS: ResellerClientRow[] = [
+  {
+    id: 963,
+    companyName: "Himalayan FinTech Pvt. Ltd.",
+    firstName: "Suman",
+    lastName: "Adhikari",
+    email: "ops@himalayanfintech.com.np",
+    rate: 0.56,
+    creditsLabel: "23.05K",
+    balanceLabel: "12.91K",
+    createdAt: "11/18/2026",
+    status: "Verified",
+  },
+  {
+    id: 958,
+    companyName: "Kathmandu Mart Commerce",
+    firstName: "Pratiksha",
+    lastName: "Karki",
+    email: "alerts@ktmmart.com.np",
+    rate: 0.6,
+    creditsLabel: "18.40K",
+    balanceLabel: "11.04K",
+    createdAt: "11/04/2026",
+    status: "Verified",
+  },
+  {
+    id: 942,
+    companyName: "Pokhara Travels & Tours",
+    firstName: "Rohan",
+    lastName: "Gurung",
+    email: "bookings@pokharatravels.np",
+    rate: 0.65,
+    creditsLabel: "9.82K",
+    balanceLabel: "6.38K",
+    createdAt: "10/22/2026",
+    status: "Unverified",
+  },
+  {
+    id: 919,
+    companyName: "Lumbini MedCare Clinic",
+    firstName: "Nisha",
+    lastName: "Poudel",
+    email: "care@lumbinimed.com.np",
+    rate: 0.72,
+    creditsLabel: "4.20K",
+    balanceLabel: "3.02K",
+    createdAt: "10/09/2026",
+    status: "Unverified",
+  },
+];
+
+export const RESELLER_SUB_RESELLERS: ResellerClientRow[] = [
+  {
+    id: 1147,
+    companyName: "Everest Digital Reseller",
+    firstName: "Ram",
+    lastName: "Thapa",
+    email: "ram@everestdigital.com.np",
+    rate: 0.6,
+    creditsLabel: "124.50K",
+    balanceLabel: "74.70K",
+    createdAt: "12/04/2026",
+    status: "Verified",
+  },
+  {
+    id: 1146,
+    companyName: "Wright Wilkins Trading",
+    firstName: "Stephen",
+    lastName: "House",
+    email: "sms@wrightwilkins.com",
+    rate: 0.56,
+    creditsLabel: "0.00",
+    createdAt: "12/04/2026",
+    status: "Unverified",
+  },
+  {
+    id: 964,
+    companyName: "Hamilton Marks Inc",
+    firstName: "Amanda",
+    lastName: "Sandoval",
+    email: "billing@hamiltonmarks.com",
+    rate: 0.56,
+    creditsLabel: "541.16K",
+    balanceLabel: "303.05K",
+    createdAt: "11/18/2026",
+    status: "Unverified",
   },
 ];
 
 export const INITIAL_NOTIFICATIONS: NotificationItem[] = [
   {
     id: "notif-1",
-    actor: "AT_ALERT",
-    action: "reached",
-    subject: "99.7% delivery rate on Ncell",
-    timeAgo: "4m",
-    isUnread: true,
-    targetView: "routes",
-  },
-  {
-    id: "notif-2",
     actor: "Himalayan FinTech",
     action: "topped up",
-    subject: "Rs. 50,000 via eSewa",
-    timeAgo: "18m",
+    subject: "Rs. 50,000 into reseller wallet",
+    timeAgo: "6m",
     isUnread: true,
     targetView: "clients",
   },
   {
-    id: "notif-3",
+    id: "notif-2",
     actor: "Sender ID Queue",
     action: "received",
-    subject: "2 dedicated route requests",
-    timeAgo: "45m",
+    subject: "2 dedicated route approvals pending",
+    timeAgo: "24m",
     isUnread: true,
+    targetView: "routes",
+  },
+  {
+    id: "notif-3",
+    actor: "AT_ALERT",
+    action: "reached",
+    subject: "99.7% delivery rate on Ncell",
+    timeAgo: "45m",
+    isUnread: false,
     targetView: "routes",
   },
 ];
@@ -667,33 +864,132 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItem[] = [
   { id: "dashboard", label: "Dashboard", iconName: "dashboard", targetView: "dashboard" },
   {
     id: "clients",
-    label: "Clients",
+    label: "Client",
     iconName: "clients",
     hasDropdown: true,
     targetView: "clients",
+    subItems: [
+      {
+        id: "clients-business",
+        label: "Business",
+        iconName: "shared",
+        targetView: "clients",
+        subTab: "business",
+      },
+      {
+        id: "clients-reseller",
+        label: "Reseller",
+        iconName: "dedicated",
+        targetView: "clients",
+        subTab: "reseller",
+      },
+    ],
   },
+  { id: "admins", label: "Admins", iconName: "admins" },
   {
     id: "verification",
     label: "Document Verification",
     iconName: "verification",
     hasDropdown: true,
+    subItems: [
+      { id: "verif-kyc", label: "KYC Management", iconName: "shield" },
+      { id: "verif-agreements", label: "Signed Agreements", iconName: "file" },
+    ],
   },
-  { id: "routes", label: "Routes", iconName: "routes", hasDropdown: true, targetView: "routes" },
-  { id: "tiers", label: "Tiers & Rates", iconName: "tiers", hasDropdown: true },
-  { id: "admins", label: "Admins", iconName: "admins" },
-  { id: "server", label: "Sending Server", iconName: "server", targetView: "routes" },
-  { id: "billing", label: "Billing", iconName: "billing", hasDropdown: true },
+  {
+    id: "routes",
+    label: "Routes",
+    iconName: "routes",
+    hasDropdown: true,
+    targetView: "routes",
+    subItems: [
+      {
+        id: "routes-shared",
+        label: "Shared",
+        iconName: "shared",
+        targetView: "routes",
+        subTab: "shared",
+      },
+      {
+        id: "routes-dedicated",
+        label: "Dedicated",
+        iconName: "dedicated",
+        targetView: "routes",
+        subTab: "dedicated",
+      },
+    ],
+  },
+  { id: "tiers", label: "Tier Management", iconName: "tiers" },
+  {
+    id: "developers",
+    label: "Developers",
+    iconName: "developers",
+    hasDropdown: true,
+    subItems: [
+      { id: "dev-token", label: "API Token", iconName: "key" },
+      { id: "dev-docs", label: "API Docs", iconName: "book" },
+      { id: "dev-webhooks", label: "Webhooks", iconName: "webhook" },
+      { id: "dev-wh-docs", label: "Webhook Docs", iconName: "book" },
+    ],
+  },
+  {
+    id: "billing",
+    label: "Billing",
+    iconName: "billing",
+    hasDropdown: true,
+    subItems: [
+      { id: "bill-tx", label: "Transactions", iconName: "wallet" },
+      { id: "bill-inv", label: "Invoices", iconName: "file" },
+    ],
+  },
+  {
+    id: "sms-report",
+    label: "SMS Report",
+    iconName: "sms-report",
+    hasDropdown: true,
+    subItems: [
+      { id: "rep-messages", label: "Messages", iconName: "send" },
+      { id: "rep-campaigns", label: "Campaigns", iconName: "layers" },
+    ],
+  },
   {
     id: "live-messages",
     label: "Live Messages",
     iconName: "live-messages",
     targetView: "live-messages",
   },
-  { id: "requests", label: "Requests", iconName: "requests", hasDropdown: true },
-  { id: "logs", label: "Logs", iconName: "logs", hasDropdown: true },
+  {
+    id: "requests",
+    label: "Requests",
+    iconName: "requests",
+    hasDropdown: true,
+    subItems: [
+      { id: "req-credit", label: "Credit Request", iconName: "wallet" },
+      { id: "req-msg", label: "Message Requests", iconName: "message" },
+      { id: "req-del", label: "Delete Requests", iconName: "archive" },
+    ],
+  },
+  {
+    id: "logs",
+    label: "Logs",
+    iconName: "logs",
+    hasDropdown: true,
+    subItems: [
+      { id: "log-admin", label: "Admin Activity", iconName: "shield" },
+      { id: "log-client", label: "Client Activity", iconName: "users" },
+      { id: "log-stats", label: "Statistics", iconName: "chart" },
+    ],
+  },
 ];
 
 /* ------------------------------------------------------------------ client portal */
+
+export interface ClientSidebarSubNavItem {
+  id: string;
+  label: string;
+  iconName: SidebarSubIconName;
+  targetView?: ClientDashboardView;
+}
 
 export interface ClientSidebarNavItem {
   id: string;
@@ -711,6 +1007,7 @@ export interface ClientSidebarNavItem {
     | "billings";
   hasDropdown?: boolean;
   targetView?: ClientDashboardView;
+  subItems?: ClientSidebarSubNavItem[];
 }
 
 export interface ClientSmsSentSnapshot {
@@ -727,11 +1024,15 @@ export interface ClientAmountSnapshot {
 
 export interface ClientSenderIdItem {
   id: string;
+  shortId: string;
   senderId: string;
   type: "Shared" | "Dedicated";
-  status: "Active" | "Pending";
+  provider: string;
+  status: "Active" | "Pending" | "Rejected";
   carrierSupport: string;
   badgeColor: string;
+  createdAt: string;
+  lastUpdated: string;
 }
 
 export interface ClientWeeklyBucket {
@@ -754,10 +1055,11 @@ export interface ClientUsageSegment {
 export interface ClientTemplateItem {
   id: string;
   name: string;
-  category: "OTP" | "Transactional" | "Promotional";
-  status: "Approved" | "Pending";
+  category: "Promotional" | "Transactional" | "OTP";
+  status: "Active" | "Pending" | "Inactive" | "Rejected";
   content: string;
-  characters: number;
+  smsParts: number;
+  updatedAt: string;
 }
 
 export interface ClientContactGroup {
@@ -792,10 +1094,48 @@ export const CLIENT_SIDEBAR_NAV_ITEMS: ClientSidebarNavItem[] = [
   { id: "client-routes", label: "Routes", iconName: "routes", targetView: "routes" },
   { id: "client-shortener", label: "URL Shortener", iconName: "url-shortener" },
   { id: "client-contacts", label: "Contacts", iconName: "contacts", targetView: "contacts" },
-  { id: "client-users", label: "Users", iconName: "users", hasDropdown: true },
-  { id: "client-report", label: "SMS Report", iconName: "sms-report", hasDropdown: true },
-  { id: "client-developers", label: "Developers", iconName: "developers", hasDropdown: true },
-  { id: "client-billings", label: "Billings", iconName: "billings", hasDropdown: true },
+  {
+    id: "client-users",
+    label: "Users",
+    iconName: "users",
+    hasDropdown: true,
+    subItems: [
+      { id: "client-users-members", label: "Members", iconName: "users" },
+      { id: "client-users-invites", label: "Invitations", iconName: "link" },
+    ],
+  },
+  {
+    id: "client-report",
+    label: "SMS Report",
+    iconName: "sms-report",
+    hasDropdown: true,
+    subItems: [
+      { id: "client-rep-sent", label: "Reports", iconName: "send" },
+      { id: "client-rep-camp", label: "Campaigns", iconName: "layers" },
+      { id: "client-rep-sched", label: "Scheduled SMS", iconName: "calendar" },
+    ],
+  },
+  {
+    id: "client-developers",
+    label: "Developers",
+    iconName: "developers",
+    hasDropdown: true,
+    subItems: [
+      { id: "client-dev-token", label: "API Token", iconName: "key" },
+      { id: "client-dev-wh", label: "Webhooks", iconName: "webhook" },
+      { id: "client-dev-rep", label: "API Report", iconName: "chart" },
+    ],
+  },
+  {
+    id: "client-billings",
+    label: "Billings",
+    iconName: "billings",
+    hasDropdown: true,
+    subItems: [
+      { id: "client-bill-tx", label: "Transactions", iconName: "wallet" },
+      { id: "client-bill-inv", label: "Invoices", iconName: "file" },
+    ],
+  },
 ];
 
 export const CLIENT_WALLET_SUMMARY = {
@@ -966,28 +1306,40 @@ export const CLIENT_ACCOUNT_STATS = {
 
 export const CLIENT_SENDER_IDS: ClientSenderIdItem[] = [
   {
-    id: "sid-ns-alert",
-    senderId: "NS_ALERT",
-    type: "Shared",
-    status: "Active",
-    carrierSupport: "NTC & Ncell",
-    badgeColor: "bg-emerald-500",
-  },
-  {
     id: "sid-ns-demo",
+    shortId: "014a..",
     senderId: "NS_DEMO",
     type: "Dedicated",
+    provider: "Not assigned",
     status: "Pending",
     carrierSupport: "NTC & Ncell",
     badgeColor: "bg-indigo-500",
+    createdAt: "Dec 14, 2026 - 11:42",
+    lastUpdated: "Dec 14, 2026 - 11:42",
   },
   {
     id: "sid-the-demo",
+    shortId: "a488..",
     senderId: "THE_DEMO",
     type: "Dedicated",
+    provider: "Not assigned",
     status: "Pending",
     carrierSupport: "NTC Only",
     badgeColor: "bg-orange-400",
+    createdAt: "Dec 14, 2026 - 10:05",
+    lastUpdated: "Dec 14, 2026 - 10:05",
+  },
+  {
+    id: "sid-ns-alert",
+    shortId: "8172..",
+    senderId: "NS_ALERT",
+    type: "Shared",
+    provider: "Not assigned",
+    status: "Active",
+    carrierSupport: "NTC & Ncell",
+    badgeColor: "bg-emerald-500",
+    createdAt: "Nov 4, 2026 - 13:41",
+    lastUpdated: "Nov 16, 2026 - 13:58",
   },
 ];
 
@@ -1067,36 +1419,33 @@ export const CLIENT_USAGE_BREAKDOWN: ClientUsageSegment[] = [
 
 export const CLIENT_TEMPLATES: ClientTemplateItem[] = [
   {
-    id: "tpl-otp",
-    name: "Login OTP Verification",
-    category: "OTP",
-    status: "Approved",
-    content: "Your NestSMS verification code is {{otp}}. Valid for 5 minutes. Do not share.",
-    characters: 78,
+    id: "tpl-holi",
+    name: "Holi Offer",
+    category: "Promotional",
+    status: "Active",
+    content:
+      "🌈 Happy Holi! Celebrate the festival of colours with amazing deals! Get UP TO 50% OFF on selected products!",
+    smsParts: 4,
+    updatedAt: "Dec 14, 2026",
   },
   {
-    id: "tpl-order",
-    name: "Order Confirmation Alert",
-    category: "Transactional",
-    status: "Approved",
-    content: "Order #{{order_id}} confirmed! Rs. {{amount}} received. Tracking link sent shortly.",
-    characters: 86,
-  },
-  {
-    id: "tpl-wallet",
-    name: "Wallet Top-up Receipt",
-    category: "Transactional",
-    status: "Approved",
-    content: "Thank you! Rs. {{amount}} has been credited to your account via eSewa.",
-    characters: 73,
-  },
-  {
-    id: "tpl-promo",
-    name: "Dashain Flash Sale",
+    id: "tpl-black-friday",
+    name: "Black Friday",
     category: "Promotional",
     status: "Pending",
-    content: "Dashain Offer: Enjoy 25% off across all plans with code FESTIVE25 until midnight.",
-    characters: 84,
+    content: "Hello {firstname} Get up to 75% OFF on exclusive deals!",
+    smsParts: 1,
+    updatedAt: "Dec 7, 2026",
+  },
+  {
+    id: "tpl-company",
+    name: "company",
+    category: "Promotional",
+    status: "Pending",
+    content:
+      "Hello {{first_name}}, Greetings from {{company_name}}! We're writing to let you know about {{update_details}}.",
+    smsParts: 6,
+    updatedAt: "Nov 22, 2026",
   },
 ];
 
