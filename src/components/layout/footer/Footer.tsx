@@ -9,6 +9,11 @@ import {
   MapPin,
   MessageSquareText,
 } from "lucide-react";
+import ChristmasFooterLogo from "@/components/christmas/ChristmasFooterLogo";
+import { CHRISTMAS_ENABLED as xmas } from "@/components/christmas/config";
+import FooterGifts from "@/components/christmas/FooterGifts";
+import Snowfall from "@/components/christmas/Snowfall";
+import WordmarkSnow from "@/components/christmas/WordmarkSnow";
 import BeamWordmarkFooter from "@/components/ui/beam-wordmark-footer";
 import { GET_STARTED_URL } from "@/constants/common-content";
 import {
@@ -78,10 +83,44 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 export default function Footer() {
   const year = new Date().getFullYear();
 
+  const xmasFooterProps = xmas
+    ? {
+        wordTop: "#3d80de",
+        wordFoot: "#c4dbf8",
+        hideBottomFade: true,
+        wordmarkStageClassName:
+          "pb-[2.5cqw] bg-[linear-gradient(180deg,transparent_0%,rgba(210,228,252,0.48)_42%,rgba(186,210,244,0.75)_100%)]",
+        wordmarkBackdrop: (
+          <Snowfall className="z-0 opacity-90 [--xmas-fall:420px] [&>svg.flake]:text-white! [&>svg.flake]:[filter:drop-shadow(0_1px_2px_rgb(56_100_170/.35))]!" />
+        ),
+        wordmarkOverlay: (
+          <>
+            <FooterFlight />
+            <WordmarkSnow />
+          </>
+        ),
+        wordmarkForeground: (
+          <>
+            <Image
+              src="/images/christmas/footer-snow.png"
+              alt=""
+              width={1400}
+              height={467}
+              sizes="100vw"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-auto w-full select-none"
+            />
+            <FooterGifts />
+          </>
+        ),
+      }
+    : {
+        wordmarkOverlay: <FooterFlight />,
+      };
+
   return (
     <BeamWordmarkFooter
       wordmark="NEST SMS"
-      wordmarkOverlay={<FooterFlight />}
+      {...xmasFooterProps}
       bottom={
         <div className="grid gap-x-8 gap-y-4 border-t border-slate-200 py-8 text-sm text-slate-600 lg:grid-cols-4">
           <p className="font-semibold text-slate-900">© {year} Nest SMS Pvt. Ltd.</p>
@@ -122,14 +161,28 @@ export default function Footer() {
     >
       {/* Brand row */}
       <div className="grid gap-x-8 gap-y-6 pb-10 md:grid-cols-2 md:items-center lg:grid-cols-4">
-        <Link href="/" aria-label="Nest SMS home" className="w-fit">
-          <Image
-            src="/images/shared/logo/nestsms-logo.svg"
-            alt="Nest SMS"
-            width={215}
-            height={32}
-            className="h-8 w-auto"
-          />
+        <Link href="/" aria-label="Nest SMS home" className="relative inline-block w-fit">
+          {xmas ? (
+            <ChristmasFooterLogo />
+          ) : (
+            <Image
+              src="/images/shared/logo/nestsms-logo.svg"
+              alt="Nest SMS"
+              width={215}
+              height={32}
+              className="h-8 w-auto"
+            />
+          )}
+          {xmas && (
+            <Image
+              src="/images/christmas/santa-hat.webp"
+              alt=""
+              width={160}
+              height={212}
+              sizes="24px"
+              className="pointer-events-none absolute -top-[13px] -left-[7px] z-10 w-[22px] -rotate-[28deg]"
+            />
+          )}
         </Link>
         <nav
           aria-label="Company"

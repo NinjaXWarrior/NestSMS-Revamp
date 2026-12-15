@@ -61,6 +61,7 @@ const ROUTES: Segment[][] = [
 ];
 const MAX_SEGMENTS = Math.max(...ROUTES.map((r) => r.length));
 const TRAIL_OPACITY: Record<Layer, string> = { back: "0.35", front: "0.6" };
+const FESTIVE_TRAIL_OPACITY: Record<Layer, string> = { back: "0.35", front: "0.65" };
 const TRAIL_Z: Record<Layer, string> = { back: "0", front: "3" };
 
 // On a back segment the plane still flies in front while it is outside the letters (clear of the
@@ -99,7 +100,7 @@ const mirror = (d: string) =>
  * A paper plane flying a different route over the wordmark each time, sometimes behind the letters,
  * sometimes in front, sometimes both, and each route both ways, repeating while the wordmark is in view.
  */
-export default function FooterFlight() {
+export default function FooterFlight({ festive = false }: { festive?: boolean }) {
   const id = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const routeRef = useRef<SVGPathElement>(null);
@@ -112,6 +113,8 @@ export default function FooterFlight() {
     const plane = planeRef.current;
     const art = artRef.current;
     if (!root || !route || !plane || !art) return;
+
+    const trailOpacity = festive ? FESTIVE_TRAIL_OPACITY : TRAIL_OPACITY;
 
     // Lays out one route one way (1 is left to right, -1 right to left) on the plane's path and the
     // trail slots, and returns how to draw and erase it.
@@ -142,7 +145,7 @@ export default function FooterFlight() {
         slot.style.display = seg ? "" : "none";
         if (!seg) continue;
         slot.style.zIndex = TRAIL_Z[seg.layer];
-        slot.style.opacity = TRAIL_OPACITY[seg.layer];
+        slot.style.opacity = trailOpacity[seg.layer];
         slot.querySelectorAll("path").forEach((el) => el.setAttribute("d", aimed[i]));
         masks.push(slot.querySelector("mask path")!);
       }
@@ -261,7 +264,7 @@ export default function FooterFlight() {
       clearTimeout(timer);
       flight?.kill();
     };
-  }, []);
+  }, [festive]);
 
   return (
     <div ref={rootRef} className="relative h-full" aria-hidden="true">
@@ -271,16 +274,36 @@ export default function FooterFlight() {
       </svg>
       {/* One slot per segment; each is placed behind or in front of the letters when a flight starts. */}
       {Array.from({ length: MAX_SEGMENTS }, (_, i) => (
-        <Trail key={i} slot={i} d={ROUTES[0][i]?.d ?? ""} maskId={id + "trail" + i} />
+        <Trail
+          key={i}
+          slot={i}
+          d={ROUTES[0][i]?.d ?? ""}
+          maskId={id + "trail" + i}
+          festive={festive}
+        />
       ))}
       <div
         ref={planeRef}
         className="absolute top-0 left-0 opacity-0"
         style={{ width: "clamp(48px, 6.5%, 104px)" }}
       >
-        <svg ref={artRef} viewBox="0 0 64 38" fill="none" className="h-auto w-full">
+        <svg
+          ref={artRef}
+          viewBox="0 0 64 38"
+          fill="none"
+          className={
+            festive ? "h-auto w-full drop-shadow-[0_2px_6px_rgba(179,18,27,0.28)]" : "h-auto w-full"
+          }
+        >
           <g transform="translate(1, 2)">
-            <path d={PLANE_D} className="stroke-primary" strokeWidth={2} strokeLinejoin="round" />
+            <path
+              d={PLANE_D}
+              className={festive ? undefined : "stroke-primary"}
+              stroke={festive ? "#c8202a" : undefined}
+              fill={festive ? "rgba(255, 207, 107, 0.28)" : undefined}
+              strokeWidth={2}
+              strokeLinejoin="round"
+            />
           </g>
         </svg>
       </div>
@@ -289,7 +312,17 @@ export default function FooterFlight() {
 }
 
 /** A dotted trail revealed by a mask that draws in, so the dots stay still and appear as the plane passes. */
-function Trail({ slot, d, maskId }: { slot: number; d: string; maskId: string }) {
+function Trail({
+  slot,
+  d,
+  maskId,
+  festive,
+}: {
+  slot: number;
+  d: string;
+  maskId: string;
+  festive: boolean;
+}) {
   return (
     <svg
       data-slot={slot}
@@ -306,7 +339,7 @@ function Trail({ slot, d, maskId }: { slot: number; d: string; maskId: string })
       </defs>
       <path
         d={d}
-        stroke="#2375e0"
+        stroke={festive ? "#d97706" : "#2375e0"}
         strokeWidth={2}
         strokeDasharray="6 8"
         vectorEffect="non-scaling-stroke"

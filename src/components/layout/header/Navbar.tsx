@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import ChristmasNavLogo from "@/components/christmas/ChristmasNavLogo";
+import { CHRISTMAS_ENABLED } from "@/components/christmas/config";
 import { Container, FlexRow } from "@/components/common/layout";
 import { FROSTED_SURFACE } from "@/constants/common-content";
 import {
@@ -35,26 +37,38 @@ export default function Navbar({ className }: NavbarProps): React.JSX.Element {
             "lg:max-w-full lg:gap-4",
           )}
         >
-          <FlexRow className="shrink-0 items-center overflow-hidden lg:max-w-55 lg:pl-4">
-            <Link href="/" className="pointer-events-auto shrink-0">
-              <Image
-                src={NEST_SMS_DESKTOP_LOGO_SRC}
-                alt="Nest SMS Logo"
-                width={744}
-                height={112}
-                loading="eager"
-                sizes="186px"
-                className="hidden h-5 w-auto sm:h-7 lg:block"
-              />
-              <Image
-                src={NEST_SMS_MOBILE_LOGO_SRC}
-                alt="Nest SMS Logo"
-                width={108}
-                height={65}
-                loading="eager"
-                sizes="54px"
-                className="block h-7 w-auto sm:h-8 lg:hidden"
-              />
+          <FlexRow
+            className={cn(
+              "shrink-0 items-center lg:max-w-55 lg:pl-4",
+              // The Santa hat pokes above the logo, so the row can't clip.
+              CHRISTMAS_ENABLED ? "overflow-visible" : "overflow-hidden",
+            )}
+          >
+            <Link href="/" className="pointer-events-auto relative shrink-0">
+              {CHRISTMAS_ENABLED ? (
+                <ChristmasNavLogo />
+              ) : (
+                <>
+                  <Image
+                    src={NEST_SMS_DESKTOP_LOGO_SRC}
+                    alt="Nest SMS Logo"
+                    width={744}
+                    height={112}
+                    loading="eager"
+                    sizes="186px"
+                    className="hidden h-5 w-auto sm:h-7 lg:block"
+                  />
+                  <Image
+                    src={NEST_SMS_MOBILE_LOGO_SRC}
+                    alt="Nest SMS Logo"
+                    width={108}
+                    height={65}
+                    loading="eager"
+                    sizes="54px"
+                    className="block h-7 w-auto sm:h-8 lg:hidden"
+                  />
+                </>
+              )}
             </Link>
           </FlexRow>
 

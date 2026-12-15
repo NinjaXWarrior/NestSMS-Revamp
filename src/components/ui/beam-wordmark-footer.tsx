@@ -56,9 +56,21 @@ export type BeamWordmarkFooterProps = {
   /** Decoration aligned to the wordmark box; it does not catch the pointer. Layers inside can sit
    * behind the letters (z-index 0) or in front of them (z-index 3). */
   wordmarkOverlay?: React.ReactNode;
+  /** Layer rendered behind the wordmark inside the stage (e.g. snowfall). */
+  wordmarkBackdrop?: React.ReactNode;
+  /** Layer rendered above the wordmark outside `.bwf-word-box` overflow clipping (e.g. snow hills, gifts). */
+  wordmarkForeground?: React.ReactNode;
+  /** Extra classes on the `.bwf-stage` wrapper around `.bwf-word` (e.g. bottom padding for foreground art). */
+  wordmarkStageClassName?: string;
+  /** Hide the bottom gradient fade over the wordmark when foreground art sits across the bottom. */
+  hideBottomFade?: boolean;
   /** Where the bottom edge cuts the wordmark, in em below its baseline. */
   cut?: number;
   background?: string;
+  /** Optional CSS `background` value overriding the default light gradient. */
+  backgroundStyle?: string;
+  /** Optional CSS `background` value overriding the top accent rule gradient. */
+  ruleStyle?: string;
   ink?: string;
   muted?: string;
   /** The pointer glow and the wordmark's lit edge. */
@@ -83,26 +95,24 @@ const measureBaseline = (family: string, weight: number, text: string): number =
 };
 // One scoped stylesheet; every rule sits under .bwf.
 const CSS =
-  ".bwf{position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;background:linear-gradient(180deg,#ffffff 0%,#f4f8ff 100%);color:var(--bwf-ink);font-family:var(--font-sans),ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;touch-action:pan-y}" +
+  ".bwf{position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;background:var(--bwf-bg-img);color:var(--bwf-ink);font-family:var(--font-sans),ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;touch-action:pan-y}" +
   ".bwf svg{max-width:none;display:block}" +
-  ".bwf-rule{position:absolute;left:0;right:0;top:0;height:2px;z-index:3;background:linear-gradient(90deg,rgb(var(--bwf-acc-ink)),rgb(var(--bwf-acc)),#4a94ec,rgb(var(--bwf-acc)),rgb(var(--bwf-acc-ink)))}" +
+  ".bwf-rule{position:absolute;left:0;right:0;top:0;height:2px;z-index:3;background:var(--bwf-rule-bg)}" +
   ".bwf-sky{position:absolute;inset:0;z-index:0;pointer-events:none}" +
   ".bwf-wash{position:absolute;inset:0;background:radial-gradient(90% 70% at 0% 0%,rgba(var(--bwf-acc),.10),transparent 60%),radial-gradient(70% 60% at 100% 0%,rgba(var(--bwf-acc),.07),transparent 60%)}" +
   ".bwf-glow{position:absolute;inset:0;opacity:var(--bwf-g);background:radial-gradient(circle 24cqw at var(--bwf-px) var(--bwf-py),rgba(var(--bwf-acc),.08),transparent 70%)}" +
   ".bwf-inner{position:relative;z-index:2;box-sizing:border-box;padding-top:clamp(40px,5cqw,72px)}" +
   ".bwf-bottom{position:relative;z-index:2;box-sizing:border-box}" +
+  ".bwf-stage{position:relative}" +
   ".bwf-word{position:relative;z-index:1;margin-top:clamp(20px,4cqw,56px)}" +
   ".bwf-word-box{position:relative;z-index:1;box-sizing:border-box;height:100%;overflow:hidden}" +
   ".bwf-word-in{display:inline-flex;white-space:nowrap;font-family:var(--font-bricolage),var(--font-sans),sans-serif;font-weight:var(--bwf-ww);line-height:1;letter-spacing:-.045em;user-select:none;-webkit-user-select:none}" +
   ".bwf-lw{display:inline-block;translate:0 0;transition:translate 1.25s cubic-bezier(.16,.84,.2,1) var(--bwf-d,0ms)}" +
   ".bwf[data-in='false'] .bwf-lw{translate:0 85%}" +
-  ".bwf-l{display:inline-block;cursor:pointer;color:transparent;-webkit-background-clip:text;background-clip:text;background-repeat:no-repeat;background-size:var(--bwf-rw) var(--bwf-rh);background-position:calc(var(--bwf-x) * -1) calc(var(--bwf-y) * -1);" +
+  ".bwf-l{display:inline-block;color:transparent;-webkit-background-clip:text;background-clip:text;background-repeat:no-repeat;background-size:var(--bwf-rw) var(--bwf-rh);background-position:calc(var(--bwf-x) * -1) calc(var(--bwf-y) * -1);" +
   "background-image:radial-gradient(circle 22cqw at var(--bwf-px) var(--bwf-py),rgba(var(--bwf-lit),calc(var(--bwf-g) * .3)),transparent 70%)," +
   "linear-gradient(180deg,var(--bwf-wt) var(--bwf-top),var(--bwf-wf) var(--bwf-bot));" +
-  "transition:transform .5s cubic-bezier(.2,.9,.25,1.2),opacity .3s;transform-origin:50% 100%}" +
-  ".bwf-l:hover{transform:translateY(-.045em);opacity:.75}" +
-  ".bwf-l.is-hop{animation:bwf-hop .75s cubic-bezier(.2,.8,.2,1)}" +
-  "@keyframes bwf-hop{0%{transform:translateY(0) scale(1,1)}18%{transform:translateY(.02em) scale(1.06,.9)}45%{transform:translateY(-.14em) scale(.97,1.05)}70%{transform:translateY(.01em) scale(1.02,.97)}100%{transform:translateY(-.045em) scale(1,1)}}" +
+  "}" +
   ".bwf-over{position:absolute;inset:0;pointer-events:none}" +
   ".bwf-foot{position:absolute;left:0;right:0;bottom:0;height:60%;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(var(--bwf-bg-rgb),.7) 50%,var(--bwf-bg))}" +
   "@media (prefers-reduced-motion: reduce){.bwf .bwf-lw,.bwf .bwf-l{transition:none!important;animation:none!important}.bwf[data-in='false'] .bwf-lw{translate:none}}";
@@ -112,8 +122,14 @@ export default function BeamWordmarkFooter({
   children,
   bottom,
   wordmarkOverlay,
+  wordmarkBackdrop,
+  wordmarkForeground,
+  wordmarkStageClassName = "",
+  hideBottomFade = false,
   cut = 0.14,
   background = "#f4f8ff",
+  backgroundStyle = "linear-gradient(180deg,#ffffff 0%,#f4f8ff 100%)",
+  ruleStyle = "linear-gradient(90deg,rgb(var(--bwf-acc-ink)),rgb(var(--bwf-acc)),#4a94ec,rgb(var(--bwf-acc)),rgb(var(--bwf-acc-ink)))",
   ink = "#0f172a",
   muted = "#475569",
   accent = "#2375e0",
@@ -273,16 +289,10 @@ export default function BeamWordmarkFooter({
     p.inside = e.type !== "pointerleave";
   };
 
-  const hop = (e: React.MouseEvent<HTMLSpanElement>) => {
-    if (reduced) return;
-    const el = e.currentTarget;
-    el.classList.remove("is-hop");
-    void el.offsetWidth;
-    el.classList.add("is-hop");
-  };
-
   const vars = {
     "--bwf-bg": background,
+    "--bwf-bg-img": backgroundStyle,
+    "--bwf-rule-bg": ruleStyle,
     "--bwf-bg-rgb": hexToRgb(background, "255, 255, 255"),
     "--bwf-ink": ink,
     "--bwf-ink-rgb": hexToRgb(ink, "15, 23, 42"),
@@ -320,34 +330,32 @@ export default function BeamWordmarkFooter({
       </div>
       <div className="bwf-inner container">{children}</div>
       {bottom && <div className="bwf-bottom container">{bottom}</div>}
-      <div
-        ref={wordRef}
-        className="bwf-word"
-        style={{
-          height: size ? wordHeight(size, base, cut) : "calc(" + (0.8 + cut) * 26 + "cqw)",
-        }}
-      >
-        <div className="bwf-word-box container">
-          <div ref={innerRef} className="bwf-word-in" aria-hidden="true">
-            {letters.map((ch, i) => (
-              <span
-                key={i}
-                className="bwf-lw"
-                style={{ "--bwf-d": 260 + i * 75 + "ms" } as React.CSSProperties}
-              >
+      <div className={"bwf-stage " + wordmarkStageClassName}>
+        {wordmarkBackdrop}
+        <div
+          ref={wordRef}
+          className="bwf-word"
+          style={{
+            height: size ? wordHeight(size, base, cut) : "calc(" + (0.8 + cut) * 26 + "cqw)",
+          }}
+        >
+          <div className="bwf-word-box container">
+            <div ref={innerRef} className="bwf-word-in" aria-hidden="true">
+              {letters.map((ch, i) => (
                 <span
-                  className="bwf-l"
-                  onClick={hop}
-                  onAnimationEnd={(e) => e.currentTarget.classList.remove("is-hop")}
+                  key={i}
+                  className="bwf-lw"
+                  style={{ "--bwf-d": 260 + i * 75 + "ms" } as React.CSSProperties}
                 >
-                  {ch === " " ? "\u00a0" : ch}
+                  <span className="bwf-l">{ch === " " ? "\u00a0" : ch}</span>
                 </span>
-              </span>
-            ))}
+              ))}
+            </div>
           </div>
+          {!hideBottomFade && <div className="bwf-foot" aria-hidden="true" />}
+          {wordmarkOverlay && <div className="bwf-over container">{wordmarkOverlay}</div>}
         </div>
-        <div className="bwf-foot" aria-hidden="true" />
-        {wordmarkOverlay && <div className="bwf-over container">{wordmarkOverlay}</div>}
+        {wordmarkForeground}
       </div>
     </footer>
   );

@@ -1,4 +1,7 @@
 import dynamic from "next/dynamic";
+import { CHRISTMAS_ENABLED } from "@/components/christmas/config";
+import Snowfall from "@/components/christmas/Snowfall";
+import XmasDecor from "@/components/christmas/XmasDecor";
 import HeroSection from "@/components/home/HeroSection";
 import TrustedBrandsSection from "@/components/home/TrustedBrands";
 import WhyChooseUsSection from "@/components/home/WhyChooseUs";
@@ -63,7 +66,15 @@ export default function Homepage() {
         <BulkSmsStack />
         <WhyChooseUsSection />
         <TestimonialCarousel />
-        <FaqSection faqs={HOME_FAQS} />
+        {CHRISTMAS_ENABLED ? (
+          // Snow drifting over the blue FAQ section, with baubles hanging from its top edge.
+          <div className="relative">
+            <FaqSection faqs={HOME_FAQS} />
+            <Snowfall className="[--xmas-fall:1150px] [&>svg.flake]:text-white!" />
+          </div>
+        ) : (
+          <FaqSection faqs={HOME_FAQS} />
+        )}
       </SmoothScroll>
     </div>
   );

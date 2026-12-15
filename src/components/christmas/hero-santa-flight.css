@@ -1,0 +1,147 @@
+/* Hero Santa sleigh flight, stardust sparkles, bottom-landed gifts, and warm ivory <dialog> modal */
+.hsf-sleigh {
+  pointer-events: auto;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  filter: drop-shadow(0 6px 14px rgba(255, 207, 107, 0.42));
+  transition: filter 0.2s ease;
+}
+
+.hsf-sleigh:hover {
+  filter: drop-shadow(0 8px 20px rgba(255, 224, 145, 0.72));
+}
+
+.hsf-sleigh:focus-visible {
+  outline: 2px solid #ffd77a;
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+.hsf-dust {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Falling & landed gift boxes at the bottom floor of HeroSection */
+.hsf-dropped-gift {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  will-change: transform, opacity;
+}
+
+.hsf-gift-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.22s ease;
+}
+
+.hsf-gift-btn:hover {
+  transform: translateY(-4px) scale(1.07);
+}
+
+.hsf-gift-btn:focus-visible {
+  outline: 2px solid #be1628;
+  outline-offset: 5px;
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hsf-gift-idle {
+    animation: hsf-bob 3.6s ease-in-out var(--hd, 0s) infinite;
+  }
+}
+
+@keyframes hsf-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(1.5deg);
+  }
+}
+
+/* Clean White Native <dialog> Christmas Offer Modal */
+dialog.xmas-offer-dialog {
+  opacity: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  margin: auto;
+  width: min(920px, calc(100vw - 2rem));
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 24px 64px rgb(15 23 42 / 0.28);
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.3s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(14px) scale(0.95);
+  }
+}
+
+dialog.xmas-offer-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.xmas-offer-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: none;
+
+    @starting-style {
+      transform: translateY(14px) scale(0.95);
+    }
+  }
+}
+
+dialog.xmas-offer-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: transparent;
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.3s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.xmas-offer-dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgb(15 23 42 / 0.56);
+  backdrop-filter: blur(6px);
+
+  @starting-style {
+    background-color: transparent;
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.xmas-offer-dialog,
+  dialog.xmas-offer-dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}

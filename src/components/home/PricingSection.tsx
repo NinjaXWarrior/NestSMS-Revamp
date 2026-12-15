@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import Autoplay from "embla-carousel-autoplay";
 import useEmblaCarousel from "embla-carousel-react";
+import XmasDecor from "@/components/christmas/XmasDecor";
 import Icon from "@/components/common/icon";
 import { PRICING_PLANS } from "@/constants/home";
 import { cn } from "@/lib/utils";

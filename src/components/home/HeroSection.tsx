@@ -1,54 +1,82 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, CheckCircle2, ShieldCheck, Zap } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { CHRISTMAS_AURORA, CHRISTMAS_ENABLED as xmas } from "../christmas/config";
+import HeroSantaFlight from "../christmas/HeroSantaFlight";
+import Snowfall from "../christmas/Snowfall";
 import { Flex, FlexColumn, Text } from "../common/layout";
 import { Button } from "../ui/button";
 import GradientText from "../ui/gradient-text";
 import HeroInteractiveStage from "./HeroInteractiveStage";
 
+// Phones: the hero buttons sit side by side, so they shrink to fit half the row each.
+const BTN_MOBILE = "w-full px-3 text-sm sm:w-auto sm:px-6 sm:text-base";
+
 export default function HeroSection() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden bg-linear-to-b from-[#DCE8FB]/65 via-[#EEF3FB]/70 to-white pt-28 pb-12 sm:pt-32 sm:pb-16 lg:pt-38"
+      className={cn(
+        "relative overflow-hidden pt-28 pb-12 sm:pt-32 sm:pb-16 lg:pt-38",
+        xmas ? "bg-white" : "bg-linear-to-b from-[#DCE8FB]/65 via-[#EEF3FB]/70 to-white",
+      )}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(35,117,224,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(35,117,224,0.06)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_75%_60%_at_50%_15%,#000_55%,transparent_100%)] bg-[size:44px_44px]"
-      />
-      <div
-        aria-hidden="true"
-        className="bg-primary/15 pointer-events-none absolute top-16 left-1/2 h-72 w-[min(90vw,54rem)] -translate-x-1/2 rounded-full blur-3xl"
-      />
+      {xmas ? (
+        // Snowy mountains and Christmas pine trees with warm lights; the sky is the white page.
+        <div
+          aria-hidden="true"
+          data-xmas-photo=""
+          className="pointer-events-none absolute inset-x-0 top-0 h-[820px] [--xmas-fall:900px] sm:h-[900px]"
+        >
+          <Image
+            src="/images/christmas/hero-bg.webp"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-bottom opacity-10"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_75%,#fff_100%)]" />
+          <Snowfall />
+        </div>
+      ) : (
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(35,117,224,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(35,117,224,0.06)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_75%_60%_at_50%_15%,#000_55%,transparent_100%)] bg-[size:44px_44px]"
+          />
+          <div
+            aria-hidden="true"
+            className="bg-primary/15 pointer-events-none absolute top-16 left-1/2 h-72 w-[min(90vw,54rem)] -translate-x-1/2 rounded-full blur-3xl"
+          />
+        </>
+      )}
+
+      {xmas && <HeroSantaFlight />}
 
       <FlexColumn className="relative z-10 mx-auto max-w-4xl items-center justify-center gap-5 px-4 text-center">
-        <Link
-          href="/features"
-          className="border-primary/25 hover:border-primary/45 inline-flex items-center gap-2 rounded-full border bg-white/90 px-3.5 py-1.5 text-xs font-medium text-slate-700 shadow-2xs backdrop-blur-sm transition-colors hover:bg-white sm:text-[13px]"
-        >
-          <span
-            aria-hidden="true"
-            className="size-2 rounded-full bg-emerald-500 motion-safe:animate-pulse"
-          />
-          <span>Nepal&apos;s #1 Bulk SMS &amp; OTP Infrastructure</span>
-          <ArrowRight className="text-primary size-3.5" aria-hidden="true" />
-        </Link>
-
         <Text
           id="hero-heading"
           as="h1"
           variant="heading1"
           weight="bold"
-          className="max-w-3xl text-center text-[34px] leading-[1.1] tracking-[-0.03em] text-slate-950 sm:text-[44px] lg:text-[54px]!"
+          className={cn(
+            "max-w-3xl text-center text-[34px] leading-[1.1] tracking-[-0.03em] sm:text-[44px] lg:text-[54px]!",
+            "text-slate-950",
+          )}
         >
           Best{" "}
           <GradientText
-            colors={[
-              "rgba(35, 117, 224, 0.98)",
-              "rgba(74, 148, 236, 0.95)",
-              "rgba(99, 102, 241, 0.92)",
-              "rgba(35, 117, 224, 0.98)",
-            ]}
+            colors={
+              // Christmas: the aurora pastels; otherwise the brand blues.
+              xmas
+                ? CHRISTMAS_AURORA
+                : [
+                    "rgba(35, 117, 224, 0.98)",
+                    "rgba(74, 148, 236, 0.95)",
+                    "rgba(99, 102, 241, 0.92)",
+                    "rgba(35, 117, 224, 0.98)",
+                  ]
+            }
             animationSpeed={7}
             angle={105}
           >
@@ -59,18 +87,23 @@ export default function HeroSection() {
 
         <Text
           variant="subHeading"
-          className="max-w-2xl text-center font-normal text-slate-600 sm:text-[18px] sm:leading-7"
+          className={cn(
+            "max-w-3xl text-center text-sm font-normal sm:text-[18px] sm:leading-7",
+            "text-slate-600",
+          )}
         >
-          Deliver OTPs, transactional alerts, and marketing campaigns across NTC and Ncell with live
-          route telemetry, instant eSewa &amp; Khalti top-ups, and one unified dashboard.
+          Deliver OTPs, alerts, and marketing campaigns across NTC and Ncell with live route
+          tracking and instant eSewa & Khalti top-ups - all from one dashboard.
         </Text>
 
-        <Flex className="mt-1 flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <Flex className="mt-1 grid w-full max-w-sm grid-cols-2 gap-2.5 sm:flex sm:w-auto sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
           <Button
             href="https://myaccount.nestsms.com/login/"
             size="lg"
             icon="lucide:arrow-right"
             iconPosition="end"
+            // bg-clip-border fills the 1px border so it matches Explore Features' size.
+            className={cn(BTN_MOBILE, xmas && "bg-clip-border sm:min-w-52")}
           >
             Get Started Free
           </Button>
@@ -78,13 +111,24 @@ export default function HeroSection() {
             href="#features"
             variant="outline"
             size="lg"
-            className="border-slate-300 bg-white/85 text-slate-800 hover:bg-white"
+            className={
+              xmas
+                ? `${BTN_MOBILE} border-slate-300 bg-white/85 text-slate-800 ring-0 hover:bg-white sm:min-w-52`
+                : `${BTN_MOBILE} border-slate-300 bg-white/85 text-slate-800 hover:bg-white`
+            }
           >
             Explore Features
           </Button>
         </Flex>
 
-        <div className="mt-1 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-slate-600 sm:text-sm">
+        {/* <div
+          className={cn(
+            "mt-1 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm",
+            xmas
+              ? "text-orange-50/85 [text-shadow:0_1px_8px_rgb(30_8_4/.7)] [&_.font-medium]:text-orange-50/90 [&_.font-semibold]:text-white [&_a]:decoration-white/40 [&_a:hover]:text-white"
+              : "text-slate-600",
+          )}
+        >
           <div className="flex items-center gap-1.5">
             <span>Excellent</span>
             <Image
@@ -121,14 +165,14 @@ export default function HeroSection() {
 
           <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
             <ShieldCheck className="size-3.5 text-emerald-600" aria-hidden="true" />
-            99.9% OTP Delivery
+            98% OTP Delivery
           </span>
 
           <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
             <CheckCircle2 className="size-3.5 text-indigo-600" aria-hidden="true" />
             eSewa &amp; Khalti Instant Top-Up
           </span>
-        </div>
+        </div> */}
       </FlexColumn>
 
       <HeroInteractiveStage />

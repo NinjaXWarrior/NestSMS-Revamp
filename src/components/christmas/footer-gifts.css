@@ -1,0 +1,350 @@
+/* Footer gift boxes (FooterGifts.tsx): lid lifts, confetti bursts, offer card rises above the row */
+.gx {
+  position: relative;
+  aspect-ratio: 1640 / 1540;
+  transform-origin: 50% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gx {
+    animation: gx-bob 3.4s ease-in-out var(--d) infinite;
+  }
+  .gx.is-open {
+    animation: none;
+  }
+}
+
+.gx.is-open {
+  z-index: 5;
+}
+
+@keyframes gx-bob {
+  0%,
+  72%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  78% {
+    transform: translateY(-5px) rotate(-4deg);
+  }
+  84% {
+    transform: translateY(0) rotate(3deg);
+  }
+  90% {
+    transform: translateY(-2px) rotate(-2deg);
+  }
+}
+
+.gx-btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  filter: drop-shadow(0 5px 6px rgba(32, 58, 102, 0.28));
+  transition: transform 0.2s ease;
+}
+
+.gx-snow-shadow {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -4px;
+  height: 14px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgba(44, 78, 130, 0.28) 0%, transparent 72%);
+  filter: blur(3px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gx-btn:hover {
+  transform: scale(1.06);
+}
+
+.gx-btn:focus-visible {
+  outline: 2px solid #ffd77a;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.gx-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Lid: lifts up and tips off to the side */
+.gx-lid {
+  transform: translate(0, 0) rotate(0);
+}
+
+.gx.is-open .gx-lid {
+  transform: translate(var(--lx), -240px) rotate(var(--lr));
+}
+
+.gx-inside {
+  opacity: 0;
+}
+
+.gx.is-open .gx-inside {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gx-lid {
+    transition: transform 0.7s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  .gx-inside {
+    transition: opacity 0.4s ease 0.15s;
+  }
+}
+
+/* Confetti burst from the opening */
+.gx-confetti {
+  position: absolute;
+  left: 50%;
+  bottom: 62%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.gx-confetti i {
+  position: absolute;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gx-confetti i {
+    animation: gx-confetti 1.4s cubic-bezier(0.2, 0.7, 0.4, 1) both;
+  }
+}
+
+@keyframes gx-confetti {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0) scale(0.5);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(var(--dx), var(--dy)) rotate(calc(var(--rot) * 0.5)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--dx) * 1.2), calc(var(--dy) + 150px)) rotate(var(--rot))
+      scale(0.9);
+  }
+}
+
+/* Offer card rising above the gift row: always visible in final state for reduced motion */
+.gx-deal {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  z-index: 40;
+  min-height: 136px;
+  padding: 18px 136px 18px 20px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffffff 55%, #f4f8ff 100%);
+  color: #374151;
+  text-align: left;
+  font:
+    400 13px/1.45 var(--font-sans),
+    system-ui,
+    sans-serif;
+  pointer-events: auto;
+  box-shadow:
+    0 16px 38px rgba(15, 35, 72, 0.22),
+    0 0 0 1px rgba(201, 161, 86, 0.42);
+}
+
+@media (max-width: 639px) {
+  .gx-deal {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    padding: 16px 108px 16px 16px;
+    transform-origin: 50% 100%;
+  }
+}
+
+@media (min-width: 640px) {
+  .gx-deal {
+    bottom: calc(100% + 10px);
+    width: min(410px, 90vw);
+  }
+  .gx-deal-l {
+    left: 0;
+    transform-origin: 20% 100%;
+  }
+  .gx-deal-r {
+    right: 0;
+    transform-origin: 80% 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gx-deal {
+    animation: gx-deal-rise 0.72s cubic-bezier(0.2, 1.25, 0.35, 1) 0.25s both;
+  }
+  .gx-deal-text > * {
+    animation: gx-text-in 0.42s ease-out both;
+  }
+  .gx-deal-text > :nth-child(1) {
+    animation-delay: 0.65s;
+  }
+  .gx-deal-text > :nth-child(2) {
+    animation-delay: 0.73s;
+  }
+  .gx-deal-text > :nth-child(3) {
+    animation-delay: 0.81s;
+  }
+  .gx-deal-text > :nth-child(4) {
+    animation-delay: 0.89s;
+  }
+}
+
+@keyframes gx-deal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(36px) scale(0.82) rotate(-2deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes gx-text-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.gx-deal-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.gx-deal-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: linear-gradient(120deg, var(--ac1), var(--ac2));
+  color: #fff6dc;
+}
+
+.gx-deal-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ac1);
+}
+
+.gx-deal-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #475569;
+}
+
+.gx-deal-cta {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--ac2), var(--ac1));
+  color: #fff6dc;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 5px 14px rgba(15, 35, 72, 0.22);
+  transition: filter 0.2s ease;
+}
+
+.gx-deal-cta:hover {
+  filter: brightness(1.08);
+}
+
+.gx-deal-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 42%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: translateX(-160%) skewX(-20deg);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gx-deal-cta::after {
+    animation: gx-shine 2.8s ease-in-out 1.4s infinite;
+  }
+}
+
+@keyframes gx-shine {
+  0%,
+  55% {
+    transform: translateX(-160%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(360%) skewX(-20deg);
+  }
+}
+
+/* Santa on the right */
+.gx-deal-santa {
+  position: absolute;
+  right: 6px;
+  bottom: 4px;
+  width: 126px;
+  height: auto;
+  filter: drop-shadow(0 8px 10px rgba(40, 10, 20, 0.3));
+  pointer-events: none;
+}
+
+@media (max-width: 639px) {
+  .gx-deal-santa {
+    width: 98px;
+  }
+}
+
+.gx-deal-x {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  z-index: 2;
+  display: flex;
+  padding: 5px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #475569;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(40, 10, 20, 0.28);
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.gx-deal-x:hover {
+  background: #fff7ed;
+  color: #8f0f17;
+}
