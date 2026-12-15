@@ -232,17 +232,18 @@ function MetricCardItem({
       </div>
 
       <div className="mt-3 flex items-end justify-between gap-2">
-        <div>
+        <div className="shrink-0">
           {card.key === "credits" ? (
             <p className="mb-1 text-[11px] font-medium text-white/85">Credits used</p>
           ) : null}
-          <p className="text-[22px] leading-none font-bold tracking-tight sm:text-2xl">
+          {/* One line always; the bars give up width instead, so the card never jumps as values change. */}
+          <p className="text-[22px] leading-none font-bold tracking-tight whitespace-nowrap sm:text-2xl">
             <AnimatedCompactValue value={scaledValue} isCurrency={card.isCurrency} />
           </p>
         </div>
 
         <div
-          className="relative flex h-8 w-22 shrink-0 items-end gap-[3px]"
+          className="relative flex h-8 w-22 min-w-10 items-end gap-[3px]"
           aria-label={`${card.title} activity bars`}
           onMouseLeave={() => setHoveredSparkIndex(null)}
         >
@@ -253,7 +254,8 @@ function MetricCardItem({
 
             return (
               <button
-                key={`${period}-${point.bucket}`}
+                // Keyed by slot, not period, so bars stay mounted and resize instead of regrowing from zero.
+                key={index}
                 type="button"
                 aria-label={`${point.bucket}: ${formatCompactNumber(pointValue, card.isCurrency)}`}
                 onMouseEnter={() => setHoveredSparkIndex(index)}
@@ -271,7 +273,7 @@ function MetricCardItem({
                   }}
                   style={{ height: `${heightPercent}%` }}
                   className={cn(
-                    "w-full origin-bottom rounded-t-[2px] transition-colors",
+                    "w-full origin-bottom rounded-t-[2px] transition-[height,background-color] duration-500 ease-out motion-reduce:transition-none",
                     isActive ? appearance.sparkBarActive : appearance.sparkBar,
                   )}
                 />

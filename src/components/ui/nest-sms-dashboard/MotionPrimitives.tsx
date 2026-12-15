@@ -121,7 +121,11 @@ export function SlidingSegmentGroup<T extends string>({
     <div
       role="group"
       aria-label={ariaLabel}
-      className={cn("relative inline-flex items-center gap-0.5 rounded-md p-0.5", trackClassName)}
+      className={cn(
+        // isolate: the sliding pill sits behind every label, not just its own, while it moves.
+        "relative isolate inline-flex items-center gap-0.5 rounded-md p-0.5",
+        trackClassName,
+      )}
     >
       {options.map((option) => {
         const isSelected = option.value === value;
@@ -133,7 +137,7 @@ export function SlidingSegmentGroup<T extends string>({
             aria-pressed={isSelected}
             onClick={() => onChange(option.value)}
             className={cn(
-              "focus-visible:outline-primary relative z-10 rounded px-2 py-1 text-[10px] font-medium whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-40",
+              "focus-visible:outline-primary relative rounded px-2 py-1 text-[10px] font-medium whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-40",
               isSelected ? activeTextClassName : idleTextClassName,
               buttonClassName,
             )}
