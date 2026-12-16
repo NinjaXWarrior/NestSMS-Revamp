@@ -2,7 +2,6 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { CHRISTMAS_AURORA, CHRISTMAS_ENABLED as xmas } from "../christmas/config";
 import HeroSantaFlight from "../christmas/HeroSantaFlight";
-import Snowfall from "../christmas/Snowfall";
 import { Flex, FlexColumn, Text } from "../common/layout";
 import { Button } from "../ui/button";
 import GradientText from "../ui/gradient-text";
@@ -10,6 +9,11 @@ import HeroInteractiveStage from "./HeroInteractiveStage";
 
 // Phones: the hero buttons sit side by side, so they shrink to fit half the row each.
 const BTN_MOBILE = "w-full px-3 text-sm sm:w-auto sm:px-6 sm:text-base";
+// Same glass as the navbar: FROSTED_SURFACE normally, and the clearer bar ChristmasNavLogo
+// switches to over the Christmas hero photo.
+const GLASS_BTN = xmas
+  ? "border-transparent bg-white/30 text-slate-800 ring-1 ring-slate-300/70 backdrop-blur-lg backdrop-saturate-150 hover:bg-white/45"
+  : "border-transparent bg-white/55 text-slate-800 ring-1 ring-white/70 backdrop-blur-lg backdrop-saturate-150 shadow-[inset_0_1px_0_rgb(255_255_255/0.9)] hover:bg-white/70";
 
 export default function HeroSection() {
   return (
@@ -22,10 +26,11 @@ export default function HeroSection() {
     >
       {xmas ? (
         // Snowy mountains and Christmas pine trees with warm lights; the sky is the white page.
+        // Tablet and up only: on phones the narrow crop put the trees right behind the dashboard.
         <div
           aria-hidden="true"
           data-xmas-photo=""
-          className="pointer-events-none absolute inset-x-0 top-0 h-[820px] [--xmas-fall:900px] sm:h-[900px]"
+          className="pointer-events-none absolute inset-x-0 top-0 hidden h-[900px] sm:block"
         >
           <Image
             src="/images/christmas/hero-bg.webp"
@@ -36,7 +41,6 @@ export default function HeroSection() {
             className="object-cover object-bottom opacity-10"
           />
           <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_75%,#fff_100%)]" />
-          <Snowfall />
         </div>
       ) : (
         <>
@@ -111,11 +115,7 @@ export default function HeroSection() {
             href="#features"
             variant="outline"
             size="lg"
-            className={
-              xmas
-                ? `${BTN_MOBILE} border-slate-300 bg-white/85 text-slate-800 ring-0 hover:bg-white sm:min-w-52`
-                : `${BTN_MOBILE} border-slate-300 bg-white/85 text-slate-800 hover:bg-white`
-            }
+            className={cn(BTN_MOBILE, GLASS_BTN, xmas && "sm:min-w-52")}
           >
             Explore Features
           </Button>

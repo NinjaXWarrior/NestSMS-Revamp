@@ -2,7 +2,7 @@ import { Text } from "@/components/common/layout";
 
 export function SectionHeading() {
   return (
-    <div className="px-6 pb-6 text-center min-[1900px]:pb-10">
+    <div className="pb-6 text-left min-[1900px]:pb-10 lg:px-6 lg:text-center">
       <Text
         as="h2"
         variant="heading2"

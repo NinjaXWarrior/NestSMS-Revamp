@@ -89,8 +89,9 @@ dialog.xmas-offer-dialog {
   background: #ffffff;
   box-shadow: 0 24px 64px rgb(15 23 42 / 0.28);
   transition-property: opacity, transform, display, overlay;
-  transition-duration: 0.3s;
-  transition-timing-function: ease-out;
+  /* Ease-in-out (EASE_IN_OUT in the dashboard's MotionPrimitives); <= 0.6s, the close fallback's wait. */
+  transition-duration: 0.5s;
+  transition-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
   transition-behavior: allow-discrete;
 
   @media (prefers-reduced-motion: no-preference) {
@@ -124,8 +125,8 @@ dialog.xmas-offer-dialog::backdrop {
   background-color: transparent;
   backdrop-filter: blur(0px);
   transition-property: background-color, backdrop-filter, display, overlay;
-  transition-duration: 0.3s;
-  transition-timing-function: ease-out;
+  transition-duration: 0.5s;
+  transition-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
   transition-behavior: allow-discrete;
 }
 

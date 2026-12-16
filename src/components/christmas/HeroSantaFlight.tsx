@@ -22,10 +22,18 @@ const SKY_ROUTES: readonly { d: string; dir: 1 | -1 }[] = [
   },
 ];
 
-const DROP_RATIOS = [0.24, 0.5, 0.76] as const;
+/** Gift size and where along each flight gifts drop, by hero width: smaller and fewer on
+ *  phones, a bit less on tablets, the full set on desktop. */
+function giftLayout(stageWidth: number): { size: number; drops: readonly number[] } {
+  if (stageWidth < 640) return { size: 42, drops: [0.5] };
+  if (stageWidth < 1024) return { size: 54, drops: [0.33, 0.67] };
+  return { size: 70, drops: [0.24, 0.5, 0.76] };
+}
 const MAX_ACTIVE_GIFTS = 5;
 // A landed gift stays this long, then fades away.
 const GIFT_LIFETIME_S = 9;
+// localStorage flag: the offer modal pops up on its own only on a visitor's first visit.
+const OFFER_SEEN_KEY = "nestsms-xmas-offer-seen";
 const SPARKLE_COLORS = ["#ffcf6b", "#fff4d2", "#ffe08a"] as const;
 
 type GiftPalette = {
@@ -406,7 +414,7 @@ export default function HeroSantaFlight() {
     const sleighRect = sleigh.getBoundingClientRect();
     if (stageRect.width < 100 || stageRect.height < 200) return;
 
-    const giftSize = stageRect.width < 640 ? 58 : 70;
+    const giftSize = giftLayout(stageRect.width).size;
     const startX = sleighRect.left - stageRect.left + sleighRect.width * 0.35 - giftSize / 2;
     const startY = sleighRect.top - stageRect.top + sleighRect.height * 0.65 - giftSize / 2;
     const currentScale = Number(gsap.getProperty(sleigh, "scale")) || 0.7;
@@ -503,10 +511,13 @@ export default function HeroSantaFlight() {
       });
       const raf = requestAnimationFrame(() => {
         const rect = stage.getBoundingClientRect();
-        const giftSize = rect.width < 640 ? 58 : 70;
+        const { size: giftSize, drops } = giftLayout(rect.width);
         const landY = Math.max(260, rect.height - giftSize - 18);
+        // Reduced motion: the gifts sit still, as many as a flight would drop, spread across.
+        const spots =
+          drops.length === 1 ? [0.5] : drops.length === 2 ? [0.25, 0.75] : [0.18, 0.5, 0.82];
         setGifts(
-          [0.18, 0.5, 0.82].map((frac, idx) => ({
+          spots.map((frac, idx) => ({
             id: idx + 1,
             paletteIndex: idx % GIFT_PALETTES.length,
             startX: rect.width * frac - giftSize / 2,
@@ -569,7 +580,9 @@ export default function HeroSantaFlight() {
 
     const runPass = () => {
       const current = SKY_ROUTES[pass % SKY_ROUTES.length];
-      const droppedMarks = [false, false, false];
+      // Read per flight so resizing the window changes the next flight's drops.
+      const drops = giftLayout(stage.getBoundingClientRect().width).drops;
+      const droppedMarks = drops.map(() => false);
       route.setAttribute("d", current.d);
       art.style.transform = current.dir === 1 ? "" : "scaleY(-1)";
 
@@ -581,7 +594,7 @@ export default function HeroSantaFlight() {
           timer = window.setTimeout(() => {
             if (visible) runPass();
             else waiting = true;
-          }, 4200);
+          }, 2000); // pause between flights: a sleigh about every 10s
         },
       });
 
@@ -603,7 +616,7 @@ export default function HeroSantaFlight() {
               lastDustAtRef.current = now;
               emitSparkle(Number(gsap.getProperty(sleigh, "scale")) || 0.7);
             }
-            DROP_RATIOS.forEach((mark, idx) => {
+            drops.forEach((mark, idx) => {
               if (!droppedMarks[idx] && ratio >= mark) {
                 droppedMarks[idx] = true;
                 dropGiftFromSleigh();
@@ -712,6 +725,27 @@ export default function HeroSantaFlight() {
     if (dialogRef.current) {
       void closeTopLayer(dialogRef.current);
     }
+  }, []);
+
+  // Pop the offer once per visitor, 2s after the page first loads.
+  useEffect(() => {
+    const seen = () => {
+      try {
+        return localStorage.getItem(OFFER_SEEN_KEY) === "1";
+      } catch {
+        return true; // storage blocked: don't risk showing it on every visit
+      }
+    };
+    if (seen()) return;
+    const timer = window.setTimeout(() => {
+      const dialog = dialogRef.current;
+      if (!dialog || dialog.open || seen()) return;
+      dialog.showModal();
+      try {
+        localStorage.setItem(OFFER_SEEN_KEY, "1");
+      } catch {}
+    }, 2000);
+    return () => window.clearTimeout(timer);
   }, []);
 
   return (

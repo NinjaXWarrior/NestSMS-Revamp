@@ -7,9 +7,9 @@ import { SnowCappedLogo, type SnowCappedLogoApi } from "@/components/ui/snow-cap
 import { NEST_SMS_DESKTOP_LOGO_SRC, NEST_SMS_MOBILE_LOGO_SRC } from "@/constants/navbar";
 
 // While the navbar sits over the hero image it turns to clear glass, like the "Explore Features"
-// button: see-through white, a thin slate edge, and the normal dark text.
+// button: see-through white with the normal dark text, no outline.
 const CSS =
-  "@media (width >= 64rem){.site-header[data-over-photo] .site-nav-bar{background-color:rgb(255 255 255/.3)!important;box-shadow:0 0 0 1px rgb(203 213 225/.7)!important}}" +
+  "@media (width >= 64rem){.site-header[data-over-photo] .site-nav-bar{background-color:rgb(255 255 255/.3)!important}}" +
   // Phones only: on desktop .site-nav is just the wrapper around the bar.
   "@media (width < 64rem){.site-header[data-over-photo] .site-nav{background-color:rgb(255 255 255/.3)!important;box-shadow:0 1px 0 rgb(203 213 225/.7)}}";
 

@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import Autoplay from "embla-carousel-autoplay";
 import useEmblaCarousel from "embla-carousel-react";
+import { CHRISTMAS_ENABLED } from "@/components/christmas/config";
 import XmasDecor from "@/components/christmas/XmasDecor";
 import Icon from "@/components/common/icon";
 import { PRICING_PLANS } from "@/constants/home";
@@ -11,6 +12,70 @@ import { cn } from "@/lib/utils";
 import { Container, FlexColumn, Text } from "../common/layout";
 
 const WHATSAPP_NUMBER = "9779715111199";
+
+/** Christmas scene behind the pricing header (xl+ only). The cards' top edge (240px down with the
+ *  xl:pt-28 stage padding) is the ground: every prop stands behind the cards, its base hidden.
+ *  Depth: far trees are small, faint and blurred; Santa and the gifts are bigger and stronger.
+ *  Gifts and a snow globe also stand on the section floor at the screen's far left and right. */
+function PricingChristmasScene() {
+  return (
+    <>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 hidden overflow-hidden xl:block"
+      >
+        <div className="absolute inset-y-0 left-0 w-1/3 origin-left">
+          <XmasDecor
+            art="pricing-tree-tall"
+            sizes="160px"
+            className="absolute top-0 left-[3%] h-[300px] w-auto opacity-60 blur-[1.5px]"
+          />
+          <XmasDecor
+            art="pricing-santa"
+            sizes="240px"
+            className="absolute top-[40px] left-[26%] h-[320px] w-auto"
+          />
+        </div>
+        <div className="absolute inset-y-0 right-0 w-1/3 origin-right">
+          <XmasDecor
+            art="pricing-tree"
+            sizes="210px"
+            className="absolute top-[20px] right-[4%] h-[280px] w-auto opacity-60 blur-[1.5px]"
+          />
+          <XmasDecor
+            art="pricing-gifts"
+            sizes="250px"
+            className="absolute top-[107px] right-[17%] w-[250px]"
+          />
+        </div>
+      </div>
+      {/* Bottom props on the section floor, outside the container: a full-viewport-wide strip so
+          they stand at the screen's far left and right (in the empty side margins on wide screens). */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-1/2 -z-10 hidden h-[220px] w-screen -translate-x-1/2 xl:block"
+      >
+        {/* Far left: a smaller gift pile further back (sits higher, softer), the snow globe in front. */}
+        <XmasDecor
+          art="pricing-gifts"
+          sizes="160px"
+          className="absolute bottom-[18px] left-[1.5%] w-[160px] -scale-x-100 opacity-80 blur-[2px]"
+        />
+        <XmasDecor
+          art="pricing-snowglobe"
+          sizes="110px"
+          className="absolute bottom-0 left-[calc(1.5%+100px)] h-[280px] w-auto"
+        />
+        {/* Far right: the gift pile, mirrored so it doesn't repeat the one by the header. */}
+        {/* <XmasDecor
+          art="pricing-gifts"
+          sizes="210px"
+          className="absolute right-[1.5%] bottom-0 w-[210px] -scale-x-100"
+        /> */}
+      </div>
+    </>
+  );
+}
 
 function getWhatsAppUrl(planName: string) {
   const message = `Hello, I am interested in the ${planName} plan for bulk SMS. Please provide more details.`;
@@ -241,7 +306,15 @@ export default function PricingSection() {
   }, []);
 
   return (
-    <Container id="pricing" className="mt-4 scroll-mt-28 py-6 sm:py-12 2xl:pt-6!">
+    <Container
+      id="pricing"
+      className={cn(
+        "relative isolate mt-4 scroll-mt-28 py-6 sm:py-12 2xl:pt-6!",
+        // Christmas: room above and below the cards for the scene to stand in.
+        CHRISTMAS_ENABLED && "xl:pt-28 xl:pb-28 2xl:pt-28!",
+      )}
+    >
+      <PricingChristmasScene />
       {/* Section Header */}
       <FlexColumn className="mb-12 items-center text-center">
         <Text as="h2" variant="heading2" weight="bold" className="mb-4 text-slate-900">

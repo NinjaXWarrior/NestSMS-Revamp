@@ -9,6 +9,7 @@ const FLAKES = Array.from({ length: 56 }, (_, i) => {
   };
   // Three depths: small far flakes drift slowly and faintly, near ones are bigger and quicker.
   const depth = r(5.7) < 0.45 ? 0 : r(5.7) < 0.8 ? 1 : 2;
+  const spin = Math.round((r(44.4) - 0.5) * 540);
   return {
     shape: r(61.3) < 0.5 ? "#xmas-flake-a" : "#xmas-flake-b",
     // Golden-ratio steps spread flakes evenly across the width; the hash alone clumped them left.
@@ -18,7 +19,9 @@ const FLAKES = Array.from({ length: 56 }, (_, i) => {
     duration: `${([13, 10, 7.5][depth] + r(4.1) * 4).toFixed(1)}s`,
     delay: `-${(r(93.9) * 16).toFixed(1)}s`,
     drift: `${Math.round((r(21.3) - 0.5) * 120)}px`,
-    spin: `${Math.round((r(44.4) - 0.5) * 540)}deg`,
+    spin: `${spin}deg`,
+    // Seamless mode: a whole number of 60deg turns looks identical to the start (six-armed flake).
+    spinSeam: `${Math.round(spin / 60) * 60}deg`,
   };
 });
 
@@ -26,7 +29,13 @@ const CSS =
   "@keyframes xmas-fall{from{transform:translate3d(0,-30px,0) rotate(0deg)}" +
   "50%{transform:translate3d(calc(var(--drift) * -.4),calc(var(--xmas-fall,900px) * .5),0) rotate(calc(var(--spin) * .5))}" +
   "to{transform:translate3d(var(--drift),var(--xmas-fall,900px),0) rotate(var(--spin))}}" +
+  // Seamless: starts at the top edge and ends exactly one --xmas-fall lower at the same x and a
+  // matching angle, so stacked layers hand each flake on to the next with no jump.
+  "@keyframes xmas-fall-seam{from{transform:translate3d(0,0,0) rotate(0deg)}" +
+  "50%{transform:translate3d(var(--drift),calc(var(--xmas-fall,900px) * .5),0) rotate(calc(var(--spin-seam) * .5))}" +
+  "to{transform:translate3d(0,var(--xmas-fall,900px),0) rotate(var(--spin-seam))}}" +
   ".xmas-snowfall>svg.flake{position:absolute;top:0;color:#7fa8e699;filter:drop-shadow(0 0 2px rgb(35 117 224/.25));animation:xmas-fall linear infinite;will-change:transform}" +
+  ".xmas-snowfall.seamless>svg.flake{animation-name:xmas-fall-seam}" +
   "@media (prefers-reduced-motion: reduce){.xmas-snowfall{display:none}}";
 
 // One arm of a six-armed crystal: a spine with two pairs of branches. Each flake repeats it 6 times.
@@ -49,12 +58,20 @@ function Crystal({ id, arm }: { id: string; arm: string }) {
 
 /** Six-armed snow crystals drifting and turning as they fall. Fills its positioned parent; set
  *  --xmas-fall to the parent's height. */
-export default function Snowfall({ className }: { className?: string }) {
+export default function Snowfall({
+  className,
+  seamless = false,
+}: {
+  className?: string;
+  /** For stacking layers down a page: each flake leaves the bottom where the next layer's copy enters. */
+  seamless?: boolean;
+}) {
   return (
     <div
       aria-hidden="true"
       className={cn(
         "xmas-snowfall pointer-events-none absolute inset-0 overflow-hidden",
+        seamless && "seamless",
         className,
       )}
     >
@@ -77,6 +94,7 @@ export default function Snowfall({ className }: { className?: string }) {
               animationDelay: f.delay,
               "--drift": f.drift,
               "--spin": f.spin,
+              "--spin-seam": f.spinSeam,
             } as React.CSSProperties
           }
         >
