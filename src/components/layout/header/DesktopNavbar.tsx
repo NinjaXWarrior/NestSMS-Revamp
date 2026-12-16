@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FlexRow, Text } from "@/components/common/layout";
-import { Button } from "@/components/ui/button";
 import { PHONE_DISPLAY, PHONE_HREF, WHATSAPP_LOGO_SRC } from "@/constants/navbar";
+import { AccountButton } from "./AccountButton";
 import { NavMenu } from "./NavMenu";
 
 interface DesktopNavbarProps {
@@ -39,11 +39,7 @@ export function DesktopNavbar({ onSubmenuOpenChange }: DesktopNavbarProps) {
             {PHONE_DISPLAY}
           </Text>
         </Link>
-        <Link href={"https://myaccount.nestsms.com/login"}>
-          <Button variant="default" size="lg" className="lg:shadow-none!">
-            Get Started
-          </Button>
-        </Link>
+        <AccountButton variant="default" size="lg" className="lg:shadow-none!" />
       </FlexRow>
     </>
   );

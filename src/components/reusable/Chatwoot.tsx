@@ -25,17 +25,6 @@ declare global {
 const Chatwoot = () => {
   const [isChatLoaded, setIsChatLoaded] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [isWidgetOpen, setIsWidgetOpen] = useState(false);
-
-  // Track widget open/close state via Chatwoot's custom event
-  useEffect(() => {
-    const handler = (e: Event) => {
-      const detail = (e as CustomEvent<{ isOpen: boolean }>).detail;
-      setIsWidgetOpen(detail?.isOpen ?? false);
-    };
-    window.addEventListener("chatwoot:widget-toggle", handler);
-    return () => window.removeEventListener("chatwoot:widget-toggle", handler);
-  }, []);
 
   const loadChatwoot = (openWhenReady = true) => {
     if (isChatLoaded || isLoading) return;
@@ -66,6 +55,7 @@ const Chatwoot = () => {
       g.onerror = () => {
         window.clearTimeout(timeout);
         if (checkChatwoot) clearInterval(checkChatwoot);
+        g.remove(); // so a retry (or useChatwoot) injects a fresh script
         setIsLoading(false);
       };
 
@@ -76,7 +66,7 @@ const Chatwoot = () => {
           return;
         }
         window.chatwootSDK.run({
-          websiteToken: "MxjoWRLMujJJyNEZFxXCGNGs",
+          websiteToken: "9aFiH2yWo1Cc3SLaAj1VZEE4",
           baseUrl: BASE_URL,
         });
         checkChatwoot = setInterval(() => {
@@ -104,10 +94,8 @@ const Chatwoot = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  //kjdhedhe
-
-  // Hide our button when the widget is open — Chatwoot has its own close button
-  const showButton = !isChatLoaded && !isWidgetOpen;
+  // Once loaded, Chatwoot's own launcher takes over
+  const showButton = !isChatLoaded;
 
   return (
     <div className="fixed bottom-6 left-6 z-999">

@@ -35,7 +35,7 @@ export function NavMenu({ onOpenChange }: NavMenuProps) {
                           {group.title}
                         </Text>
 
-                        <ul className="grid w-full grid-cols-5 items-center justify-center gap-2">
+                        <ul className="flex w-full items-center justify-center gap-2">
                           {group.items.map(({ label, description, href, icon: Icon, iconSrc }) => (
                             <li key={label} className="flex h-full! flex-1">
                               <NavigationMenuLink
