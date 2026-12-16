@@ -86,7 +86,7 @@ export default function Homepage() {
         <WhyChooseUsSection />
         <TestimonialCarousel />
         {CHRISTMAS_ENABLED ? (
-          // Snow drifting over the blue FAQ section, with baubles hanging from its top edge.
+          // Snow drifting over the blue FAQ section.
           <div className="relative">
             {/* Faint knitted Christmas pattern behind the FAQ text (isolate keeps it above the blue). */}
             <FaqSection
