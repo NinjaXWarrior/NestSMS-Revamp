@@ -97,7 +97,7 @@ jobs:
           script: |
             set -e
 
-            cd /home/adminuser/nestsms
+            cd /home/ubuntu/nestsms
             # NestSMS v2 stack only (bots/blog/urlshortener have their own compose files)
             export COMPOSE_FILE=docker-compose.v2.yml
 
@@ -164,7 +164,7 @@ jobs:
           script: |
             set -e
 
-            cd /home/adminuser/nestsms
+            cd /home/ubuntu/nestsms
             # NestSMS v2 stack only (bots/blog/urlshortener have their own compose files)
             export COMPOSE_FILE=docker-compose.v2.yml
 
