@@ -23,8 +23,8 @@ export default function TierSelector({ tiers, selectedTier, onSelect }: TierSele
                 className={cn(
                   "group flex items-center justify-center gap-1.5 rounded-full px-3.5 py-2 transition-all duration-300 sm:px-5",
                   isSelected
-                    ? "bg-primary text-white"
-                    : "hover:bg-primary bg-white hover:text-white",
+                    ? "bg-primary-gradient text-white"
+                    : "hover:bg-primary-gradient bg-white hover:text-white",
                 )}
               >
                 {isCustomTier && (

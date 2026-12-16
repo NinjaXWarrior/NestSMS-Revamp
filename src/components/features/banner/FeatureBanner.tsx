@@ -8,7 +8,7 @@ interface FeatureBannerProps {
 
 export function FeatureBanner({ data }: FeatureBannerProps) {
   return (
-    <div className="border-border relative flex flex-col-reverse justify-between overflow-hidden rounded-[12px] border bg-[#1199ee] pt-6 sm:items-center sm:pt-8 lg:flex-row lg:pt-12">
+    <div className="border-border bg-primary-gradient relative flex flex-col-reverse justify-between overflow-hidden rounded-[12px] border pt-6 sm:items-center sm:pt-8 lg:flex-row lg:pt-12">
       {/* Text Content */}
       <div className="relative z-10 flex flex-col gap-2 p-4 pt-0! text-white sm:p-10 sm:pr-8 lg:max-w-lg lg:gap-4 lg:p-12">
         <FlexColumn className="gap-2 lg:gap-3">

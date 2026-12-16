@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import XmasDecor from "@/components/christmas/XmasDecor";
 import Icon from "@/components/common/icon";
 import { BULK_SMS_FEATURES } from "@/constants/home";
 import { Container, FlexColumn, FlexRow, Text } from "../common/layout";
@@ -87,7 +88,7 @@ export default function BulkSmsFeaturesSection() {
     <>
       <div ref={sectionRef} className="relative">
         <Container className="relative z-50 flex w-full flex-col justify-center bg-white py-6 sm:py-12">
-          <div className="mb-8 w-full shrink-0 space-y-1">
+          <div className="relative mb-8 w-full shrink-0 space-y-1">
             <Text as="h2" variant="heading2" weight="bold" className="text-slate-900">
               Powerful Bulk SMS Features
             </Text>

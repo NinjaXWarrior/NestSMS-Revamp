@@ -128,11 +128,13 @@ export function DesktopCardStack() {
     <section className="min-h-screen overflow-hidden">
       <div
         ref={bulkSmmSectionRef}
-        className="relative py-6 sm:py-8 lg:min-h-screen 2xl:min-h-[85vh]!"
+        className="relative flex flex-col justify-center py-6 sm:py-8 lg:min-h-screen 2xl:min-h-[85vh]!"
       >
         <SectionHeading />
 
-        <div className="relative z-99 mx-auto flex w-full max-w-275 flex-col gap-8 pb-12 lg:min-h-115! 2xl:min-h-[50vh]! 2xl:max-w-300">
+        {/* The front card is drawn at 115% (scale 1 + 3 * 0.05), so cap the stack at 86vw to
+            keep it on screen on narrow desktops; at >= 1280px the 1100px cap wins as before. */}
+        <div className="relative z-99 mx-auto flex w-full max-w-[min(68.75rem,86vw)] flex-col gap-8 pb-12 lg:min-h-115! 2xl:min-h-[50vh]! 2xl:max-w-300">
           {CARDS.map((data, i) => (
             <div
               key={data.tag}

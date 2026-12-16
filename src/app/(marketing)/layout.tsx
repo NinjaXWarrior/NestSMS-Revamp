@@ -6,7 +6,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     <>
       <Navbar />
       {children}
-      <Footer invertColors={false} />
+      <Footer />
     </>
   );
 }

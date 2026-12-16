@@ -15,6 +15,13 @@ const ICON_STYLES = [
   "right-[4%] bottom-20 size-16 md:size-18 rotate-12",
 ];
 
+const ICON_PHYSICS = [
+  { shape: "rect", scaleX: 0.94, scaleY: 0.94, radius: 6 }, // LinkedIn
+  { shape: "rect", scaleX: 0.91, scaleY: 0.92, radius: 12 }, // X / Twitter
+  { shape: "rect", scaleX: 0.84, scaleY: 0.87, radius: 7 }, // Instagram
+  { shape: "circle", scaleX: 0.87, scaleY: 0.87, radius: 0 }, // Facebook
+] as const;
+
 function openLink(href?: string) {
   if (href) window.open(href, "_blank", "noopener,noreferrer");
 }
@@ -46,30 +53,37 @@ export default function StayConnected() {
 
       {/* Desktop View: Draggable/Falling Animation */}
       {enablePhysics && (
-        <div className="relative hidden h-full w-full lg:block">
+        <div className="relative hidden min-h-0 w-full flex-1 lg:block">
           <FallingText
             trigger="scroll"
             gravity={0.8}
-            mouseConstraintStiffness={0.02}
+            mouseConstraintStiffness={0.12}
             startFromTop={true}
           >
-            {social.icons.map((icon, index) => (
-              <div
-                key={icon.name}
-                onDoubleClick={() => openLink(icon.href)}
-                className={`absolute cursor-grabbing! drop-shadow-lg ${ICON_STYLES[index] || ""}`}
-                style={{ position: "absolute" }}
-              >
-                <Image
-                  src={icon.src}
-                  alt={icon.name}
-                  fill
-                  className="object-contain"
-                  draggable={false}
-                  onDragStart={(e) => e.preventDefault()}
-                />
-              </div>
-            ))}
+            {social.icons.map((icon, index) => {
+              const physics = ICON_PHYSICS[index] ?? ICON_PHYSICS[0];
+              return (
+                <div
+                  key={icon.name}
+                  onDoubleClick={() => openLink(icon.href)}
+                  data-physics-shape={physics.shape}
+                  data-physics-scale-x={physics.scaleX}
+                  data-physics-scale-y={physics.scaleY}
+                  data-physics-radius={physics.radius}
+                  className="absolute size-16 cursor-grab drop-shadow-lg active:cursor-grabbing md:size-18"
+                  style={{ position: "absolute" }}
+                >
+                  <Image
+                    src={icon.src}
+                    alt={icon.name}
+                    fill
+                    className="object-contain"
+                    draggable={false}
+                    onDragStart={(e) => e.preventDefault()}
+                  />
+                </div>
+              );
+            })}
           </FallingText>
         </div>
       )}

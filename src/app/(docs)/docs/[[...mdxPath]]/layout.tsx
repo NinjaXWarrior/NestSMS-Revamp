@@ -7,7 +7,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <DocsLayout>{children}</DocsLayout>
-      <Footer invertColors />
+      <Footer />
     </>
   );
 }

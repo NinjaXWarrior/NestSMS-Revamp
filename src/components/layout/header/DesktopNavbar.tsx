@@ -2,40 +2,25 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Menu } from "lucide-react";
 import { FlexRow, Text } from "@/components/common/layout";
 import { PHONE_DISPLAY, PHONE_HREF, WHATSAPP_LOGO_SRC } from "@/constants/navbar";
-import { cn } from "@/lib/utils";
 import { AccountButton } from "./AccountButton";
 import { NavMenu } from "./NavMenu";
 
 interface DesktopNavbarProps {
   onSubmenuOpenChange?: (open: boolean) => void;
-  isCollapsed: boolean;
-  onExpand: () => void;
 }
 
-export function DesktopNavbar({ onSubmenuOpenChange, isCollapsed, onExpand }: DesktopNavbarProps) {
+export function DesktopNavbar({ onSubmenuOpenChange }: DesktopNavbarProps) {
   return (
     <>
-      {/* Nav links — hidden below lg:, collapses on scroll */}
-      <div
-        className={cn(
-          "pointer-events-auto hidden overflow-hidden lg:block",
-          "relative transition-[max-width,opacity] duration-500 ease-in-out",
-          isCollapsed ? "max-w-0 opacity-0" : "max-w-150 opacity-100",
-        )}
-      >
+      {/* Nav links: hidden below lg */}
+      <div className="pointer-events-auto relative hidden lg:block">
         <NavMenu onOpenChange={onSubmenuOpenChange} />
       </div>
 
-      {/* Right-side actions — hidden below lg: */}
-      <FlexRow
-        className={cn(
-          "pointer-events-auto hidden items-center gap-4 py-3 lg:flex",
-          isCollapsed && "rounded-full px-4 lg:pl-6",
-        )}
-      >
+      {/* Right-side actions: hidden below lg */}
+      <FlexRow className="pointer-events-auto hidden items-center gap-6 py-3 lg:flex lg:px-4">
         <Link href={PHONE_HREF} className="flex items-center gap-1">
           <Image
             src={WHATSAPP_LOGO_SRC}
@@ -54,28 +39,7 @@ export function DesktopNavbar({ onSubmenuOpenChange, isCollapsed, onExpand }: De
             {PHONE_DISPLAY}
           </Text>
         </Link>
-        <AccountButton
-          variant={isCollapsed ? "rounded" : "default"}
-          size="lg"
-          className="lg:shadow-none!"
-        />
-
-        {/* Hamburger — only shown while collapsed, brings the full navbar back */}
-        <button
-          type="button"
-          aria-label="Show navigation menu"
-          onClick={onExpand}
-          className={cn(
-            "hover:bg-muted text-foreground flex size-10 shrink-0 items-center justify-center rounded-full",
-            "transition-[max-width,opacity,transform] duration-500 ease-in-out",
-            "overflow-hidden",
-            isCollapsed
-              ? "max-w-10 scale-100 opacity-100"
-              : "pointer-events-none max-w-0 scale-75 opacity-0",
-          )}
-        >
-          <Menu className="size-5 lg:size-6" />
-        </button>
+        <AccountButton variant="default" size="lg" className="lg:shadow-none!" />
       </FlexRow>
     </>
   );

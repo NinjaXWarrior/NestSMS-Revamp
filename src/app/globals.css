@@ -20,8 +20,109 @@ html.lenis body {
   overscroll-behavior: contain;
 }
 
+/* From Lenis's own stylesheet: native smooth scroll fights Lenis and makes fixed elements flicker. */
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
 .lenis.lenis-smooth iframe {
   pointer-events: none;
+}
+
+/* Desktop: the 40px top bar scrolls away, then the navbar stays stuck at the top. */
+@media (width >= 64rem) {
+  @supports (animation-timeline: scroll()) {
+    .site-header {
+      animation: site-header-tuck linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 40px;
+    }
+
+    /* At the top the navbar runs full width under the top bar, then morphs into the floating bar.
+       Only starting states are set; each property eases back to the value its classes give it.
+       The drop shares the top bar's 40px range, so the bar glides straight to its resting spot. */
+    .site-header {
+      container-type: inline-size;
+    }
+    .site-nav {
+      animation: site-nav-drop linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 40px;
+    }
+    .site-nav-bar {
+      animation:
+        site-nav-drop linear both,
+        site-nav-bar-dock cubic-bezier(0.65, 0, 0.35, 1) both;
+      animation-timeline: scroll(root), scroll(root);
+      animation-range:
+        0 40px,
+        0 260px;
+    }
+  }
+}
+
+@keyframes site-header-tuck {
+  to {
+    translate: 0 -40px;
+  }
+}
+
+@keyframes site-nav-drop {
+  from {
+    margin-top: 0;
+  }
+}
+
+/* The background stretches to the screen edges (100cqw = header width) while the content keeps its
+   docked position, which lines up with the top bar's content. 100% here is the docked bar width. */
+@keyframes site-nav-bar-dock {
+  from {
+    width: 100cqw;
+    max-width: 100cqw;
+    margin-inline: calc((100% - 100cqw) / 2);
+    padding-inline: calc((100cqw - 100%) / 2);
+    border-radius: 0;
+  }
+}
+
+/* Site-wide polish */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+:where(a, button, [role="button"], input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Squircle corners where supported (Chromium 139+); others keep plain rounding. Pills and circles stay round. */
+@supports (corner-shape: squircle) {
+  /* html:root outranks the plain :root token block below. Squircles read tighter, so the radius grows to match. */
+  html:root {
+    --radius: 0.875rem;
+  }
+
+  :where([class*="rounded"]:not([class*="rounded-full"])) {
+    corner-shape: squircle;
+  }
 }
 
 .lenis.lenis-autoToggle {
@@ -41,18 +142,30 @@ html {
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: #0ea5e9;
-  --primary-foreground: oklch(0.985 0 0);
+  --primary: #2375e0;
+  --primary-foreground: #ffffff;
+  --primary-gradient: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    color-mix(in srgb, var(--primary) 90%, #ffffff) 50%,
+    color-mix(in srgb, var(--primary) 70%, #ffffff) 100%
+  );
+  --primary-gradient-hover: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--primary) 88%, #000000) 0%,
+    var(--primary) 55%,
+    color-mix(in srgb, var(--primary) 80%, #ffffff) 100%
+  );
   --secondary: oklch(0.97 0 0);
-  --secondary-foreground: #0ea5e9;
+  --secondary-foreground: #2375e0;
   --muted: oklch(96.346% 0.00319 15.323);
   --muted-foreground: oklch(0.556 0 0);
   --accent: oklch(0.97 0 0);
-  --accent-foreground: #0ea5e9;
+  --accent-foreground: #2375e0;
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --ring: #2375e0;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -61,18 +174,18 @@ html {
   --radius: 0.625rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: #0ea5e9;
-  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-primary: #2375e0;
+  --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: #0ea5e9;
+  --sidebar-accent-foreground: #2375e0;
   --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar-ring: #2375e0;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
 
   /* primary colors palette */
-  --primary-nestsms: #0ea5e9;
-  --primary-foreground-nestsms: oklch(0.985 0 0);
+  --primary-nestsms: #2375e0;
+  --primary-foreground-nestsms: #ffffff;
 
   --secondary-nestsms: #1e1e1e;
   --secondary-foreground-nestsms: oklch(0.985 0 0);
@@ -86,12 +199,24 @@ html {
 .docs-dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
-  --card: #0ea5e9;
+  --card: #2375e0;
   --card-foreground: oklch(0.985 0 0);
-  --popover: #0ea5e9;
+  --popover: #2375e0;
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: #0ea5e9;
+  --primary: #4a94ec;
+  --primary-foreground: #ffffff;
+  --primary-gradient: linear-gradient(
+    135deg,
+    #2375e0 0%,
+    color-mix(in srgb, var(--primary) 90%, #2375e0) 50%,
+    color-mix(in srgb, var(--primary) 75%, #2375e0) 100%
+  );
+  --primary-gradient-hover: linear-gradient(
+    135deg,
+    #1b5ec0 0%,
+    var(--primary) 55%,
+    color-mix(in srgb, var(--primary) 85%, #ffffff) 100%
+  );
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
@@ -101,20 +226,20 @@ html {
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --ring: #4a94ec;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --sidebar: #0ea5e9;
+  --sidebar: #2375e0;
   --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-primary: #4a94ec;
+  --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar-ring: #4a94ec;
 }
 
 @theme inline {
@@ -169,6 +294,16 @@ html {
   --color-primary-foreground-nestsms: var(--primary-foreground-nestsms);
   --color-secondary-nestsms: var(--secondary-nestsms);
   --color-secondary-foreground-nestsms: var(--secondary-foreground-nestsms);
+}
+
+@utility bg-primary-gradient {
+  background-image: var(--primary-gradient);
+  background-color: var(--primary);
+}
+
+@utility bg-primary-gradient-hover {
+  background-image: var(--primary-gradient-hover);
+  background-color: var(--primary);
 }
 
 @layer base {
@@ -420,10 +555,10 @@ th {
   inset: -30%;
 
   background:
-    linear-gradient(to bottom right, #13acf1 0%, #096a95 50.2%) bottom right / 50.2% 50.2% no-repeat,
-    linear-gradient(to bottom left, #13acf1 0%, #096a95 50.2%) bottom left / 50.2% 50.2% no-repeat,
-    linear-gradient(to top left, #13acf1 0%, #096a95 50.2%) top left / 50.2% 50% no-repeat,
-    linear-gradient(to top right, #13acf1 0%, #096a95 50.2%) top right / 50.2% 50.2% no-repeat;
+    linear-gradient(to bottom right, #4a94ec 0%, #1858b4 50.2%) bottom right / 50.2% 50.2% no-repeat,
+    linear-gradient(to bottom left, #4a94ec 0%, #1858b4 50.2%) bottom left / 50.2% 50.2% no-repeat,
+    linear-gradient(to top left, #4a94ec 0%, #1858b4 50.2%) top left / 50.2% 50% no-repeat,
+    linear-gradient(to top right, #4a94ec 0%, #1858b4 50.2%) top right / 50.2% 50.2% no-repeat;
 
   transform: rotate(-15deg);
 }
@@ -438,11 +573,11 @@ th {
     inset: -30%;
 
     background:
-      linear-gradient(to bottom right, #13acf1 0%, #096a95 50.2%) bottom right / 50.2% 50.2%
+      linear-gradient(to bottom right, #4a94ec 0%, #1858b4 50.2%) bottom right / 50.2% 50.2%
         no-repeat,
-      linear-gradient(to bottom left, #13acf1 0%, #096a95 50.2%) bottom left / 50.2% 50.2% no-repeat,
-      linear-gradient(to top left, #13acf1 0%, #096a95 50.2%) top left / 50.2% 50% no-repeat,
-      linear-gradient(to top right, #13acf1 0%, #096a95 50.2%) top right / 50.2% 50.2% no-repeat;
+      linear-gradient(to bottom left, #4a94ec 0%, #1858b4 50.2%) bottom left / 50.2% 50.2% no-repeat,
+      linear-gradient(to top left, #4a94ec 0%, #1858b4 50.2%) top left / 50.2% 50% no-repeat,
+      linear-gradient(to top right, #4a94ec 0%, #1858b4 50.2%) top right / 50.2% 50.2% no-repeat;
 
     transform: rotate(-10deg);
   }

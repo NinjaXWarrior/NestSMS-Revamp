@@ -142,7 +142,7 @@ export function ActiveToc() {
 
       {/* Animated indicator - aligned with the border */}
       <div
-        className="bg-primary dark:bg-primary absolute left-[1.2188rem] w-0.5 transition-all duration-300 ease-out"
+        className="bg-primary-gradient absolute left-[1.2188rem] w-0.5 transition-all duration-300 ease-out"
         style={{
           top: `${indicatorStyle.top}px`,
           height: `${indicatorStyle.height}px`,

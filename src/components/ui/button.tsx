@@ -11,8 +11,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary hover:bg-primary/90 text-white",
-        rounded: "bg-primary hover:bg-primary/90 text-white",
+        default: "bg-primary-gradient hover:bg-primary-gradient-hover text-white",
+        rounded: "bg-primary-gradient hover:bg-primary-gradient-hover text-white",
         outline: "hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground ring",
         secondary:
           "bg-secondary text-secondary-foreground aria-expanded:bg-secondary aria-expanded:text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]",

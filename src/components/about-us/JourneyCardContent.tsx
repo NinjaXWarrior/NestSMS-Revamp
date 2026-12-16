@@ -41,11 +41,11 @@ export function JourneyCardContent({ data }: JourneyCardContentProps) {
 
           <Link href={data.ctaHref} className="mt-3 flex items-center">
             <div
-              className={`bg-primary inline-block h-10 w-fit! rounded-full px-5 py-2 text-center text-sm! font-semibold text-white no-underline md:w-auto`}
+              className={`bg-primary-gradient inline-block h-10 w-fit! rounded-full px-5 py-2 text-center text-sm! font-semibold text-white no-underline md:w-auto`}
             >
               {data.ctaLabel}
             </div>
-            <div className="bg-primary flex size-10 h-full items-center justify-center rounded-full">
+            <div className="bg-primary-gradient flex size-10 h-full items-center justify-center rounded-full">
               <Icon name="akar-icons:arrow-up-right" className="size-5 text-white" />
             </div>
           </Link>

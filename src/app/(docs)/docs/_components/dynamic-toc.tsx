@@ -169,7 +169,7 @@ export function DynamicToc() {
 
       {/* Animated indicator - perfectly overlaps the border */}
       <div
-        className={`bg-primary dark:bg-primary absolute w-px rounded-full ${
+        className={`bg-primary-gradient absolute w-px rounded-full ${
           isInitialized ? "transition-all duration-300 ease-out" : ""
         }`}
         style={{

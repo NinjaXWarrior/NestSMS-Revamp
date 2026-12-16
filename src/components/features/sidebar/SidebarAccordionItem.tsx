@@ -49,7 +49,7 @@ export function SidebarAccordionItem({ item, activeId, onNavigate }: SidebarAcco
           {item.label}
         </Text>
         {item.badge && (
-          <span className="bg-primary rounded-full px-2 py-1 text-[12px] font-bold tracking-wide text-white uppercase">
+          <span className="bg-primary-gradient rounded-full px-2 py-1 text-[12px] font-bold tracking-wide text-white uppercase">
             {item.badge}
           </span>
         )}

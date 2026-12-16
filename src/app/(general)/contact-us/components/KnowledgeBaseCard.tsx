@@ -103,7 +103,7 @@ export function KnowledgeBaseCard({ card, onAction }: KnowledgeBaseCardProps) {
             </Text>
           </div>
         ) : (
-          <span className="bg-primary hover:bg-primary/80 focus:ring-primary inline-flex items-center justify-center rounded-md px-5 py-2.5 transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none lg:py-3">
+          <span className="bg-primary-gradient hover:bg-primary-gradient-hover focus:ring-primary inline-flex items-center justify-center rounded-md px-5 py-2.5 transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none lg:py-3">
             <Text variant="labelMedium" weight="semibold" className="text-white">
               {card.buttonText}
             </Text>

@@ -39,7 +39,7 @@ export function SidebarAccordionGroup({
           />
         </div>
         {group.badge && (
-          <span className="bg-primary rounded-full px-2 py-1 text-[12px] font-bold tracking-wide text-white uppercase">
+          <span className="bg-primary-gradient rounded-full px-2 py-1 text-[12px] font-bold tracking-wide text-white uppercase">
             {group.badge}
           </span>
         )}

@@ -20,7 +20,7 @@ export default function PromoBannerSection() {
       as="section"
       className="[contain-intrinsic-size:auto_900px] [content-visibility:auto]"
     >
-      <Container className="my-6 mb-12 rounded-[16px] bg-[linear-gradient(180deg,#ADE2FA_-34.01%,#F0F9FF_150.15%)] py-10 sm:rounded-3xl md:my-12 lg:py-18">
+      <Container className="my-6 mb-12 rounded-[16px] bg-[linear-gradient(180deg,#DCE8FB_-34.01%,#F7F9FD_150.15%)] py-10 sm:rounded-3xl md:my-12 lg:py-18">
         <div className="relative mx-auto grid items-center gap-16 sm:gap-10 lg:max-w-4xl lg:grid-cols-2 lg:gap-8">
           {/* Floating Decorative Elements */}
           <div className="pointer-events-none absolute inset-0 hidden sm:block">

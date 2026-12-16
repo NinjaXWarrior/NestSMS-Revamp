@@ -1,5 +1,6 @@
 import * as React from "react";
 import Image from "next/image";
+import { Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { FaqItem } from "@/types/FAQ";
 import { Container, Text } from "../common/layout";
@@ -46,13 +47,11 @@ export default function FaqSection({
                 >
                   {faq.question}
                 </Text>
-                <span
+                <Plus
                   aria-hidden="true"
-                  className="relative size-5 shrink-0 transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"
-                >
-                  <span className="absolute top-1/2 left-0 h-0.5 w-full -translate-y-1/2 rounded bg-white" />
-                  <span className="absolute top-0 left-1/2 h-full w-0.5 -translate-x-1/2 rounded bg-white" />
-                </span>
+                  strokeWidth={2}
+                  className="size-6 shrink-0 text-white transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"
+                />
               </summary>
               <div className="pr-12 pb-6">
                 <div

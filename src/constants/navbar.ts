@@ -13,6 +13,18 @@ export const PHONE_DISPLAY = "+977-9715111199";
 export const EMAIL_HREF = "mailto:info@nestsms.com";
 export const EMAIL_DISPLAY = "info@nestsms.com";
 
+// ---------- Top bar ----------
+export const TOPBAR_PROMO = {
+  // Edit the offer here; keep it factual.
+  text: "Bulk SMS to NTC & Ncell across Nepal · Pay with eSewa, Khalti & Fonepay",
+};
+
+export const SUPPORT_LINKS = [
+  { label: "FAQ", href: "/faq/" },
+  { label: "Developer Docs", href: "/docs/" },
+  { label: "Email Support", href: EMAIL_HREF },
+];
+
 // ---------- Shared types ----------
 export interface NavMenuProps {
   onOpenChange?: (open: boolean) => void;
@@ -152,22 +164,22 @@ export const MOBILE_NAV_ITEMS: MobileNavItem[] = [
 export const SOCIAL_LINKS: SocialLink[] = [
   {
     label: "X",
-    href: "https://x.com",
+    href: "https://x.com/NestSMS",
     src: "/images/shared/social/x-glyph.svg",
   },
   {
     label: "Instagram",
-    href: "https://instagram.com",
+    href: "https://www.instagram.com/nestnepal",
     src: "/images/shared/social/instagram-glyph.svg",
   },
   {
     label: "LinkedIn",
-    href: "https://linkedin.com",
+    href: "https://www.linkedin.com/company/nest-nepal",
     src: "/images/shared/social/linkedin-glyph.svg",
   },
   {
     label: "Facebook",
-    href: "https://facebook.com",
+    href: "https://www.facebook.com/nestnepal",
     src: "/images/shared/social/facebook-glyph.svg",
   },
 ];

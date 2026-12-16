@@ -398,7 +398,7 @@ export const SOCIAL_PROOF: SocialProofData = {
   social: {
     title: "Stay Connected\nWith Us",
     icons: [
-      { name: "LinkedIn", src: "/images/icons/youtube.svg", href: "https://www.linkedin.com/company/nest-nepal" },
+      { name: "LinkedIn", src: "/images/shared/social/linkedin.svg", href: "https://www.linkedin.com/company/nest-nepal" },
       { name: "twitter X", src: "/images/icons/twiteer.svg", href: "https://x.com/NestSMS" },
       { name: "Instagram", src: "/images/icons/instagram.svg", href: "https://www.instagram.com/nestnepal" },
       { name: "Facebook", src: "/images/icons/facebook.svg", href: "https://www.facebook.com/nestnepal" }
@@ -438,7 +438,7 @@ export const WHY_CHOOSE_US_DATA: WhyChooseUsData = {
   description:
     "Connect with thousands of customers across Nepal using a bulk SMS platform built for speed and reliability. Whether you need to deliver high-volume promotional broadcasts or instant OTP, Nest SMS provides AI-powered tools, spam protection, a secure API, and transparent local pricing to help your business scale effortlessly.",
   features: [
-    "99.9% High-Priority Delivery Success Rate",
+    "98% High-Priority Delivery Success Rate",
     "Smart AI writing & Multi-Language Support",
     "Advanced Content Filtering & Spam Protection",
     "Real-Time Analytics & Carrier Insights",

@@ -140,7 +140,7 @@ export default function VcfToCsvClient() {
               type="button"
               onClick={() => inputRef.current?.click()}
               disabled={isConverting}
-              className="bg-primary-nestsms bg-primary inline-flex items-center gap-2 rounded-sm px-6 py-4 text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 disabled:cursor-wait disabled:opacity-70"
+              className="bg-primary-gradient hover:bg-primary-gradient-hover focus-visible:outline-primary inline-flex items-center gap-2 rounded-sm px-6 py-4 text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-70"
             >
               <Upload className="size-4" aria-hidden="true" />
               <Text variant="labelMedium" weight="semibold" className="text-white">
