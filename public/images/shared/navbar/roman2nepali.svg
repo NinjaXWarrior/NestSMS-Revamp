@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect x="5" y="5" width="118" height="118" fill="#BE123C"/>
+  <text x="64" y="52" text-anchor="middle"
+        font-size="33" font-weight="700" fill="#fff"
+        font-family="Arial">A</text>
+  <path d="M43 66 H85 M76 57 L85 66 L76 75"
+        fill="none" stroke="#fff" stroke-width="4"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="64" y="105" text-anchor="middle"
+        font-size="38" font-weight="700" fill="#fff">अ</text>
+</svg>

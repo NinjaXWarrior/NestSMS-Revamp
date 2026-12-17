@@ -113,6 +113,12 @@ export const NAV_ITEMS: NavItem[] = [
             href: "/vcf-to-csv/",
             iconSrc: "/images/shared/navbar/document_icon.svg",
           },
+          {
+            label: "Roman to Nepali",
+            description: "Type in English letters, get Nepali Unicode",
+            href: "/roman-to-nepali/",
+            iconSrc: "/images/shared/navbar/roman2nepali.svg",
+          },
           // {
             // label: "Language Translator",
             // description: "Character count, encoding & segment usage",
@@ -148,6 +154,11 @@ export const MOBILE_NAV_ITEMS: MobileNavItem[] = [
         label: "VCF to CSV",
         href: "/vcf-to-csv/",
         iconSrc: "/images/shared/navbar/document_icon.svg",
+      },
+      {
+            label: "Roman to Nepali",
+            href: "/roman-to-nepali/",
+            iconSrc: "/images/shared/navbar/roman2nepali.svg",
       },
       // {
         // label: "Language Translator",
