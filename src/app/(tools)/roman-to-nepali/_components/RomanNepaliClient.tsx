@@ -22,14 +22,98 @@ function replaceKeepingCaret(
   field.setSelectionRange(next, next);
 }
 
+// Spellings people often need to switch between.
+const SWAPS = ["िी", "ुू", "ंँ", "ेै", "ोौ", "शषस", "बव", "तट", "दड", "नण"];
+
+function variantsOf(word: string): string[] {
+  const found = new Set([word]);
+  for (const group of SWAPS) {
+    for (let i = 0; i < word.length; i++) {
+      if (!group.includes(word[i])) continue;
+      for (const other of group) found.add(word.slice(0, i) + other + word.slice(i + 1));
+    }
+  }
+  return [...found].slice(0, 7);
+}
+
+// Where a character sits inside the textarea, found with a hidden copy of it.
+function positionOf(field: HTMLTextAreaElement, index: number) {
+  const style = getComputedStyle(field);
+  const mirror = document.createElement("div");
+  for (const name of [
+    "box-sizing",
+    "width",
+    "padding",
+    "border",
+    "font",
+    "line-height",
+    "letter-spacing",
+  ]) {
+    mirror.style.setProperty(name, style.getPropertyValue(name));
+  }
+  mirror.style.cssText +=
+    ";position:absolute;visibility:hidden;white-space:pre-wrap;overflow-wrap:break-word";
+  mirror.textContent = field.value.slice(0, index);
+  const marker = mirror.appendChild(document.createElement("span"));
+  marker.textContent = "\u200b";
+  document.body.appendChild(mirror);
+  const top = marker.offsetTop + marker.offsetHeight - field.scrollTop;
+  const left = Math.max(0, Math.min(marker.offsetLeft, field.clientWidth - 170));
+  mirror.remove();
+  return { top, left };
+}
+
+type Menu = { start: number; end: number; options: string[]; top: number; left: number };
+
 export default function RomanNepaliClient() {
   const fieldRef = useRef<HTMLTextAreaElement>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   const lastRef = useRef<Converted | null>(null);
   const [text, setText] = useState("");
-  const [candidates, setCandidates] = useState<readonly string[]>([]);
+  const [menu, setMenu] = useState<Menu | null>(null);
+  const romanRef = useRef(new Map<string, string>());
 
   useEffect(() => () => clearTimeout(timerRef.current), []);
+
+  // Backspace at the end of a converted word brings back what was typed,
+  // and stops the browser from deleting a Nepali letter.
+  useEffect(() => {
+    const field = fieldRef.current;
+    if (!field) return;
+
+    const onBeforeInput = (event: InputEvent) => {
+      if (event.inputType !== "deleteContentBackward") return;
+      const caret = field.selectionStart;
+      if (caret !== field.selectionEnd) return;
+      // Only at the end of a word, not in the middle of one.
+      if (/^[^\s।.,?!]/.test(field.value.slice(caret))) return;
+
+      const word = field.value.slice(0, caret).match(/[^\s।.,?!]+$/)?.[0];
+      if (!word || !/[\u0900-\u097F]/.test(word)) return;
+      const roman = romanRef.current.get(word);
+      if (!roman) return;
+
+      event.preventDefault();
+      clearTimeout(timerRef.current);
+      lastRef.current = null;
+      const start = caret - word.length;
+      field.setRangeText(roman, start, caret, "end");
+      setText(field.value);
+
+      // Offer the Nepali spellings under the restored English word.
+      const options = new Set([word, ...variantsOf(word)]);
+      transliterateWord(roman).candidates.forEach((c) => options.add(c));
+      setMenu({
+        start,
+        end: start + roman.length,
+        options: [...options, roman],
+        ...positionOf(field, start),
+      });
+    };
+
+    field.addEventListener("beforeinput", onBeforeInput);
+    return () => field.removeEventListener("beforeinput", onBeforeInput);
+  }, []);
 
   // Convert the word that ends at position `end`.
   const convertAt = (end: number) => {
@@ -48,7 +132,7 @@ export default function RomanNepaliClient() {
     replaceKeepingCaret(field, nepali, start, end);
     lastRef.current = { start, roman, nepali };
     setText(field.value);
-    setCandidates(/^[A-Za-z]+$/.test(roman) ? transliterateWord(roman).candidates : []);
+    romanRef.current.set(nepali, roman);
   };
 
   const handleChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
@@ -58,7 +142,7 @@ export default function RomanNepaliClient() {
     const deleting = (event.nativeEvent as InputEvent).inputType?.startsWith("delete");
     const last = lastRef.current;
     lastRef.current = null;
-    setCandidates([]);
+    setMenu(null);
 
     // Bring the English back if the person keeps editing the converted word.
     if (last) {
@@ -80,18 +164,11 @@ export default function RomanNepaliClient() {
         restore(roman, end);
         caret += 1;
         field.setSelectionRange(caret, caret);
-      } else if (deleting && caret === end && current === nepali) {
-        restore(roman, end); // the space after the word was deleted
-      } else if (
-        deleting &&
-        caret === end - 1 &&
-        field.value.slice(start, caret) === nepali.slice(0, -1)
-      ) {
-        restore(roman.slice(0, -1), caret);
       }
     }
 
     setText(field.value);
+    if (deleting) openMenu();
 
     if (!deleting && /\s/.test(field.value.charAt(caret - 1))) {
       convertAt(caret - 1);
@@ -108,21 +185,53 @@ export default function RomanNepaliClient() {
     event.preventDefault();
     clearTimeout(timerRef.current);
     lastRef.current = null;
-    setCandidates([]);
+    setMenu(null);
 
     const field = event.currentTarget;
     field.setRangeText(transliterate(pasted), field.selectionStart, field.selectionEnd, "end");
     setText(field.value);
   };
 
-  const chooseCandidate = (candidate: string) => {
+  // Show other spellings for the word at the cursor.
+  const openMenu = () => {
     const field = fieldRef.current;
-    const last = lastRef.current;
-    if (!field || !last) return;
+    if (!field || field.selectionStart !== field.selectionEnd) return setMenu(null);
 
-    replaceKeepingCaret(field, candidate, last.start, last.start + last.nepali.length);
-    lastRef.current = { ...last, nepali: candidate };
+    const caret = field.selectionStart;
+    const before = field.value.slice(0, caret).match(/[^\s।.,?!]*$/)![0];
+    const after = field.value.slice(caret).match(/^[^\s।.,?!]*/)![0];
+    const word = before + after;
+    if (!/[\u0900-\u097F]/.test(word)) return setMenu(null);
+
+    const start = caret - before.length;
+    const roman = romanRef.current.get(word);
+    const options = new Set(variantsOf(word));
+    if (roman) {
+      transliterateWord(roman).candidates.forEach((c) => options.add(c));
+      options.add(roman);
+    }
+    setMenu({
+      start,
+      end: start + word.length,
+      options: [...options],
+      ...positionOf(field, start),
+    });
+  };
+
+  const chooseOption = (option: string) => {
+    const field = fieldRef.current;
+    if (!field || !menu) return;
+
+    clearTimeout(timerRef.current);
+    const roman = romanRef.current.get(field.value.slice(menu.start, menu.end));
+    if (roman) romanRef.current.set(option, roman);
+    // The word being replaced may be the restored English itself.
+    const typed = field.value.slice(menu.start, menu.end);
+    if (option !== typed && /^[A-Za-z]/.test(typed)) romanRef.current.set(option, typed);
+    field.setRangeText(option, menu.start, menu.end, "end");
+    lastRef.current = null;
     setText(field.value);
+    setMenu(null);
     field.focus();
   };
 
@@ -142,7 +251,7 @@ export default function RomanNepaliClient() {
     lastRef.current = null;
     fieldRef.current.value = value;
     setText(value);
-    setCandidates([]);
+    setMenu(null);
   };
 
   const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0;
@@ -156,7 +265,7 @@ export default function RomanNepaliClient() {
     lastRef.current = null;
     if (fieldRef.current) fieldRef.current.value = "";
     setText("");
-    setCandidates([]);
+    setMenu(null);
     fieldRef.current?.focus();
   };
 
@@ -167,38 +276,48 @@ export default function RomanNepaliClient() {
       </p>
 
       <div className="bg-card rounded-lg border lg:rounded-2xl">
-        <textarea
-          ref={fieldRef}
-          lang="ne"
-          onChange={handleChange}
-          onPaste={handlePaste}
-          onBlur={(event) => {
-            clearTimeout(timerRef.current);
-            convertAt(event.target.selectionStart);
-          }}
-          aria-label="Nepali text"
-          autoCapitalize="off"
-          autoCorrect="off"
-          spellCheck={false}
-          placeholder="jay nepal"
-          className="min-h-80 w-full resize-y bg-transparent p-5 text-xl leading-relaxed outline-none"
-        />
+        <div className="relative">
+          <textarea
+            ref={fieldRef}
+            lang="ne"
+            onChange={handleChange}
+            onPaste={handlePaste}
+            onClick={openMenu}
+            onScroll={() => setMenu(null)}
+            onKeyDown={(event) => event.key === "Escape" && setMenu(null)}
+            onBlur={(event) => {
+              setMenu(null);
+              clearTimeout(timerRef.current);
+              convertAt(event.target.selectionStart);
+            }}
+            aria-label="Nepali text"
+            autoCapitalize="off"
+            autoCorrect="off"
+            spellCheck={false}
+            placeholder="jay nepal"
+            className="min-h-80 w-full resize-y border-none bg-transparent p-5 text-xl leading-relaxed shadow-none ring-0 outline-none focus:border-none! focus:ring-0! focus:outline-none! focus-visible:outline-none"
+          />
 
-        {candidates.length > 1 && (
-          <div className="flex flex-wrap gap-2 px-5 pb-3">
-            {candidates.map((candidate) => (
-              <button
-                key={candidate}
-                type="button"
-                onMouseDown={(event) => event.preventDefault()}
-                onClick={() => chooseCandidate(candidate)}
-                className="rounded-md border px-3 py-1 text-lg"
-              >
-                {candidate}
-              </button>
-            ))}
-          </div>
-        )}
+          {menu && (
+            <ul
+              className="bg-card absolute z-20 w-40 rounded-md border py-1 shadow-lg"
+              style={{ top: menu.top, left: menu.left }}
+            >
+              {menu.options.map((option) => (
+                <li key={option}>
+                  <button
+                    type="button"
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={() => chooseOption(option)}
+                    className="hover:bg-primary hover:text-primary-foreground w-full px-3 py-1 text-left text-lg"
+                  >
+                    {option}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
 
         <div className="flex items-center gap-1 border-t px-3 py-2">
           <button
