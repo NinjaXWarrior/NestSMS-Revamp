@@ -9,9 +9,6 @@ import FaqSection from "@/components/reusable/FAQSection";
 import SEOSchema from "@/components/schemas/HomeSchema";
 import { HOME_FAQS } from "@/constants/faq-content";
 
-// The homepage is ~13,000px above the footer; extra bands are clipped, so this leaves headroom.
-const SNOW_BANDS = 16;
-
 // Lazy-loaded below-the-fold sections
 const SocialProofSection = dynamic(() => import("@/components/home/SocialProofSection"));
 const BulkSmsFeaturesSection = dynamic(() => import("@/components/home/BulkSmsFeaturesSection"));
@@ -58,20 +55,10 @@ export default function Homepage() {
     <div className="relative max-w-screen overflow-hidden">
       <SEOSchema />
       {CHRISTMAS_ENABLED && (
-        // Snow falling down the page itself (it scrolls with the content): 1000px bands stacked to
-        // the bottom, each flake handed on to the next band. Off-screen bands skip rendering.
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-100 overflow-hidden"
-        >
-          {Array.from({ length: SNOW_BANDS }, (_, i) => (
-            <div
-              key={i}
-              className="relative h-[1000px] [contain-intrinsic-size:auto_1000px] [content-visibility:auto]"
-            >
-              <Snowfall seamless className="[--xmas-fall:1000px]" />
-            </div>
-          ))}
+        // Snow fixed to the screen, not the page: pinned scroll sections hold the content still
+        // while the document scrolls, which made page-attached snow appear to fly upward.
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-100">
+          <Snowfall className="[--xmas-fall:calc(100vh+60px)]" />
         </div>
       )}
       <HeroSection />

@@ -16,6 +16,9 @@ export default function FaqSection({
   className,
   ...props
 }: FaqSectionProps) {
+  // Shared <details name> makes the browser close the open answer when another opens.
+  const group = React.useId();
+
   return (
     <section className={cn("bg-primary pt-16 pb-10 md:pt-24 lg:pb-10", className)} {...props}>
       <Container className="max-w-250!">
@@ -39,7 +42,12 @@ export default function FaqSection({
 
         <div className="w-full divide-y divide-white/25 border-none sm:divide-white/50">
           {faqs.map((faq) => (
-            <details key={faq.id} className="group">
+            <details
+              key={faq.id}
+              name={group}
+              // Animate the answer's height; browsers without ::details-content just open instantly.
+              className="group [interpolate-size:allow-keywords] [&::details-content]:h-0 [&::details-content]:overflow-hidden [&::details-content]:transition-[height,content-visibility] [&::details-content]:[transition-behavior:allow-discrete] [&::details-content]:duration-300 [&::details-content]:ease-[cubic-bezier(0.22,1,0.36,1)] open:[&::details-content]:h-auto motion-reduce:[&::details-content]:transition-none"
+            >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-left marker:content-none lg:py-5">
                 <Text
                   variant="paragraphLarge"
@@ -50,7 +58,7 @@ export default function FaqSection({
                 <Plus
                   aria-hidden="true"
                   strokeWidth={2}
-                  className="size-6 shrink-0 text-white transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"
+                  className="size-6 shrink-0 text-white transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-open:rotate-45 motion-reduce:transition-none"
                 />
               </summary>
               <div className="pr-12 pb-6">
