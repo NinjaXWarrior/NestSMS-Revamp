@@ -1,4 +1,3 @@
-import { GET_STARTED_URL } from "@/constants/common-content";
 import { PHONE_HREF } from "@/constants/navbar";
 
 // Seasonal Christmas theme. Set to false to remove every Christmas touch from the site at once.
@@ -33,7 +32,7 @@ export const CHRISTMAS_FOOTER_GIFTS: readonly ChristmasGiftOffer[] = [
   },
   {
     badge: "Developer Ready",
-    title: "98% OTP Delivery & API",
+    title: "99.9% OTP Delivery & API",
     description:
       "High-priority direct NTC & Ncell routes with live delivery telemetry and framework guides.",
     cta: "Explore API Docs",
@@ -48,14 +47,5 @@ export const CHRISTMAS_FOOTER_GIFTS: readonly ChristmasGiftOffer[] = [
     cta: "WhatsApp Us",
     href: PHONE_HREF,
     icon: "whatsapp",
-  },
-  {
-    badge: "Get Started Free",
-    title: "Start Free + Built-in AI Assistant",
-    description:
-      "Create your account in minutes and draft Nepali or English festive campaigns with AI.",
-    cta: "Get Started Free",
-    href: GET_STARTED_URL,
-    icon: "arrow",
   },
 ];

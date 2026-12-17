@@ -75,6 +75,28 @@
   }
 }
 
+/* Opening a dropped gift: the lid tips off and the dark inside shows (as on the footer gifts) */
+.hsf-inside {
+  opacity: 0;
+}
+.hsf-gift-open .hsf-inside {
+  opacity: 1;
+}
+.hsf-gift-open .hsf-lid {
+  transform: translate(var(--lx), -240px) rotate(var(--lr));
+}
+.hsf-gift-open .hsf-gift-btn:hover {
+  transform: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hsf-lid {
+    transition: transform 0.7s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  .hsf-inside {
+    transition: opacity 0.4s ease 0.15s;
+  }
+}
+
 /* Clean White Native <dialog> Christmas Offer Modal */
 dialog.xmas-offer-dialog {
   opacity: 0;
