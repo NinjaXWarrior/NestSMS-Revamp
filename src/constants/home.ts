@@ -470,7 +470,7 @@ export const BULK_SMS_FEATURES: BulkSmsFeature[] = [
       {
     id: "local-payments",
     cardTitle: "Local Payment Gateways",
-    previewImage: "/images/home/payments.png",
+    previewImage: "/images/home/feature4.png",
     previewBackground: "bg-gradient-to-b from-[#eaf8ff] to-[#f2f7fc]",
     icon: "fluent:wallet-credit-card-16-regular",
     title: "Local Payment Gateways",
@@ -479,7 +479,7 @@ export const BULK_SMS_FEATURES: BulkSmsFeature[] = [
   {
     id: "security-2fa",
     cardTitle: "Advance 2FA Security",
-    previewImage: "/images/home/security.png",
+    previewImage: "/images/home/feature1.png",
     previewBackground: "bg-gradient-to-b from-[#eef4ff] to-[#f6f9fc]",
     icon: "lucide:zap",
     title: "Advanced Security",
@@ -488,7 +488,7 @@ export const BULK_SMS_FEATURES: BulkSmsFeature[] = [
   {
     id: "ai-assistant",
     cardTitle: "",
-    previewImage: "/images/home/ai-powered.png",
+    previewImage: "/images/home/feature2.png",
     previewBackground: "bg-gradient-to-b from-[#e8e7fa] via-[#f7ebf2] to-[#faeee7]",
     icon: "lucide:sparkles",
     title: "Built-in AI Smart Assistant",
@@ -497,7 +497,7 @@ export const BULK_SMS_FEATURES: BulkSmsFeature[] = [
   {
     id: "real-time-analytics",
     cardTitle: "Live Analytics",
-    previewImage: "/images/home/advancedReporting.avif",
+    previewImage: "/images/home/feature3.png",
     previewBackground: "bg-gradient-to-b from-[#eaf8ff] to-[#f2f7fc]",
     icon: "lucide:bar-chart-3",
     title: "Real-Time Carrier Analytics",

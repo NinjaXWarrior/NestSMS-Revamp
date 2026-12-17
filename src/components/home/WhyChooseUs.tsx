@@ -19,7 +19,7 @@ export default function WhyChooseUsSection() {
           {/* Main Background Image */}
           <div className="relative h-full w-full">
             <Image
-              src="/images/home/whychooseus.avif"
+              src="/images/home/whychooseus.png"
               alt="Person using Nest SMS on smartphone"
               fill
               className="object-cover object-center"
