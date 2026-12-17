@@ -20,6 +20,7 @@
     "@hookform/resolvers": "^5.9.1",
     "@iconify-icons/lucide": "^2.0.4",
     "@iconify/react": "^6.0.2",
+    "@lacspace/preeti": "1.1.0",
     "@radix-ui/react-tooltip": "^1.2.15",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
