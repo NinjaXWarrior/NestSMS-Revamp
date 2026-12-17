@@ -391,7 +391,7 @@
   "advanceSecuritySection": {
     "title": "Advanced Security",
     "description": "Secure your bulk SMS account with two-factor authentication and secure credential controls. Protect sensitive campaigns and credits from unauthorized access.",
-    "mapImage": "/images/features/advance-security.avif",
+    "mapImage": "/images/features/advance-security.png",
     "subFeatures": [
       {
         "icon": "griddy-icons:shield-check",
@@ -418,7 +418,7 @@
   "buildinPaymentSystem": {
     "title": "Built-in Payment  System",
     "description": "Top up your SMS credits instantly with integrated digital wallets. Select predefined values or custom amounts, calculate 13% VAT, and pay via local gateways. ",
-    "mapImage": "/images/features/built-in-payments.avif",
+    "mapImage": "/images/features/built-in-payments.png",
     "subFeatures": [
       {
         "icon": "octicon:zap-24",
@@ -472,7 +472,7 @@
   "aiSMSGeneratorSection": {
     "title": "AI SMS Generation",
     "description": "Maximize your marketing campaigns with Nest AI by creating timely campaign drafts, refining message copy instantly, and controlling segment costs before sending.",
-    "mapImage": "/images/features/reseller-dashboard.avif",
+    "mapImage": "/images/features/reseller-dashboard.png",
     "subFeatures": [
       {
         "icon": "griddy-icons:shield-check",
@@ -500,7 +500,7 @@
   "resellerDashboardSection": {
     "title": "Reseller Dashboard",
     "description": "Scale your business by reselling SMS in bulk. Onboard sub-clients, set custom per-message rates, manage credit allocations, and monitor profits from one hub.",
-    "mapImage": "/images/features/reseller-dashboard.avif",
+    "mapImage": "/images/features/reseller-dashboard.png",
     "subFeatures": [
       {
         "icon": "griddy-icons:shield-check",
