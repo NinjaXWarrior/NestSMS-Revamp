@@ -1,5 +1,6 @@
 import { Container, Text } from "@/components/common/layout";
 import TableOfContents from "@/components/docs/TableOfContents";
+import FeedbackWidget from "@/components/reusable/FeedbackWidget";
 
 const TITLE = "How to Use the Roman to Nepali Converter";
 
@@ -96,6 +97,7 @@ export default function HowToUse() {
               </tbody>
             </table>
           </div>
+          <FeedbackWidget docSlug="roman-to-nepali" docTitle="Roman to Nepali Converter" />
         </article>
         <aside className="hidden lg:col-span-4 lg:block">
           <TableOfContents toc={TOC} title="On this page" />
