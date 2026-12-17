@@ -12,6 +12,7 @@ export const FOOTER_NAVIGATION: FooterNavigationGroups = {
     { label: "Unicode checker", href: "/sms-unicode-checker/" },
     // { label: "URL Shortener", href: "/url-shortener/" },
     { label: "VCF to CSV", href: "/vcf-to-csv/" },
+    {label:"Roman to Nepali", href:"/roman-to-nepali"}
     // { label: "Language translator", href: "/language-translator/" },
   ],
   Company: [
