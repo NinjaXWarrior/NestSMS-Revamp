@@ -60,7 +60,7 @@ export default function ResellerSection() {
 
         <div className="relative flex w-full items-center justify-center overflow-hidden rounded-sm lg:rounded-[8px]">
           <Image
-            src="/images/home/reseller-dashboard.png" // Update to your actual image path
+            src="/images/features/reseller-dashboard-image.png" // Update to your actual image path
             alt="Reseller Dashboard Interface Mockup"
             width={900}
             height={700}
