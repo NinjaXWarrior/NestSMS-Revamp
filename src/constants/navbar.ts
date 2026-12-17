@@ -119,6 +119,12 @@ export const NAV_ITEMS: NavItem[] = [
             href: "/roman-to-nepali/",
             iconSrc: "/images/shared/navbar/roman2nepali.svg",
           },
+          {
+            label: "GPA Calculator",
+            description: "Calculate your GPA quickly and easily.",
+            href: "/gpa-calculator/",
+            iconSrc: "/images/shared/navbar/gpa.svg",
+          },
           // {
             // label: "Language Translator",
             // description: "Character count, encoding & segment usage",
@@ -159,6 +165,11 @@ export const MOBILE_NAV_ITEMS: MobileNavItem[] = [
             label: "Roman to Nepali",
             href: "/roman-to-nepali/",
             iconSrc: "/images/shared/navbar/roman2nepali.svg",
+      },
+      {
+            label: "GPA Calculator",
+            href: "/gpa-calculator/",
+            iconSrc: "/images/shared/navbar/gpa.svg",
       },
       // {
         // label: "Language Translator",
