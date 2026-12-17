@@ -74,31 +74,29 @@ export default function Homepage() {
           ))}
         </div>
       )}
-      <SmoothScroll>
-        <HeroSection />
-        <TrustedBrandsSection titleClassName="text-xl!" rootClassName="sm:pt-10! " />
-        <SocialProofSection />
-        <BulkSmsFeaturesSection />
-        <PricingSection />
-        <ResellerSection />
-        <AdvancedFeaturesSection />
-        <BulkSmsStack />
-        <WhyChooseUsSection />
-        <TestimonialCarousel />
-        {CHRISTMAS_ENABLED ? (
-          // Snow drifting over the blue FAQ section.
-          <div className="relative">
-            {/* Faint knitted Christmas pattern behind the FAQ text (isolate keeps it above the blue). */}
-            <FaqSection
-              faqs={HOME_FAQS}
-              className="relative isolate before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[url(/images/christmas/faq-pattern.webp)] before:bg-size-[700px] before:bg-repeat before:opacity-5 md:before:bg-size-[1200px]"
-            />
-            <Snowfall className="[--xmas-fall:1150px] [&>svg.flake]:text-white!" />
-          </div>
-        ) : (
-          <FaqSection faqs={HOME_FAQS} />
-        )}
-      </SmoothScroll>
+      <HeroSection />
+      <TrustedBrandsSection titleClassName="text-xl!" rootClassName="sm:pt-10! " />
+      <SocialProofSection />
+      <BulkSmsFeaturesSection />
+      <PricingSection />
+      <ResellerSection />
+      <AdvancedFeaturesSection />
+      <BulkSmsStack />
+      <WhyChooseUsSection />
+      <TestimonialCarousel />
+      {CHRISTMAS_ENABLED ? (
+        // Snow drifting over the blue FAQ section.
+        <div className="relative">
+          {/* Faint knitted Christmas pattern behind the FAQ text (isolate keeps it above the blue). */}
+          <FaqSection
+            faqs={HOME_FAQS}
+            className="relative isolate before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[url(/images/christmas/faq-pattern.webp)] before:bg-size-[700px] before:bg-repeat before:opacity-5 md:before:bg-size-[1200px]"
+          />
+          <Snowfall className="[--xmas-fall:1150px] [&>svg.flake]:text-white!" />
+        </div>
+      ) : (
+        <FaqSection faqs={HOME_FAQS} />
+      )}
     </div>
   );
 }
