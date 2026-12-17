@@ -836,7 +836,7 @@ export default function HeroSantaFlight() {
 
   return (
     <>
-      <div ref={stageRef} className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
+      <div ref={stageRef} className="pointer-events-none absolute inset-0 z-30 overflow-hidden">
         {/* Parallax sky band for Santa sleigh */}
         <div ref={scrollParallaxRef} className="relative h-[360px] w-full sm:h-[420px]">
           <div ref={pointerParallaxRef} className="relative h-full w-full">
