@@ -165,7 +165,7 @@ export default function HeroSection() {
 
           <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
             <ShieldCheck className="size-3.5 text-emerald-600" aria-hidden="true" />
-            98% OTP Delivery
+            99.9% OTP Delivery
           </span>
 
           <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">

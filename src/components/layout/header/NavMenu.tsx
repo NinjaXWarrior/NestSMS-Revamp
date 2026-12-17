@@ -68,7 +68,7 @@ export function NavMenu({ onOpenChange }: NavMenuProps) {
                                     as="span"
                                     variant="paragraphSmall"
                                     weight="regular"
-                                    className="text-muted-foreground"
+                                    className="text-muted-foreground max-w-56"
                                   >
                                     {description}
                                   </Text>

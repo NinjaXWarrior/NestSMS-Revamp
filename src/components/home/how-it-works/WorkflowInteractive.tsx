@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Icon from "@/components/common/icon";
 import { Text } from "@/components/common/layout";
 import { cn } from "@/lib/utils";
@@ -27,146 +26,176 @@ interface WorkflowInteractiveProps {
   data: WorkflowData[];
 }
 
-const WORKFLOW_VIDEOS: Record<TabId, string> = {
-  upload: "1y8bO8_fD912mIrvDU88lhy3Hslc2F5ZZ",
-  compose: "1bf9DV0LPgbpb8UhDtoFlFbm66s3vZePD",
-  sent: "1BPwNKtBzCMxZSHgQrlhLzVz2guL54lGK",
-};
-
-const WORKFLOW_THUMBNAILS: Record<TabId, string> = {
-  upload: "/images/home/workflow/upload.jpg",
-  compose: "/images/home/workflow/compose.jpg",
-  sent: "/images/home/workflow/sent.jpg",
+// Silent product demos, self-hosted (1600px, 30fps, no audio): they autoplay muted and loop the tabs.
+// The poster is each video's first frame, so nothing jumps when playback starts.
+const LOCAL_VIDEOS: Record<TabId, { src: string; poster: string }> = {
+  upload: {
+    src: "/video/how-it-works/upload-contacts.mp4",
+    poster: "/images/home/workflow/upload-contacts.jpg",
+  },
+  compose: {
+    src: "/video/how-it-works/compose-message.mp4",
+    poster: "/images/home/workflow/compose-message.jpg",
+  },
+  sent: {
+    src: "/video/how-it-works/send-bulk-sms.mp4",
+    poster: "/images/home/workflow/sent.jpg",
+  },
 };
 
 export default function WorkflowInteractive({ data }: WorkflowInteractiveProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [playingIndex, setPlayingIndex] = useState<number | null>(null);
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  // Bumped on every tab click so re-clicking the active tab restarts it too.
+  const [cycle, setCycle] = useState(0);
+  const [inView, setInView] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
-  const startTimer = useCallback(() => {
-    if (timerRef.current) clearInterval(timerRef.current);
-    timerRef.current = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % data.length);
-    }, 7000);
-  }, [data.length]);
+  const next = useCallback(() => setActiveIndex((prev) => (prev + 1) % data.length), [data.length]);
 
   useEffect(() => {
-    startTimer();
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReducedMotion(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    const root = rootRef.current;
+    if (!root) return () => mq.removeEventListener("change", sync);
+    // Only play (and download) the videos while the section is near the screen.
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), {
+      rootMargin: "100px",
+    });
+    io.observe(root);
     return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
+      mq.removeEventListener("change", sync);
+      io.disconnect();
     };
-  }, [startTimer]);
+  }, []);
+
+  // Play the active tab's video from the start; pause the others.
+  useEffect(() => {
+    videoRefs.current.forEach((v, i) => {
+      if (v && i !== activeIndex) v.pause();
+    });
+    const video = videoRefs.current[activeIndex];
+    if (!video || !inView) return;
+    video.currentTime = 0;
+    if (reducedMotion) return; // poster only; clicking opens the video in a new tab
+    void video.play().catch(() => {});
+  }, [activeIndex, inView, reducedMotion, cycle]);
 
   const handleManualClick = (index: number) => {
     setActiveIndex(index);
-    setPlayingIndex(null);
-    // Restart timer on manual click
-    startTimer();
-  };
-
-  const handlePlayClick = (index: number) => {
-    if (timerRef.current) clearInterval(timerRef.current);
-    setPlayingIndex(index);
+    setCycle((c) => c + 1);
   };
 
   return (
     <>
-      <style>{`
-        @keyframes fillProgress {
-          from { width: 0%; }
-          to { width: 100%; }
-        }
-      `}</style>
-
-      <div className="mx-auto mb-6 flex w-fit max-w-full items-center justify-center rounded-md bg-white/35 p-1 ring-slate-900/5 md:mb-14">
+      <div
+        role="tablist"
+        aria-label="Bulk SMS workflow steps"
+        className="mx-auto mb-8 grid w-full max-w-md grid-cols-3 gap-1 rounded-xl bg-white/55 p-1.5 shadow-xs ring-1 ring-white/80 backdrop-blur-md sm:flex sm:w-fit sm:max-w-full sm:items-center sm:justify-center md:mb-12 lg:mb-14"
+      >
         {data.map((tab, index) => {
           const isActive = activeIndex === index;
+          const [firstWord, ...restWords] = tab.tabLabel.split(" ");
           return (
             <button
               key={tab.id}
               type="button"
+              role="tab"
+              aria-selected={isActive}
               onClick={() => handleManualClick(index)}
               className={cn(
-                "relative flex items-center gap-2 overflow-hidden rounded-[6px]! px-4 py-2.5 shadow-none! transition-all duration-300 focus:outline-none sm:px-6",
+                "relative flex min-w-0 items-center justify-center gap-1.5 overflow-hidden rounded-lg! px-2 py-2.5 shadow-none! transition-all duration-300 sm:gap-2 sm:px-5 lg:px-6",
                 isActive
                   ? "bg-white text-slate-900 shadow-sm"
                   : "text-slate-600 hover:bg-white/50 hover:text-slate-900",
               )}
             >
-              {/* Progress Bar Background */}
-              {isActive && (
-                <div
-                  className="bg-primary pointer-events-none absolute bottom-0 left-0 h-0.5"
-                  style={{ animation: "fillProgress 7s linear forwards" }}
-                />
-              )}
-
-              <Icon name={tab.tabIcon} className="relative z-10 h-4 w-4" />
-              <Text variant="labelMedium" weight="semibold" className="inherit relative z-10">
-                {tab.tabLabel.split(" ")[0]}{" "}
-                <span className="hidden sm:inline-flex">{tab.tabLabel.split(" ")[1]}</span>
-                {index == 2 && <span className="sm:hidden">SMS</span>}
+              <Icon name={tab.tabIcon} className="relative z-10 size-3.5 shrink-0 sm:size-4" />
+              <Text
+                as="span"
+                variant="labelMedium"
+                weight="semibold"
+                className="relative z-10 truncate text-current"
+              >
+                {firstWord}
+                {restWords.length > 0 && (
+                  <span className="hidden sm:inline"> {restWords.join(" ")}</span>
+                )}
+                {tab.id === "sent" && <span className="sm:hidden"> SMS</span>}
               </Text>
             </button>
           );
         })}
       </div>
 
-      {/* Mobile content stays in normal flow so the video cannot be clipped.
-          Desktop panels are layered for the animated tab transition. */}
-      <div className="relative mx-auto max-w-[1300px] lg:min-h-125">
+      {/* Panels share a single grid cell so the container sizes to the tallest panel at every
+          breakpoint without layout shift or clipped content. */}
+      <div ref={rootRef} className="grid w-full grid-cols-1">
         {data.map((tab, index) => {
           const isActive = activeIndex === index;
           return (
             <div
               key={tab.id}
+              role="tabpanel"
+              aria-hidden={!isActive}
               className={cn(
-                "w-full grid-cols-1 gap-12 transition-all duration-700 ease-in-out lg:absolute lg:inset-0 lg:grid lg:grid-cols-2 lg:gap-16",
+                "col-start-1 row-start-1 grid w-full grid-cols-1 items-center gap-8 transition-[opacity,transform,visibility] duration-500 ease-out sm:gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-6",
                 isActive
-                  ? "relative z-10 grid translate-y-0 opacity-100 delay-100"
-                  : "pointer-events-none hidden translate-y-4 opacity-0 lg:grid",
+                  ? "visible relative z-10 translate-y-0 opacity-100 delay-75"
+                  : "pointer-events-none invisible translate-y-3 opacity-0",
               )}
             >
               {/* Left Column: Text & Features */}
-              <div className="flex h-full flex-col gap-10">
+              <div className="flex min-w-0 flex-col gap-5 sm:gap-6">
                 {/* Main Feature Header */}
-                <div className="flex flex-col gap-3">
-                  <Text as="h3" variant="heading3" weight="semibold" className="text-slate-900">
+                <div className="flex flex-col gap-2.5">
+                  <Text
+                    as="h3"
+                    variant="heading3"
+                    weight="bold"
+                    className="tracking-tight text-slate-900"
+                  >
                     {tab.title}
                   </Text>
                   <Text
                     variant="paragraphMedium"
-                    className="max-w-lg leading-relaxed text-slate-600"
+                    className="max-w-2xl leading-relaxed text-slate-700 lg:max-w-none"
                   >
                     {tab.description}
                   </Text>
                 </div>
 
                 {/* Sub-features List */}
-                <div className="flex flex-col gap-8">
+                <div className="flex flex-col gap-3">
                   {tab.subFeatures.map((feature, idx) => (
-                    <div key={idx} className="flex items-start gap-4">
+                    <div
+                      key={idx}
+                      className="flex items-start gap-3.5 rounded-xl p-3.5 sm:gap-4 sm:px-4.5 sm:py-4"
+                    >
                       {/* Icon */}
-                      <div className="text-primary mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-sm bg-white sm:rounded-lg">
+                      <div className="bg-primary/10 text-primary ring-primary/15 mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-lg ring-1 sm:size-11 sm:rounded-xl">
                         {feature.icon ? (
-                          <Icon name={feature.icon} className="h-5 w-5" />
+                          <Icon name={feature.icon} className="size-5" />
                         ) : (
                           <div className="size-5 rounded-sm" />
                         )}
                       </div>
 
-                      <div className="flex flex-col gap-1.5">
+                      <div className="flex min-w-0 flex-1 flex-col gap-1">
                         <Text
-                          variant="paragraphMedium"
+                          as="h4"
+                          variant="paragraphLarge"
                           weight="semibold"
-                          className="text-xl! text-slate-900"
+                          className="leading-snug text-slate-900"
                         >
                           {feature.title}
                         </Text>
                         <Text
                           variant="paragraphSmall"
-                          className="text-base! leading-relaxed text-slate-600"
+                          className="leading-relaxed text-slate-600 sm:text-[15px]"
                         >
                           {feature.description}
                         </Text>
@@ -176,42 +205,36 @@ export default function WorkflowInteractive({ data }: WorkflowInteractiveProps) 
                 </div>
               </div>
 
-              {/* Right Column: Video */}
-              <div className="flex h-full w-full items-center justify-center lg:justify-end lg:pb-12">
-                <div className="group relative flex aspect-4/3 max-h-100 w-full items-center justify-center overflow-hidden rounded-sm bg-white ring-1 ring-black/5 transition-transform duration-500 lg:aspect-square xl:aspect-4/3">
-                  {playingIndex === index ? (
-                    <iframe
-                      src={`https://drive.google.com/file/d/${WORKFLOW_VIDEOS[tab.id]}/preview`}
-                      title={`${tab.title} demonstration video`}
-                      className="absolute inset-0 h-full w-full border-0"
-                      allow="autoplay; fullscreen"
-                      allowFullScreen
-                      referrerPolicy="strict-origin-when-cross-origin"
+              {/* Right Column: Video, framed at its own 16:9 so there are no bars */}
+              <div className="min-w-0">
+                <div className="rounded-2xl bg-white/60 p-1.5 shadow-[0_24px_48px_-24px_rgb(15_23_42/0.3),inset_0_1px_0_rgb(255_255_255/0.9)] ring-1 ring-white/85 backdrop-blur-md">
+                  <a
+                    href={LOCAL_VIDEOS[tab.id].src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={isActive ? undefined : -1}
+                    aria-label={`Open the ${tab.title} video in a new tab`}
+                    className="group relative block aspect-video w-full overflow-hidden rounded-xl bg-white ring-1 ring-slate-900/10"
+                  >
+                    <video
+                      ref={(el) => {
+                        videoRefs.current[index] = el;
+                      }}
+                      src={LOCAL_VIDEOS[tab.id].src}
+                      poster={LOCAL_VIDEOS[tab.id].poster}
+                      muted
+                      playsInline
+                      preload="none"
+                      onEnded={isActive ? next : undefined}
+                      aria-hidden="true"
+                      className="absolute inset-0 h-full w-full object-cover"
                     />
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => handlePlayClick(index)}
-                      className="absolute inset-0 h-full w-full cursor-pointer border-0 p-0"
-                      aria-label={`Play ${tab.title} demonstration video`}
-                    >
-                      <Image
-                        src={WORKFLOW_THUMBNAILS[tab.id]}
-                        alt=""
-                        fill
-                        sizes="(max-width: 1023px) 100vw, 50vw"
-                        className="object-cover object-center"
-                      />
-                      <span className="absolute inset-0 bg-black/10 transition-colors group-hover:bg-black/20" />
-                      <span className="absolute top-1/2 left-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 shadow-lg backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
-                        <Icon
-                          name="lucide:play"
-                          className="ml-1 h-6 w-6 text-slate-600"
-                          fill="currentColor"
-                        />
-                      </span>
-                    </button>
-                  )}
+                    {/* Hint that the video opens full-size in a new tab */}
+                    <span className="absolute top-3 right-3 flex items-center gap-1.5 rounded-md bg-slate-900/75 px-2.5 py-1.5 text-xs font-medium text-white opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                      <Icon name="lucide:external-link" className="size-3.5" />
+                      Open in new tab
+                    </span>
+                  </a>
                 </div>
               </div>
             </div>

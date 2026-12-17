@@ -236,7 +236,7 @@ export default function HeroInteractiveStage() {
   };
 
   return (
-    <div className="relative mx-auto mt-10 w-full max-w-[1380px] px-3 sm:mt-12 sm:px-6 lg:px-8">
+    <div className="relative mx-auto mt-10 w-full max-w-[1380px] px-3 sm:mt-12 sm:px-6 lg:px-8 xl:max-[1699px]:max-w-[1200px]">
       <div className="mb-4 hidden flex-col items-center justify-center gap-3 sm:flex xl:flex-row xl:justify-between">
         {/* Prominent Reseller ↔ Client Portal Switch */}
         <div

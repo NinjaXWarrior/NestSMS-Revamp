@@ -216,6 +216,9 @@ export default function NestSmsDashboard({
     useState<ClientNotificationItem[]>(CLIENT_NOTIFICATIONS);
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const [toast, setToast] = useState<{ id: number; message: string } | null>(null);
+  // The page owns the scroll until the user clicks into the dashboard.
+  const [isScrollEngaged, setIsScrollEngaged] = useState(false);
+  const rootRef = useRef<HTMLDivElement | null>(null);
 
   const searchInputId = useId();
   const bellButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -237,6 +240,24 @@ export default function NestSmsDashboard({
     const timeoutId = window.setTimeout(() => setToast(null), 2600);
     return () => window.clearTimeout(timeoutId);
   }, [toast]);
+
+  useEffect(() => {
+    if (!isScrollEngaged) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setIsScrollEngaged(false);
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsScrollEngaged(false);
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isScrollEngaged]);
 
   useEffect(() => {
     if (!isNotificationOpen) return;
@@ -387,7 +408,10 @@ export default function NestSmsDashboard({
   return (
     <MotionConfig reducedMotion="user">
       <div
-        data-lenis-prevent
+        ref={rootRef}
+        // onClick, not pointerdown: a touch swipe over the dashboard must still scroll the page.
+        onClick={() => setIsScrollEngaged(true)}
+        data-lenis-prevent={isScrollEngaged || undefined}
         className={cn(
           "relative flex h-full min-h-0 w-full overflow-hidden rounded-2xl border text-left transition-colors duration-300",
           isDark
@@ -465,8 +489,11 @@ export default function NestSmsDashboard({
 
           <nav
             aria-label="Dashboard sections"
-            data-lenis-prevent
-            className="min-h-0 flex-1 space-y-0.5 overflow-y-auto overscroll-contain p-2"
+            data-lenis-prevent={isScrollEngaged || undefined}
+            className={cn(
+              "min-h-0 flex-1 space-y-0.5 overscroll-contain p-2",
+              isScrollEngaged ? "overflow-y-auto" : "overflow-y-hidden",
+            )}
           >
             {isClientPortal
               ? CLIENT_SIDEBAR_NAV_ITEMS.map((item) => {
@@ -1240,8 +1267,11 @@ export default function NestSmsDashboard({
 
           {/* Body Content */}
           <div
-            data-lenis-prevent
-            className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2.5 @[640px]:p-3.5"
+            data-lenis-prevent={isScrollEngaged || undefined}
+            className={cn(
+              "min-h-0 flex-1 overscroll-contain p-2.5 @[640px]:p-3.5",
+              isScrollEngaged ? "overflow-y-auto" : "overflow-y-hidden",
+            )}
           >
             <AnimatePresence mode="wait">
               <motion.div
