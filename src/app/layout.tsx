@@ -11,6 +11,15 @@ export const metadata: Metadata = {
   title: "Nest SMS | Bulk SMS Service in Nepal | SMS Marketing Platform",
   description:
     "Nest SMS provides Bulk SMS Service in Nepal. Send OTPs, promotional SMS, alerts and reminders instantly with fast, reliable and secure SMS in real time.",
+  icons: {
+    icon: [
+      { url: "/icon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icon-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   robots: {
     index: false,
     follow: false,
