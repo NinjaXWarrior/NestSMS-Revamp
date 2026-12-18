@@ -224,6 +224,9 @@ importers:
       '@iconify/react':
         specifier: ^6.0.2
         version: 6.0.2(react@19.2.4)
+      '@lacspace/preeti':
+        specifier: 1.1.0
+        version: 1.1.0
       '@radix-ui/react-tooltip':
         specifier: ^1.2.15
         version: 1.2.16(@types/react-dom@19.2.5(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
@@ -1173,6 +1176,10 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
+
+  '@lacspace/preeti@1.1.0':
+    resolution: {integrity: sha512-m4v9o4ByIE4ro9NUXxIkULetxQ85w6/RzO2Qlxwp++Zr/S65BHeLPTyx4M7816/yRxL+Q6P3bEXsaMZYT2auaw==}
+    engines: {node: '>=18'}
 
   '@mdx-js/mdx@3.1.1':
     resolution: {integrity: sha512-f6ZO2ifpwAQIpzGWaBQT2TXxPv6z3RBzQKpVftEWN78Vl/YweF1uwussDx8ECAXVtr3Rs89fKyG9YlzUs9DyGQ==}
@@ -5999,6 +6006,8 @@ snapshots:
     dependencies:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
+
+  '@lacspace/preeti@1.1.0': {}
 
   '@mdx-js/mdx@3.1.1(supports-color@7.2.0)':
     dependencies:
