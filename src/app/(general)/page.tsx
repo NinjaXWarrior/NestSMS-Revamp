@@ -14,6 +14,9 @@ const SocialProofSection = dynamic(() => import("@/components/home/SocialProofSe
 const BulkSmsFeaturesSection = dynamic(() => import("@/components/home/BulkSmsFeaturesSection"));
 const PricingSection = dynamic(() => import("@/components/home/PricingSection"));
 const ResellerSection = dynamic(() => import("@/components/home/ResellerSection"));
+const ResellerOnboardingSteps = dynamic(
+  () => import("@/components/home/reseller-steps/ResellerOnboardingSteps"),
+);
 const AdvancedFeaturesSection = dynamic(() => import("@/components/home/AdvanceFeature"));
 const BulkSmsStack = dynamic(() => import("@/components/home/bulk-sms/BulkSmsStack"));
 const TestimonialCarousel = dynamic(() => import("@/components/reusable/Testimonials"));
@@ -67,8 +70,9 @@ export default function Homepage() {
       <BulkSmsFeaturesSection />
       <PricingSection />
       <ResellerSection />
+      <ResellerOnboardingSteps />
       <AdvancedFeaturesSection />
-      <BulkSmsStack />
+      {/* <BulkSmsStack /> */}
       <WhyChooseUsSection />
       <TestimonialCarousel />
       {CHRISTMAS_ENABLED ? (
