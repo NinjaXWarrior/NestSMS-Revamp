@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
 // Flakes are soft blue so they show on white; pass text-white! on dark backgrounds.
@@ -36,6 +39,7 @@ const CSS =
   "to{transform:translate3d(0,var(--xmas-fall,900px),0) rotate(var(--spin-seam))}}" +
   ".xmas-snowfall>svg.flake{position:absolute;top:0;color:#7fa8e699;filter:drop-shadow(0 0 2px rgb(35 117 224/.25));animation:xmas-fall linear infinite;will-change:transform}" +
   ".xmas-snowfall.seamless>svg.flake{animation-name:xmas-fall-seam}" +
+  ".xmas-snowfall.off>svg.flake{animation-play-state:paused}" +
   "@media (prefers-reduced-motion: reduce){.xmas-snowfall{display:none}}";
 
 // One arm of a six-armed crystal: a spine with two pairs of branches. Each flake repeats it 6 times.
@@ -66,8 +70,20 @@ export default function Snowfall({
   /** For stacking layers down a page: each flake leaves the bottom where the next layer's copy enters. */
   seamless?: boolean;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  // Off-screen layers (FAQ, footer) kept animating 100+ flakes and used most of the page's idle CPU.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => el.classList.toggle("off", !e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <div
+      ref={ref}
       aria-hidden="true"
       className={cn(
         "xmas-snowfall pointer-events-none absolute inset-0 overflow-hidden",

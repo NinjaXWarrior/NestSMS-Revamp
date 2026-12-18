@@ -69,6 +69,9 @@ const nextConfig: NextConfig = {
 
   reactCompiler: true,
 
+  // Build spawned one worker per core (~16 x 250 MB), maxing CPU and RAM on dev machines.
+  experimental: { cpus: 4 },
+
   pageExtensions: ["js", "jsx", "ts", "tsx", "md", "mdx"],
   async headers() {
     return [
