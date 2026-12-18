@@ -97,7 +97,7 @@ export const NAV_ITEMS: NavItem[] = [
           },
           {
             label: "Unicode  Detection",
-            description: "Character count, encoding & segment usage",
+            description: "Find Unicode characters in your SMS",
             href: "/sms-unicode-checker/",
             iconSrc: "/images/shared/navbar/calculation_icon.svg",
           },
@@ -109,7 +109,7 @@ export const NAV_ITEMS: NavItem[] = [
           // },
           {
             label: "VCF to CSV",
-            description: "Character count, encoding & segment usage",
+            description: "Turn phone contacts into a CSV file",
             href: "/vcf-to-csv/",
             iconSrc: "/images/shared/navbar/document_icon.svg",
           },
