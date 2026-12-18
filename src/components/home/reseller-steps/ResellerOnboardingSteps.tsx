@@ -3,9 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ClipboardCheck, Palette, PhoneCall } from "lucide-react";
+import { ArrowRight, ClipboardCheck, Palette } from "lucide-react";
 import { Container, Text } from "@/components/common/layout";
 import { Button } from "@/components/ui/button";
+import { PHONE_DISPLAY, PHONE_HREF } from "@/constants/navbar";
 import { cn } from "@/lib/utils";
 import { ReadinessChecklistDialog } from "./ReadinessChecklistDialog";
 import { AccountAccessStage } from "./stages/AccountAccessStage";
@@ -32,7 +33,7 @@ function renderStageContent(stageId: ResellerStageId, onOpenStudio: () => void) 
 function StageCopyBlock({ stage }: { stage: ResellerStageItem }) {
   return (
     <div className="space-y-3">
-      <span className="font-bricolage text-primary block text-sm font-bold tracking-wide tabular-nums">
+      <span className="text-primary block text-sm font-bold tracking-wide tabular-nums">
         STEP {stage.number}
       </span>
       <Text
@@ -107,7 +108,7 @@ export default function ResellerOnboardingSteps() {
         const getScrollDistance = () =>
           Math.max(0, trackElement!.scrollWidth - viewportElement!.clientWidth);
 
-        gsap.set(trackElement, { x: 0 });
+        gsap.set(trackElement, { x: 0, force3D: false });
         if (lineFillRef.current) {
           gsap.set(lineFillRef.current, { scaleX: 0 });
         }
@@ -123,7 +124,9 @@ export default function ResellerOnboardingSteps() {
           onUpdate: (self) => {
             const distance = getScrollDistance();
             const holdRatio = distance > 0 ? Math.min(self.progress * 1.06, 1) : 0;
-            gsap.set(trackElement, { x: -distance * holdRatio });
+            const dpr = window.devicePixelRatio || 1;
+            const snappedX = Math.round(-distance * holdRatio * dpr) / dpr;
+            gsap.set(trackElement, { x: snappedX, force3D: false });
             if (lineFillRef.current) {
               gsap.set(lineFillRef.current, { scaleX: holdRatio });
             }
@@ -166,7 +169,7 @@ export default function ResellerOnboardingSteps() {
       {/* ── DESKTOP (lg+): Pinned Horizontal Journey (Surendra-style) ──────── */}
       <div
         ref={desktopPinRef}
-        className="hidden lg:relative lg:flex lg:h-svh lg:flex-col lg:justify-between lg:gap-4 lg:overflow-hidden lg:pt-28 lg:pb-6"
+        className="hidden lg:relative lg:flex lg:max-h-svh lg:flex-col lg:justify-between lg:gap-10 lg:overflow-hidden lg:pt-28"
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           {prefersReducedMotion ? (
@@ -254,13 +257,13 @@ export default function ResellerOnboardingSteps() {
         <div
           ref={viewportRef}
           className={cn(
-            "reseller-viewport relative z-10 flex flex-1 items-center",
+            "reseller-viewport relative z-10 flex flex-1 items-start",
             prefersReducedMotion ? "overflow-x-auto" : "overflow-hidden",
           )}
         >
           <div
             ref={trackRef}
-            className="reseller-track relative flex h-full w-max items-center gap-64 will-change-transform xl:gap-80 2xl:gap-96"
+            className="reseller-track relative flex w-max items-center gap-64 xl:gap-80 2xl:gap-96"
           >
             {/* Horizontal Centerline Spine */}
             <div
@@ -304,7 +307,7 @@ export default function ResellerOnboardingSteps() {
                           isCopyTop ? "bg-primary/45" : "bg-transparent",
                         )}
                       />
-                      <span className="bg-primary relative z-10 size-3.5 rounded-full border-2 border-white shadow-xs" />
+                      <span className="bg-primary relative z-10 size-3.5 rounded-full" />
                       <div
                         className={cn(
                           "w-[2px] flex-1",
@@ -333,10 +336,8 @@ export default function ResellerOnboardingSteps() {
 
             {/* End of Journey CTA Block */}
             <div className="relative z-10 ml-40 flex w-[400px] shrink-0 flex-col justify-center gap-5 rounded-[2rem] border border-blue-100/90 bg-linear-to-b from-[#EAF2FE] to-[#F8FAFC] p-9 shadow-[0_24px_60px_-24px_rgba(15,23,42,0.12)] xl:w-[420px] xl:p-10">
-              <span className="font-bricolage text-primary text-sm font-bold uppercase">
-                Ready to launch?
-              </span>
-              <Text as="h3" variant="heading3" weight="bold" className="text-slate-900">
+              <span className="text-primary text-sm font-bold uppercase">Ready to launch?</span>
+              <Text as="h3" variant="heading3" weight="bold" className="text-gray-900">
                 Start your SMS portal today
               </Text>
               <Text variant="paragraphMedium" className="text-slate-600">
@@ -353,13 +354,20 @@ export default function ResellerOnboardingSteps() {
                     <ArrowRight className="ml-1.5 size-4" aria-hidden="true" />
                   </Button>
                 </Link>
-                <Link href="/contact-us">
+                <Link href={PHONE_HREF} target="_blank" rel="noopener noreferrer">
                   <Button
-                    variant="outline"
-                    className="h-12 w-full rounded-xl bg-white text-sm font-semibold"
+                    variant="ghost"
+                    className="h-12 w-full rounded-xl border-transparent bg-white/30 text-sm font-semibold text-slate-800 ring-1 ring-slate-300/70 backdrop-blur-lg backdrop-saturate-150 hover:bg-white/45"
                   >
-                    <PhoneCall className="mr-1.5 size-4" aria-hidden="true" />
-                    +977-9715111199
+                    <Image
+                      src="/images/shared/social/whatsapp.svg"
+                      alt=""
+                      width={20}
+                      height={20}
+                      className="mr-1 size-5 shrink-0"
+                      aria-hidden="true"
+                    />
+                    {PHONE_DISPLAY}
                   </Button>
                 </Link>
               </div>
@@ -415,7 +423,7 @@ export default function ResellerOnboardingSteps() {
               <li key={stage.id} className="relative space-y-5">
                 <span
                   aria-hidden="true"
-                  className="bg-primary absolute top-1.5 -left-[31px] size-3 rounded-full border-2 border-white shadow-xs sm:-left-[39px]"
+                  className="bg-primary absolute top-1.5 -left-[31px] size-3 rounded-full sm:-left-[39px]"
                 />
                 <StageCopyBlock stage={stage} />
                 {renderStageContent(stage.id, handleOpenStudio)}
@@ -434,13 +442,20 @@ export default function ResellerOnboardingSteps() {
                 <ArrowRight className="ml-1.5 size-4" aria-hidden="true" />
               </Button>
             </Link>
-            <Link href="/contact-us">
+            <Link href={PHONE_HREF} target="_blank" rel="noopener noreferrer">
               <Button
-                variant="outline"
-                className="h-12 rounded-xl bg-white px-6 text-sm font-semibold"
+                variant="ghost"
+                className="h-12 rounded-xl border-transparent bg-white/30 px-6 text-sm font-semibold text-slate-800 ring-1 ring-slate-300/70 backdrop-blur-lg backdrop-saturate-150 hover:bg-white/45"
               >
-                <PhoneCall className="mr-1.5 size-4" aria-hidden="true" />
-                +977-9715111199
+                <Image
+                  src="/images/shared/social/whatsapp.svg"
+                  alt=""
+                  width={20}
+                  height={20}
+                  className="mr-1 size-5 shrink-0"
+                  aria-hidden="true"
+                />
+                {PHONE_DISPLAY}
               </Button>
             </Link>
           </div>

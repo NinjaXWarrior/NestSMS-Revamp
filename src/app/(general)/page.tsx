@@ -81,7 +81,7 @@ export default function Homepage() {
           {/* Faint knitted Christmas pattern behind the FAQ text (isolate keeps it above the blue). */}
           <FaqSection
             faqs={HOME_FAQS}
-            className="relative isolate before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[url(/images/christmas/faq-pattern.webp)] before:bg-size-[700px] before:bg-repeat before:opacity-5 md:before:bg-size-[1200px]"
+            className="relative isolate before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[url(/images/christmas/faq-pattern.webp)] before:bg-size-[700px] before:bg-repeat before:opacity-[2%] md:before:bg-size-[1200px]"
           />
           <Snowfall className="[--xmas-fall:1150px] [&>svg.flake]:text-white!" />
         </div>

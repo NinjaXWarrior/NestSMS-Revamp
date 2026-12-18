@@ -6,7 +6,6 @@ import {
   Check,
   ChevronRight,
   Copy,
-  CreditCard,
   Eye,
   EyeOff,
   FileCheck2,
@@ -22,7 +21,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-type WizardStep = 1 | 2 | 3 | 4;
+type WizardStep = 1 | 2 | 3;
 
 interface ResellerFormState {
   firstName: string;
@@ -40,10 +39,6 @@ interface ResellerFormState {
   nationalIdNo: string;
   panVatNo: string;
   businessRegNo: string;
-  smsRate: string;
-  initialBalance: string;
-  smsRoute: string;
-  portalMode: string;
 }
 
 const INITIAL_FORM_STATE: ResellerFormState = {
@@ -62,26 +57,18 @@ const INITIAL_FORM_STATE: ResellerFormState = {
   nationalIdNo: "3457892349",
   panVatNo: "593345678",
   businessRegNo: "REG-770412",
-  smsRate: "0.65",
-  initialBalance: "5000",
-  smsRoute: "NTC & Ncell Priority",
-  portalMode: "White-Label Reseller",
 };
 
 const WIZARD_STEPS: Array<{ step: WizardStep; label: string }> = [
   { step: 1, label: "Credentials" },
   { step: 2, label: "Business" },
   { step: 3, label: "KYC Docs" },
-  { step: 4, label: "Credit & Route" },
 ];
 
 const KYC_PREVIEW_DOCS = [
   { id: "citizenship", title: "Citizenship (Front & Back)", fileName: "verified.jpg" },
   { id: "pan-reg", title: "PAN / VAT & Reg. Cert", fileName: "business-kyc.pdf" },
 ];
-
-const SMS_ROUTES = ["NTC & Ncell Priority", "NTC Direct", "Ncell Direct"];
-const PORTAL_MODES = ["White-Label Reseller", "Sub-Reseller", "Enterprise"];
 
 function generateStrongPassword() {
   const upper = "ABCDEFGHJKLMNPQRSTUVWXYZ";
@@ -104,8 +91,6 @@ function renderStepIcon(step: WizardStep) {
       return <Building2 className="size-3.5 shrink-0" aria-hidden="true" />;
     case 3:
       return <FileText className="size-3.5 shrink-0" aria-hidden="true" />;
-    case 4:
-      return <CreditCard className="size-3.5 shrink-0" aria-hidden="true" />;
     case 1:
     default:
       return <User className="size-3.5 shrink-0" aria-hidden="true" />;
@@ -162,8 +147,6 @@ export function AccountAccessStage() {
   const [isCreated, setIsCreated] = useState(false);
 
   const passwordInputId = useId();
-  const routeSelectId = useId();
-  const portalSelectId = useId();
 
   const updateField = (key: keyof ResellerFormState, value: string) => {
     setIsCreated(false);
@@ -206,7 +189,7 @@ export function AccountAccessStage() {
   };
 
   const handleNext = () => {
-    if (wizardStep < 4) {
+    if (wizardStep < 3) {
       setIsCreated(false);
       setWizardStep((previous) => (previous + 1) as WizardStep);
     } else {
@@ -219,15 +202,6 @@ export function AccountAccessStage() {
     setWizardStep(1);
   };
 
-  const numericRate = Number.parseFloat(form.smsRate);
-  const numericBalance = Number.parseFloat(form.initialBalance);
-  const estimatedCredits =
-    Number.isFinite(numericRate) &&
-    numericRate > 0 &&
-    Number.isFinite(numericBalance) &&
-    numericBalance > 0
-      ? Math.floor(numericBalance / numericRate)
-      : 0;
   const visibleDocs = KYC_PREVIEW_DOCS.filter((doc) => !removedDocs.includes(doc.id));
   const doneDocsCount = Math.max(0, 6 - removedDocs.length * 3);
   const resellerDisplayName =
@@ -239,7 +213,6 @@ export function AccountAccessStage() {
       <div className="border-b border-slate-100 px-7 pt-6 pb-5">
         <div className="flex items-center justify-between gap-3">
           <p className="text-lg font-bold text-slate-900">Add New Reseller</p>
-          <X className="size-4.5 text-slate-400" aria-hidden="true" />
         </div>
 
         <div className="reseller-tablist-scroll mt-4 flex items-center gap-2 overflow-x-auto pb-0.5">
@@ -531,77 +504,11 @@ export function AccountAccessStage() {
                 </div>
               )}
             </div>
-          </div>
-        )}
-
-        {wizardStep === 4 && (
-          <div className="space-y-4">
-            <div>
-              <p className="text-base font-bold text-slate-900">Credit &amp; Route</p>
-              <p className="mt-0.5 text-[13px] text-slate-500">
-                Configure starting SMS rate, balance, and operator route.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-              <EditableField
-                label="Reseller SMS Rate (NPR)"
-                type="number"
-                value={form.smsRate}
-                onChange={(value) => updateField("smsRate", value)}
-              />
-              <EditableField
-                label="Initial Balance (NPR)"
-                type="number"
-                value={form.initialBalance}
-                onChange={(value) => updateField("initialBalance", value)}
-              />
-
-              <div className="space-y-1.5">
-                <label htmlFor={routeSelectId} className="block text-xs font-medium text-slate-700">
-                  SMS Route
-                </label>
-                <select
-                  id={routeSelectId}
-                  value={form.smsRoute}
-                  onChange={(event) => updateField("smsRoute", event.target.value)}
-                  className="focus:border-primary focus:ring-primary/15 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 transition outline-none focus:ring-2 focus-visible:outline-none!"
-                >
-                  {SMS_ROUTES.map((route) => (
-                    <option key={route} value={route}>
-                      {route}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="space-y-1.5">
-                <label
-                  htmlFor={portalSelectId}
-                  className="block text-xs font-medium text-slate-700"
-                >
-                  Portal Mode
-                </label>
-                <select
-                  id={portalSelectId}
-                  value={form.portalMode}
-                  onChange={(event) => updateField("portalMode", event.target.value)}
-                  className="focus:border-primary focus:ring-primary/15 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 transition outline-none focus:ring-2 focus-visible:outline-none!"
-                >
-                  {PORTAL_MODES.map((mode) => (
-                    <option key={mode} value={mode}>
-                      {mode}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            {isCreated ? (
+            {isCreated && (
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-900">
                 <span className="inline-flex items-center gap-2">
                   <Check className="size-4 shrink-0 text-emerald-600" aria-hidden="true" />
-                  Reseller &ldquo;{resellerDisplayName}&rdquo; created ({form.smsRoute}).
+                  Reseller &ldquo;{resellerDisplayName}&rdquo; created.
                 </span>
                 <button
                   type="button"
@@ -610,16 +517,6 @@ export function AccountAccessStage() {
                 >
                   Reset
                 </button>
-              </div>
-            ) : (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-100 bg-blue-50/60 px-4 py-3 text-xs text-slate-700">
-                <span>
-                  Account: <strong className="text-slate-900">{resellerDisplayName}</strong> (
-                  {form.portalMode})
-                </span>
-                <span className="font-semibold text-slate-900 tabular-nums">
-                  {estimatedCredits.toLocaleString("en-IN")} est. SMS credits
-                </span>
               </div>
             )}
           </div>
@@ -638,7 +535,7 @@ export function AccountAccessStage() {
         </button>
 
         <span className="text-xs font-medium text-slate-400 tabular-nums">
-          Step {wizardStep} of 4
+          Step {wizardStep} of 3
         </span>
 
         <button
@@ -646,7 +543,7 @@ export function AccountAccessStage() {
           onClick={handleNext}
           className="bg-primary hover:bg-primary/90 inline-flex items-center gap-1 rounded-xl px-5 py-2 text-sm font-semibold text-white transition"
         >
-          {wizardStep < 4 ? (
+          {wizardStep < 3 ? (
             <>
               Next
               <ChevronRight className="size-4" aria-hidden="true" />

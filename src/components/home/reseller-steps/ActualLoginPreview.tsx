@@ -38,30 +38,31 @@ function BrandBadge({
   logoHeight?: number;
   compact?: boolean;
 }) {
-  const initial = (brandName || "N").trim().charAt(0).toUpperCase();
-  const boxSize = compact ? Math.max(20, Math.round(logoHeight * 0.72)) : logoHeight;
+  const size = compact ? Math.max(16, Math.round(logoHeight * 0.64)) : logoHeight;
+  const words = (brandName || "New Brand").trim().split(/\s+/);
+  const tail = words.length > 1 ? words.pop() : undefined;
 
   return (
     <div className="flex min-w-0 items-center gap-2">
-      <span
-        className="flex shrink-0 items-center justify-center rounded-lg font-bold text-white"
-        style={{
-          backgroundColor: primaryColor,
-          width: boxSize,
-          height: boxSize,
-          fontSize: Math.max(11, Math.round(boxSize * 0.48)),
-        }}
+      {/* Sample reseller mark: two overlapping peaks */}
+      <svg
+        width={size * 1.25}
+        height={size}
+        viewBox="2 4 20 16"
+        className="shrink-0"
         aria-hidden="true"
       >
-        {initial}
-      </span>
+        <path d="M9 19 15.5 8 22 19Z" fill={primaryColor} opacity={0.4} />
+        <path d="M2 19 9.5 5 17 19Z" fill={primaryColor} />
+      </svg>
       <span
         className={cn(
-          "truncate font-bold tracking-tight text-slate-900",
-          compact ? "text-xs" : "text-sm",
+          "truncate tracking-tight text-slate-900",
+          compact ? "text-[13px]" : "text-[15px]",
         )}
       >
-        {brandName}
+        <span className="font-semibold">{words.join(" ")}</span>
+        {tail && <span className="ml-1 font-normal text-slate-500">{tail}</span>}
       </span>
     </div>
   );
@@ -189,9 +190,9 @@ export function ActualLoginPreview({
     return (
       <div
         className={cn(
-          "grid overflow-hidden rounded-2xl border border-slate-200 bg-white font-sans",
+          "grid h-full overflow-hidden rounded-2xl border border-slate-200 bg-white font-sans",
           isMobileView ? "grid-cols-1" : "grid-cols-[0.95fr_1.05fr]",
-          compact ? "min-h-[335px]" : "min-h-[480px]",
+          compact ? "min-h-[410px] xl:min-h-[460px]" : "min-h-[560px]",
         )}
       >
         <div
@@ -243,8 +244,8 @@ export function ActualLoginPreview({
     return (
       <div
         className={cn(
-          "flex flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 font-sans",
-          compact ? "min-h-[250px] p-4" : "min-h-[480px] p-8",
+          "flex h-full flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 font-sans",
+          compact ? "min-h-[410px] p-4 xl:min-h-[460px]" : "min-h-[560px] p-8",
         )}
       >
         <div className="mb-4">
@@ -277,8 +278,8 @@ export function ActualLoginPreview({
     return (
       <div
         className={cn(
-          "flex items-center justify-center rounded-xl border border-slate-200 font-sans",
-          compact ? "min-h-[250px] p-3" : "min-h-[480px] p-6",
+          "flex h-full items-center justify-center rounded-xl border border-slate-200 font-sans",
+          compact ? "min-h-[410px] p-3 xl:min-h-[460px]" : "min-h-[560px] p-6",
         )}
         style={{
           backgroundColor: primaryColor,
@@ -336,9 +337,9 @@ export function ActualLoginPreview({
     return (
       <div
         className={cn(
-          "grid overflow-hidden rounded-xl border border-slate-200 bg-white font-sans",
+          "grid h-full overflow-hidden rounded-xl border border-slate-200 bg-white font-sans",
           isMobileView ? "grid-cols-1" : "grid-cols-[1.05fr_0.95fr]",
-          compact ? "min-h-[250px]" : "min-h-[480px]",
+          compact ? "min-h-[410px] xl:min-h-[460px]" : "min-h-[560px]",
         )}
       >
         {!isMobileView && (
@@ -391,9 +392,9 @@ export function ActualLoginPreview({
     return (
       <div
         className={cn(
-          "grid overflow-hidden rounded-xl border border-slate-200 bg-white font-sans",
+          "grid h-full overflow-hidden rounded-xl border border-slate-200 bg-white font-sans",
           isMobileView ? "grid-cols-1" : "grid-cols-[0.95fr_1.05fr]",
-          compact ? "min-h-[250px]" : "min-h-[480px]",
+          compact ? "min-h-[410px] xl:min-h-[460px]" : "min-h-[560px]",
         )}
       >
         <div className={cn("flex flex-col justify-center", compact ? "p-3.5" : "p-6 sm:p-8")}>
@@ -448,8 +449,8 @@ export function ActualLoginPreview({
   return (
     <div
       className={cn(
-        "relative flex overflow-hidden rounded-2xl border border-slate-200 font-sans",
-        compact ? "min-h-[335px]" : "min-h-[480px]",
+        "relative flex h-full overflow-hidden rounded-2xl border border-slate-200 font-sans",
+        compact ? "min-h-[410px] xl:min-h-[460px]" : "min-h-[560px]",
       )}
       style={{ backgroundColor: primaryColor }}
     >
@@ -518,7 +519,7 @@ export function ActualLoginPreview({
           )}
 
           {/* Dashboard + overlapping Phone artwork */}
-          <div className="relative mt-2 min-h-[235px] w-full flex-1">
+          <div className="relative mt-2 min-h-[300px] w-full flex-1">
             <div className="absolute top-[6%] right-0 left-[14%] overflow-hidden rounded-tl-xl shadow-2xl">
               <Image
                 src="/images/reseller-studio/realistic.jpeg"

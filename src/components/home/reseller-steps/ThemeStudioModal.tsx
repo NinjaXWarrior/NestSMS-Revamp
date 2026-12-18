@@ -147,7 +147,7 @@ export function ThemeStudioModal({ isOpen, onClose }: ThemeStudioModalProps) {
       ref={dialogRef}
       aria-labelledby={titleId}
       {...({ closedby: "any" } as Record<string, string>)}
-      className="reseller-studio-dialog m-auto max-h-[94dvh] w-[min(97vw,86rem)] overflow-hidden rounded-2xl border border-slate-200 bg-white p-0 font-sans text-slate-900 shadow-2xl"
+      className="reseller-studio-dialog m-auto h-[90dvh] max-h-[94dvh] w-[min(97vw,86rem)] overflow-hidden rounded-2xl border border-slate-200 bg-white p-0 font-sans text-slate-900 shadow-2xl"
     >
       {/* Studio Top Bar matching ThemeStudio.tsx */}
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3 sm:px-5">
