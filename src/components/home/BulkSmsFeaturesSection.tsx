@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import XmasDecor from "@/components/christmas/XmasDecor";
 import Icon from "@/components/common/icon";
+import SmoothScroll from "@/components/providers/smooth-scroll";
 import { BULK_SMS_FEATURES } from "@/constants/home";
 import { Container, FlexColumn, FlexRow, Text } from "../common/layout";
 import HowItWorksWorkflow from "./how-it-works/HowItWorksWorkflow";
@@ -85,7 +86,7 @@ export default function BulkSmsFeaturesSection() {
   }, []);
 
   return (
-    <>
+    <SmoothScroll>
       <div ref={sectionRef} className="relative">
         <Container className="relative z-50 flex w-full flex-col justify-center bg-white py-6 sm:py-12">
           <div className="relative mb-8 w-full shrink-0 space-y-1">
@@ -144,6 +145,6 @@ export default function BulkSmsFeaturesSection() {
 
         <HowItWorksWorkflow />
       </div>
-    </>
+    </SmoothScroll>
   );
 }

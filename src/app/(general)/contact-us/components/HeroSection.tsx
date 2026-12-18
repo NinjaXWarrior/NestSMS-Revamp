@@ -25,13 +25,24 @@ export default function HeroSection() {
                 SMS solutions for your business.
               </Text>
             </div>
-            <div className="relative hidden aspect-square w-full max-w-137.5 overflow-hidden rounded-2xl shadow-lg lg:block">
+            {/* Desktop: the near-square team photo fills the column beside the form. */}
+            <div className="relative hidden aspect-876/987 w-full max-w-137.5 overflow-hidden rounded-2xl shadow-lg lg:block">
               <Image
-                src="/images/contact-us/contact-hero.avif"
-                alt="Nest SMS Team"
+                src="/images/contact-us/team-portrait.webp"
+                alt="The Nest SMS team"
                 fill
                 className="object-cover object-center"
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                sizes="550px"
+              />
+            </div>
+            {/* Mobile and tablet: the wide team photo sits above the form. */}
+            <div className="relative aspect-876/481 w-full overflow-hidden rounded-2xl shadow-lg lg:hidden">
+              <Image
+                src="/images/contact-us/team-wide.webp"
+                alt="The Nest SMS team"
+                fill
+                className="object-cover object-center"
+                sizes="(max-width: 1024px) 100vw, 1px"
               />
             </div>
           </div>

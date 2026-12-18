@@ -50,11 +50,10 @@ export function Callout({
 export function CardGrid({ children }: { children?: React.ReactNode }) {
   return <div className="my-4 grid gap-4 sm:grid-cols-2 lg:my-6">{children}</div>;
 }
-
 /** A bordered panel for one item in a `<CardGrid>`; its markdown heading keeps its TOC entry. */
 export function Card({ children }: { children?: React.ReactNode }) {
   return (
-    <div className="rounded-xl bg-blue-50/70 p-5 [&_h3]:mt-0! [&_h3]:mb-1.5! [&_p]:my-0! [&_p]:text-base! [&_p]:leading-6!">
+    <div className="rounded-xl bg-blue-50/70 p-5 [&_h3]:mt-0! [&_h3]:mb-1.5! [&_h3]:text-xl! [&_p]:my-0! [&_p]:text-base! [&_p]:leading-6!">
       {children}
     </div>
   );

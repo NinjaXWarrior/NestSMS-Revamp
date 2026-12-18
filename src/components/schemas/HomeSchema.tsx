@@ -10,7 +10,7 @@ const SEOSchema = () => {
       "@id": "https://nestsms.com/#organization",
       "name": "Nest SMS",
       "url": "https://nestsms.com/",
-      "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJOkB8qrbzVNXoPI4ExWlWc8opBV2gY-2G2p1Zjb9AGA&s",
+      "logo": "https://nestsms.com/icon-512.png",
       "telephone": "+977-9715111199",
       "email": "support@nestsms.com",
       "address": {
@@ -45,7 +45,7 @@ const SEOSchema = () => {
       "@id": "https://nestsms.com/#service",
       "name": "Nest SMS Platform",
       "url": "https://nestsms.com/",
-      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJOkB8qrbzVNXoPI4ExWlWc8opBV2gY-2G2p1Zjb9AGA&s",
+      "image": "https://nestsms.com/icon-512.png",
       "description": "Bulk SMS platform in Nepal for promotional, transactional, and OTP messages.",
       "serviceType": "Bulk SMS Service",
       "provider": {

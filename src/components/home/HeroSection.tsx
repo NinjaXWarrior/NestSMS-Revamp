@@ -2,6 +2,7 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { CHRISTMAS_AURORA, CHRISTMAS_ENABLED as xmas } from "../christmas/config";
 import HeroSantaFlight from "../christmas/HeroSantaFlight";
+import WavingSanta from "../christmas/WavingSanta";
 import { Flex, FlexColumn, Text } from "../common/layout";
 import { Button } from "../ui/button";
 import GradientText from "../ui/gradient-text";
@@ -175,7 +176,17 @@ export default function HeroSection() {
         </div> */}
       </FlexColumn>
 
-      <HeroInteractiveStage />
+      <div className="relative">
+        <HeroInteractiveStage />
+        {xmas && (
+          // Same box as the stage's dashboard, so Santa stands near its bottom-right corner. Inset
+          // below 1880px so the message bubble on his right stays on screen; half outside above that.
+          // xl+ only: below that there is no room beside the dashboard and he would cover it.
+          <div className="pointer-events-none absolute inset-0 z-20 mx-auto hidden w-full max-w-[1380px] px-8 xl:block xl:max-[1699px]:max-w-[1200px]">
+            <WavingSanta className="pointer-events-auto absolute right-10 -bottom-4 w-52 min-[1880px]:right-8 min-[1880px]:translate-x-[38%] 2xl:w-60" />
+          </div>
+        )}
+      </div>
 
       <div
         aria-hidden="true"
