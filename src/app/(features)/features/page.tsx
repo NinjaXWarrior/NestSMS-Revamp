@@ -45,7 +45,7 @@ export default function FeaturesPage() {
     {
       id: "sms-campaign",
       sectionData: featuresData.smsCampaigns,
-      gettingStartedData: featuresData.gettingStartedSection,
+      gettingStartedData: featuresData.smsCampaigns.gettingStartedSection,
     },
     {
       id: "live-analytics",
@@ -67,21 +67,21 @@ export default function FeaturesPage() {
       sectionData: featuresData.resellerApiSection,
       gettingStartedData: featuresData.resellerApiSection.gettingStartedSection,
     },
-    {
-      id: "ai-sms-generation",
-      sectionData: featuresData.aiSMSGeneratorSection,
-      gettingStartedData: featuresData.aiSMSGeneratorSection.gettingStartedSection,
-    },
+    // {
+    //   id: "ai-sms-generation",
+    //   sectionData: featuresData.aiSMSGeneratorSection,
+    //   gettingStartedData: featuresData.aiSMSGeneratorSection.gettingStartedSection,
+    // },
     {
       id: "content-filtering",
       sectionData: featuresData.contentFilteringSection,
       gettingStartedData: featuresData.contentFilteringSection.gettingStartedSection,
     },
-    {
-      id: "language-translation",
-      sectionData: featuresData.languageTranslationSection,
-      gettingStartedData: featuresData.languageTranslationSection.gettingStartedSection,
-    },
+    // {
+    //   id: "language-translation",
+    //   sectionData: featuresData.languageTranslationSection,
+    //   gettingStartedData: featuresData.languageTranslationSection.gettingStartedSection,
+    // },
     {
       id: "advanced-security",
       sectionData: featuresData.advanceSecuritySection,
