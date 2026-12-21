@@ -44,7 +44,7 @@ interface ResellerFormState {
 const INITIAL_FORM_STATE: ResellerFormState = {
   firstName: "Aarav",
   lastName: "Shrestha",
-  mobile: "9858415158",
+  mobile: "98XXXXXXXX",
   email: "hello@himalayasms.com",
   password: "Nest#84kP2m!",
   orgName: "Himalaya Connect Pvt. Ltd.",
@@ -285,7 +285,7 @@ export function AccountAccessStage() {
                 value={form.mobile}
                 onChange={(value) => updateField("mobile", value)}
                 required
-                placeholder="e.g. 9858415158"
+                placeholder="98XXXXXXXX"
                 icon={<Phone className="size-4" aria-hidden="true" />}
               />
               <EditableField

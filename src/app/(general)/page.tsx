@@ -65,7 +65,7 @@ export default function Homepage() {
         </div>
       )}
       <HeroSection />
-      <TrustedBrandsSection titleClassName="text-xl!" rootClassName="sm:pt-10! " />
+      <TrustedBrandsSection marquee titleClassName="text-xl!" rootClassName="sm:pt-10! " />
       <SocialProofSection />
       <BulkSmsFeaturesSection />
       <PricingSection />

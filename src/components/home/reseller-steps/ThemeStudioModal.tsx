@@ -162,9 +162,9 @@ export function ThemeStudioModal({ isOpen, onClose }: ThemeStudioModalProps) {
           </button>
 
           <div>
-            <h1 id={titleId} className="text-sm font-bold text-slate-900">
+            <h2 id={titleId} className="text-sm font-bold text-slate-900">
               Configure your system
-            </h1>
+            </h2>
             <p className="text-xs text-slate-500">sms.yourcompany.com</p>
           </div>
         </div>
