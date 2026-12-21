@@ -38,8 +38,16 @@ export interface BulkSmsSectionData {
   subFeatures: SubFeature[];
 }
 
+export interface GettingStartedVideoItem {
+  src: string;
+  title?: string;
+  description?: string;
+}
+
 export interface GettingStartedData {
   title: string;
   description: string;
-  video: string;
+  video: string | Array<string | GettingStartedVideoItem>;
+  /** Shown instead of the video until the video is ready. */
+  image?: string;
 }

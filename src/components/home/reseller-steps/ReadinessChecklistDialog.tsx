@@ -93,9 +93,9 @@ export function ReadinessChecklistDialog({ isOpen, onClose }: ReadinessChecklist
     >
       <header className="flex items-start justify-between gap-4 border-b border-slate-200 px-6 py-5">
         <div>
-          <h1 id={titleId} className="text-xl font-bold tracking-tight text-slate-900">
+          <h2 id={titleId} className="text-xl font-bold tracking-tight text-slate-900">
             Before you start
-          </h1>
+          </h2>
           <p className="mt-1 text-sm text-slate-600">
             Keep these six items ready so reseller setup finishes smoothly.
           </p>

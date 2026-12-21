@@ -22,7 +22,8 @@ export default function RomanNepaliPage() {
             weight="medium"
             className="mx-auto max-w-170 text-slate-800"
           >
-            Type Nepali in English letters. Words turn into Nepali when you press space or pause.
+            Type Nepali in English letters on the left and get Nepali Unicode on the right as you
+            type.
           </Text>
         </div>
         <RomanNepaliClient />

@@ -105,29 +105,11 @@
       ]
     },
     {
-      "id": "ai-features",
-      "title": "AI Features",
+      "id": "content-filtering",
+      "title": "Content Filtering",
       "badge": "New",
       "isOpen": true,
       "items": [
-        {
-          "id": "ai-sms-gen",
-          "label": "AI SMS Generation",
-          "href": "#ai-sms-generation",
-          "searchKeywords": [
-            "ai",
-            "artificial",
-            "intelligence",
-            "sms",
-            "generation",
-            "auto",
-            "smart",
-            "generate",
-            "content",
-            "gpt",
-            "machine learning"
-          ]
-        },
         {
           "id": "content-filter",
           "label": "Content Filtering",
@@ -142,22 +124,6 @@
             "validation",
             "block",
             "prevent"
-          ]
-        },
-        {
-          "id": "lang-translation",
-          "label": "Language Translation",
-          "href": "#language-translation",
-          "searchKeywords": [
-            "language",
-            "translation",
-            "translate",
-            "multilingual",
-            "localization",
-            "convert",
-            "nepali",
-            "english",
-            "hindi"
           ]
         }
       ]
@@ -250,7 +216,23 @@
     "gettingStartedSection": {
       "title": "How To Get Started With Bulk SMS?",
       "description": "Get started in minutes by importing your contact list, creating your message campaign, and launching it.",
-      "video": "/video/bulk-sms.mp4"
+      "video": [
+        {
+          "title": "Add Bulk Contacts",
+          "description": "Upload your contacts from an Excel or CSV file, or paste the numbers, to add everyone you want to reach in one go.",
+          "src": "https://drive.google.com/file/d/1_3wiwxHhM5uObHli0_xsGwESFulkUKEl/preview"
+        },
+        {
+          "title": "Write Your Message",
+          "description": "Open Send SMS and write your message, or add variable tags like {Customer_Name} to send a dynamic message that is personalised for each recipient.",
+          "src": "https://drive.google.com/file/d/1nbYYGcZ9LDmStGDpvQmqrRT6fWt3R45I/preview"
+        },
+        {
+          "title": "Send Your Bulk SMS",
+          "description": "Choose your sender ID, preview the message and credits, then send it to all your contacts at once or schedule it for later.",
+          "src": "https://drive.google.com/file/d/13465N9K4vpbpqyfPRSCDbCq9smHNQJuP/preview"
+        }
+      ]
     }
   },
   "customSenderSection": {
@@ -276,8 +258,8 @@
     ],
     "gettingStartedSection": {
       "title": "How to Set up a Custom Sender ID?",
-      "description": "Choose a Shared Sender ID to send instantly, or submit your business documents for Dedicated header approval.",
-      "video": "/video/bulk-sms.mp4"
+      "description": "Use a Shared Sender ID to send right away, or go to Sender ID → Request New to submit your brand name (up to 11 characters) and company documents for Dedicated approval.",
+      "video": "https://drive.google.com/file/d/1mhxYanq5nGIxQqXDHTLO6UTEmQ_eH-hj/preview"
     }
   },
   "liveAnalyticsSection": {
@@ -304,7 +286,8 @@
     "gettingStartedSection": {
       "title": "How Can I Use Live Analytics? ",
       "description": "Log into your dashboard to view delivery graphs, monitor credit balances, and track team actions in real time.",
-      "video": "/video/bulk-sms.mp4"
+      "video": "/video/bulk-sms.mp4",
+      "image": "/images/features/live-sms-analytics-bento.avif"
     }
   },
   "dynamicTemplatesSection": {
@@ -329,9 +312,20 @@
       }
     ],
     "gettingStartedSection": {
-      "title": " How Can I Use Dynamic SMS Templates?",
-      "description": "Click Add New, type your template with dynamic tags, submit for verification, and reuse it anytime later. ",
-      "video": "/video/bulk-sms.mp4"
+      "title": "How Can I Use Dynamic SMS Templates?",
+      "description": "Create reusable templates with dynamic variable tags for verification, then select them in Send SMS and populate recipient fields from your Excel or CSV file.",
+      "video": [
+        {
+          "title": "Create a Dynamic SMS Template",
+          "description": "Go to Templates → Add New, enter your template name and message with variable tags (e.g. {Customer_Name}), and click Submit for Verification.",
+          "src": "https://drive.google.com/file/d/1se7nDxtSI6uwSYy4JzOU1RjlNyc2R7Mk/preview"
+        },
+        {
+          "title": "Send SMS Using a Verified Template",
+          "description": "Open Send SMS, choose your approved template under SMS Template, upload your Excel or CSV file with matching variable columns, and preview before sending.",
+          "src": "https://drive.google.com/file/d/17kYEv89slWkP1Nu9QSzJXBIXOHNcuWnM/preview"
+        }
+      ]
     }
   },
   "resellerApiSection": {
@@ -357,8 +351,8 @@
     ],
     "gettingStartedSection": {
       "title": "How Can I Use the Reseller Client API?",
-      "description": "Connect your custom frontend to our API backend, launch SMS campaigns, and track real-time delivery logs.",
-      "video": "/video/bulk-sms.mp4"
+      "description": "Generate an API token from API Integration → API Token, authenticate requests with your API key, and send SMS directly from your application or custom frontend.",
+      "video": "https://drive.google.com/file/d/1x9rwCHcqn55Z6Dt2nPUBfMva7dXex7ms/preview"
     }
   },
   "languageTranslationSection": {
@@ -412,11 +406,11 @@
     "gettingStartedSection": {
       "title": "How Do I Enable Advanced Security? ",
       "description": "Scan the QR code using your authenticator app, enter the 6-digit code to activate 2FA, and secure your wallet. ",
-      "video": "/video/bulk-sms.mp4"
+      "video": "https://drive.google.com/file/d/19GIwXElpi6wBye26noZPGFGx_u7Jz7tC/preview"
     }
   },
   "buildinPaymentSystem": {
-    "title": "Built-in Payment  System",
+    "title": "Built-in Payment System",
     "description": "Top up your SMS credits instantly with integrated digital wallets. Select predefined values or custom amounts, calculate 13% VAT, and pay via local gateways. ",
     "mapImage": "/images/features/built-in-payments.avif",
     "subFeatures": [
@@ -437,9 +431,9 @@
       }
     ],
     "gettingStartedSection": {
-      "title": "How Can I Top Up My SMS Credits? ",
-      "description": "Choose the credit amount, select eSewa, Khalti, or Fonepay, review VAT totals, and pay for instant credits. ",
-      "video": "/video/bulk-sms.mp4"
+      "title": "How Can I Top Up My SMS Credits?",
+      "description": "Open Load Credits from your Dashboard, enter or pick a credit amount, choose eSewa, Khalti, or Fonepay, review your payment summary with 13% VAT, and click Proceed to Payment for instant balance top-up.",
+      "video": "https://drive.google.com/file/d/1cPRQdSYNwW0JoxcPAmjCjZyO0Ngg6tAe/preview"
     }
   },
   "urlShortnerSection": {
@@ -465,8 +459,8 @@
     ],
     "gettingStartedSection": {
       "title": "How URL Shortening Works",
-      "description": "Paste your long URL, convert it to a short tracking link, save SMS credits, and track customer clicks. ",
-      "video": "/video/bulk-sms.mp4"
+      "description": "Go to URL Shortener → Create Short Link, enter your destination URL and optional campaign details or expiry, generate your trackable short link, and monitor clicks and opens from the dashboard.",
+      "video": "https://drive.google.com/file/d/1uFKz3P4wzJKMMIfdvgx2IpN3LxFzNo8N/preview"
     }
   },
   "aiSMSGeneratorSection": {
@@ -490,7 +484,6 @@
         "description": "Shorten message length, adjust tones, polish copy wording, and toggle emojis on or off with one click to keep your campaign text punchy."
       }
     ],
-
     "gettingStartedSection": {
       "title": "How Can I Generate SMS Content With AI? ",
       "description": "Pick an event or prompt, select your preferred segment draft, polish your copy, and launch instantly. ",
@@ -518,11 +511,11 @@
         "description": "Review incoming credit top-up requests, approve or reject transactions, and distribute SMS units directly to sub-client accounts in real time."
       }
     ],
-
     "gettingStartedSection": {
       "title": "How Can I Manage My Reseller Dashboard? ",
       "description": "Verify client documents, set up custom white-label branding, approve credit requests, and track growth. ",
-      "video": "/video/bulk-sms.mp4"
+      "video": "/video/bulk-sms.mp4",
+      "image": "/images/features/reseller-dashboard-preview.avif"
     }
   },
   "smsCampaigns": {
@@ -549,7 +542,8 @@
     "gettingStartedSection": {
       "title": "How Can I Set Up an SMS Campaign?",
       "description": "Select your audience list, set your schedule or repeating rule, and launch your campaign with a click.",
-      "video": "/video/bulk-sms.mp4"
+      "video": "/video/bulk-sms.mp4",
+      "image": "/images/features/sms-campaign-list.avif"
     }
   },
   "contentFilteringSection": {
@@ -574,9 +568,9 @@
       }
     ],
     "gettingStartedSection": {
-      "title": "How Does Advanced Content Filtering Work? ",
-      "description": "Scan SMS intent, auto-block prohibited content, hold spoofed financial links for approval, and prevent unauthorized broadcasts. ",
-      "video": "/video/bulk-sms.mp4"
+      "title": "How Does Advanced Content Filtering Work?",
+      "description": "Every outgoing message is scanned automatically before dispatch—blocking prohibited content like illegal betting or spam and holding suspicious phishing or spoofed links for manual admin review.",
+      "video": "https://drive.google.com/file/d/1NBTrhU0WPCcYSaJwLamk8HPazsYkCKyr/preview"
     }
   },
   "gettingStartedSection": {

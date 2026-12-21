@@ -4,7 +4,6 @@ import Snowfall from "@/components/christmas/Snowfall";
 import HeroSection from "@/components/home/HeroSection";
 import TrustedBrandsSection from "@/components/home/TrustedBrands";
 import WhyChooseUsSection from "@/components/home/WhyChooseUs";
-import SmoothScroll from "@/components/providers/smooth-scroll";
 import FaqSection from "@/components/reusable/FAQSection";
 import SEOSchema from "@/components/schemas/HomeSchema";
 import { HOME_FAQS } from "@/constants/faq-content";
@@ -65,13 +64,13 @@ export default function Homepage() {
         </div>
       )}
       <HeroSection />
-      <TrustedBrandsSection titleClassName="text-xl!" rootClassName="sm:pt-10! " />
-      <SocialProofSection />
-      <BulkSmsFeaturesSection />
-      <PricingSection />
+      <TrustedBrandsSection marquee titleClassName="text-xl!" rootClassName="sm:pt-10! " />
+      {/* <SocialProofSection /> */}
+      {/* <BulkSmsFeaturesSection /> */}
+      <AdvancedFeaturesSection />
       <ResellerSection />
       <ResellerOnboardingSteps />
-      <AdvancedFeaturesSection />
+      <PricingSection />
       {/* <BulkSmsStack /> */}
       <WhyChooseUsSection />
       <TestimonialCarousel />
