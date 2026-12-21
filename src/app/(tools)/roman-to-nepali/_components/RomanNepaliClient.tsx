@@ -51,7 +51,7 @@ export default function RomanNepaliClient() {
           autoCapitalize="off"
           autoCorrect="off"
           spellCheck={false}
-          placeholder="mero naam ram ho"
+          placeholder="hello"
           className="min-h-80 w-full flex-1 resize-y border-none bg-transparent p-5 text-xl leading-relaxed shadow-none ring-0 outline-none focus:border-none! focus:ring-0! focus:outline-none! focus-visible:outline-none"
         />
         <div className="flex items-center gap-1 border-t px-3 py-2">
@@ -100,7 +100,7 @@ export default function RomanNepaliClient() {
           aria-live="polite"
           className="min-h-80 flex-1 p-5 text-xl leading-relaxed break-words whitespace-pre-wrap"
         >
-          {nepali || <span className="text-muted-foreground">मेरो नाम राम हो</span>}
+          {nepali || <span className="text-muted-foreground">नमस्ते</span>}
         </output>
         <div className="flex items-center border-t px-3 py-2">
           <button

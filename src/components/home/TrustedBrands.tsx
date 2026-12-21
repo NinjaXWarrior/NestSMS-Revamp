@@ -1,8 +1,4 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
-import { Pause, Play } from "lucide-react";
 import { TRUSTED_BRANDS } from "@/constants/trusted-brands";
 import { cn } from "@/lib/utils";
 import { Container, Text } from "../common/layout";
@@ -38,7 +34,6 @@ export default function TrustedBrandsSection({
   titleClassName?: string;
   marquee?: boolean;
 }) {
-  const [isPaused, setIsPaused] = useState(false);
   const visibleBrands = (TRUSTED_BRANDS as TrustedBrand[]).slice(0, SLICE);
 
   const renderBrandCard = (brand: TrustedBrand, key: string, isDuplicate = false) => (
@@ -55,7 +50,8 @@ export default function TrustedBrandsSection({
       <div
         className={cn(
           "flex h-13 w-23 shrink-0 items-center justify-center rounded-[2rem] bg-white shadow transition-[transform,box-shadow] duration-300 ease-out min-[1900px]:w-35 sm:h-16 sm:w-40 sm:shadow-[-1px_2px_2px_#00000025] lg:w-32",
-          marquee && "hover:-translate-y-0.5 hover:shadow-md",
+          marquee &&
+            "h-16 w-32 hover:-translate-y-0.5 hover:shadow-md min-[1900px]:w-52 sm:h-20 sm:w-48 lg:w-48",
           pillClassName,
         )}
       >
@@ -66,8 +62,16 @@ export default function TrustedBrandsSection({
             height={60}
             width={135}
             quality={50}
-            className={cn("object-contain object-center px-4 xl:px-6", brand.className)}
-            sizes="(max-width: 640px) 92px, (max-width: 1024px) 160px, 128px"
+            className={cn(
+              "object-contain object-center px-4 xl:px-6",
+              marquee && "h-full w-full px-5 py-3 sm:px-7 sm:py-4 xl:px-7",
+              brand.className,
+            )}
+            sizes={
+              marquee
+                ? "(max-width: 640px) 128px, 208px"
+                : "(max-width: 640px) 92px, (max-width: 1024px) 160px, 128px"
+            }
           />
         </div>
       </div>
@@ -91,26 +95,12 @@ export default function TrustedBrandsSection({
         >
           {title}
         </Text>
-        {marquee && (
-          <button
-            type="button"
-            onClick={() => setIsPaused((prev) => !prev)}
-            aria-label={isPaused ? "Play brand logos marquee" : "Pause brand logos marquee"}
-            className="hidden size-7 shrink-0 items-center justify-center rounded-full border border-slate-200/80 bg-white text-slate-500 transition-colors hover:bg-slate-50 hover:text-slate-900 motion-safe:inline-flex"
-          >
-            {isPaused ? (
-              <Play className="size-3.5 fill-current" aria-hidden="true" />
-            ) : (
-              <Pause className="size-3.5" aria-hidden="true" />
-            )}
-          </button>
-        )}
       </div>
 
       {/* Carousel Viewport */}
       {marquee ? (
         <div className="brands-marquee-viewport w-full overflow-hidden py-2">
-          <div className="brands-marquee-track" data-paused={isPaused ? "true" : undefined}>
+          <div className="brands-marquee-track">
             <div className="brands-marquee-group flex shrink-0 items-center gap-3 pr-3 sm:gap-5 sm:pr-5">
               {visibleBrands.map((brand) => renderBrandCard(brand, `a1-${brand.id}`, false))}
               {visibleBrands.map((brand) => renderBrandCard(brand, `a2-${brand.id}`, true))}

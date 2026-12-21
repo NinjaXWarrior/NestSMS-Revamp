@@ -108,38 +108,40 @@ export default function ResellerOnboardingSteps() {
         const getScrollDistance = () =>
           Math.max(0, trackElement!.scrollWidth - viewportElement!.clientWidth);
 
-        gsap.set(trackElement, { x: 0, force3D: false });
+        gsap.set(trackElement, { x: 0 });
         if (lineFillRef.current) {
           gsap.set(lineFillRef.current, { scaleX: 0 });
         }
 
-        const trigger = ScrollTrigger.create({
-          trigger: pinElement,
-          pin: true,
-          start: "top top",
-          end: () => `+=${Math.max(900, getScrollDistance() + 260)}`,
-          scrub: 1,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const distance = getScrollDistance();
-            const holdRatio = distance > 0 ? Math.min(self.progress * 1.06, 1) : 0;
-            const dpr = window.devicePixelRatio || 1;
-            const snappedX = Math.round(-distance * holdRatio * dpr) / dpr;
-            gsap.set(trackElement, { x: snappedX, force3D: false });
-            if (lineFillRef.current) {
-              gsap.set(lineFillRef.current, { scaleX: holdRatio });
-            }
-            const nextIndex = Math.min(
-              RESELLER_STAGES.length - 1,
-              Math.floor(holdRatio * RESELLER_STAGES.length),
-            );
-            setActiveStageIndex(nextIndex);
+        // A scrubbed tween eases the track toward the scroll position (scrub: 1 = 1s catch-up),
+        // instead of jumping with every scroll event. The empty tween at the end holds the last
+        // stage on screen briefly before the pin releases.
+        const timeline = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: pinElement,
+            pin: true,
+            start: "top top",
+            end: () => `+=${Math.max(900, getScrollDistance() + 260)}`,
+            scrub: 1,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              const nextIndex = Math.min(
+                RESELLER_STAGES.length - 1,
+                Math.floor(Math.min(self.progress * 1.06, 1) * RESELLER_STAGES.length),
+              );
+              setActiveStageIndex((current) => (current === nextIndex ? current : nextIndex));
+            },
           },
         });
-
+        timeline.to(trackElement, { x: () => -getScrollDistance(), duration: 1 }, 0);
+        if (lineFillRef.current) {
+          timeline.to(lineFillRef.current, { scaleX: 1, duration: 1 }, 0);
+        }
+        timeline.to({}, { duration: 0.06 });
         return () => {
-          trigger.kill();
+          timeline.kill();
           gsap.set(trackElement, { x: 0, clearProps: "transform" });
           if (lineFillRef.current) {
             gsap.set(lineFillRef.current, { scaleX: 1, clearProps: "transform" });
@@ -199,7 +201,7 @@ export default function ResellerOnboardingSteps() {
         {/* Top Header */}
         <Container className="relative z-10 shrink-0">
           <div className="flex items-end justify-between gap-6">
-            <div className="max-w-4xl space-y-1.5">
+            <div className="max-w-4xl space-y-1.5 lg:mb-4">
               <Text
                 id="reseller-onboarding-heading"
                 as="h2"
@@ -207,7 +209,7 @@ export default function ResellerOnboardingSteps() {
                 weight="bold"
                 className="text-slate-900"
               >
-                How to Become a Nest SMS Reseller
+                Become a Nest SMS Reseller
               </Text>
               <Text variant="paragraphLarge" className="text-slate-600">
                 Four simple steps from sign-up to launching your branded SMS portal.

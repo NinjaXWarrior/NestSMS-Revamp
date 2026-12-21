@@ -47,6 +47,8 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
         smoothWheel: true,
         syncTouch: false,
         touchMultiplier: 2,
+        // Let inner scroll areas (dropdowns, menus, modals) scroll themselves under the wheel.
+        allowNestedScroll: true,
       });
 
       setLenisInstance(lenis);
