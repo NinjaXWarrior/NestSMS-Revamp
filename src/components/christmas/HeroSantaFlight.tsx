@@ -583,6 +583,8 @@ export default function HeroSantaFlight() {
     const art = sleighArtRef.current;
     const dustLayer = dustLayerRef.current;
     if (!stage || !route || !sleigh || !art || !dustLayer) return;
+    // Desktop only (the stage is hidden below lg): on phones the flight path crossed the headline.
+    if (!window.matchMedia("(min-width: 1024px)").matches) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
@@ -849,7 +851,10 @@ export default function HeroSantaFlight() {
 
   return (
     <>
-      <div ref={stageRef} className="pointer-events-none absolute inset-0 z-30 overflow-hidden">
+      <div
+        ref={stageRef}
+        className="pointer-events-none absolute inset-0 z-30 hidden overflow-hidden lg:block"
+      >
         {/* Parallax sky band for Santa sleigh */}
         <div ref={scrollParallaxRef} className="relative h-[360px] w-full sm:h-[420px]">
           <div ref={pointerParallaxRef} className="relative h-full w-full">

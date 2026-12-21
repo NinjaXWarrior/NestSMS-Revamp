@@ -29,7 +29,7 @@ export const RESELLER_CHECKLIST_ITEMS: ChecklistItem[] = [
   },
   {
     id: "brand-assets",
-    title: "Logo, favicon & payment gateways",
+    title: "Branding & payment gateways",
     detail:
       "Brand logo, browser tab favicon, brand colours, and optional eSewa, Khalti, or Fonepay merchant keys.",
   },
@@ -69,7 +69,7 @@ export const RESELLER_STAGES: ResellerStageItem[] = [
   {
     id: "rebranding-smtp",
     number: "03",
-    title: "Brand, Payments & SMTP",
+    title: "Branding, Payment Gateways & SMTP",
     description: "Style your login page, add payment keys, and verify outgoing SMTP email.",
     note: "100% white-label under your own brand.",
   },

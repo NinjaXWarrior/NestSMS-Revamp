@@ -3,8 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ClipboardCheck, Palette } from "lucide-react";
+import { ArrowRight, ClipboardCheck } from "lucide-react";
 import { Container, Text } from "@/components/common/layout";
+import StepTimeline from "@/components/reusable/StepTimeline";
 import { Button } from "@/components/ui/button";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/constants/navbar";
 import { cn } from "@/lib/utils";
@@ -220,7 +221,7 @@ export default function ResellerOnboardingSteps() {
               <button
                 type="button"
                 onClick={() => setIsChecklistOpen(true)}
-                className="hover:border-primary/40 hover:text-primary inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors"
+                className="hover:text-primary inline-flex items-center gap-2 rounded-full bg-white/30 px-4 py-2 text-sm font-semibold text-slate-800 ring-1 ring-slate-300/70 backdrop-blur-lg backdrop-saturate-150 transition-colors hover:bg-white/45"
               >
                 <ClipboardCheck className="text-primary size-4" aria-hidden="true" />
                 Checklist (6)
@@ -395,7 +396,7 @@ export default function ResellerOnboardingSteps() {
         <Container className="relative z-10 py-16 sm:py-24">
           <div className="mb-12 space-y-3.5">
             <Text as="h2" variant="heading2" weight="bold" className="text-slate-900">
-              How to Become a Nest SMS Reseller
+              Become a Nest SMS Reseller
             </Text>
             <Text variant="paragraphLarge" className="text-slate-600">
               Four simple steps from sign-up to launching your branded SMS portal.
@@ -404,50 +405,46 @@ export default function ResellerOnboardingSteps() {
               <button
                 type="button"
                 onClick={() => setIsChecklistOpen(true)}
-                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700"
+                className="inline-flex items-center gap-2 rounded-full bg-white/30 px-4 py-2 text-sm font-semibold text-slate-800 ring-1 ring-slate-300/70 backdrop-blur-lg backdrop-saturate-150 transition-colors hover:bg-white/45"
               >
                 <ClipboardCheck className="text-primary size-4" aria-hidden="true" />
                 Checklist (6)
               </button>
-              <button
-                type="button"
-                onClick={handleOpenStudio}
-                className="bg-primary/10 text-primary inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold"
-              >
-                <Palette className="size-4" aria-hidden="true" />
-                Open Theme Studio
-              </button>
             </div>
           </div>
 
-          <ol className="relative space-y-32 border-l-2 border-slate-200 pl-6 sm:pl-8">
-            {RESELLER_STAGES.map((stage) => (
-              <li key={stage.id} className="relative space-y-5">
-                <span
-                  aria-hidden="true"
-                  className="bg-primary absolute top-1.5 -left-[31px] size-3 rounded-full sm:-left-[39px]"
-                />
-                <StageCopyBlock stage={stage} />
-                {renderStageContent(stage.id, handleOpenStudio)}
-              </li>
-            ))}
-          </ol>
+          {/* Phones and tablets get the steps as text only: the desktop mock-ups and Theme Studio
+              were taller than the screen here. */}
+          <StepTimeline
+            steps={RESELLER_STAGES.map((stage) => ({
+              id: stage.id,
+              title: stage.title,
+              description: (
+                <>
+                  {stage.description}
+                  <span className="mt-2 block text-sm font-medium text-slate-500">
+                    {stage.note}
+                  </span>
+                </>
+              ),
+            }))}
+          />
 
-          <div className="mt-12 flex flex-wrap gap-3">
+          <div className="mt-12 grid grid-cols-2 gap-3 sm:max-w-md">
             <Link
               href="https://myaccount.nestsms.com/register"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Button className="bg-primary-gradient hover:bg-primary-gradient-hover h-12 rounded-xl px-6 text-sm font-semibold text-white">
+              <Button className="bg-primary-gradient hover:bg-primary-gradient-hover h-12 w-full rounded-xl px-3 text-sm font-semibold text-white">
                 Create Your Account
-                <ArrowRight className="ml-1.5 size-4" aria-hidden="true" />
+                <ArrowRight className="ml-1 hidden size-4 min-[400px]:block" aria-hidden="true" />
               </Button>
             </Link>
             <Link href={PHONE_HREF} target="_blank" rel="noopener noreferrer">
               <Button
                 variant="ghost"
-                className="h-12 rounded-xl border-transparent bg-white/30 px-6 text-sm font-semibold text-slate-800 ring-1 ring-slate-300/70 backdrop-blur-lg backdrop-saturate-150 hover:bg-white/45"
+                className="h-12 w-full rounded-xl border-transparent bg-white/30 px-3 text-sm font-semibold text-slate-800 ring-1 ring-slate-300/70 backdrop-blur-lg backdrop-saturate-150 hover:bg-white/45"
               >
                 <Image
                   src="/images/shared/social/whatsapp.svg"
