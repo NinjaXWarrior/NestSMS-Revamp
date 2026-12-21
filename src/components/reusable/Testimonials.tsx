@@ -25,7 +25,7 @@ export default function TestimonialCarousel({ className }: { className?: string 
   const testimonials = REVIEWS as Testimonial[];
 
   return (
-    <Container className={cn("py-6 sm:mb-6 sm:py-12", className)}>
+    <Container className={cn("py-6 sm:mb-6 sm:py-18", className)}>
       {/* Header */}
       <div className="mb-6 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
         <div className="flex flex-col gap-2">
