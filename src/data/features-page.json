@@ -216,8 +216,23 @@
     "gettingStartedSection": {
       "title": "How To Get Started With Bulk SMS?",
       "description": "Get started in minutes by importing your contact list, creating your message campaign, and launching it.",
-      "video": "/video/bulk-sms.mp4",
-      "image": "/images/features/bulk-sms-dashboard.avif"
+      "video": [
+        {
+          "title": "Add Bulk Contacts",
+          "description": "Upload your contacts from an Excel or CSV file, or paste the numbers, to add everyone you want to reach in one go.",
+          "src": "https://drive.google.com/file/d/1_3wiwxHhM5uObHli0_xsGwESFulkUKEl/preview"
+        },
+        {
+          "title": "Write Your Message",
+          "description": "Open Send SMS and write your message, or add variable tags like {Customer_Name} to send a dynamic message that is personalised for each recipient.",
+          "src": "https://drive.google.com/file/d/1nbYYGcZ9LDmStGDpvQmqrRT6fWt3R45I/preview"
+        },
+        {
+          "title": "Send Your Bulk SMS",
+          "description": "Choose your sender ID, preview the message and credits, then send it to all your contacts at once or schedule it for later.",
+          "src": "https://drive.google.com/file/d/13465N9K4vpbpqyfPRSCDbCq9smHNQJuP/preview"
+        }
+      ]
     }
   },
   "customSenderSection": {
@@ -391,8 +406,7 @@
     "gettingStartedSection": {
       "title": "How Do I Enable Advanced Security? ",
       "description": "Scan the QR code using your authenticator app, enter the 6-digit code to activate 2FA, and secure your wallet. ",
-      "video": "/video/bulk-sms.mp4",
-      "image": "/images/features/advanced-security-preview-v3.avif"
+      "video": "https://drive.google.com/file/d/19GIwXElpi6wBye26noZPGFGx_u7Jz7tC/preview"
     }
   },
   "buildinPaymentSystem": {
@@ -446,7 +460,7 @@
     "gettingStartedSection": {
       "title": "How URL Shortening Works",
       "description": "Go to URL Shortener → Create Short Link, enter your destination URL and optional campaign details or expiry, generate your trackable short link, and monitor clicks and opens from the dashboard.",
-      "video": "https://drive.google.com/file/d/1O1cci0uP_SM6Pzv535CxCoC-yBOSh1sH/preview"
+      "video": "https://drive.google.com/file/d/1uFKz3P4wzJKMMIfdvgx2IpN3LxFzNo8N/preview"
     }
   },
   "aiSMSGeneratorSection": {

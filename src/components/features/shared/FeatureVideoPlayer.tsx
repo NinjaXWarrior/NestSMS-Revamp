@@ -52,16 +52,11 @@ export function FeatureVideoPlayer({ src, label }: FeatureVideoPlayerProps) {
   const instanceId = useId();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hasStartedNative, setHasStartedNative] = useState(false);
-  const [thumbnailFailed, setThumbnailFailed] = useState(false);
 
   const currentActiveId = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const isActive = currentActiveId === instanceId;
 
   const driveId = getGoogleDriveFileId(src);
-  const useRemoteThumbnail = Boolean(driveId && !thumbnailFailed);
-  const posterSrc = useRemoteThumbnail
-    ? `https://drive.google.com/thumbnail?id=${driveId}&sz=w1280`
-    : FALLBACK_POSTER;
 
   useEffect(() => {
     if (!isActive && videoRef.current && !videoRef.current.paused) {
@@ -77,16 +72,16 @@ export function FeatureVideoPlayer({ src, label }: FeatureVideoPlayerProps) {
 
   const handlePlayClick = () => {
     setActiveVideo(instanceId);
-    if (!driveId) {
-      setHasStartedNative(true);
-    }
+    setHasStartedNative(true);
   };
 
-  if (driveId && isActive) {
+  // Google Drive videos show Drive's own player straight away, with no cover image of ours.
+  if (driveId) {
     return (
       <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-slate-950 shadow-sm ring-1 ring-slate-200/80">
         <iframe
-          src={`https://drive.google.com/file/d/${driveId}/preview?autoplay=1`}
+          src={`https://drive.google.com/file/d/${driveId}/preview`}
+          loading="lazy"
           title={label}
           allow="autoplay; fullscreen"
           allowFullScreen
@@ -96,7 +91,7 @@ export function FeatureVideoPlayer({ src, label }: FeatureVideoPlayerProps) {
     );
   }
 
-  if (!driveId && hasStartedNative) {
+  if (hasStartedNative) {
     return (
       <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#f0f2f5] shadow-sm ring-1 ring-slate-200/80">
         <video
@@ -122,12 +117,10 @@ export function FeatureVideoPlayer({ src, label }: FeatureVideoPlayerProps) {
       className="group relative aspect-video w-full overflow-hidden rounded-xl bg-[#f0f2f5] text-left shadow-sm ring-1 ring-slate-200/80 transition-shadow duration-300 hover:shadow-md"
     >
       <Image
-        src={posterSrc}
+        src={FALLBACK_POSTER}
         alt=""
         fill
-        unoptimized={useRemoteThumbnail}
         sizes="(min-width: 1024px) 75vw, 100vw"
-        onError={useRemoteThumbnail ? () => setThumbnailFailed(true) : undefined}
         className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
       />
       <div
