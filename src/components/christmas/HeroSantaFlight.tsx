@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } f
 import Image from "next/image";
 import gsap from "gsap";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
+import { onFirstInteraction, whenIdle } from "@/lib/idle";
 import { cn } from "@/lib/utils";
 import ChristmasOfferModal from "./ChristmasOfferModal";
 import { CHRISTMAS_FOOTER_GIFTS } from "./config";
@@ -755,9 +756,25 @@ export default function HeroSantaFlight() {
     );
     io.observe(stage);
 
-    timer = window.setTimeout(runPass, 450);
+    // Fly only once the page has loaded: a sleigh crossing the hero during load hurts Speed Index.
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      cancelIdle();
+      cancelInteraction();
+      timer = window.setTimeout(runPass, 450);
+    };
+    let idleTimer = 0;
+    const cancelIdle = whenIdle(() => {
+      idleTimer = window.setTimeout(start, 3000);
+    });
+    const cancelInteraction = onFirstInteraction(start);
 
     return () => {
+      cancelIdle();
+      cancelInteraction();
+      clearTimeout(idleTimer);
       io.disconnect();
       clearTimeout(timer);
       flight?.kill();
@@ -813,7 +830,8 @@ export default function HeroSantaFlight() {
     }
   }, []);
 
-  // Pop the offer once per visitor, 2s after the page first loads.
+  // Pop the offer once per visitor, shortly after their first scroll, tap or mouse move. Opening it
+  // on a timer covered the page while it was still loading and wrecked Speed Index.
   useEffect(() => {
     const seen = () => {
       try {
@@ -823,15 +841,21 @@ export default function HeroSantaFlight() {
       }
     };
     if (seen()) return;
-    const timer = window.setTimeout(() => {
-      const dialog = dialogRef.current;
-      if (!dialog || dialog.open || seen()) return;
-      dialog.showModal();
-      try {
-        localStorage.setItem(OFFER_SEEN_KEY, "1");
-      } catch {}
-    }, 2000);
-    return () => window.clearTimeout(timer);
+    let timer = 0;
+    const cancelInteraction = onFirstInteraction(() => {
+      timer = window.setTimeout(() => {
+        const dialog = dialogRef.current;
+        if (!dialog || dialog.open || seen()) return;
+        dialog.showModal();
+        try {
+          localStorage.setItem(OFFER_SEEN_KEY, "1");
+        } catch {}
+      }, 1000);
+    });
+    return () => {
+      cancelInteraction();
+      window.clearTimeout(timer);
+    };
   }, []);
 
   return (

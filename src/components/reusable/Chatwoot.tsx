@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { MessageCircle } from "lucide-react";
+import { onFirstInteraction } from "@/lib/idle";
 
 declare global {
   interface Window {
@@ -82,14 +83,11 @@ const Chatwoot = () => {
     })(document, "script");
   };
 
-  // Load on page mount so the native Chatwoot launcher appears on localhost
-  // without requiring the fallback button to be clicked first.
+  // Load on the visitor's first scroll, tap or mouse move, not on mount: the widget pulls in
+  // about 1 MB of script and 1.5 MB of CSS that competed with the hero during page load.
+  // The "Chat with us" button above loads it straight away if clicked first.
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      loadChatwoot(false);
-    }, 0);
-
-    return () => window.clearTimeout(timer);
+    return onFirstInteraction(() => loadChatwoot(false));
     // The loader intentionally runs once for the lifetime of the root layout.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

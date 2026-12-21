@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { whenIdle } from "@/lib/idle";
 import { cn } from "@/lib/utils";
 
 // Flakes are soft blue so they show on white; pass text-white! on dark backgrounds.
@@ -73,12 +74,26 @@ export default function Snowfall({
   const ref = useRef<HTMLDivElement>(null);
 
   // Off-screen layers (FAQ, footer) kept animating 100+ flakes and used most of the page's idle CPU.
+  // Flakes also stay still until the page has loaded, so load isn't competing with the animation.
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => el.classList.toggle("off", !e.isIntersecting));
+    let ready = false;
+    let inView = false;
+    const update = () => el.classList.toggle("off", !(ready && inView));
+    const io = new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      update();
+    });
     io.observe(el);
-    return () => io.disconnect();
+    const cancelIdle = whenIdle(() => {
+      ready = true;
+      update();
+    });
+    return () => {
+      io.disconnect();
+      cancelIdle();
+    };
   }, []);
 
   return (
@@ -86,7 +101,7 @@ export default function Snowfall({
       ref={ref}
       aria-hidden="true"
       className={cn(
-        "xmas-snowfall pointer-events-none absolute inset-0 overflow-hidden",
+        "xmas-snowfall off pointer-events-none absolute inset-0 overflow-hidden",
         seamless && "seamless",
         className,
       )}

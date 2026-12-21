@@ -48,6 +48,8 @@ export default function WorkflowInteractive({ data }: WorkflowInteractiveProps) 
   // Bumped on every tab click so re-clicking the active tab restarts it too.
   const [cycle, setCycle] = useState(0);
   const [inView, setInView] = useState(false);
+  // Sticky: once the section has come near, keep the posters loaded.
+  const [near, setNear] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
@@ -62,9 +64,15 @@ export default function WorkflowInteractive({ data }: WorkflowInteractiveProps) 
     const root = rootRef.current;
     if (!root) return () => mq.removeEventListener("change", sync);
     // Only play (and download) the videos while the section is near the screen.
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), {
-      rootMargin: "100px",
-    });
+    const io = new IntersectionObserver(
+      ([e]) => {
+        setInView(e.isIntersecting);
+        if (e.isIntersecting) setNear(true);
+      },
+      {
+        rootMargin: "100px",
+      },
+    );
     io.observe(root);
     return () => {
       mq.removeEventListener("change", sync);
@@ -221,7 +229,8 @@ export default function WorkflowInteractive({ data }: WorkflowInteractiveProps) 
                         videoRefs.current[index] = el;
                       }}
                       src={LOCAL_VIDEOS[tab.id].src}
-                      poster={LOCAL_VIDEOS[tab.id].poster}
+                      // Posters download even with preload="none", so hold them until the section is near.
+                      poster={near ? LOCAL_VIDEOS[tab.id].poster : undefined}
                       muted
                       playsInline
                       preload="none"
