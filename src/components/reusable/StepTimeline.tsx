@@ -63,7 +63,8 @@ export default function StepTimeline({ steps, className }: StepTimelineProps) {
                   {step.description}
                 </Text>
               )}
-              {step.content && <div className="mt-5">{step.content}</div>}
+              {/* Phones: content spans the full width, under the number column (size-8 + gap-4 = 3rem). */}
+              {step.content && <div className="mt-5 -ml-12 sm:ml-0">{step.content}</div>}
             </div>
           </li>
         );
