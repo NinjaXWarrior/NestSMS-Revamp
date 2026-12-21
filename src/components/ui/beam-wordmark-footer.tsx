@@ -165,9 +165,9 @@ export default function BeamWordmarkFooter({
       const r = root.getBoundingClientRect();
       root.style.setProperty("--bwf-rw", r.width + "px");
       root.style.setProperty("--bwf-rh", r.height + "px");
-      const spans = inner.querySelectorAll<HTMLElement>(".bwf-l");
-      let top = 0;
-      spans.forEach((s, i) => {
+      const spans = [...inner.querySelectorAll<HTMLElement>(".bwf-l")];
+      // Read every position before writing any style: interleaving them forced a full layout per letter.
+      const spots = spans.map((s) => {
         let x = 0;
         let y = 0;
         let el: HTMLElement | null = s;
@@ -176,10 +176,13 @@ export default function BeamWordmarkFooter({
           y += el.offsetTop;
           el = el.offsetParent as HTMLElement | null;
         }
-        s.style.setProperty("--bwf-x", x + "px");
-        s.style.setProperty("--bwf-y", y + "px");
-        if (i === 0) top = y;
+        return [x, y];
       });
+      spans.forEach((s, i) => {
+        s.style.setProperty("--bwf-x", spots[i][0] + "px");
+        s.style.setProperty("--bwf-y", spots[i][1] + "px");
+      });
+      const top = spots[0]?.[1] ?? 0;
       root.style.setProperty("--bwf-top", top + "px");
       root.style.setProperty(
         "--bwf-bot",
@@ -202,14 +205,24 @@ export default function BeamWordmarkFooter({
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(fit);
     };
-    fit();
     const ro = new ResizeObserver(schedule);
-    ro.observe(root);
     let alive = true;
-    document.fonts?.ready.then(() => alive && schedule());
+    // Fitting forces several page layouts; the footer starts far below the fold, so wait until it is
+    // within a screen of the viewport instead of doing it while the page loads (Total Blocking Time).
+    const near = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        near.disconnect();
+        ro.observe(root); // its first callback runs the initial fit
+        document.fonts?.ready.then(() => alive && schedule());
+      },
+      { rootMargin: "100% 0px" },
+    );
+    near.observe(root);
     return () => {
       alive = false;
       cancelAnimationFrame(frame);
+      near.disconnect();
       ro.disconnect();
     };
   }, [wordmark, wordWeight]);

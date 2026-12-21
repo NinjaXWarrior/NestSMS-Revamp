@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 import { Icon } from "@iconify/react";
 import useEmblaCarousel from "embla-carousel-react";
 import { REVIEWS } from "@/constants/reviews";
+import { useInViewTrigger } from "@/hooks/useInViewTrigger";
 import { cn } from "@/lib/utils";
 import { Testimonial } from "@/types/Carousel";
 import { Container, Text } from "../common/layout";
@@ -11,7 +12,10 @@ import { CarouselNavButtons } from "./CarouselNavButtons";
 import { TestimonialSlide } from "./TestimonialSlide";
 
 export default function TestimonialCarousel({ className }: { className?: string }) {
-  // Initialize Embla with looping enabled
+  const sectionRef = useRef<HTMLDivElement>(null);
+  // Set the looping carousel up only once the section is near: measuring every slide while the page
+  // loads blocked it (Total Blocking Time).
+  const near = useInViewTrigger(sectionRef, 0, "100% 0px");
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
 
   const scrollPrev = useCallback(() => {
@@ -25,7 +29,7 @@ export default function TestimonialCarousel({ className }: { className?: string 
   const testimonials = REVIEWS as Testimonial[];
 
   return (
-    <Container className={cn("py-6 sm:mb-6 sm:py-18", className)}>
+    <Container ref={sectionRef} className={cn("py-6 sm:mb-6 sm:py-18", className)}>
       {/* Header */}
       <div className="mb-6 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
         <div className="flex flex-col gap-2">
@@ -63,7 +67,7 @@ export default function TestimonialCarousel({ className }: { className?: string 
         </div>
 
         {/* Carousel Viewport */}
-        <div className="overflow-hidden" ref={emblaRef}>
+        <div className="overflow-hidden" ref={near ? emblaRef : undefined}>
           <div className="flex touch-pan-y">
             {testimonials.map((testimonial) => (
               <TestimonialSlide key={testimonial.id} testimonial={testimonial} />

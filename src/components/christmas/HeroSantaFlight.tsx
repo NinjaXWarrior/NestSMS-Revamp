@@ -4,7 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } f
 import Image from "next/image";
 import gsap from "gsap";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
-import { onFirstInteraction, whenIdle } from "@/lib/idle";
+import { onFirstInteraction } from "@/lib/idle";
 import { cn } from "@/lib/utils";
 import ChristmasOfferModal from "./ChristmasOfferModal";
 import { CHRISTMAS_FOOTER_GIFTS } from "./config";
@@ -756,25 +756,14 @@ export default function HeroSantaFlight() {
     );
     io.observe(stage);
 
-    // Fly only once the page has loaded: a sleigh crossing the hero during load hurts Speed Index.
-    let started = false;
-    const start = () => {
-      if (started) return;
-      started = true;
-      cancelIdle();
-      cancelInteraction();
+    // Fly only after the visitor first scrolls, taps or moves the mouse: the sleigh's GSAP flight runs
+    // every frame, and during load that hurts Speed Index and Total Blocking Time.
+    const cancelInteraction = onFirstInteraction(() => {
       timer = window.setTimeout(runPass, 450);
-    };
-    let idleTimer = 0;
-    const cancelIdle = whenIdle(() => {
-      idleTimer = window.setTimeout(start, 3000);
     });
-    const cancelInteraction = onFirstInteraction(start);
 
     return () => {
-      cancelIdle();
       cancelInteraction();
-      clearTimeout(idleTimer);
       io.disconnect();
       clearTimeout(timer);
       flight?.kill();

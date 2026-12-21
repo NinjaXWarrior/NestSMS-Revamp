@@ -2,6 +2,7 @@
 
 // From 21st.dev: https://21st.dev/@dhxwhy/components/snow-capped-logo
 import * as React from "react";
+import { onFirstInteraction } from "@/lib/idle";
 
 export type SnowCappedLogoApi = {
   shake: () => void;
@@ -221,6 +222,7 @@ export function SnowCappedLogo({
     let driftW = 0;
     let driftH = 0;
     let ready = false;
+    let awake = false;
     let W = 1;
     let H = 1;
     let dpr = 1;
@@ -927,6 +929,12 @@ export function SnowCappedLogo({
         draw();
         return;
       }
+      // Until the visitor scrolls, taps or moves the mouse, show the logo with its resting snow but
+      // don't animate: a canvas redrawn every frame during load counts against Total Blocking Time.
+      if (!awake) {
+        draw();
+        return;
+      }
       if (!frame && visible) {
         last = performance.now();
         frame = requestAnimationFrame(tick);
@@ -1027,9 +1035,14 @@ export function SnowCappedLogo({
     image.src = src;
     layout();
     start();
+    const cancelWake = onFirstInteraction(() => {
+      awake = true;
+      start();
+    });
 
     return () => {
       disposed = true;
+      cancelWake();
       if (frame) cancelAnimationFrame(frame);
       resize.disconnect();
       watch.disconnect();
