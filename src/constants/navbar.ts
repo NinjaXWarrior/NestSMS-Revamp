@@ -119,24 +119,24 @@ export const NAV_ITEMS: NavItem[] = [
             href: "/roman-to-nepali/",
             iconSrc: "/images/shared/navbar/roman2nepali.svg",
           },
-          {
-            label: "GPA Calculator",
-            description: "Calculate your GPA quickly and easily.",
-            href: "/gpa-calculator/",
-            iconSrc: "/images/shared/navbar/gpa.svg",
-          },
-          {
-            label: "Unicode to Preeti",
-            description: "Convert Nepali Unicode text into Preeti font format.",
-            href: "/unicode-to-preeti/",
-            iconSrc: "/images/shared/navbar/unicode-to-preeti.svg",
-          },
-          {
-            label: "Preeti to Unicode",
-            description: "Convert Preeti font text into Nepali Unicode.",
-            href: "/preeti-to-unicode/",
-            iconSrc: "/images/shared/navbar/preeti-to-unicode.svg",
-          },
+          // {
+            // label: "GPA Calculator",
+            // description: "Calculate your GPA quickly and easily.",
+            // href: "/gpa-calculator/",
+            // iconSrc: "/images/shared/navbar/gpa.svg",
+          // },
+          // {
+            // label: "Unicode to Preeti",
+            // description: "Convert Nepali Unicode text into Preeti font format.",
+            // href: "/unicode-to-preeti/",
+            // iconSrc: "/images/shared/navbar/unicode-to-preeti.svg",
+          // },
+          // {
+            // label: "Preeti to Unicode",
+            // description: "Convert Preeti font text into Nepali Unicode.",
+            // href: "/preeti-to-unicode/",
+            // iconSrc: "/images/shared/navbar/preeti-to-unicode.svg",
+          // },
           // {
             // label: "Language Translator",
             // description: "Character count, encoding & segment usage",
@@ -178,21 +178,21 @@ export const MOBILE_NAV_ITEMS: MobileNavItem[] = [
         href: "/roman-to-nepali/",
         iconSrc: "/images/shared/navbar/roman2nepali.svg",
       },
-      {
-        label: "GPA Calculator",
-        href: "/gpa-calculator/",
-        iconSrc: "/images/shared/navbar/gpa.svg",
-      },
-      {
-        label: "Unicode to Preeti",
-        href: "/unicode-to-preeti/",
-        iconSrc: "/images/shared/navbar/unicode-to-preeti.svg",
-        },
-        {
-          label: "Preeti to Unicode",
-          href: "/preeti-to-unicode/",
-          iconSrc: "/images/shared/navbar/preeti-to-unicode.svg",
-        },
+      // {
+        // label: "GPA Calculator",
+        // href: "/gpa-calculator/",
+        // iconSrc: "/images/shared/navbar/gpa.svg",
+      // },
+      // {
+        // label: "Unicode to Preeti",
+        // href: "/unicode-to-preeti/",
+        // iconSrc: "/images/shared/navbar/unicode-to-preeti.svg",
+      // },
+        // {
+          // label: "Preeti to Unicode",
+          // href: "/preeti-to-unicode/",
+          // iconSrc: "/images/shared/navbar/preeti-to-unicode.svg",
+        // },
       // {
         // label: "Language Translator",
         // href: "/language-translator/",

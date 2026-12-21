@@ -10,9 +10,9 @@ const TOC = [
 ];
 
 const STEPS = [
-  "Type Nepali in English letters into the text box, or paste text you have already written.",
-  "Press space or Enter, or pause briefly, and the word changes to Nepali. Pasted text converts all at once.",
-  "Check the result, pick another spelling if one is offered, then press Copy.",
+  "Type Nepali in English letters into the left box, or paste text you have already written.",
+  "The Nepali version appears in the right box as you type.",
+  "Check the result, then press Copy.",
 ];
 
 const MARKS = [

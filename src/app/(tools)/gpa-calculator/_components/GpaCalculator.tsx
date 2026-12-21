@@ -89,8 +89,6 @@ type Row = {
   grade: string;
   theory: string;
   theoryFull: string;
-  practical: string;
-  practicalFull: string;
   credits: string;
   /** True once the student types credit hours, so picking a subject no longer overwrites them. */
   creditsEdited: boolean;
@@ -105,8 +103,6 @@ const newRow = (subject = "", credits = ""): Row => ({
   grade: "",
   theory: "",
   theoryFull: "75",
-  practical: "",
-  practicalFull: "25",
   credits,
   creditsEdited: false,
 });
@@ -130,7 +126,7 @@ const field =
   "h-10 w-full rounded-lg border-[1.5px] border-slate-200 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-primary focus:outline-none aria-invalid:border-red-400";
 const numberPattern = /^\d{0,3}(\.\d{0,2})?$/;
 
-/** Theory or practical: obtained marks with an editable "out of" beside it. */
+/** Obtained marks with an editable "out of" beside it. */
 function MarkField({
   label,
   value,
@@ -174,19 +170,20 @@ function MarkField({
   );
 }
 
+// Only theory is asked for; practical is assumed to be full marks (25 out of 25).
+const PRACTICAL_FULL = 25;
 const marksOf = (r: Row): MarksResult | undefined =>
-  r.theory === "" || (r.practical === "" && Number(r.practicalFull) > 0)
+  r.theory === ""
     ? undefined
     : gradeFromMarks({
         theory: Number(r.theory),
         theoryFull: Number(r.theoryFull),
-        practical: Number(r.practicalFull) > 0 ? Number(r.practical) : 0,
-        practicalFull: Number(r.practicalFull || 0),
+        practical: PRACTICAL_FULL,
+        practicalFull: PRACTICAL_FULL,
       });
 
 // Marks were typed but don't make sense (above full marks, or full marks of 0).
-const marksInvalid = (r: Row) =>
-  r.theory !== "" && (r.practical !== "" || Number(r.practicalFull) === 0) && !marksOf(r);
+const marksInvalid = (r: Row) => r.theory !== "" && !marksOf(r);
 
 export default function GpaCalculator() {
   const [level, setLevel] = useState<Level>("10");
@@ -232,7 +229,7 @@ export default function GpaCalculator() {
 
   const columns =
     mode === "marks"
-      ? "md:grid-cols-[minmax(0,1fr)_7.5rem_7.5rem_6.5rem_4.5rem_2.5rem]"
+      ? "md:grid-cols-[minmax(0,1fr)_8rem_6.5rem_4.5rem_2.5rem]"
       : "md:grid-cols-[minmax(0,1fr)_8rem_5rem_2.5rem]";
 
   return (
@@ -271,7 +268,7 @@ export default function GpaCalculator() {
 
         <p className="text-sm text-slate-600">
           {mode === "marks"
-            ? "Enter theory and practical marks for each subject; the total sets its grade. Change the full marks if yours differ, and set practical to 0 for a theory-only subject."
+            ? "Enter the theory marks for each subject. Practical is counted as full marks (25 out of 25) and added to the total."
             : "Pick a letter grade or type its grade point (0 to 4) for each subject."}{" "}
           Credit hours are filled in from the CDC and NEB curriculum; change them to match your
           grade sheet.
@@ -288,7 +285,6 @@ export default function GpaCalculator() {
             {mode === "marks" ? (
               <>
                 <span>Theory</span>
-                <span>Practical</span>
                 <span>Total</span>
               </>
             ) : (
@@ -394,14 +390,6 @@ export default function GpaCalculator() {
                         full={row.theoryFull}
                         onValue={(theory) => update(row.id, { theory })}
                         onFull={(theoryFull) => update(row.id, { theoryFull })}
-                        invalid={marksInvalid(row)}
-                      />
-                      <MarkField
-                        label={`Practical marks for subject ${n}`}
-                        value={row.practical}
-                        full={row.practicalFull}
-                        onValue={(practical) => update(row.id, { practical })}
-                        onFull={(practicalFull) => update(row.id, { practicalFull })}
                         invalid={marksInvalid(row)}
                       />
                       <div
