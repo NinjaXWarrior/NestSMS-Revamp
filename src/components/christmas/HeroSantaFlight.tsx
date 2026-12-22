@@ -4,7 +4,11 @@ import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } f
 import Image from "next/image";
 import gsap from "gsap";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
+import { onFirstInteraction } from "@/lib/idle";
+import { cn } from "@/lib/utils";
 import ChristmasOfferModal from "./ChristmasOfferModal";
+import { CHRISTMAS_FOOTER_GIFTS } from "./config";
+import { GiftConfetti, GiftDealCard, makeConfetti, type ConfettiPiece } from "./GiftDealCard";
 import "./hero-santa-flight.css";
 
 gsap.registerPlugin(MotionPathPlugin);
@@ -34,6 +38,8 @@ const MAX_ACTIVE_GIFTS = 5;
 const GIFT_LIFETIME_S = 9;
 // localStorage flag: the offer modal pops up on its own only on a visitor's first visit.
 const OFFER_SEEN_KEY = "nestsms-xmas-offer-seen";
+// Share of gift clicks that open the full offer modal; the rest open the small deal card.
+const OFFER_MODAL_CHANCE = 0.5;
 const SPARKLE_COLORS = ["#ffcf6b", "#fff4d2", "#ffe08a"] as const;
 
 type GiftPalette = {
@@ -181,8 +187,18 @@ function GiftArtwork({ palette, uid }: { palette: GiftPalette; uid: string }) {
             <stop offset="1" stopColor={theme.end} />
           </linearGradient>
         ))}
+        <radialGradient id={`${uid}-glow`}>
+          <stop offset="0" stopColor="#000000" />
+          <stop offset="0.6" stopColor="#0a0204" />
+          <stop offset="1" stopColor="#2b0710" />
+        </radialGradient>
       </defs>
       <path fill={palette.top} d="M1050 816.65L355.15 615.91L1050 415.18L1744.85 615.91Z" />
+      <path
+        className="hsf-inside"
+        fill={`url(#${uid}-glow)`}
+        d="M1050 792.6L438.4 615.9L1050 439.3L1661.6 615.9Z"
+      />
       <path
         fill={palette.left}
         d="M1050 816.65L1050 1803.43L741.8 1714.4L575.3 1666.3L355.15 1602.69L355.15 615.91L575.3 679.52L741.8 727.61Z"
@@ -217,55 +233,71 @@ function GiftArtwork({ palette, uid }: { palette: GiftPalette; uid: string }) {
         fill={palette.ribbon}
         d="M1376.75 1069.53L1543.23 1021.44L1543.23 1658.53L1376.75 1706.62Z"
       />
-      <path
-        fill={palette.top}
-        d="M1832.9 589.67L1543.23 673.35L1370.16 723.35L1050 815.84L763.45 733.06L602.46 686.55L267.11 589.67L569.7 502.26L742.76 452.26L1050 363.5L1336.7 446.33L1497.69 492.83Z"
-      />
-      <path fill={palette.left} d="M1050 815.84L1050 1059.07L267.11 832.9L267.1 589.67Z" />
-      <path fill={palette.right} d="M1832.89 589.67L1832.89 832.9L1050.01 1059.07L1050 815.84Z" />
-      <path fill={palette.ribbon} d="M1470.53 485.98L741.8 727.61L575.31 679.7L1309.54 439.48Z" />
-      <path fill={palette.ribbon} d="M1543.23 673.35L1370.16 723.35L569.7 502.26L742.76 452.26Z" />
-      <path fill={palette.ribbon} d="M741.8 727.61L741.8 970.03L575.31 921.94L575.31 679.52Z" />
-      <path
-        fill={palette.ribbon}
-        d="M1543.23 671.75L1543.23 916.58L1376.75 964.68L1376.75 719.84Z"
-      />
-      <path
-        fill={`url(#${uid}-g0)`}
-        d="M1056.47 585.68C1056.47 585.68 1276.94 278.87 1549.83 297.37C1731.76 309.71 1835.06 639.64 1522.08 656.6C1209.1 673.56 1056.47 585.68 1056.47 585.68C1056.47 585.68 1491.24 611.89 1552.92 551.76C1630.73 475.89 1619.21 403.75 1454.24 402.21C1341.6 401.16 1056.47 585.68 1056.47 585.68Z"
-      />
-      <path
-        fill={`url(#${uid}-g1)`}
-        d="M1043.18 585.68C1043.18 585.68 822.71 278.87 549.81 297.37C367.88 309.71 264.59 639.64 577.56 656.6C890.54 673.56 1043.18 585.68 1043.18 585.68C1043.18 585.68 608.4 611.89 546.73 551.76C468.91 475.89 480.43 403.75 645.4 402.21C758.04 401.16 1043.18 585.68 1043.18 585.68Z"
-      />
-      <path
-        fill={`url(#${uid}-g2)`}
-        d="M1052.78 615.91C1052.78 615.91 944.86 793.22 773.72 820.97C602.59 848.72 479.25 787.05 479.25 787.05L662.71 928.78L618.52 1110.82C618.52 1110.82 889.36 995.19 961.82 863.37C1034.28 731.55 1052.78 615.91 1052.78 615.91Z"
-      />
-      <path
-        fill={`url(#${uid}-g3)`}
-        d="M1047.22 620.95C1047.22 620.95 1155.14 798.25 1326.28 826C1497.41 853.76 1620.75 792.08 1620.75 792.08L1437.28 933.81L1481.48 1115.86C1481.48 1115.86 1210.64 1000.22 1138.18 868.4C1065.72 736.58 1047.22 620.95 1047.22 620.95Z"
-      />
-      <path
-        fill={`url(#${uid}-g4)`}
-        d="M1068.36 669.2L1031.66 669.2C997.95 669.2 970.61 641.87 970.61 608.15L970.61 500.53C970.61 466.81 997.95 439.48 1031.66 439.48L1068.36 439.48C1102.08 439.48 1129.41 466.81 1129.41 500.53L1129.41 608.15C1129.41 641.87 1102.08 669.2 1068.36 669.2Z"
-      />
+      <g className="hsf-lid">
+        <path
+          fill={palette.top}
+          d="M1832.9 589.67L1543.23 673.35L1370.16 723.35L1050 815.84L763.45 733.06L602.46 686.55L267.11 589.67L569.7 502.26L742.76 452.26L1050 363.5L1336.7 446.33L1497.69 492.83Z"
+        />
+        <path fill={palette.left} d="M1050 815.84L1050 1059.07L267.11 832.9L267.1 589.67Z" />
+        <path fill={palette.right} d="M1832.89 589.67L1832.89 832.9L1050.01 1059.07L1050 815.84Z" />
+        <path fill={palette.ribbon} d="M1470.53 485.98L741.8 727.61L575.31 679.7L1309.54 439.48Z" />
+        <path
+          fill={palette.ribbon}
+          d="M1543.23 673.35L1370.16 723.35L569.7 502.26L742.76 452.26Z"
+        />
+        <path fill={palette.ribbon} d="M741.8 727.61L741.8 970.03L575.31 921.94L575.31 679.52Z" />
+        <path
+          fill={palette.ribbon}
+          d="M1543.23 671.75L1543.23 916.58L1376.75 964.68L1376.75 719.84Z"
+        />
+        <path
+          fill={`url(#${uid}-g0)`}
+          d="M1056.47 585.68C1056.47 585.68 1276.94 278.87 1549.83 297.37C1731.76 309.71 1835.06 639.64 1522.08 656.6C1209.1 673.56 1056.47 585.68 1056.47 585.68C1056.47 585.68 1491.24 611.89 1552.92 551.76C1630.73 475.89 1619.21 403.75 1454.24 402.21C1341.6 401.16 1056.47 585.68 1056.47 585.68Z"
+        />
+        <path
+          fill={`url(#${uid}-g1)`}
+          d="M1043.18 585.68C1043.18 585.68 822.71 278.87 549.81 297.37C367.88 309.71 264.59 639.64 577.56 656.6C890.54 673.56 1043.18 585.68 1043.18 585.68C1043.18 585.68 608.4 611.89 546.73 551.76C468.91 475.89 480.43 403.75 645.4 402.21C758.04 401.16 1043.18 585.68 1043.18 585.68Z"
+        />
+        <path
+          fill={`url(#${uid}-g2)`}
+          d="M1052.78 615.91C1052.78 615.91 944.86 793.22 773.72 820.97C602.59 848.72 479.25 787.05 479.25 787.05L662.71 928.78L618.52 1110.82C618.52 1110.82 889.36 995.19 961.82 863.37C1034.28 731.55 1052.78 615.91 1052.78 615.91Z"
+        />
+        <path
+          fill={`url(#${uid}-g3)`}
+          d="M1047.22 620.95C1047.22 620.95 1155.14 798.25 1326.28 826C1497.41 853.76 1620.75 792.08 1620.75 792.08L1437.28 933.81L1481.48 1115.86C1481.48 1115.86 1210.64 1000.22 1138.18 868.4C1065.72 736.58 1047.22 620.95 1047.22 620.95Z"
+        />
+        <path
+          fill={`url(#${uid}-g4)`}
+          d="M1068.36 669.2L1031.66 669.2C997.95 669.2 970.61 641.87 970.61 608.15L970.61 500.53C970.61 466.81 997.95 439.48 1031.66 439.48L1068.36 439.48C1102.08 439.48 1129.41 466.81 1129.41 500.53L1129.41 608.15C1129.41 641.87 1102.08 669.2 1068.36 669.2Z"
+        />
+      </g>
     </svg>
   );
 }
 
 function DroppedGiftItem({
   gift,
-  onOpenOffer,
+  open,
+  onOpen,
   onExpire,
 }: {
   gift: DroppedGift;
-  onOpenOffer: () => void;
+  /** Set while this gift's offer card is showing: its confetti burst and which way the lid flies. */
+  open: { confetti: ConfettiPiece[]; toLeft: boolean } | null;
+  onOpen: (id: number) => void;
   onExpire: (id: number) => void;
 }) {
   const uid = useId().replace(/:/g, "");
   const dropRef = useRef<HTMLDivElement>(null);
+  const lifeRef = useRef<gsap.core.Animation | null>(null);
   const [landed, setLanded] = useState(false);
+  const isOpen = open !== null;
+
+  // Hold the gift on the floor while its offer is open; its fade-out timer resumes on close.
+  useEffect(() => {
+    if (isOpen) lifeRef.current?.pause();
+    else lifeRef.current?.resume();
+  }, [isOpen]);
 
   useEffect(() => {
     const el = dropRef.current;
@@ -280,6 +312,7 @@ function DroppedGiftItem({
         duration: 0.6,
         onComplete: () => onExpire(gift.id),
       });
+      lifeRef.current = fade;
       return () => {
         cancelAnimationFrame(raf);
         fade.kill();
@@ -290,6 +323,7 @@ function DroppedGiftItem({
     const midX = gift.landX + gift.sway;
 
     const tl = gsap.timeline({ onComplete: () => onExpire(gift.id) });
+    lifeRef.current = tl;
 
     gsap.set(el, {
       x: gift.startX,
@@ -365,17 +399,30 @@ function DroppedGiftItem({
       }}
     >
       <div
-        className={landed ? "hsf-gift-idle h-full w-full" : "h-full w-full"}
-        style={{ "--hd": `${(gift.id % 4) * 0.45}s` } as CSSProperties}
+        className={cn(
+          "h-full w-full",
+          landed && !isOpen && "hsf-gift-idle",
+          isOpen && "hsf-gift-open",
+        )}
+        style={
+          {
+            "--hd": `${(gift.id % 4) * 0.45}s`,
+            // Lid tips off toward the outer edge (it's in the SVG's 1640-wide user units).
+            "--lx": open?.toLeft ? "-900px" : "900px",
+            "--lr": open?.toLeft ? "-38deg" : "38deg",
+          } as CSSProperties
+        }
       >
         <button
           type="button"
-          onClick={onOpenOffer}
-          aria-label="Open Christmas offer"
+          onClick={() => onOpen(gift.id)}
+          aria-label="Open Christmas gift"
+          aria-expanded={isOpen}
           className="hsf-gift-btn"
         >
           <GiftArtwork palette={palette} uid={uid} />
         </button>
+        {open && <GiftConfetti pieces={open.confetti} />}
       </div>
     </div>
   );
@@ -399,6 +446,47 @@ export default function HeroSantaFlight() {
   const lastDustAtRef = useRef(0);
 
   const [gifts, setGifts] = useState<DroppedGift[]>([]);
+  const [openGift, setOpenGift] = useState<{
+    id: number;
+    confetti: ConfettiPiece[];
+    stageWidth: number;
+  } | null>(null);
+  const openGiftIdRef = useRef<number | null>(null);
+  useEffect(() => {
+    openGiftIdRef.current = openGift?.id ?? null;
+  }, [openGift]);
+  const closeGift = useCallback(() => setOpenGift(null), []);
+  const openGiftOffer = useCallback((id: number) => {
+    const dialog = dialogRef.current;
+    if (
+      openGiftIdRef.current !== id &&
+      dialog &&
+      !dialog.open &&
+      Math.random() < OFFER_MODAL_CHANCE
+    ) {
+      setOpenGift(null);
+      dialog.showModal();
+      return;
+    }
+    const stageWidth = stageRef.current?.clientWidth ?? 0;
+    setOpenGift((cur) => (cur?.id === id ? null : { id, confetti: makeConfetti(), stageWidth }));
+  }, []);
+
+  // Close the gift's offer card on Escape or a click anywhere outside it / its gift.
+  useEffect(() => {
+    if (!openGift) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeGift();
+    const onDown = (e: PointerEvent) => {
+      const t = e.target as Element | null;
+      if (!t?.closest(".gx-deal, .hsf-dropped-gift")) closeGift();
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onDown);
+    };
+  }, [openGift, closeGift]);
 
   const removeGift = useCallback(
     (id: number) => setGifts((prev) => prev.filter((g) => g.id !== id)),
@@ -446,7 +534,10 @@ export default function HeroSantaFlight() {
         size: giftSize,
         sway: id % 2 === 0 ? 22 : -22,
       };
-      return [...prev.slice(-(MAX_ACTIVE_GIFTS - 1)), nextGift];
+      // Trim the oldest, but never the gift whose offer card is open.
+      const open = prev.filter((g) => g.id === openGiftIdRef.current);
+      const rest = prev.filter((g) => g.id !== openGiftIdRef.current);
+      return [...open, ...rest.slice(-(MAX_ACTIVE_GIFTS - 1 - open.length)), nextGift];
     });
   }, []);
 
@@ -492,6 +583,8 @@ export default function HeroSantaFlight() {
     const art = sleighArtRef.current;
     const dustLayer = dustLayerRef.current;
     if (!stage || !route || !sleigh || !art || !dustLayer) return;
+    // Desktop only (the stage is hidden below lg): on phones the flight path crossed the headline.
+    if (!window.matchMedia("(min-width: 1024px)").matches) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
@@ -665,9 +758,14 @@ export default function HeroSantaFlight() {
     );
     io.observe(stage);
 
-    timer = window.setTimeout(runPass, 450);
+    // Fly only after the visitor first scrolls, taps or moves the mouse: the sleigh's GSAP flight runs
+    // every frame, and during load that hurts Speed Index and Total Blocking Time.
+    const cancelInteraction = onFirstInteraction(() => {
+      timer = window.setTimeout(runPass, 450);
+    });
 
     return () => {
+      cancelInteraction();
       io.disconnect();
       clearTimeout(timer);
       flight?.kill();
@@ -717,17 +815,14 @@ export default function HeroSantaFlight() {
     };
   }, []);
 
-  const openModal = useCallback(() => {
-    dialogRef.current?.showModal();
-  }, []);
-
   const closeModal = useCallback(() => {
     if (dialogRef.current) {
       void closeTopLayer(dialogRef.current);
     }
   }, []);
 
-  // Pop the offer once per visitor, 2s after the page first loads.
+  // Pop the offer once per visitor, shortly after their first scroll, tap or mouse move. Opening it
+  // on a timer covered the page while it was still loading and wrecked Speed Index.
   useEffect(() => {
     const seen = () => {
       try {
@@ -737,20 +832,29 @@ export default function HeroSantaFlight() {
       }
     };
     if (seen()) return;
-    const timer = window.setTimeout(() => {
-      const dialog = dialogRef.current;
-      if (!dialog || dialog.open || seen()) return;
-      dialog.showModal();
-      try {
-        localStorage.setItem(OFFER_SEEN_KEY, "1");
-      } catch {}
-    }, 2000);
-    return () => window.clearTimeout(timer);
+    let timer = 0;
+    const cancelInteraction = onFirstInteraction(() => {
+      timer = window.setTimeout(() => {
+        const dialog = dialogRef.current;
+        if (!dialog || dialog.open || seen()) return;
+        dialog.showModal();
+        try {
+          localStorage.setItem(OFFER_SEEN_KEY, "1");
+        } catch {}
+      }, 1000);
+    });
+    return () => {
+      cancelInteraction();
+      window.clearTimeout(timer);
+    };
   }, []);
 
   return (
     <>
-      <div ref={stageRef} className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
+      <div
+        ref={stageRef}
+        className="pointer-events-none absolute inset-0 z-30 hidden overflow-hidden lg:block"
+      >
         {/* Parallax sky band for Santa sleigh */}
         <div ref={scrollParallaxRef} className="relative h-[360px] w-full sm:h-[420px]">
           <div ref={pointerParallaxRef} className="relative h-full w-full">
@@ -798,10 +902,41 @@ export default function HeroSantaFlight() {
           <DroppedGiftItem
             key={gift.id}
             gift={gift}
-            onOpenOffer={openModal}
+            open={
+              openGift?.id === gift.id
+                ? { confetti: openGift.confetti, toLeft: gift.landX < openGift.stageWidth / 2 }
+                : null
+            }
+            onOpen={openGiftOffer}
             onExpire={removeGift}
           />
         ))}
+
+        {/* The opened gift's offer card, rising from just above it (same card as the footer gifts). */}
+        {(() => {
+          const gift = openGift && gifts.find((g) => g.id === openGift.id);
+          if (!gift || !openGift.stageWidth) return null;
+          const { stageWidth } = openGift;
+          const cardWidth = Math.min(410, stageWidth - 24);
+          const left = Math.min(
+            Math.max(12, gift.landX + gift.size / 2 - cardWidth / 2),
+            stageWidth - cardWidth - 12,
+          );
+          return (
+            <div
+              className="absolute h-0 max-sm:inset-x-0! max-sm:w-auto!"
+              style={{ top: gift.landY, left, width: cardWidth }}
+            >
+              <GiftDealCard
+                key={gift.id}
+                gift={CHRISTMAS_FOOTER_GIFTS[(gift.id - 1) % CHRISTMAS_FOOTER_GIFTS.length]}
+                palette={GIFT_PALETTES[gift.paletteIndex % GIFT_PALETTES.length]}
+                className="gx-deal-l"
+                onClose={closeGift}
+              />
+            </div>
+          );
+        })()}
       </div>
 
       <ChristmasOfferModal dialogRef={dialogRef} onClose={closeModal} />

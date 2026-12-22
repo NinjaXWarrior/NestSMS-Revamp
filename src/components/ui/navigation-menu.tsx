@@ -176,7 +176,8 @@ function NavigationMenuPositioner({
         <NavigationMenuPrimitive.Popup
           className={cn(
             "relative mt-4 h-(--popup-height) w-full origin-(--transform-origin)",
-            "bg-popover text-popover-foreground rounded-sm",
+            // Glass to match the navbar; whiter than FROSTED_SURFACE because it sits over the dark backdrop.
+            "text-popover-foreground rounded-lg bg-white/75 shadow-[0_24px_48px_-12px_rgb(15_23_42/0.25),inset_0_1px_0_rgb(255_255_255/0.9)] ring-1 ring-white/60 backdrop-blur-xl backdrop-saturate-150",
             "transform-gpu will-change-[opacity,transform,height,width]",
             "transition-[opacity,transform,width,height] duration-400 ease-in-out",
             "outline-none",

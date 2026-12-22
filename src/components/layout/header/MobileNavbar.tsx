@@ -2,12 +2,10 @@
 
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { createPortal } from "react-dom";
 import { FlexRow } from "@/components/common/layout";
 import { useLenis } from "@/components/providers/smooth-scroll";
-import { Button } from "@/components/ui/button";
-import { GET_STARTED_URL } from "@/constants/common-content";
+import { AccountButton } from "./AccountButton";
 import { AnimatedMenuIcon } from "./AnimatedMenuIcon";
 
 const MenuPanel = dynamic(() => import("./MenuPanel"), { ssr: false });
@@ -47,11 +45,7 @@ export function MobileNavbar() {
   return (
     <>
       <FlexRow className="pointer-events-auto items-center gap-2 lg:hidden">
-        <Link href={GET_STARTED_URL} passHref>
-          <Button variant="default" size="md" className="w-auto">
-            Get Started
-          </Button>
-        </Link>
+        <AccountButton size="md" className="w-auto" />
 
         <button
           type="button"

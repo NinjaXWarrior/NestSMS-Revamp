@@ -48,3 +48,11 @@ next-env.d.ts
 $HOME
 .serena
 
+# editor / local tooling
+.claude/
+.vscode/
+.idea/
+
+# lockfiles from other package managers (project uses bun)
+package-lock.json
+yarn.lock

@@ -1,7 +1,8 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { cn } from "@/lib/utils";
 import { CHRISTMAS_AURORA, CHRISTMAS_ENABLED as xmas } from "../christmas/config";
 import HeroSantaFlight from "../christmas/HeroSantaFlight";
+import WavingSanta from "../christmas/WavingSanta";
 import { Flex, FlexColumn, Text } from "../common/layout";
 import { Button } from "../ui/button";
 import GradientText from "../ui/gradient-text";
@@ -15,7 +16,18 @@ const GLASS_BTN = xmas
   ? "border-transparent bg-white/30 text-slate-800 ring-1 ring-slate-300/70 backdrop-blur-lg backdrop-saturate-150 hover:bg-white/45"
   : "border-transparent bg-white/55 text-slate-800 ring-1 ring-white/70 backdrop-blur-lg backdrop-saturate-150 shadow-[inset_0_1px_0_rgb(255_255_255/0.9)] hover:bg-white/70";
 
+// 1x1 transparent GIF: what phones get instead of the hero photo.
+const BLANK_GIF = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+
 export default function HeroSection() {
+  const { props: heroBg } = getImageProps({
+    src: "/images/christmas/hero-bg.webp",
+    alt: "",
+    fill: true,
+    quality: 50,
+    sizes: "100vw",
+    priority: true,
+  });
   return (
     <section
       aria-labelledby="hero-heading"
@@ -32,14 +44,18 @@ export default function HeroSection() {
           data-xmas-photo=""
           className="pointer-events-none absolute inset-x-0 top-0 hidden h-[900px] sm:block"
         >
-          <Image
-            src="/images/christmas/hero-bg.webp"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-bottom opacity-10"
-          />
+          {/* It's the desktop LCP, so it loads early at high priority; the <source> keeps phones,
+              where this wrapper is hidden, from downloading it at all. */}
+          <picture>
+            <source media="(min-width: 640px)" srcSet={heroBg.srcSet} sizes={heroBg.sizes} />
+            <img
+              {...heroBg}
+              srcSet={undefined}
+              src={BLANK_GIF}
+              alt=""
+              className="object-cover object-bottom opacity-10"
+            />
+          </picture>
           <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_75%,#fff_100%)]" />
         </div>
       ) : (
@@ -165,7 +181,7 @@ export default function HeroSection() {
 
           <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
             <ShieldCheck className="size-3.5 text-emerald-600" aria-hidden="true" />
-            98% OTP Delivery
+            99.9% OTP Delivery
           </span>
 
           <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
@@ -175,7 +191,17 @@ export default function HeroSection() {
         </div> */}
       </FlexColumn>
 
-      <HeroInteractiveStage />
+      <div className="relative">
+        <HeroInteractiveStage />
+        {xmas && (
+          // Same box as the stage's dashboard, so Santa stands near its bottom-right corner. Inset
+          // below 1880px so the message bubble on his right stays on screen; half outside above that.
+          // xl+ only: below that there is no room beside the dashboard and he would cover it.
+          <div className="pointer-events-none absolute inset-0 z-20 mx-auto hidden w-full max-w-[1380px] px-8 xl:block xl:max-[1699px]:max-w-[1200px]">
+            <WavingSanta className="pointer-events-auto absolute right-10 -bottom-4 w-52 min-[1880px]:right-8 min-[1880px]:translate-x-[38%] 2xl:w-60" />
+          </div>
+        )}
+      </div>
 
       <div
         aria-hidden="true"

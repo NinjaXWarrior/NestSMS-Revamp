@@ -1,0 +1,49 @@
+/* Hero Santa: the arm swings from the shoulder, and the message bubble pops in once. */
+.ws-arm {
+  /* Pivot = the open end of the sleeve, tucked behind the shoulder. */
+  transform-origin: 8.7% 71.2%;
+  animation: ws-wave 3.6s infinite;
+}
+
+/* Two easy swings, then a rest. The timing function applies to each step between keyframes. */
+@keyframes ws-wave {
+  0%,
+  62%,
+  100% {
+    transform: rotate(0deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  16%,
+  44% {
+    transform: rotate(-11deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  30% {
+    transform: rotate(3deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+}
+
+.ws-bubble {
+  /* Grows out of its bottom-right corner, the one nearest Santa. */
+  transform-origin: 100% 100%;
+  animation: ws-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1s both;
+}
+
+@keyframes ws-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-arm,
+  .ws-bubble {
+    animation: none;
+  }
+}

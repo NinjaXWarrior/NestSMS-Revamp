@@ -1,30 +1,35 @@
 # syntax=docker/dockerfile:1
-ARG BUN_VERSION=1-slim
 ARG NODE_VERSION=24-slim
 
-# deps: install once; cached until package.json/bun.lock change
-FROM oven/bun:${BUN_VERSION} AS deps
+# base: node + pnpm (version pinned by "packageManager" in package.json)
+FROM node:${NODE_VERSION} AS base
+ENV PNPM_HOME=/pnpm
+ENV PATH=$PNPM_HOME:$PATH
+RUN corepack enable
+
+# deps: install once; cached until package.json/pnpm-lock.yaml change
+FROM base AS deps
 WORKDIR /app
-COPY package.json bun.lock ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
 # fumadocs-mdx's postinstall reads next.config.ts to pick its Next (not Vite)
 # codepath and source.config.ts for the collections. Both change far less often
 # than app source, so this layer — and the install below — stay cached.
 COPY source.config.ts next.config.ts ./
-RUN --mount=type=cache,target=/root/.bun/install/cache \
-    bun install --frozen-lockfile
+RUN --mount=type=cache,target=/pnpm/store \
+    pnpm install --frozen-lockfile --store-dir /pnpm/store
 
 # builder: produces .next/standalone (output: "standalone" in next.config.ts)
-FROM oven/bun:${BUN_VERSION} AS builder
+FROM base AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN --mount=type=cache,target=/app/.next/cache \
-    bun run build
+    pnpm run build
 
-# runner: only the traced server + static assets, no bun, no devDeps
+# runner: only the traced server + static assets, no pnpm, no devDeps
 FROM node:${NODE_VERSION} AS runner
 WORKDIR /app
 ENV NODE_ENV=production

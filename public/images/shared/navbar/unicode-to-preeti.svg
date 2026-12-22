@@ -1,0 +1,13 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="40" height="40" rx="4" fill="#0F766E"/>
+<g fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="9.5" y="9.5" width="13" height="13" rx="2.5" stroke-opacity="0.75"/>
+<rect x="17.5" y="17.5" width="13" height="13" rx="2.5" fill="#0F766E"/>
+<path d="M25 10.5h1.5a2.5 2.5 0 0 1 2.5 2.5v2.5m-2-1.8 2 2 2-2"/>
+<path d="M15 29.5h-1.5A2.5 2.5 0 0 1 11 27v-2.5m-2 1.8 2-2 2 2"/>
+</g>
+<g fill="white" font-weight="700" text-anchor="middle">
+<text x="16" y="19.6" font-size="7.5" font-family="sans-serif" fill-opacity="0.85">ने</text>
+<text x="24" y="27.8" font-size="8" font-family="monospace">g]</text>
+</g>
+</svg>

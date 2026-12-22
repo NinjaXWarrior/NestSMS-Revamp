@@ -147,13 +147,6 @@ export default function VcfToCsvClient() {
                 {isConverting ? "CONVERTING..." : "UPLOAD CONTACTS"}
               </Text>
             </button>
-
-            <Text
-              variant="paragraphSmall"
-              className="rounded-full bg-slate-100 px-4 py-1.5 text-slate-500"
-            >
-              Start by uploading the file ↑
-            </Text>
             <Text variant="paragraphSmall" className="text-slate-600">
               or drop files here
             </Text>
@@ -161,7 +154,7 @@ export default function VcfToCsvClient() {
         )}
       </div>
 
-      <Text variant="paragraphSmall" className="text-center text-slate-500">
+      <Text variant="paragraphSmall" className="text-center text-sm! text-slate-500">
         Your files are converted in your browser and never uploaded. By using this tool you agree to
         our{" "}
         <Link href="/terms-and-conditions/" className="underline underline-offset-2">

@@ -24,6 +24,7 @@ import type {
   ResellerClientsTab,
   ResellerRoutesTab,
 } from "@/components/ui/nest-sms-dashboard";
+import { onFirstInteraction } from "@/lib/idle";
 import { cn } from "@/lib/utils";
 
 const loadDashboard = () => import("@/components/ui/nest-sms-dashboard").then((m) => m.default);
@@ -120,7 +121,7 @@ export default function HeroInteractiveStage() {
   const baseId = useId();
 
   // The hero first paints a screenshot of the overview; on desktop/tablet (>= 640px), the real
-  // dashboard's JS loads once the browser is idle (or on the first click) and replaces it.
+  // dashboard's JS loads on the visitor's first interaction and replaces it.
   // Mobile (< 640px) stays on the static client dashboard screenshot without loading the dashboard JS.
   const [isDesktop, setIsDesktop] = useState(false);
   const [Dashboard, setDashboard] = useState<typeof NestSmsDashboardType | null>(null);
@@ -141,12 +142,11 @@ export default function HeroInteractiveStage() {
     loadDashboard().then((C) => setDashboard(() => C));
   };
 
+  // The live dashboard is ~5,700 lines of UI; rendering it while the page loads blocked the
+  // main thread for over a second, so it now waits for the visitor's first scroll or mouse move.
   useEffect(() => {
     if (!isDesktop) return;
-    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1500));
-    const cancel = window.cancelIdleCallback ?? window.clearTimeout;
-    const id = idle(startLoading);
-    return () => cancel(id);
+    return onFirstInteraction(startLoading);
   }, [isDesktop]);
 
   useEffect(() => {
@@ -236,7 +236,7 @@ export default function HeroInteractiveStage() {
   };
 
   return (
-    <div className="relative mx-auto mt-10 w-full max-w-[1380px] px-3 sm:mt-12 sm:px-6 lg:px-8">
+    <div className="relative mx-auto mt-10 w-full max-w-[1380px] px-3 sm:mt-12 sm:px-6 lg:px-8 xl:max-[1699px]:max-w-[1200px]">
       <div className="mb-4 hidden flex-col items-center justify-center gap-3 sm:flex xl:flex-row xl:justify-between">
         {/* Prominent Reseller ↔ Client Portal Switch */}
         <div

@@ -58,7 +58,7 @@ export default function VcfToCsvPage() {
               >
                 {doc.title}
               </Text>
-              <Text variant="paragraphLarge" className="max-w-2xl text-slate-600">
+              <Text variant="paragraphLarge" className="max-w-4xl text-slate-600">
                 {doc.description}
               </Text>
             </FlexColumn>

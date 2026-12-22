@@ -1,0 +1,284 @@
+# Build the landing area image, push it to Docker Hub, then deploy to the
+# production VPS by pulling the exact image produced by this run.
+# Same flow as deploy_dev.yml, for the `production` branch.
+#
+# Uses the same shared Docker Hub repo and VPS deploy lock as the backend:
+#   nestnepaldev/nestsms-repository
+#
+# Landing tags:
+#   landing-prod
+#   landing-prod-sha-<commit>
+#
+# The cleanup job only deletes landing-prod-sha-* tags, so it cannot touch
+# dev images or images belonging to other services.
+#
+# Production uses its own PROD_-prefixed secrets, separate from dev
+# (set on the project's Secrets tab):
+#   PROD_DOCKERHUB_USERNAME        Docker Hub login
+#   PROD_DOCKERHUB_TOKEN           push-capable PAT
+#   PROD_DOCKERHUB_PULL_TOKEN      read-only PAT used on the VPS (optional)
+#   PROD_NESTSMS_HOST              IP or hostname of the VPS
+#   PROD_NESTSMS_USER              SSH user
+#   PROD_NESTSMS_SSH_KEY           private key for that user
+#   PROD_NESTSMS_HOST_FINGERPRINT  output of: ssh-keyscan -p PORT HOST | ssh-keygen -lf -
+# Variable:
+#   PROD_NESTSMS_SSH_PORT          optional, defaults to 22
+
+name: Deploy Landing Area to Production
+
+on:
+  push:
+    branches:
+      - production
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - ".github/**"
+
+  workflow_dispatch:
+
+# One deploy at a time; newest run waits rather than cancelling the running one.
+concurrency:
+  group: deploy-prod-landing
+  cancel-in-progress: false
+
+env:
+  IMAGE_NAME: nestnepaldev/nestsms-repository
+  IMAGE_TAG: landing-prod
+  PREVIOUS_TAG: landing-prod-previous
+  SMOKE_URL: https://nestsms.com
+  DEPLOY_DIR: /home/ubuntu/nestsms
+
+jobs:
+  # ============================================================
+  # BUILD AND PUSH
+  # ============================================================
+  build-and-push:
+    runs-on: ubuntu-latest
+    environment: production
+    timeout: 30m
+
+    steps:
+      - name: Log in to Docker Hub
+        uses: nestci/docker-login@v1
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push Docker image
+        uses: nestci/docker-build@v1
+        with:
+          context: .
+          file: Dockerfile
+          platforms: linux/amd64
+          tags: |
+            ${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }},
+            ${{ env.IMAGE_NAME }}:landing-prod-sha-${{ github.sha }}
+          push: true
+
+  # ============================================================
+  # DEPLOY TO VPS
+  # ============================================================
+  deploy:
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    environment: production
+    timeout: 20m
+
+    steps:
+      - name: Pull and restart landing on VPS
+        uses: nestci/ssh@v1
+        env:
+          IMAGE: ${{ env.IMAGE_NAME }}:landing-prod-sha-${{ github.sha }}
+          IMAGE_PROD: ${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
+          IMAGE_PREVIOUS: ${{ env.IMAGE_NAME }}:${{ env.PREVIOUS_TAG }}
+          DEPLOY_DIR: ${{ env.DEPLOY_DIR }}
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_PULL_TOKEN || secrets.DOCKERHUB_TOKEN }}
+        with:
+          host: ${{ secrets.PROD_NESTSMS_HOST }}
+          port: ${{ vars.PROD_NESTSMS_SSH_PORT || 22 }}
+          user: ${{ secrets.PROD_NESTSMS_USER }}
+          key: ${{ secrets.PROD_NESTSMS_SSH_KEY }}
+          fingerprint: ${{ secrets.PROD_NESTSMS_HOST_FINGERPRINT }}
+          env: IMAGE,IMAGE_PROD,IMAGE_PREVIOUS,DEPLOY_DIR,DOCKERHUB_USERNAME,DOCKERHUB_TOKEN
+          script: |
+            set -e
+
+            cd "$DEPLOY_DIR"
+
+            # Shared with the backend workflow — serializes concurrent deploys
+            # across both repos so two compose-ups never race each other.
+            exec 9>/tmp/nestsms-deploy.lock
+            echo "Waiting for deploy lock..."
+            flock -w 600 9
+
+            # Snapshot the current image so a failed deploy can roll back.
+            if docker image inspect "$IMAGE_PROD" >/dev/null 2>&1; then
+              docker tag "$IMAGE_PROD" "$IMAGE_PREVIOUS"
+            fi
+
+            echo "$DOCKERHUB_TOKEN" | \
+              docker login \
+                -u "$DOCKERHUB_USERNAME" \
+                --password-stdin
+
+            trap 'docker logout >/dev/null 2>&1 || true' EXIT
+
+            echo "Pulling exact image: $IMAGE"
+            docker pull "$IMAGE"
+
+            # Point :landing-prod at the exact image produced by this run.
+            docker tag "$IMAGE" "$IMAGE_PROD"
+
+            # Remove the SHA tag locally; the image remains via :landing-prod.
+            docker rmi "$IMAGE"
+
+            echo "Deploying landing..."
+
+            if ! docker compose up -d \
+              --no-build \
+              --no-deps \
+              --force-recreate \
+              --wait \
+              --wait-timeout 90 \
+              landing
+            then
+              echo "landing failed health check."
+              docker compose ps landing
+              docker compose logs --tail 50 landing
+              exit 1
+            fi
+
+            echo "landing deployment successful."
+            docker image prune -f
+
+
+      - name: Roll back to the previous image
+        if: failure()
+        uses: nestci/ssh@v1
+        env:
+          IMAGE_PROD: ${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
+          IMAGE_PREVIOUS: ${{ env.IMAGE_NAME }}:${{ env.PREVIOUS_TAG }}
+          DEPLOY_DIR: ${{ env.DEPLOY_DIR }}
+        with:
+          host: ${{ secrets.PROD_NESTSMS_HOST }}
+          port: ${{ vars.PROD_NESTSMS_SSH_PORT || 22 }}
+          user: ${{ secrets.PROD_NESTSMS_USER }}
+          key: ${{ secrets.PROD_NESTSMS_SSH_KEY }}
+          fingerprint: ${{ secrets.PROD_NESTSMS_HOST_FINGERPRINT }}
+          env: IMAGE_PROD,IMAGE_PREVIOUS,DEPLOY_DIR
+          script: |
+            set -e
+
+            cd "$DEPLOY_DIR"
+
+            exec 9>/tmp/nestsms-deploy.lock
+            flock -w 600 9
+
+            if ! docker image inspect "$IMAGE_PREVIOUS" >/dev/null 2>&1; then
+              echo "No previous image to roll back to."
+              exit 1
+            fi
+
+            docker tag "$IMAGE_PREVIOUS" "$IMAGE_PROD"
+
+            docker compose up -d \
+              --no-build \
+              --no-deps \
+              --force-recreate \
+              --wait \
+              --wait-timeout 90 \
+              landing
+
+            echo "Rolled back to the previous image."
+
+  # ============================================================
+  # DOCKER HUB CLEANUP
+  # ============================================================
+  #
+  # Keeps: landing-prod + newest 3 landing-prod-sha-* tags.
+  # Deletes: landing-prod-sha-* older than the newest 3.
+  # Never touches tags belonging to other services.
+  #
+  cleanup-dockerhub:
+    needs: deploy
+    runs-on: ubuntu-latest
+    environment: production
+    timeout: 5m
+    continue-on-error: true
+
+    steps:
+      - name: Delete old landing prod SHA tags from Docker Hub
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+          IMAGE_NAME: nestnepaldev/nestsms-repository
+          KEEP: 3
+        run: |
+          set -euo pipefail
+
+          echo "Authenticating with Docker Hub API..."
+
+          TOKEN=$(
+            curl -fsSL \
+              -H "Accept: application/json" \
+              -H "Content-Type: application/json" \
+              -d "{\"identifier\":\"${DOCKERHUB_USERNAME}\",\"secret\":\"${DOCKERHUB_TOKEN}\"}" \
+              "https://hub.docker.com/v2/auth/token" \
+            | jq -r '.access_token'
+          )
+
+          if [ -z "$TOKEN" ] || [ "$TOKEN" = "null" ]; then
+            echo "ERROR: Failed to obtain Docker Hub API token."
+            exit 1
+          fi
+
+          echo "Fetching repository tags..."
+
+          TAGS_URL="https://hub.docker.com/v2/repositories/${IMAGE_NAME}/tags/?page_size=100"
+          ALL_TAGS='[]'
+
+          while [ "$TAGS_URL" != "null" ]; do
+            PAGE=$(
+              curl -fsSL \
+                -H "Authorization: Bearer ${TOKEN}" \
+                -H "Accept: application/json" \
+                "$TAGS_URL"
+            )
+            ALL_TAGS=$(jq -c --argjson page "$PAGE" '. + $page.results' <<< "$ALL_TAGS")
+            TAGS_URL=$(jq -r '.next' <<< "$PAGE")
+          done
+
+          OLD_TAGS=$(
+            echo "$ALL_TAGS" |
+            jq -r --argjson keep "$KEEP" '
+              [
+                .[]
+                | select(.name | startswith("landing-prod-sha-"))
+              ]
+              | sort_by(.last_updated)
+              | reverse
+              | .[$keep:]
+              | .[].name
+            '
+          )
+
+          if [ -z "$OLD_TAGS" ]; then
+            echo "Nothing to delete. Already at or under ${KEEP} landing-prod-sha-* tags."
+            exit 0
+          fi
+
+          echo "Tags to delete:"
+          echo "$OLD_TAGS"
+
+          while IFS= read -r TAG; do
+            [ -z "$TAG" ] && continue
+            echo "Deleting: $TAG"
+            curl -fsSL -X DELETE \
+              -H "Authorization: Bearer ${TOKEN}" \
+              -H "Accept: application/json" \
+              "https://hub.docker.com/v2/repositories/${IMAGE_NAME}/tags/${TAG}/"
+          done <<< "$OLD_TAGS"
+
+          echo "Docker Hub cleanup completed."

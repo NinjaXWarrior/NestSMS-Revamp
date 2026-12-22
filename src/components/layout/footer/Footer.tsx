@@ -120,6 +120,7 @@ export default function Footer() {
   return (
     <BeamWordmarkFooter
       wordmark="NEST SMS"
+      ruleStyle="transparent"
       {...xmasFooterProps}
       bottom={
         <div className="grid gap-x-8 gap-y-4 border-t border-slate-200 py-8 text-sm text-slate-600 lg:grid-cols-4">
@@ -272,7 +273,7 @@ export default function Footer() {
                     className="size-6"
                   />
                   <span className="flex flex-col">
-                    <span className="text-lg font-semibold text-slate-900">Excellent</span>
+                    <span className="text-lg font-semibold text-slate-900">4.3/5</span>
                     <span className="text-sm text-slate-600 group-hover:underline">
                       300+ reviews
                     </span>

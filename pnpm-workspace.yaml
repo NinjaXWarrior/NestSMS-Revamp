@@ -1,0 +1,5 @@
+allowBuilds:
+  esbuild: true
+  fumadocs-mdx: true
+  sharp: true
+  unrs-resolver: true

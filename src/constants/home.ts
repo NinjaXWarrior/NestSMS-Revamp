@@ -67,7 +67,7 @@ export const ADVANCE_FEATURES = [
       "Integrate our SMS API with your website or software to automate OTP verification, alerts, and customer communication.",
     theme: "light",
     layout: "image-top",
-    image: "/images/home/campaign.avif",
+    image: "/images/home/campaign.png",
   },
   {
     id: "secure-api",
@@ -406,7 +406,7 @@ export const SOCIAL_PROOF: SocialProofData = {
   },
   reliability: {
     title: "Commitment to Delivery",
-    stat: "98%",
+    stat: "99.9%",
     avatars: [
       "/images/home/aditya.png",
        "/images/home/somita.png",
@@ -438,7 +438,7 @@ export const WHY_CHOOSE_US_DATA: WhyChooseUsData = {
   description:
     "Connect with thousands of customers across Nepal using a bulk SMS platform built for speed and reliability. Whether you need to deliver high-volume promotional broadcasts or instant OTP, Nest SMS provides AI-powered tools, spam protection, a secure API, and transparent local pricing to help your business scale effortlessly.",
   features: [
-    "98% High-Priority Delivery Success Rate",
+    "99.9% High-Priority Delivery Success Rate",
     "Smart AI writing & Multi-Language Support",
     "Advanced Content Filtering & Spam Protection",
     "Real-Time Analytics & Carrier Insights",
@@ -461,7 +461,7 @@ export const BULK_SMS_FEATURES: BulkSmsFeature[] = [
   {
     id: "nepal-coverage",
     cardTitle: "All Over Nepal",
-    previewImage: "/images/home/availability.avif",
+    previewImage: "/images/home/availability.png",
     previewBackground: "bg-gradient-to-b from-[#eaf2ff] to-[#f4f7fb]",
     icon: "lucide:map",
     title: "All Over Nepal Coverage",
@@ -470,7 +470,7 @@ export const BULK_SMS_FEATURES: BulkSmsFeature[] = [
       {
     id: "local-payments",
     cardTitle: "Local Payment Gateways",
-    previewImage: "/images/home/payments.avif",
+    previewImage: "/images/home/feature4.png",
     previewBackground: "bg-gradient-to-b from-[#eaf8ff] to-[#f2f7fc]",
     icon: "fluent:wallet-credit-card-16-regular",
     title: "Local Payment Gateways",
@@ -479,7 +479,7 @@ export const BULK_SMS_FEATURES: BulkSmsFeature[] = [
   {
     id: "security-2fa",
     cardTitle: "Advance 2FA Security",
-    previewImage: "/images/home/security.avif",
+    previewImage: "/images/home/feature1.png",
     previewBackground: "bg-gradient-to-b from-[#eef4ff] to-[#f6f9fc]",
     icon: "lucide:zap",
     title: "Advanced Security",
@@ -488,7 +488,7 @@ export const BULK_SMS_FEATURES: BulkSmsFeature[] = [
   {
     id: "ai-assistant",
     cardTitle: "",
-    previewImage: "/images/home/ai-powered.avif",
+    previewImage: "/images/home/feature2.png",
     previewBackground: "bg-gradient-to-b from-[#e8e7fa] via-[#f7ebf2] to-[#faeee7]",
     icon: "lucide:sparkles",
     title: "Built-in AI Smart Assistant",
@@ -497,7 +497,7 @@ export const BULK_SMS_FEATURES: BulkSmsFeature[] = [
   {
     id: "real-time-analytics",
     cardTitle: "Live Analytics",
-    previewImage: "/images/home/advancedReporting.avif",
+    previewImage: "/images/home/feature3.png",
     previewBackground: "bg-gradient-to-b from-[#eaf8ff] to-[#f2f7fc]",
     icon: "lucide:bar-chart-3",
     title: "Real-Time Carrier Analytics",

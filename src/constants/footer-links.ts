@@ -10,9 +10,13 @@ export const FOOTER_NAVIGATION: FooterNavigationGroups = {
   Tools: [
     { label: "SMS length calculator", href: "/sms-length-calculator/" },
     { label: "Unicode checker", href: "/sms-unicode-checker/" },
-    { label: "URL Shortener", href: "/url-shortener/" },
+    // { label: "URL Shortener", href: "/url-shortener/" },
     { label: "VCF to CSV", href: "/vcf-to-csv/" },
-    { label: "Language translator", href: "/language-translator/" },
+    {label:"Roman to Nepali", href:"/roman-to-nepali"},
+    {label:"GPA Calculator", href:"/gpa-calculator"},
+    { label: "Unicode to Preeti", href: "/unicode-to-preeti" },
+    { label: "Preeti to Unicode", href: "/preeti-to-unicode" },
+    // { label: "Language translator", href: "/language-translator/" },
   ],
   Company: [
     { label: "About", href: "/about-us/" },

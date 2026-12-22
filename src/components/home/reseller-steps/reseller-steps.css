@@ -1,0 +1,65 @@
+.reseller-tablist-scroll {
+  scrollbar-width: none;
+}
+
+.reseller-tablist-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.reseller-viewport {
+  container-type: inline-size;
+}
+
+.reseller-track {
+  --track-pad-x: max(2.5rem, calc((100cqw - 64rem) / 2 + 2.5rem));
+  padding-inline: var(--track-pad-x);
+}
+
+@media (width >= 80rem) {
+  .reseller-track {
+    --track-pad-x: max(2rem, calc((100cqw - 80rem) / 2 + 2rem));
+  }
+}
+
+@media (width >= 90rem) {
+  .reseller-track {
+    --track-pad-x: max(2rem, calc((100cqw - 88rem) / 2 + 2rem));
+  }
+}
+
+@media (width >= 100rem) {
+  .reseller-track {
+    --track-pad-x: max(2rem, calc((100cqw - 96rem) / 2 + 2rem));
+  }
+}
+
+@media (width >= 120rem) {
+  .reseller-track {
+    --track-pad-x: max(2rem, calc((100cqw - 100rem) / 2 + 2rem));
+  }
+}
+
+.reseller-spine {
+  left: var(--track-pad-x);
+  right: calc(var(--track-pad-x) + 200px);
+}
+
+/* Native top-layer <dialog> scroll containment (progressive enhancement). */
+dialog.reseller-checklist-dialog[open],
+dialog.reseller-studio-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.reseller-checklist-dialog:modal,
+dialog.reseller-studio-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.reseller-checklist-dialog::backdrop,
+dialog.reseller-studio-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(15 23 42 / 0.52);
+  backdrop-filter: blur(3px);
+}

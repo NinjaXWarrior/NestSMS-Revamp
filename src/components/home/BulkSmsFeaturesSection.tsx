@@ -85,65 +85,63 @@ export default function BulkSmsFeaturesSection() {
   }, []);
 
   return (
-    <>
-      <div ref={sectionRef} className="relative">
-        <Container className="relative z-50 flex w-full flex-col justify-center bg-white py-6 sm:py-12">
-          <div className="relative mb-8 w-full shrink-0 space-y-1">
-            <Text as="h2" variant="heading2" weight="bold" className="text-slate-900">
-              Powerful Bulk SMS Features
-            </Text>
-            <Text as="p" variant="paragraphMedium" weight="semibold" className="text-slate-900">
-              Explore powerful features with the best SMS provider in Nepal.
-            </Text>
-          </div>
-          <div className="w-full overflow-visible">
-            <FlexRow
-              ref={trackRef}
-              className="grid grid-cols-1 gap-6 will-change-transform md:grid-cols-2 md:gap-8 lg:flex lg:w-max lg:grid-cols-none lg:gap-10"
-            >
-              {features.map((feature) => (
-                <FlexColumn key={feature.id} className="w-full shrink-0 gap-6 sm:w-full lg:w-120">
-                  {/* Card Preview Area */}
-                  <div className="relative mt-auto h-full w-full">
-                    <Image
-                      src={feature.previewImage}
-                      alt={feature.title}
-                      height={400}
-                      width={600}
-                      className="object-contain object-bottom"
-                      sizes="(max-width: 768px) 320px, 500px"
-                    />
+    <div ref={sectionRef} className="relative">
+      <Container className="relative z-50 flex w-full flex-col justify-center bg-white py-6 sm:py-12">
+        <div className="relative mb-8 w-full shrink-0 space-y-1">
+          <Text as="h2" variant="heading2" weight="bold" className="text-slate-900">
+            Powerful Bulk SMS Features
+          </Text>
+          <Text as="p" variant="paragraphMedium" weight="semibold" className="text-slate-900">
+            Explore powerful features with the best SMS provider in Nepal.
+          </Text>
+        </div>
+        <div className="w-full overflow-visible">
+          <FlexRow
+            ref={trackRef}
+            className="grid grid-cols-1 gap-6 will-change-transform md:grid-cols-2 md:gap-8 lg:flex lg:w-max lg:grid-cols-none lg:gap-10"
+          >
+            {features.map((feature) => (
+              <FlexColumn key={feature.id} className="w-full shrink-0 gap-6 sm:w-full lg:w-120">
+                {/* Card Preview Area */}
+                <div className="relative mt-auto h-full w-full">
+                  <Image
+                    src={feature.previewImage}
+                    alt={feature.title}
+                    height={400}
+                    width={600}
+                    className="object-contain object-bottom"
+                    sizes="(max-width: 768px) 320px, 500px"
+                  />
+                </div>
+
+                {/* Bottom Card Meta Details */}
+                <FlexColumn className="gap-2.5 pr-2">
+                  <div className="flex items-center gap-2.5">
+                    <Icon name={feature.icon} className="h-5 w-5 shrink-0 text-slate-800" />
+                    <Text
+                      as="h3"
+                      variant="paragraphLarge"
+                      weight="bold"
+                      className="text-xl font-bold text-slate-900"
+                    >
+                      {feature.title}
+                    </Text>
                   </div>
 
-                  {/* Bottom Card Meta Details */}
-                  <FlexColumn className="gap-2.5 pr-2">
-                    <div className="flex items-center gap-2.5">
-                      <Icon name={feature.icon} className="h-5 w-5 shrink-0 text-slate-800" />
-                      <Text
-                        as="h3"
-                        variant="paragraphLarge"
-                        weight="bold"
-                        className="text-xl font-bold text-slate-900"
-                      >
-                        {feature.title}
-                      </Text>
-                    </div>
-
-                    <Text
-                      variant="paragraphMedium"
-                      className="text-lg leading-relaxed text-[#140906]"
-                    >
-                      {feature.description}
-                    </Text>
-                  </FlexColumn>
+                  <Text
+                    variant="paragraphMedium"
+                    className="text-lg leading-relaxed text-[#140906]"
+                  >
+                    {feature.description}
+                  </Text>
                 </FlexColumn>
-              ))}
-            </FlexRow>
-          </div>
-        </Container>
+              </FlexColumn>
+            ))}
+          </FlexRow>
+        </div>
+      </Container>
 
-        <HowItWorksWorkflow />
-      </div>
-    </>
+      <HowItWorksWorkflow />
+    </div>
   );
 }

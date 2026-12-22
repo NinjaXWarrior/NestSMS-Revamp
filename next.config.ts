@@ -69,18 +69,19 @@ const nextConfig: NextConfig = {
 
   reactCompiler: true,
 
+  // Build spawned one worker per core (~16 x 250 MB), maxing CPU and RAM on dev machines.
+  experimental: {
+    cpus: 4,
+    // The on-disk dev cache kept ~2 GB extra in RAM (5.2 GB -> 3.3 GB after 14 pages without it).
+    turbopackFileSystemCacheForDev: false,
+  },
+
   pageExtensions: ["js", "jsx", "ts", "tsx", "md", "mdx"],
   async headers() {
     return [
       {
         source: "/:path*",
-        headers: [
-          ...securityHeaders,
-          {
-            key: "X-Robots-Tag",
-            value: "noindex, nofollow",
-          },
-        ],
+        headers: securityHeaders,
       },
     ];
   },

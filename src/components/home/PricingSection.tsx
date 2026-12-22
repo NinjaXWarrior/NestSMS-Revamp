@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Autoplay from "embla-carousel-autoplay";
 import useEmblaCarousel from "embla-carousel-react";
@@ -8,6 +8,7 @@ import { CHRISTMAS_ENABLED } from "@/components/christmas/config";
 import XmasDecor from "@/components/christmas/XmasDecor";
 import Icon from "@/components/common/icon";
 import { PRICING_PLANS } from "@/constants/home";
+import { useInViewTrigger } from "@/hooks/useInViewTrigger";
 import { cn } from "@/lib/utils";
 import { Container, FlexColumn, Text } from "../common/layout";
 
@@ -286,6 +287,10 @@ function PricingCard({ plan }: { plan: (typeof PRICING_PLANS)[number] }) {
 }
 
 export default function PricingSection() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  // Set the carousel up only once the section is near: measuring every slide while the page loads
+  // blocked it (Total Blocking Time).
+  const near = useInViewTrigger(sectionRef, 0, "100% 0px");
   const [emblaRef] = useEmblaCarousel(
     {
       align: "start",
@@ -307,6 +312,7 @@ export default function PricingSection() {
 
   return (
     <Container
+      ref={sectionRef}
       id="pricing"
       className={cn(
         "relative isolate mt-4 scroll-mt-28 py-6 sm:py-12 2xl:pt-6!",
@@ -327,7 +333,7 @@ export default function PricingSection() {
       </FlexColumn>
 
       {/* Pricing Cards */}
-      <div ref={emblaRef} className="overflow-hidden lg:overflow-visible">
+      <div ref={near ? emblaRef : undefined} className="overflow-hidden lg:overflow-visible">
         <div className="flex touch-pan-y gap-4 lg:grid lg:grid-cols-2 lg:gap-6 xl:grid-cols-3 xl:gap-8">
           {PRICING_PLANS.map((plan) => (
             <div key={plan.id} className="min-w-0 flex-[0_0_88%] sm:basis-[48%] lg:flex-auto">

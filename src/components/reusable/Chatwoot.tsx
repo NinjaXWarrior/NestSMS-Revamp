@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { MessageCircle } from "lucide-react";
+import { onFirstInteraction } from "@/lib/idle";
 
 declare global {
   interface Window {
@@ -25,17 +26,6 @@ declare global {
 const Chatwoot = () => {
   const [isChatLoaded, setIsChatLoaded] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [isWidgetOpen, setIsWidgetOpen] = useState(false);
-
-  // Track widget open/close state via Chatwoot's custom event
-  useEffect(() => {
-    const handler = (e: Event) => {
-      const detail = (e as CustomEvent<{ isOpen: boolean }>).detail;
-      setIsWidgetOpen(detail?.isOpen ?? false);
-    };
-    window.addEventListener("chatwoot:widget-toggle", handler);
-    return () => window.removeEventListener("chatwoot:widget-toggle", handler);
-  }, []);
 
   const loadChatwoot = (openWhenReady = true) => {
     if (isChatLoaded || isLoading) return;
@@ -66,6 +56,7 @@ const Chatwoot = () => {
       g.onerror = () => {
         window.clearTimeout(timeout);
         if (checkChatwoot) clearInterval(checkChatwoot);
+        g.remove(); // so a retry (or useChatwoot) injects a fresh script
         setIsLoading(false);
       };
 
@@ -76,7 +67,7 @@ const Chatwoot = () => {
           return;
         }
         window.chatwootSDK.run({
-          websiteToken: "MxjoWRLMujJJyNEZFxXCGNGs",
+          websiteToken: "9aFiH2yWo1Cc3SLaAj1VZEE4",
           baseUrl: BASE_URL,
         });
         checkChatwoot = setInterval(() => {
@@ -92,22 +83,17 @@ const Chatwoot = () => {
     })(document, "script");
   };
 
-  // Load on page mount so the native Chatwoot launcher appears on localhost
-  // without requiring the fallback button to be clicked first.
+  // Load on the visitor's first scroll, tap or mouse move, not on mount: the widget pulls in
+  // about 1 MB of script and 1.5 MB of CSS that competed with the hero during page load.
+  // The "Chat with us" button above loads it straight away if clicked first.
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      loadChatwoot(false);
-    }, 0);
-
-    return () => window.clearTimeout(timer);
+    return onFirstInteraction(() => loadChatwoot(false));
     // The loader intentionally runs once for the lifetime of the root layout.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  //kjdhedhe
-
-  // Hide our button when the widget is open — Chatwoot has its own close button
-  const showButton = !isChatLoaded && !isWidgetOpen;
+  // Once loaded, Chatwoot's own launcher takes over
+  const showButton = !isChatLoaded;
 
   return (
     <div className="fixed bottom-6 left-6 z-999">
